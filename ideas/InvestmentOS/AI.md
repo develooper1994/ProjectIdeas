@@ -2,7 +2,7 @@
 
 > **Sürüm:** 0.1 · **Tarih:** 29 Kasım 2026
 > **Durum:** Tasarım taslağı, doğrulanmamış
-> **İlgili:** [Core](Core.md) · [DataLayer](DataLayer.md) · [Edge](Edge.md) · [Vizyon](Vision.md) §12, §16, §17
+> **İlgili:** [Core](Core.md) · [DataLayer](DataLayer.md) · [Edge](Edge.md) · [Research](Research.md) · [Vizyon](Vision.md) §12, §16, §17
 
 ## 1. Amaç ve sınır
 

@@ -2,7 +2,7 @@
 
 > **Sürüm:** 0.1 · **Tarih:** 29 Kasım 2026
 > **Durum:** Tasarım taslağı, doğrulanmamış
-> **İlgili:** [Core](Core.md) · [AI](AI.md) · [DataLayer](DataLayer.md) · [Vizyon](Vision.md) §19
+> **İlgili:** [Core](Core.md) · [AI](AI.md) · [Research](Research.md) · [Quant](Quant.md) · [DataLayer](DataLayer.md) · [Vizyon](Vision.md) §19
 
 ## 1. Amaç
 
@@ -35,13 +35,13 @@ flowchart LR
 
 | Bileşen | Görev | Teknoloji | Değişim sıklığı |
 | --- | --- | --- | --- |
-| Edge Gateway | Kimlik doğrulama, yetki kapsamları, gizlilik filtresi (§4), rate limit, audit log, TLS | Rust (axum) | Nadir — çekirdek kuralları |
+| Edge Gateway | Kimlik doğrulama, yetki kapsamları, gizlilik filtresi (§4), rate limit, audit log, TLS | Rust (axum) | Gerektiğinde; arayüz sürümlü |
 | HTTP API | İstemcilere sürümlü REST/JSON sözleşmesi; OpenAPI belgesi; canlı güncellemeler için SSE | Rust (axum) | Sözleşme sürümlü; geriye uyumlu genişler |
 | MCP Server | AI uygulamalarına araç kataloğu ([AI](AI.md) §13) | Rust; MCP stdio ve streamable HTTP | Araç kataloğu sürümlü |
 | Web App | Kullanıcı arayüzü | TypeScript + SvelteKit (statik derleme, SPA), gateway tarafından sunulur | Sık — çekirdekten bağımsız |
-| Bildirim servisi | Tetikleyici, öneri ve veri sağlığı bildirimleri; sessiz saatler ve özetleme | Rust | Nadir |
+| Bildirim servisi | Tetikleyici, öneri ve veri sağlığı bildirimleri; sessiz saatler ve özetleme | Rust | Gerektiğinde |
 
-Arayüz kodu çekirdekte değildir. Web uygulaması sık değişir; Rust çekirdeği genel geçer kalır ve nadiren değişir (Core §11.1).
+Arayüz kodu çekirdekte değildir. Web uygulaması sık değişir; Rust çekirdeği genel geçer kalır ve gerektiğinde sürümlü olarak değişir (Core §11.1).
 
 ## 3. Web uygulaması
 
@@ -69,6 +69,7 @@ Her ekranda varsayılan görünüm kısadır; ayrıntı istenirse kanıta, hesab
 - Grafikler: zaman serisi ve fiyat için Lightweight Charts; yoğun bilimsel grafikler için uPlot. İkisi de küçük ve hızlıdır.
 - Büyük tablolar sanallaştırılır; ham veri istemciye toplu değil, sayfalı veya özetlenmiş gelir.
 - Canlı güncelleme SSE ile; polling yok.
+- Raporlar ve brifingler Markdown, HTML ve PDF olarak dışa aktarılabilir.
 - PWA: offline'da son brifing ve son portföy özeti görüntülenebilir; işlem gerektiren ekranlar çevrimiçi ister.
 - Erişilebilirlik ve mobil düzen ilk sürümden itibaren; ayrı mobil kod tabanı yok.
 - Güvenlik başlıkları: katı CSP, `frame-ancestors 'none'`, HSTS; üçüncü taraf script yok.
@@ -136,7 +137,7 @@ InvestmentOS'un kendi AI çıktıları validator'dan geçer ([AI](AI.md) §4). C
 | 0 | Gateway iskeleti, yerel MCP (stdio), CLI |
 | 2 | HTTP API v1, web: brifing, araştırma, seri gezgini, tezler, veri sağlığı; uzak MCP (isteğe bağlı) |
 | 3 | Web: öneriler, portföy, IPS, defter ve kalibrasyon, davranış aynası; bildirimler |
-| 4+ | Çok dilli arayüz, masaüstü sarmalayıcı; gerekirse yerel mobil |
+| 4+ | Çok dilli arayüz, masaüstü sarmalayıcı; sesli istek ve dinlenebilir raporlar (yerel STT/TTS tercih edilir); gerekirse yerel mobil |
 
 ## 9. Kabul kriterleri
 

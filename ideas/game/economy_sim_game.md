@@ -2,7 +2,7 @@
 
 > **Sürüm:** 0.1 · **Tarih:** 29 Kasım 2026
 > **Durum:** Ekstra fikir; şimdilik bağlam dışı
-> **Köken:** [InvestmentOS Vision](InvestmentOS/Vision.md) §15 — Global Economic Digital Twin
+> **Köken:** [InvestmentOS Vision](../InvestmentOS/Vision.md) §15 — Global Economic Digital Twin
 
 ## Fikir
 

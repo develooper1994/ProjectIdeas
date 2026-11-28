@@ -3,7 +3,7 @@
 > **Proje vizyonu ve araştırma taslağı**  
 > **Sürüm:** 0.1 · **Tarih:** 28 Kasım 2026  
 > **Durum:** Fikir / ön tasarım / doğrulanmamış Ar-Ge hedefleri  
-> **İlgili:** [Core](Core.md) · [DataLayer](DataLayer.md) · [AI](AI.md) · [Edge](Edge.md)
+> **İlgili:** [Core](Core.md) · [DataLayer](DataLayer.md) · [Research](Research.md) · [Quant](Quant.md) · [AI](AI.md) · [Edge](Edge.md) · [İzlenebilirlik](Traceability.md)
 
 ## 1. Çıkış noktası
 

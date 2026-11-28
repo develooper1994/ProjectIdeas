@@ -2,7 +2,7 @@
 
 > **Sürüm:** 0.1 · **Tarih:** 29 Kasım 2026
 > **Durum:** Tasarım taslağı, doğrulanmamış
-> **İlgili:** [Core](Core.md) · [AI](AI.md) · [Edge](Edge.md) · [Vizyon](Vision.md) · [Open Economic Intelligence Network](../etl_pipeline/open-economic-intelligence-concept.md) (ortak veri altyapısı adayı; §7 zaman ve revizyon modeli ile uyumlu tutulmalı)
+> **İlgili:** [Core](Core.md) · [AI](AI.md) · [Edge](Edge.md) · [Research](Research.md) · [Vizyon](Vision.md) · [Open Economic Intelligence Network](../etl_pipeline/open-economic-intelligence-concept.md) (ortak veri altyapısı adayı; §7 zaman ve revizyon modeli ile uyumlu tutulmalı)
 
 ## 1. İlkeler
 
@@ -55,6 +55,7 @@ Source:
   upstream: [source_id...]                  # bağımsızlık kontrolü için (§6.2)
   terms_ref                                 # kullanım şartları notu
   reliability_score
+  cost: free|paid
 ```
 
 Örnek eşleme (aday, doğrulanmamış):
@@ -69,6 +70,8 @@ Source:
 | Küresel | — | BIS, IMF, World Bank, OECD |
 
 Yeni bir ülke eklemek kayıt defterine kaynak eklemek ve adaptör yazmak demektir; çekirdek kod değişmez.
+
+**Ücretli kaynak kuralı (Vizyon §20):** Varsayılan ücretsiz ve herkese açık kaynaklardır. Ücretli bir kaynak yalnızca kullanıcı onayıyla ve kapadığı açık (kapsam, tarihsel derinlik, gecikme, doğruluk, lisans) yazılı olarak eklenir; ek değeri ücretsiz alternatife karşı sürekli ölçülür ve gerekçesi kalmazsa çıkarılır.
 
 ## 3. Adaptör sözleşmesi
 
@@ -239,7 +242,7 @@ Doğrulama yapılamazsa öneri engellenmez, ama `input_validation: unvalidated` 
 | Hata | Etki | Tespit | Tepki |
 | --- | --- | --- | --- |
 | Site yapısı değişti | Veri kesilir veya yanlış parse | Drift sinyalleri | §5 onarım döngüsü |
-| IP engeli / rate limit | Kesinti | 403/429 oranı | Backoff + jitter; frekansı düşür; alternatif kaynak |
+| IP engeli / rate limit | Kesinti | 403/429 oranı | Backoff + jitter; circuit breaker; frekansı düşür; alternatif kaynak; yoksa kapsam düşürülerek kontrollü bozulma (graceful degradation) |
 | Sessiz yanlış değer | Hatalı öneri | V1/V2 doğrulama, çapraz kaynak | Kayıt yazılmaz; adaptör degraded |
 | Kaynak veriyi revize etti | Geçmiş değişir | Aynı `valid_time` için farklı değer | Revizyon olarak saklanır; silinmez |
 | Kısmi çekim | Eksik seri | Hacim kontrolü | Eksik aralık işaretlenir; tekrar denenir |
