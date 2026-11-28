@@ -2,7 +2,7 @@
 
 > **Sürüm:** 0.1 · **Tarih:** 29 Kasım 2026
 > **Durum:** Tasarım taslağı, doğrulanmamış
-> **İlgili:** [Vizyon](Vision.md) · [Veri katmanı](DataLayer.md) · [Open Economic Intelligence Network](../etl_pipeline/open-economic-intelligence-concept.md)
+> **İlgili:** [Vizyon](Vision.md) · [Veri katmanı](DataLayer.md) · [AI katmanı](AI.md) · [Open Economic Intelligence Network](../etl_pipeline/open-economic-intelligence-concept.md)
 
 ## 1. Amaç
 
@@ -35,7 +35,9 @@ Gerekçe:
 
 Bilinen boşluk: **geçmiş opsiyon zinciri verisi ücretsiz değildir.** Opsiyon zinciri snapshot'ları ilk günden kendi arşivine toplanır; opsiyon tabanlı analiz (ima edilen dağılım, gamma exposure) arşiv derinleştikçe güçlenir.
 
-Sonraki genişleme sırası: Avrupa ve Japonya → diğer gelişmiş ve gelişen piyasalar → Türkiye (BIST, TCMB, KAP) → yatırım fonları (TEFAS dahil) en son.
+Genişleme sırası: ABD → diğer gelişmiş piyasalar → gelişmekte olan piyasalar → sınır piyasalar. Her ülke kendi kaynaklarıyla eklenir (DataLayer §2.2). Ülke içindeki sıra da aynı ilkeyle belirlenir; yatırım fonu platformları (ör. TEFAS) kendi ülkelerinin sonunda yer alır.
+
+**Kapsam veri erişilebilirliğiyle sınırlıdır.** Herkese açık ve güvenilir verisi elde edilemeyen bir piyasa veya varlık kapsama alınmaz; kapsam beyanı (§3.4) bu boşluğu açıkça gösterir.
 
 ## 2. Gereksinimler
 
@@ -64,6 +66,8 @@ Sonraki genişleme sırası: Avrupa ve Japonya → diğer gelişmiş ve gelişen
 | CORE-N4 | Token, compute ve depolama maliyeti bileşen bazında ölçülür |
 | CORE-N5 | Kişisel portföy ve kimlik verisi araştırma verisinden ayrı ve şifreli tutulur |
 | CORE-N6 | Kişisel ölçekte tek makinede çalışabilir; servislere ayrılma ölçümle karar verilir |
+| CORE-N7 | Kaynak verimliliği baştan bir tasarım kısıtıdır: her bileşenin CPU, bellek, disk ve ağ bütçesi tanımlıdır ve CI'da ölçülür (§11.3) |
+| CORE-N8 | Sayısal yöntemlerde doğruluk hızdan önce gelir: kanıtlanmış uygulamalar tercih edilir; yeniden yazılan her yöntem referans uygulamaya karşı test vektörleriyle doğrulanır |
 
 ## 3. Bileşenler
 
@@ -284,6 +288,8 @@ Aylık rapor yalnızca metrik ve karşılaştırma içerir. Sistem davranışa d
 | Tez metni, rapor özeti | Defter kaydını değiştirme |
 | Adaptör kodu üretme (DataLayer) | Veri üretme veya eksik veriyi tahminle doldurma |
 
+AI katmanının mimarisi, model yönlendirme, çıktı sözleşmesi, değerlendirme ve güvenlik kuralları: [AI](AI.md).
+
 ## 7. Mimari kararlar (ADR)
 
 | ADR | Karar | Gerekçe | Yeniden açma koşulu |
@@ -296,13 +302,17 @@ Aylık rapor yalnızca metrik ve karşılaştırma içerir. Sistem davranışa d
 | ADR-006 | Evrensel Instrument modeli, eklentili varlık sınıfları | Tüm dünya/tüm varlık vizyonu ile kademeli kapsamın birlikte yürümesi | Bir sınıf ortak modele sığmazsa |
 | ADR-007 | Tezler çalıştırılabilir spesifikasyon (thesis-as-code) | Geçersizlik koşulları ölçülebilir ve otomatik izlenebilir olur | DSL ifade gücü yetersiz kalırsa |
 | ADR-008 | Genel numeraire ve deflatör motoru; varsayılan set IPS'ten | Tek para birimli getiri, farklı ekonomilerdeki yatırımcı ve varlıklar için yanıltıcıdır | Yok |
-| ADR-009 | İlk kapsam ABD, çok varlıklı; Türkiye ve fonlar sonra | En derin açık veri, küresel fiyat belirleyici piyasa; çok varlıklı başlangıç modelin evrenselliğini zorlar | Veri erişimi kabul edilemez kalırsa |
+| ADR-009 | İlk kapsam ABD, çok varlıklı; sonra gelişmiş, gelişmekte olan ve sınır piyasalar; kapsam veri erişilebilirliğiyle sınırlı | En derin açık veri, küresel fiyat belirleyici piyasa; çok varlıklı başlangıç modelin evrenselliğini zorlar | Veri erişimi kabul edilemez kalırsa |
 | ADR-010 | Varsayılan kişisel mod; paylaşım modu hukuki incelemeye bağlı | Mevzuat riski | Hukuki inceleme sonucu |
 | ADR-011 | Karmaşık modeller basit modellerin meydan okuyucusu olarak girer | Basit benchmark önce; karmaşıklık yalnızca ileri testte kendini kanıtlarsa | Yok |
+| ADR-012 | Uzun ömürlü servisler Rust ile; Python yalnızca izole ve isteğe bağlı araştırma işçisi (§11) | Öngörülebilir kaynak kullanımı ve bellek güvenliği; ekosistem olgunluğundan da vazgeçmeden | Ölçüm, seçimin bir bileşende hedefi karşılamadığını gösterirse |
+| ADR-013 | Katmanlar ayrı projeler olarak tasarlanır; başlangıçta tek workspace, ikinci tüketici çıkınca ayrı depo (§12) | Erken bölünmenin koordinasyon maliyeti ile sınırların sonradan çizilmesinin maliyeti arasındaki denge | Yok |
 
-## 8. Kabul kriterleri (Core v1)
+## 8. Kabul kriterleri (Aşama 0–3 sonu)
 
-- [ ] En az iki varlık sınıfı ve iki piyasa için bitemporal veri akıyor ve `as_of` sorguları doğrulanıyor.
+- [ ] En az iki varlık sınıfı için bitemporal veri akıyor ve `as_of` sorguları doğrulanıyor.
+- [ ] Kaynak bütçeleri (§11.3) ölçülmüş; CI'da regresyon kontrolü var.
+- [ ] AI kabul kriterleri ([AI](AI.md) §12) sağlanıyor.
 - [ ] IPS sürümlü; cooldown ve override gerekçesi zorunluluğu test edilmiş.
 - [ ] Öneri nesnesi şema doğrulamasından geçiyor; `do_nothing_case` ve `scope_declaration` her öneride var.
 - [ ] Tetikleyiciden önerinin güncellenmesine kadar uçtan uca akış testli.
@@ -334,31 +344,82 @@ Proje aşamalarla büyür. Her aşamanın çıkış kriteri ölçülebilirdir; b
 
 | Aşama | Kapsam | Çıkış kriteri |
 | --- | --- | --- |
-| **0. Temel** | Bitemporal store, adaptör sözleşmesi, ham snapshot arşivi, karar defteri iskeleti. **Toplayıcılar hemen çalışmaya başlar** (arşiv zamanla değer kazanır) | `as_of` sorgu testleri geçiyor; en az 3 kaynak düzenli akıyor; arşiv ağa çıkmadan yeniden parse edilebiliyor |
+| **0. Temel** | Bitemporal store, adaptör sözleşmesi, ham snapshot arşivi, karar defteri iskeleti. **Toplayıcılar hemen çalışmaya başlar** (arşiv zamanla değer kazanır) | `as_of` sorgu testleri geçiyor; en az 3 kaynak düzenli akıyor; arşiv ağa çıkmadan yeniden parse edilebiliyor; kaynak bütçeleri ölçülmüş |
 | **1. ABD çok varlıklı veri** | Hisse/ETF, Treasury, emtia, FX/forex, kripto, opsiyon zinciri snapshot'ları; ekonometrik havuz (FRED/ALFRED, BLS, BEA, Treasury, CFTC); kendini onaran adaptörler; V0–V2 doğrulama | Adaptör sağlık panosu; drift testi ile onarım döngüsü kanıtlanmış; kapsam beyanı üretiliyor |
-| **2. Araştırma araçları** | Numeraire motoru, portföy risk ve maruziyet, temel makro/rejim göstergeleri, thesis-as-code, tetikleyici motoru, haftalık brifing | Tezler otomatik izleniyor; brifing MCP/CLI'dan üretiliyor; maliyet raporu var |
+| **2. Araştırma araçları** | Numeraire motoru, portföy risk ve maruziyet, temel makro/rejim göstergeleri, thesis-as-code, tetikleyici motoru, haftalık brifing; AI katmanı v1 ([AI](AI.md)): orchestrator, MCP araç katmanı, kanıt erişimi, validator, değerlendirme seti | Tezler otomatik izleniyor; brifing MCP/CLI'dan üretiliyor; maliyet raporu var; AI değerlendirme eşikleri geçiliyor |
 | **3. Öneri ve karar** | Öneri nesnesi, IPS ve kural motoru, gölge defterler, tahmin defteri ve kalibrasyon; ileriye dönük kayıt başlar | Kural motoru IPS ihlallerini engelliyor; tahminler otomatik çözülüyor; override ölçümü çalışıyor |
-| **4. Coğrafi genişleme** | Avrupa, Japonya, diğer gelişmiş ve gelişen piyasalar; ülkeye özgü kaynaklar (DataLayer §2.2); sonra Türkiye (BIST, TCMB, KAP); en son yatırım fonları (TEFAS dahil) | Her yeni piyasa için çekirdek kod değişmeden yalnızca adaptör ve eklenti eklenmiş |
-| **5. Departmanlar** | Vizyondaki uzmanlık birimleri, iç tahmin piyasası, alternatif veri (V0'dan başlayarak), olay takvimi | Departman puanları ve sentez ağırlıkları ölçülüyor |
+| **4. Coğrafi genişleme** | Gelişmiş piyasalar → gelişmekte olan piyasalar → sınır piyasalar; her ülke kendine özgü kaynaklarıyla (DataLayer §2.2). Kapsam veri erişilebilirliğiyle sınırlı; yatırım fonu platformları kendi ülkelerinin sonunda | Her yeni piyasa için çekirdek kod değişmeden yalnızca adaptör ve eklenti eklenmiş |
+| **5. Departmanlar** | Vizyondaki uzmanlık birimleri (çok ajanlı, [AI](AI.md) §2), iç tahmin piyasası, alternatif veri (V0'dan başlayarak), olay takvimi | Departman puanları ve sentez ağırlıkları ölçülüyor |
 | **6. Kontrollü RSI** | Adaptör onarımından sonra yöntem, model ve strateji düzeyinde ölçülmüş iyileşme | Her değişiklik shadow/ileri testle ölçülmüş, geri alınabilir |
 
 Aşamalar içinde paralel çalışma serbesttir; aşamalar arası geçiş kriterlere bağlıdır. Ekonometrik havuz ve opsiyon arşivi Aşama 0'dan itibaren veri biriktirir, çünkü geçmişi sonradan ücretsiz olarak elde edilemez.
 
-## 11. Teknik kararlar (kaba)
+## 11. Teknik mimari
 
-Kaba kararlardır; Aşama 0 prototipleri ve ölçümlerle doğrulanır, gerekirse değiştirilir.
+### 11.1 İlkeler
 
-| Konu | Kaba karar | Gerekçe |
-| --- | --- | --- |
-| Ana dil | Python: araştırma, quant, orkestrasyon | Ekosistem: polars/pandas, statsmodels, QuantLib-Python, vectorbt, Riskfolio-Lib |
-| Performans ve adaptörler | Rust, profiling gerektirdiğinde; PyO3 ile bağlanır (mevcut TEFAS crate'leri) | Ölçülmeden optimizasyon yok |
-| Web öğrenme motoru | api-anything, ayrı Node süreci | [DataLayer](DataLayer.md) ADR-DL-001 |
-| Analitik depo | Parquet + DuckDB | Tek makine, kolon bazlı, sunucusuz |
-| Defter ve metadata | PostgreSQL, append-only tablolar + hash zinciri; Aşama 0'da SQLite kabul | Bütünlük ve eşzamanlı erişim |
-| Ham arşiv | İçerik-adresli dosya deposu (zstd); ileride S3 uyumlu depo | Basit, taşınabilir |
-| Zamanlama ve olaylar | Tek süreçli scheduler + süreç içi olay kuyruğu; ölçek gerekince harici mesaj kuyruğu | Basitlik önce |
-| Arayüzler | MCP sunucusu (Python SDK), CLI, yerel HTTP API (OpenAPI) | API/MCP/CLI-first |
-| LLM erişimi | Sağlayıcıdan bağımsız soyutlama + model router; sınıflandırma için yerel küçük model | Vizyon §16 |
-| Dağıtım | Linux ev sunucusu, Docker Compose; secret'lar şifreli dosya veya OS keychain | Self-hosted |
-| Gözlemlenebilirlik | Yapılandırılmış log, metrik, bileşen bazında maliyet sayacı | CORE-N4 |
-| Test | pytest; altın snapshot regresyonu; numeraire ve finansal hesaplar için property-based test | Doğrulanmamış hesap yok |
+1. **Kaynak verimliliği baştan.** Uzun süre çalışan her şey derlenmiş, çöp toplayıcısız ve bellek güvenli bir dilde yazılır.
+2. **Doğruluk hızdan önce.** Olgun ve doğrulanmış sayısal kütüphaneler yeniden yazılmaz; yeniden yazılan her şey referansa karşı test edilir (CORE-N8).
+3. **Ölçmeden optimizasyon yok.** Her bütçe ve performans iddiası benchmark ve profiling ile kanıtlanır.
+4. **İzolasyon.** Farklı çalışma zamanları (Node, Python) ayrı süreçlerde, isteğe bağlı başlatılır ve kaynak sınırlarıyla çalışır; çekirdek onlara bağımlı değildir.
+
+### 11.2 Teknoloji kararları
+
+| Katman | Karar | Gerekçe | Alternatif |
+| --- | --- | --- | --- |
+| Uzun ömürlü servisler: toplayıcılar, store, trigger engine, kural motoru, defter, API/MCP | **Rust** (tokio) | Çöp toplayıcı yok, öngörülebilir bellek, bellek güvenliği, tek binary dağıtım; mevcut TEFAS crate'leri | C++20: eşdeğer performans, bellek güvenliği garantisi yok |
+| Kolon bazlı veri ve hesap | Apache Arrow bellek formatı; Polars (Rust API); DuckDB (gömülü) | Sıfır kopya, vektörize, sunucusuz | — |
+| Finansal matematik | `finmath` Rust kütüphanesi (getiri, numeraire, risk metrikleri, maliyet modeli); tahvil ve türev fiyatlama için QuantLib (C++) FFI ile (`cxx`) | Basit ve sık kullanılan hesaplar yerel ve hızlı; karmaşık fiyatlama için olgun ve doğrulanmış kütüphane | — |
+| İstatistik ve ekonometri araştırması | **İzole Python işçisi** (statsmodels, arch, scikit-learn vb.); yalnızca toplu araştırma işleri, sıcak yolda değil; Arrow IPC ile veri alışverişi; isteğe bağlı başlatılır, iş bitince kapanır | Bu yöntemlerin olgun ve doğrulanmış uygulamaları burada; yeniden yazmak doğruluk riskini artırır | Bir yöntem sıcak yola girerse Rust'a taşınır ve referansa karşı doğrulanır |
+| Web öğrenme motoru | api-anything (Node), ayrı süreç; headless tarayıcı yalnızca öğrenme, onarım ve fallback sırasında | DataLayer ADR-DL-001 | Kendi Rust + headless tarayıcı yakalayıcısı |
+| Ham arşiv | İçerik-adresli dosya deposu, zstd | Basit, taşınabilir, tekilleştirme kendiliğinden | S3 uyumlu depo (çok düğümde) |
+| Analitik depo | Parquet (partitioned) + DuckDB | Tek makinede sunucusuz | — |
+| Defter ve metadata | SQLite (WAL, STRICT tablolar, append-only tetikleyiciler, hash zinciri); paylaşım modunda PostgreSQL | Tek kullanıcıda sunucu süreci gereksiz | — |
+| Süreç içi ve süreçler arası iletişim | Süreç içi: tokio kanalları. Süreçler arası: Unix socket üzerinde komut, Arrow Flight ile toplu veri. Harici mesaj kuyruğu yok | Basitlik ve düşük ek yük | Ölçek gerektirirse NATS |
+| Dış arayüzler | MCP (stdio ve streamable HTTP), CLI (clap), HTTP API (axum, OpenAPI) | API/MCP/CLI-first | — |
+| AI katmanı | [AI](AI.md) | — | — |
+| Dağıtım | Rust servisleri systemd altında statik binary olarak; Node ve Python işçileri cgroup sınırlı konteynerde | Çekirdekte konteyner ek yükü yok; dış çalışma zamanları izole | Tamamen konteynerli kurulum |
+| Build ve tedarik zinciri | `rust-toolchain.toml`, `Cargo.lock`, `uv.lock`, `package-lock.json`; cargo-deny, cargo-audit; CycloneDX SBOM; temiz ortamda tekrarlanabilir build | Tekrarlanabilirlik ve denetlenebilirlik | — |
+| Gözlemlenebilirlik | `tracing` + OpenTelemetry; Prometheus metrikleri; log rotasyonu; bileşen bazında maliyet sayacı | CORE-N4 | — |
+| Test | `cargo test` + proptest; altın snapshot regresyonu; referans uygulamaya karşı test vektörleri; fault injection; criterion benchmark'ları ve CI'da kaynak bütçesi kontrolü | CORE-N7, CORE-N8 | — |
+| Güvenlik | Secret'lar age ile şifreli dosyada veya OS keychain'de; en az yetki; AI araç allowlist'i | — | — |
+
+### 11.3 Kaynak bütçeleri
+
+Başlangıç hedefleridir. Aşama 0'da ölçülerek kesinleştirilir; sonra CI'da regresyon olarak izlenir.
+
+| Bileşen | Bütçe hedefi |
+| --- | --- |
+| Çekirdek servisler, boşta | CPU ≈ 0 (olay güdümlü; zamanlanmış işler dışında polling yok); toplam RSS sabit ve sınırlı, büyüme yok |
+| Toplayıcılar | Kaynak başına eşzamanlılık sınırı; yanıt gövdeleri stream edilir, tamamı belleğe alınmaz |
+| Headless tarayıcı | En fazla bir eşzamanlı örnek; belirli bir süre boşta kalırsa kapatılır; bellek sınırı cgroup ile |
+| Python işçisi | Sürekli çalışmaz; iş başına bellek ve süre sınırı |
+| Depolama | Aylık büyüme ölçülür; retention politikası DataLayer §10 |
+| AI | Görev başına adım/token/süre ve aylık üst sınır ([AI](AI.md) §8) |
+
+### 11.4 Bilinen ödünler
+
+Bir gözden geçirenin işaret edeceği maliyetler ve karşılıkları:
+
+| Ödün | Karşılık |
+| --- | --- |
+| Rust'ta geliştirme hızı ve derleme süresi Python'a göre daha düşük | Uzun ömürlü servislerde kaynak ve güvenilirlik kazancı bunu karşılar; araştırma prototipleri Python işçisinde yapılabilir |
+| Üç çalışma zamanı (Rust, Python, Node) operasyonel yüzeyi artırır | Python ve Node isteğe bağlı ve izole; çekirdek onlarsız çalışır, yalnızca ilgili özellik devre dışı kalır |
+| QuantLib FFI karmaşıklık ekler | Yalnızca karmaşık fiyatlama için; FFI sınırı dar tutulur ve testlenir |
+| SQLite tek yazıcı sınırı | Tek kullanıcıda yeterli; paylaşım modunda PostgreSQL |
+
+## 12. Proje ayrıştırması
+
+Bazı katmanlar ayrı projelerdir ve InvestmentOS dışında da kullanılabilir.
+
+| Proje | İçerik | Bağımlılık | Diğer tüketiciler |
+| --- | --- | --- | --- |
+| `econ-data-core` | Adaptör sözleşmesi, snapshot arşivi, bitemporal store, kaynak kaydı, doğrulama, sağlık izleme | Arrow, DuckDB | Open Economic Intelligence Network |
+| `econ-collectors` | Kaynak adaptörleri (ABD kaynakları; tefas-cli, kap-cli gibi ülke kaynakları) | `econ-data-core` | Aynı |
+| `finmath` | Numeraire ve deflatör, getiri ve risk metrikleri, maliyet ve vergi modeli; QuantLib bağları | Arrow | Genel amaçlı |
+| `thesis-engine` | Tez DSL'i, değerlendirici, trigger engine | `econ-data-core`, `finmath` | Genel amaçlı izleme |
+| `decision-ledger` | Append-only defter, hash zinciri, tahmin çözümü ve kalibrasyon | — | Genel amaçlı |
+| `investmentos` | IPS, kural motoru, öneri motoru, AI katmanı, arayüzler | Hepsi | — |
+
+- Bağımlılık yönü tek yönlüdür; döngü yoktur. Projeler arası arayüzler sürümlüdür (semver); Arrow şemaları da sürümlüdür.
+- Başlangıçta tek bir Cargo workspace içinde, her proje ayrı crate olarak geliştirilir. Crate sınırları gelecekteki depo sınırlarıdır. İkinci bir tüketici (ör. OEIN) ortaya çıktığında ilgili crate ayrı depoya taşınır.

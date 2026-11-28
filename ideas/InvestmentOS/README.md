@@ -5,7 +5,8 @@ Kişisel, otonom, kanıta dayalı ekonomik ve finansal araştırma ve karar dest
 | Belge | İçerik | Durum |
 | --- | --- | --- |
 | [Vision](Vision.md) | Uzun vadeli vizyon, araştırma evreni, ilkeler, açık araştırma problemleri | Fikir |
-| [Core](Core.md) | Çekirdek: gereksinimler, Instrument modeli, öneri nesnesi, kod olarak tez, karar defteri, dinamik IPS, numeraire motoru, aşamalar, kaba teknik kararlar | Tasarım taslağı |
+| [Core](Core.md) | Çekirdek: gereksinimler, Instrument modeli, öneri nesnesi, kod olarak tez, karar defteri, dinamik IPS, numeraire motoru, aşamalar, teknik mimari, kaynak bütçeleri, proje ayrıştırması | Tasarım taslağı |
 | [DataLayer](DataLayer.md) | API-first, kendini onaran veri katmanı; veri aileleri, kaynak kaydı, adaptör sözleşmesi, bitemporal depolama, doğrulama, api-anything kararı | Tasarım taslağı |
+| [AI](AI.md) | AI katmanı: orchestrator, MCP araçları, model router, çıktı sözleşmesi ve sayı provenance, değerlendirme, güvenlik, maliyet | Tasarım taslağı |
 
 İlgili: [Open Economic Intelligence Network](../etl_pipeline/open-economic-intelligence-concept.md) · [AI Holding](../ai_holding.md) · [tefas-cli](https://github.com/develooper1994/tefas-cli) · [kap-cli](https://github.com/develooper1994/kap-cli)

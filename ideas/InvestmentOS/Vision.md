@@ -3,7 +3,7 @@
 > **Proje vizyonu ve araştırma taslağı**  
 > **Sürüm:** 0.1 · **Tarih:** 28 Kasım 2026  
 > **Durum:** Fikir / ön tasarım / doğrulanmamış Ar-Ge hedefleri  
-> **İlgili:** [Core](Core.md) · [DataLayer](DataLayer.md)
+> **İlgili:** [Core](Core.md) · [DataLayer](DataLayer.md) · [AI](AI.md)
 
 ## 1. Çıkış noktası
 
@@ -362,6 +362,8 @@ Bağımsız simülasyon motoru yeterince gelişirse ekonomi/strateji oyunu, poli
 Adaptive Model Router görev zorluğu, uzmanlık, geçmiş başarı, maliyet, gizlilik, gecikme ve donanıma göre model/efor seçer; alt ajanlar için de geçerlidir. Kritik araştırmalar bağımsız model veya yöntemlerle denetlenir. Sohbet abonelikleri ayrı API maliyetini otomatik karşılamaz.
 
 Research Tool Evolution Engine tekrarlanan işlemleri doğrulanmış, sürümlü araçlara dönüştürür; tool registry, test, kaynak tüketimi, lisans, güvenlik ve kullanım geçmişi tutulur. Yeni araçlar sandbox'ta sınanıp doğrulandıktan sonra kullanıma alınır.
+
+> Uygulama tasarımı: [AI](AI.md).
 
 ## 17. Decision Lineage, Meta Intelligence & RSI
 

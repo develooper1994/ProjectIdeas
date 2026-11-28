@@ -2,7 +2,7 @@
 
 > **Sürüm:** 0.1 · **Tarih:** 29 Kasım 2026
 > **Durum:** Tasarım taslağı, doğrulanmamış
-> **İlgili:** [Core](Core.md) · [Vizyon](Vision.md) · [Open Economic Intelligence Network](../etl_pipeline/open-economic-intelligence-concept.md) (ortak veri altyapısı adayı; §7 zaman ve revizyon modeli ile uyumlu tutulmalı)
+> **İlgili:** [Core](Core.md) · [AI](AI.md) · [Vizyon](Vision.md) · [Open Economic Intelligence Network](../etl_pipeline/open-economic-intelligence-concept.md) (ortak veri altyapısı adayı; §7 zaman ve revizyon modeli ile uyumlu tutulmalı)
 
 ## 1. İlkeler
 
@@ -16,6 +16,7 @@
 | DL-P6 | **Bozulma sessiz olmaz.** Doğrulanamayan veri yazılmaz; adaptör `degraded` durumuna düşer ve bu durum tüketicilere yayılır. |
 | DL-P7 | **Üçüncü taraf araçlar soyutlama arkasında kullanılır.** Hiçbir araç adaptör sözleşmesini delerek çekirdeğe bağlanmaz. |
 | DL-P8 | **Nezaket.** Rate limit, cache ve robots.txt'ye uyulur. Ölçeklendirme, kaynağa yükü artırmadan yapılır. |
+| DL-P9 | **Kaynak verimliliği.** En ucuz çalışan katman kullanılır; ağır yöntemler (headless tarayıcı, LLM) yalnızca gerektiğinde ve bütçe sınırlarıyla devreye girer (Core §11.3). |
 
 ## 2. Kaynak katmanları
 
@@ -109,7 +110,7 @@ Record
 - Scraping ile elde edilen veride `known_time` doğal olarak `fetched_at`'tir. Kendi arşivin, toplamaya başladığın günden itibaren point-in-time kaynağın olur. **Toplayıcı her şeyden önce devreye alınmalıdır.**
 - Kaynağın sunduğu geçmiş seriler (ör. 5 yıllık fiyat), `known_time = fetched_at` ile işaretlenir ve "geriye dönük alınmış" (backfilled) etiketi taşır. Bu kayıtlar, o tarihte gerçekten bilinmiş veri yerine geçmez.
 
-Depolama: ham gövdeler için içerik-adresli dosya deposu; kayıtlar için kolon bazlı depo (ör. Parquet + DuckDB). Tek makinede başlanır, ölçümle büyütülür.
+Depolama: ham gövdeler için içerik-adresli dosya deposu; kayıtlar için kolon bazlı depo (ör. Parquet + DuckDB). Tek makinede başlanır, ölçümle büyütülür. Teknoloji kararları: [Core](Core.md) §11.
 
 ## 5. Kendini onarma döngüsü
 
@@ -197,7 +198,7 @@ Doğrulama yapılamazsa öneri engellenmez, ama `input_validation: unvalidated` 
 | Değer doğruluğu | "Replay başarılı" yanıtın geldiğini gösterir, değerin doğru olduğunu göstermez | Çıktı her zaman bu katmanın `parse/validate` adımlarından geçer |
 | Tekrarlanabilirlik | Öğrenilen işlem tanımı zamanla değişir | İşlem tanımları sürümlenir ve snapshot'ta `adapter_version` olarak kaydedilir |
 | Olgunluk | Benchmark'lar kendi beyanı; test sonuçları ve son commit tarihi sayfada görünmüyor | Sürüm sabitlenir; kendi regresyon setimizle doğrulanır |
-| Bağımlılık | Node 22.13+ ve headless tarayıcı | Ayrı süreç/konteynerde çalıştırılır |
+| Bağımlılık ve kaynak | Node 22.13+ ve headless tarayıcı; tarayıcı bellek açısından ağırdır | Ayrı, cgroup sınırlı süreçte çalışır; tarayıcı yalnızca öğrenme, onarım ve fallback sırasında açılır, boşta kapatılır; çağrıların büyük kısmı düz HTTP ile yapılır |
 | Proje terk edilirse | Tek bir aracın çekirdeğe gömülmesi | DL-P7: adaptör sözleşmesinin arkasında; değiştirilebilir |
 
 ### 7.3 Karar (ADR-DL-001)
