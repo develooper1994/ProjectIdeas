@@ -2,7 +2,8 @@
 
 > **Proje vizyonu ve araştırma taslağı**  
 > **Sürüm:** 0.1 · **Tarih:** 28 Kasım 2026  
-> **Durum:** Fikir / ön tasarım / doğrulanmamış Ar-Ge hedefleri
+> **Durum:** Fikir / ön tasarım / doğrulanmamış Ar-Ge hedefleri  
+> **İlgili:** [Core](Core.md) · [DataLayer](DataLayer.md)
 
 ## 1. Çıkış noktası
 
@@ -27,6 +28,8 @@ InvestmentOS bir yatırım araştırma kuruluşunun, küresel ekonomik gözlemev
 - Telefon başta olmak üzere farklı istemcilerden erişim; ağır hesaplamaları uygun sunucuya bırakmak.
 
 İlk amaç kişisel araştırma ve karar desteğidir. Broker, borsa, üçüncü kişilere yatırım danışmanlığı veya otomatik gerçek para işlem platformu olmak zorunlu değildir. İleride emir yürütme istenirse ayrı, açıkça yetkilendirilmiş ve risk kontrollü bir katman olarak ele alınır.
+
+**Kullanım modu:** Varsayılan kişisel kullanımdır. Önerilerin üçüncü kişilere sunulması yatırım danışmanlığı mevzuatına (Türkiye'de SPK) tabi olabilir; bu mod hukuki inceleme olmadan etkinleştirilmez. Ayrıntı: [Core](Core.md) §1.1.
 
 ## 3. Tasarım ilkeleri
 
@@ -109,6 +112,8 @@ Uzmanlık birimleri kendi kaynaklarını, araçlarını, modellerini, yöntemler
 Liste üst sınır değildir. Yeni ekonomik gelişme veya yöntem keşfedildiğinde yeni bir uzmanlık birimi oluşturulabilir.
 
 ## 6. Veri istihbaratı ve zamansal dünya modeli
+
+> Uygulama tasarımı: [DataLayer](DataLayer.md) — API-first, kendini onaran adaptörler, bitemporal depolama, riske göre doğrulama.
 
 Kaynak keşfi ve ETL/ELT sürekli genişleyebilir. Aynı veri için mümkünse bağımsız sağlayıcılar, yedek kaynaklar, maliyet, güvenilirlik ve güncellik karşılaştırması tutulur.
 
@@ -231,6 +236,18 @@ Her departman kendi yöntemini seçebilir ancak ortak veri sözleşmesi kullanı
 Birimler birbirini tetikleyebilir: jeopolitik → emtia → enflasyon → tahvil → portföy. Event-driven iletişim, ortak evidence store ve zamansal grafik tekrarları azaltır. Aynı birincil kaynağa dayanan raporlar bağımsız kanıt sayılmaz.
 
 Chief Research Officer/Orchestrator görev dağılımı ve adaptif eforu yönetir. Cross-Department Synthesis çelişkileri değerlendirir, önemli karşıt görüşleri korur. Meta Agent/Red Team ve Risk Manager nihai kararı bağımsız denetler. Karar basit çoğunlukla değil, kanıt kalitesi, uzmanlık, geçmiş güvenilirlik, bağımlılıklar ve yatırım politikasıyla verilir.
+
+### İç tahmin piyasası
+
+Sentezdeki "geçmiş güvenilirlik" ölçülebilir bir sayıdır:
+
+- Her departman tahminlerini olasılık veya dağılım olarak, çözüm kriteriyle birlikte yayımlar.
+- Tahminler çözüldüğünde proper scoring rule (log score veya Brier) ile puanlanır. Departmanın güvenilirlik puanı alan, vade ve rejim bazında ayrı ayrı güncellenir.
+- Sentez ağırlıkları bu puanlardan türetilir (performans ağırlıklı ensemble). Yeni departmanlar düşük başlangıç ağırlığıyla girer ve ağırlığını kazanır.
+- Aynı birincil kanıta dayanan departmanların tahminleri korelasyonlu kabul edilir; ağırlıklar bağımsızlığa göre düzeltilir.
+- Puanlama kuralları departmanlar ve Meta Agent tarafından değiştirilemez (§17).
+
+Bu mekanizma RSI'ın ikinci somut döngüsüdür; ilki veri adaptörlerinin kendini onarmasıdır ([DataLayer](DataLayer.md) §5).
 
 ## 13. Quantitative & Strategy Laboratory
 
@@ -453,7 +470,7 @@ Model erişimi ve modelin dayandığı veri lisansı ayrı incelenir.
 
 ## 22. Diğer proje fikirleriyle ilişki
 
-[Open Economic Intelligence Network](etl_pipeline/open-economic-intelligence-concept.md) ortak OSINT, veri keşfi, ETL ve ekonomik ilişki altyapısı için doğal adaydır. [AI Holding](ai_holding.md) ortak orkestrasyon, adaptif efor, Meta-Agent, güvenilirlik, connector discovery ve RSI için adaydır. Dinamik GUI ve diğer AI istemcileri ortak araç altyapısından faydalanabilir.
+[Open Economic Intelligence Network](../etl_pipeline/open-economic-intelligence-concept.md) ortak OSINT, veri keşfi, ETL ve ekonomik ilişki altyapısı için doğal adaydır. [AI Holding](../ai_holding.md) ortak orkestrasyon, adaptif efor, Meta-Agent, güvenilirlik, connector discovery ve RSI için adaydır. Dinamik GUI ve diğer AI istemcileri ortak araç altyapısından faydalanabilir.
 
 Projeler birbirlerine zorunlu olarak bağımlı değildir.
 
@@ -472,19 +489,23 @@ Projeler birbirlerine zorunlu olarak bağımlı değildir.
 | Controlled RSI | Yeni araç/model/birim, bağımsız denetim ve ölçülmüş iyileşme. |
 | Paralel Ar-Ge | Global Economic Digital Twin, ana sistemin önkoşulu değil. |
 
-Sıra bağlayıcı değildir, MVP vizyonu sınırlamamalıdır. Başarı kriterleri: tekrarlanabilir kaynaklı analiz, as-of backtest, kanıttan karara ve sonuca geri izleme, gerçek zamanlı tahmin kalibrasyonu, maliyet sonrası benchmark, kısa gerekçeli çıktı, otomatik kapsam genişlemesi ve ölçülmüş kaynak tasarrufu.
+Sıra bağlayıcı değildir. İlk teslimat vizyonu sınırlamaz; kapsamı ve kabul kriterleri [Core](Core.md) tarafından tanımlanır. Uygulama aşamaları ve çıkış kriterleri: [Core](Core.md) §10. Başarı kriterleri: tekrarlanabilir kaynaklı analiz, as-of backtest, kanıttan karara ve sonuca geri izleme, gerçek zamanlı tahmin kalibrasyonu, maliyet sonrası benchmark, kısa gerekçeli çıktı, otomatik kapsam genişlemesi ve ölçülmüş kaynak tasarrufu.
 
 ## 24. Açık araştırma problemleri
 
-- Ücretsiz, yasal ve yeterince güncel veriyle ne kadar kapsam sağlanabilir?
-- Fiyatlanmış beklentiler, nedensellik ve gözlemlenemeyen aktör davranışları ne ölçüde tanımlanabilir?
-- Karmaşık modeller basit benchmark'ları out-of-sample ve risk sonrası gerçekten geçebilir mi?
-- LLM tarihsel bilgi sızıntısı, multiple testing, yapısal kırılma ve revizyon nasıl yönetilir?
-- Aynı kanıta dayanan ve farklı zaman ölçeklerinde çalışan birimler nasıl sentezlenir?
-- Alternatif verilerin temsil, mahremiyet, maliyet ve tahmin katkısı ne kadar yeterli?
-- Ekonomik dijital ikiz hangi çözünürlük, maliyet ve sorularda işe yarar?
-- Otonom araç/model geliştirme nasıl güvenli, yasal, geri alınabilir ve ölçülebilir tutulur?
-- Başarı/başarısızlık veri, araştırma, tahmin, zamanlama ve karar katmanlarına nasıl ayrıştırılır?
+Bunlar gerçek araştırma problemleridir ve kesin cevapları ölçümle ortaya çıkacaktır. Her biri için ilk sınanacak yaklaşım tanımlıdır:
+
+| Problem | İlk yaklaşım | Belge |
+| --- | --- | --- |
+| Ücretsiz, yasal ve yeterince güncel veriyle ne kadar kapsam sağlanabilir? | ABD çok varlıklı kapsamla başla; her çıktıda kapsam beyanı zorunlu; kendi point-in-time arşivini ilk günden biriktir | [DataLayer](DataLayer.md) §4, [Core](Core.md) §1.2 |
+| Fiyatlanmış beklentiler, nedensellik ve gözlemlenemeyen aktör davranışları ne ölçüde tanımlanabilir? | Yöntemleri önce iyi belgelenmiş tarihsel olaylarda event study, placebo ve falsification testleriyle doğrula; fiyatlanan beklentiyi piyasa ima edilen değerlerden (OIS, vadeli, opsiyon) ayrı ölç | §7, §10 |
+| Karmaşık modeller basit benchmark'ları out-of-sample ve risk sonrası geçebilir mi? | Her karmaşık model basit bir modelin meydan okuyucusu olarak girer; yalnızca ileri testte üstünse terfi eder | [Core](Core.md) §9, ADR-011 |
+| LLM tarihsel bilgi sızıntısı, multiple testing, yapısal kırılma ve revizyon nasıl yönetilir? | Bitemporal store; deneme sayısının kaydı; performans kanıtı yalnızca ileriye dönük kayıttan | [Core](Core.md) §5, [DataLayer](DataLayer.md) §4 |
+| Aynı kanıta dayanan ve farklı zaman ölçeklerinde çalışan birimler nasıl sentezlenir? | İç tahmin piyasası; bağımsızlık düzeltmeli ağırlıklar | §12 |
+| Alternatif verilerin temsil, mahremiyet, maliyet ve tahmin katkısı ne kadar yeterli? | Her alternatif veri, karar katkısı ölçülene kadar V0 bağlam verisi olarak kalır | [DataLayer](DataLayer.md) §6 |
+| Ekonomik dijital ikiz hangi çözünürlük, maliyet ve sorularda işe yarar? | Ana sistemin önkoşulu değil; §21'deki açık kaynak modellerle sınırlı ve ölçülü denemeler | §15 |
+| Otonom araç/model geliştirme nasıl güvenli, yasal, geri alınabilir ve ölçülebilir tutulur? | İlk RSI döngüsü dar kapsamlı: adaptör onarımı, net metrik, shadow run, tek komutla geri alma | [DataLayer](DataLayer.md) §5 |
+| Başarı/başarısızlık veri, araştırma, tahmin, zamanlama ve karar katmanlarına nasıl ayrıştırılır? | Defterde ayrı kayıt türleri ve post-mortem kök neden sınıfları | [Core](Core.md) §3.5 |
 
 Karmaşık araştırma doğru tahmin garantisi değildir; tahmin başarısı yatırım başarısı değildir. Sistem sınırlamalarını bilmeli, yeterli kanıt yoksa bunu söylemeli ve doğru zamanda işlem yapmamayı önerebilmelidir.
 
