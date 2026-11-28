@@ -2,7 +2,7 @@
 
 > **Sürüm:** 0.1 · **Tarih:** 29 Kasım 2026
 > **Durum:** Tasarım taslağı, doğrulanmamış
-> **İlgili:** [Core](Core.md) · [AI](AI.md) · [Vizyon](Vision.md) · [Open Economic Intelligence Network](../etl_pipeline/open-economic-intelligence-concept.md) (ortak veri altyapısı adayı; §7 zaman ve revizyon modeli ile uyumlu tutulmalı)
+> **İlgili:** [Core](Core.md) · [AI](AI.md) · [Edge](Edge.md) · [Vizyon](Vision.md) · [Open Economic Intelligence Network](../etl_pipeline/open-economic-intelligence-concept.md) (ortak veri altyapısı adayı; §7 zaman ve revizyon modeli ile uyumlu tutulmalı)
 
 ## 1. İlkeler
 
@@ -98,6 +98,27 @@ Record
 
 `fetch` ile `parse` ayrımı bilinçlidir. Parser değiştiğinde ağa çıkmadan bütün arşiv yeniden işlenebilir.
 
+### 3.1 Bildirimsel adaptörler
+
+Adaptörlerin çoğu kod değil **spec**tir ve genel bir Rust yürütücüsü tarafından çalıştırılır (Core §11.1-5):
+
+```yaml
+AdapterSpec:
+  id, version, source_id, tier: T2
+  request: {method: GET, url_template: "...", params: {...}, headers: {...}}   # secret değeri yok
+  pagination: {kind: cursor|page|offset, ...}
+  response: {format: json, records_path: "$.data[*]"}
+  mapping:                                   # JSON alanı → Record alanı
+    entity_ref: "$.symbol"
+    valid_time: {path: "$.date", format: "%Y-%m-%d", tz: "America/New_York"}
+    metrics: {close: "$.close", volume: "$.volume"}
+  validation: {ranges: {...}, invariants: [...]}
+  rate_limit: {per_minute: 30}
+```
+
+- Site değiştiğinde onarım döngüsü (§5) yeni bir spec sürümü üretir; Rust yürütücüsü değişmez ve yeniden derlenmez.
+- Spec'in ifade edemediği kaynaklar için kod tabanlı adaptör (Rust veya Python işçisi) aynı sözleşmeyi uygular. Bu bir istisnadır ve kaynak kaydında işaretlenir.
+
 ## 4. Bitemporal depolama
 
 | Alan | Anlam |
@@ -118,7 +139,7 @@ Depolama: ham gövdeler için içerik-adresli dosya deposu; kayıtlar için kolo
 flowchart TD
     H["Health Monitor"] -->|drift / hata / invariant ihlali| C["Capture<br/>headless tarayıcı + HAR"]
     C --> D["Discover<br/>veri taşıyan JSON çağrıları"]
-    D --> G["Generate<br/>tipli client + parser<br/>(api-anything veya coding agent)"]
+    D --> G["Generate<br/>adaptör spec'i (§3.1)<br/>(api-anything veya coding agent)"]
     G --> V["Validate<br/>altın snapshot'lar + invariant + çapraz kaynak"]
     V -->|başarısız| X["Eskalasyon<br/>degraded kalır, kullanıcıya bildirim"]
     V -->|başarılı| S["Shadow Run<br/>eski ve yeni adaptör paralel"]
@@ -205,6 +226,7 @@ Doğrulama yapılamazsa öneri engellenmez, ama `input_validation: unvalidated` 
 
 - **Karar:** api-anything, T2/T4 için **öğrenme ve çağrı motoru** adayı olarak kullanılır. `SourceAdapter.fetch` uygulamasıdır; `parse`, `validate`, arşiv ve terfi kararı bu katmandadır.
 - **Koşullar:** sürüm sabitlenir; paylaşımlı katalog kapalıdır; ayrı süreçte, yalnızca loopback üzerinden ve token ile çalışır; kurulum öncesi kaynak kodu ve bağımlılıkları gözden geçirilir.
+- **Yürütme:** api-anything'in öğrendiği işlemler dışa aktarılabilir bir tanım olarak alınabiliyorsa §3.1 spec'ine çevrilir; düz HTTP çağrıları Rust yürütücüsünde çalışır ve api-anything yalnızca öğrenme, onarım ve tarayıcı fallback'i için devreye girer. Dışa aktarma mümkün değilse yürütme api-anything'de kalır. Hangisinin geçerli olduğu §7.4 pilotunda belirlenir.
 - **Alternatif:** Kendi Playwright tabanlı HAR yakalayıcı ve coding agent ile client üretimi. api-anything beklentiyi karşılamazsa bu yola geçilir; sözleşme aynı kaldığı için çekirdek etkilenmez.
 - **Yeniden açma koşulu:** Pilot kaynaklarda onarım başarı oranı veya değer doğruluğu kabul eşiğinin altında kalırsa.
 

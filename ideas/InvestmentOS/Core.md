@@ -2,7 +2,7 @@
 
 > **Sürüm:** 0.1 · **Tarih:** 29 Kasım 2026
 > **Durum:** Tasarım taslağı, doğrulanmamış
-> **İlgili:** [Vizyon](Vision.md) · [Veri katmanı](DataLayer.md) · [AI katmanı](AI.md) · [Open Economic Intelligence Network](../etl_pipeline/open-economic-intelligence-concept.md)
+> **İlgili:** [Vizyon](Vision.md) · [Veri katmanı](DataLayer.md) · [AI katmanı](AI.md) · [Uç katman](Edge.md) · [Open Economic Intelligence Network](../etl_pipeline/open-economic-intelligence-concept.md)
 
 ## 1. Amaç
 
@@ -52,7 +52,7 @@ Genişleme sırası: ABD → diğer gelişmiş piyasalar → gelişmekte olan pi
 | CORE-F5 | Kullanıcı seçimi, reddi ve override'ı gerekçesiyle deftere yazılır | Defter append-only |
 | CORE-F6 | Açık tezler tetikleyicilerle sürekli izlenir; tetikleyici ateşlenince yeniden değerlendirme başlar | Tetikleyiciden rapora uçtan uca test |
 | CORE-F7 | Tahminler çözüm kriteriyle kaydedilir ve vadesi gelince otomatik çözülür | Brier/log loss otomatik hesaplanır |
-| CORE-F8 | Araştırma motoru arayüzden bağımsızdır: MCP, CLI ve API | Aynı sorgu üç arayüzde aynı sonucu verir |
+| CORE-F8 | Araştırma motoru arayüzden bağımsızdır: MCP, CLI, HTTP API ve web ([Edge](Edge.md)) | Aynı sorgu tüm arayüzlerde aynı sonucu verir |
 | CORE-F9 | Getiri ve risk herhangi bir para birimi, varlık veya sepet cinsinden ve seçilen herhangi bir enflasyon serisine göre reel olarak hesaplanabilir | Bilinen değerlerle birim testleri; property-based testler (§5.1) |
 | CORE-F10 | Ekonometrik ve makro veriler, doğrudan bir öneriye girmese de araştırma havuzu olarak vintage'larıyla toplanır | Vintage sorgusu: "X tarihinde bu serinin bilinen değeri" |
 
@@ -81,7 +81,7 @@ flowchart LR
     RS --> RE["Rule Engine<br/>IPS kontrolü"]
     IPS["IPS<br/>sürümlü"] --> RE
     RE --> OUT["Ranked Recommendations"]
-    OUT --> U["Kullanıcı<br/>MCP / CLI / Mobil"]
+    OUT --> U["Kullanıcı (Edge)<br/>Web / AI uygulamaları / CLI"]
     U -->|seçim / ret / override| LG["Decision & Forecast Ledger<br/>append-only"]
     OUT --> LG
     LG --> EV["Evaluation"]
@@ -307,6 +307,8 @@ AI katmanının mimarisi, model yönlendirme, çıktı sözleşmesi, değerlendi
 | ADR-011 | Karmaşık modeller basit modellerin meydan okuyucusu olarak girer | Basit benchmark önce; karmaşıklık yalnızca ileri testte kendini kanıtlarsa | Yok |
 | ADR-012 | Uzun ömürlü servisler Rust ile; Python yalnızca izole ve isteğe bağlı araştırma işçisi (§11) | Öngörülebilir kaynak kullanımı ve bellek güvenliği; ekosistem olgunluğundan da vazgeçmeden | Ölçüm, seçimin bir bileşende hedefi karşılamadığını gösterirse |
 | ADR-013 | Katmanlar ayrı projeler olarak tasarlanır; başlangıçta tek workspace, ikinci tüketici çıkınca ayrı depo (§12) | Erken bölünmenin koordinasyon maliyeti ile sınırların sonradan çizilmesinin maliyeti arasındaki denge | Yok |
+| ADR-014 | Kararlı Rust çekirdeği; değişken mantık bildirimsel spec ve yapılandırmada (§11.1-5) | Rust kısmı genel geçer kalır ve nadiren değişir; değişiklikler derleme gerektirmez | Spec ifade gücü yetmezse WASM eklenti arayüzü |
+| ADR-015 | Uç katman tek giriş noktası; web öncelikli, AI uygulamaları MCP ile ([Edge](Edge.md)) | Tek kod tabanı; güvenlik ve gizlilik tek yerde | Edge ADR'leri |
 
 ## 8. Kabul kriterleri (Aşama 0–3 sonu)
 
@@ -335,7 +337,7 @@ Aşağıdakiler v1 için varsayılan kararlardır. Her biri belirtilen koşulda 
 | `profile_fit` | v1: IPS kısıtlarına ve hedef sırasına göre kural tabanlı, açıklanabilir skor (0–1). Seçim/ret kayıtları biriktiğinde öğrenen sıralama meydan okuyucu olarak eklenir. IPS kısıtları her durumda serttir | Öğrenen model kullanıcı seçimini belirgin biçimde daha iyi tahmin ederse |
 | Vergi ve stopaj | `cost_model`, piyasa ve varlık sınıfı bazında sürümlü bir tablodur; yürürlük tarihleri bitemporal tutulur. v1: kullanıcının vergi mukimliği ülkesinin kuralları ile işlem yapılan piyasadaki kaynakta kesintiler; oranlar resmî kaynak gösterilerek girilir | Mevzuat değişikliği → yeni sürüm |
 | Gerçek / sanal portföy | Tek defter, `book` alanıyla ayrılır (§3.5) | Performans sorunu olursa fiziksel ayırma |
-| Mobil istemci | v1: MCP sunucusu üzerinden telefondaki mevcut AI istemcileri + bildirimler için push kanalı (ör. ntfy veya Telegram bot). Ayrı uygulama yok | Kullanım verisi ayrı uygulama ihtiyacını gösterirse |
+| İstemciler | Web öncelikli; telefon için PWA; Claude ve ChatGPT gibi AI uygulamaları MCP ile; bildirimler Web Push veya ntfy/Telegram ([Edge](Edge.md)) | PWA'nın yetmediği kanıtlanırsa yerel mobil uygulama |
 | Tez DSL'i | v1: aritmetik, karşılaştırma ve küçük bir zaman serisi fonksiyon kütüphanesi (`trend`, `change`, `zscore`, `lag`, `rolling`). Döngü ve yan etki yok | İfade edilemeyen gerçek tezler birikirse |
 
 ## 10. Aşamalar
@@ -344,10 +346,10 @@ Proje aşamalarla büyür. Her aşamanın çıkış kriteri ölçülebilirdir; b
 
 | Aşama | Kapsam | Çıkış kriteri |
 | --- | --- | --- |
-| **0. Temel** | Bitemporal store, adaptör sözleşmesi, ham snapshot arşivi, karar defteri iskeleti. **Toplayıcılar hemen çalışmaya başlar** (arşiv zamanla değer kazanır) | `as_of` sorgu testleri geçiyor; en az 3 kaynak düzenli akıyor; arşiv ağa çıkmadan yeniden parse edilebiliyor; kaynak bütçeleri ölçülmüş |
+| **0. Temel** | Bitemporal store, adaptör sözleşmesi, ham snapshot arşivi, karar defteri iskeleti, Edge gateway iskeleti ve yerel MCP. **Toplayıcılar hemen çalışmaya başlar** (arşiv zamanla değer kazanır) | `as_of` sorgu testleri geçiyor; en az 3 kaynak düzenli akıyor; arşiv ağa çıkmadan yeniden parse edilebiliyor; kaynak bütçeleri ölçülmüş |
 | **1. ABD çok varlıklı veri** | Hisse/ETF, Treasury, emtia, FX/forex, kripto, opsiyon zinciri snapshot'ları; ekonometrik havuz (FRED/ALFRED, BLS, BEA, Treasury, CFTC); kendini onaran adaptörler; V0–V2 doğrulama | Adaptör sağlık panosu; drift testi ile onarım döngüsü kanıtlanmış; kapsam beyanı üretiliyor |
-| **2. Araştırma araçları** | Numeraire motoru, portföy risk ve maruziyet, temel makro/rejim göstergeleri, thesis-as-code, tetikleyici motoru, haftalık brifing; AI katmanı v1 ([AI](AI.md)): orchestrator, MCP araç katmanı, kanıt erişimi, validator, değerlendirme seti | Tezler otomatik izleniyor; brifing MCP/CLI'dan üretiliyor; maliyet raporu var; AI değerlendirme eşikleri geçiliyor |
-| **3. Öneri ve karar** | Öneri nesnesi, IPS ve kural motoru, gölge defterler, tahmin defteri ve kalibrasyon; ileriye dönük kayıt başlar | Kural motoru IPS ihlallerini engelliyor; tahminler otomatik çözülüyor; override ölçümü çalışıyor |
+| **2. Araştırma araçları** | Numeraire motoru, portföy risk ve maruziyet, temel makro/rejim göstergeleri, thesis-as-code, tetikleyici motoru, haftalık brifing; AI katmanı v1 ([AI](AI.md)): orchestrator, MCP araç katmanı, kanıt erişimi, validator, değerlendirme seti; Edge v1 ([Edge](Edge.md)): HTTP API ve web (brifing, araştırma, seri gezgini, tezler, veri sağlığı) | Tezler otomatik izleniyor; brifing MCP/CLI'dan üretiliyor; maliyet raporu var; AI değerlendirme eşikleri geçiliyor |
+| **3. Öneri ve karar** | Öneri nesnesi, IPS ve kural motoru, gölge defterler, tahmin defteri ve kalibrasyon; ileriye dönük kayıt başlar; web karar ekranları (öneriler, portföy, IPS, defter) ve bildirimler | Kural motoru IPS ihlallerini engelliyor; tahminler otomatik çözülüyor; override ölçümü çalışıyor |
 | **4. Coğrafi genişleme** | Gelişmiş piyasalar → gelişmekte olan piyasalar → sınır piyasalar; her ülke kendine özgü kaynaklarıyla (DataLayer §2.2). Kapsam veri erişilebilirliğiyle sınırlı; yatırım fonu platformları kendi ülkelerinin sonunda | Her yeni piyasa için çekirdek kod değişmeden yalnızca adaptör ve eklenti eklenmiş |
 | **5. Departmanlar** | Vizyondaki uzmanlık birimleri (çok ajanlı, [AI](AI.md) §2), iç tahmin piyasası, alternatif veri (V0'dan başlayarak), olay takvimi | Departman puanları ve sentez ağırlıkları ölçülüyor |
 | **6. Kontrollü RSI** | Adaptör onarımından sonra yöntem, model ve strateji düzeyinde ölçülmüş iyileşme | Her değişiklik shadow/ileri testle ölçülmüş, geri alınabilir |
@@ -362,6 +364,7 @@ Aşamalar içinde paralel çalışma serbesttir; aşamalar arası geçiş kriter
 2. **Doğruluk hızdan önce.** Olgun ve doğrulanmış sayısal kütüphaneler yeniden yazılmaz; yeniden yazılan her şey referansa karşı test edilir (CORE-N8).
 3. **Ölçmeden optimizasyon yok.** Her bütçe ve performans iddiası benchmark ve profiling ile kanıtlanır.
 4. **İzolasyon.** Farklı çalışma zamanları (Node, Python) ayrı süreçlerde, isteğe bağlı başlatılır ve kaynak sınırlarıyla çalışır; çekirdek onlara bağımlı değildir.
+5. **Kararlı çekirdek, değişken kenarlar.** Rust ile yazılan kısımlar genel geçer altyapıdır ve nadiren değişir: veri sözleşmeleri, depolama, yürütücüler, kural motoru, defter, gateway. Sık değişen her şey çekirdeğin dışında, veri veya yapılandırma olarak tutulur: adaptör spec'leri, tez ifadeleri, IPS, ajan tanımları, prompt'lar, router kuralları, strateji tanımları ve arayüz. Bir site değişikliği, yeni bir strateji veya yeni bir ajan Rust derlemesi gerektirmez.
 
 ### 11.2 Teknoloji kararları
 
@@ -376,7 +379,9 @@ Aşamalar içinde paralel çalışma serbesttir; aşamalar arası geçiş kriter
 | Analitik depo | Parquet (partitioned) + DuckDB | Tek makinede sunucusuz | — |
 | Defter ve metadata | SQLite (WAL, STRICT tablolar, append-only tetikleyiciler, hash zinciri); paylaşım modunda PostgreSQL | Tek kullanıcıda sunucu süreci gereksiz | — |
 | Süreç içi ve süreçler arası iletişim | Süreç içi: tokio kanalları. Süreçler arası: Unix socket üzerinde komut, Arrow Flight ile toplu veri. Harici mesaj kuyruğu yok | Basitlik ve düşük ek yük | Ölçek gerektirirse NATS |
-| Dış arayüzler | MCP (stdio ve streamable HTTP), CLI (clap), HTTP API (axum, OpenAPI) | API/MCP/CLI-first | — |
+| Dış arayüzler | Edge Gateway (Rust, axum): HTTP API (OpenAPI) + SSE, MCP (stdio ve streamable HTTP, OAuth 2.1), CLI (clap) — [Edge](Edge.md) | Tek giriş noktası; API/MCP/CLI-first | — |
+| Web arayüzü | TypeScript + SvelteKit statik SPA, PWA; Lightweight Charts ve uPlot ([Edge](Edge.md) §3) | Arayüz sık değişir; çekirdekte değil | — |
+| Değişken mantık | Bildirimsel spec ve yapılandırma (YAML/JSON + JSON Schema): adaptör spec'leri, tez DSL'i, IPS, ajan ve router yapılandırması, strateji spec'leri; araştırma kodu Python işçisinde | Rust yeniden derlenmeden değişir; şema doğrulaması ve sürümlemeyle | Spec'in ifade gücü yetmeyen, performans kritik eklentiler için WASM eklenti arayüzü |
 | AI katmanı | [AI](AI.md) | — | — |
 | Dağıtım | Rust servisleri systemd altında statik binary olarak; Node ve Python işçileri cgroup sınırlı konteynerde | Çekirdekte konteyner ek yükü yok; dış çalışma zamanları izole | Tamamen konteynerli kurulum |
 | Build ve tedarik zinciri | `rust-toolchain.toml`, `Cargo.lock`, `uv.lock`, `package-lock.json`; cargo-deny, cargo-audit; CycloneDX SBOM; temiz ortamda tekrarlanabilir build | Tekrarlanabilirlik ve denetlenebilirlik | — |
@@ -419,7 +424,9 @@ Bazı katmanlar ayrı projelerdir ve InvestmentOS dışında da kullanılabilir.
 | `finmath` | Numeraire ve deflatör, getiri ve risk metrikleri, maliyet ve vergi modeli; QuantLib bağları | Arrow | Genel amaçlı |
 | `thesis-engine` | Tez DSL'i, değerlendirici, trigger engine | `econ-data-core`, `finmath` | Genel amaçlı izleme |
 | `decision-ledger` | Append-only defter, hash zinciri, tahmin çözümü ve kalibrasyon | — | Genel amaçlı |
-| `investmentos` | IPS, kural motoru, öneri motoru, AI katmanı, arayüzler | Hepsi | — |
+| `investmentos` | IPS, kural motoru, öneri motoru, AI katmanı | Hepsi | — |
+| `edge` | Gateway, HTTP API, MCP server, bildirim servisi (Rust); web uygulaması (TypeScript, ayrı paket) | `investmentos` | Gelecekteki istemciler |
 
+- Rust crate'leri semver ile sürümlenir; genel arayüzde kırıcı değişiklik nadirdir ve ADR ile yapılır. Değişken davranış spec ve yapılandırmayla gelir (§11.1-5).
 - Bağımlılık yönü tek yönlüdür; döngü yoktur. Projeler arası arayüzler sürümlüdür (semver); Arrow şemaları da sürümlüdür.
 - Başlangıçta tek bir Cargo workspace içinde, her proje ayrı crate olarak geliştirilir. Crate sınırları gelecekteki depo sınırlarıdır. İkinci bir tüketici (ör. OEIN) ortaya çıktığında ilgili crate ayrı depoya taşınır.

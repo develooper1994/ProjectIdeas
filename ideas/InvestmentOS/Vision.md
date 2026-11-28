@@ -3,7 +3,7 @@
 > **Proje vizyonu ve araştırma taslağı**  
 > **Sürüm:** 0.1 · **Tarih:** 28 Kasım 2026  
 > **Durum:** Fikir / ön tasarım / doğrulanmamış Ar-Ge hedefleri  
-> **İlgili:** [Core](Core.md) · [DataLayer](DataLayer.md) · [AI](AI.md)
+> **İlgili:** [Core](Core.md) · [DataLayer](DataLayer.md) · [AI](AI.md) · [Edge](Edge.md)
 
 ## 1. Çıkış noktası
 
@@ -407,6 +407,8 @@ Derin araştırma ile kullanıcıya sunulan ayrıntı bağımsızdır. Varsayıl
 Markdown/PDF/HTML, etkileşimli grafik, tablo, takvim ve dashboard; yaşayan yatırım tezleri, olay bazlı güncelleme, önceki rapordan fark; günlük/haftalık brifing, önemli bildirimler, gerçek/sanal portföy, araştırma arşivi, tahmin günlüğü; mobil sesli istek ve dinlenebilir raporlar desteklenebilir. Kullanıcı istemedikçe ayrıntı ve bildirim yağmuru olmaz.
 
 ## 19. Deployment ve mühendislik
+
+> Uygulama tasarımı: [Edge](Edge.md) (istemciler ve AI uygulamaları), [Core](Core.md) §11 (teknik mimari).
 
 Telefon en çok kullanılan istemci olabilir; bütün sistemin telefonda çalışması gerekmez. Web, desktop, mobil, ChatGPT, Claude, CLI ve ajanlar güvenli API/MCP/SDK üzerinden yerel bilgisayar, ev/ofis sunucusu, VPS, hybrid veya gerektiğinde harici GPU/compute servislerine bağlanabilir.
 
