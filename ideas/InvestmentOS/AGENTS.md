@@ -41,3 +41,7 @@ Follow [SRC-002](research/06-free-first-source-activation.md): reuse existing in
 ## Rust-first acquisition
 
 Follow SRC-003 in [source project roadmap](research/07-source-project-roadmap.md). Prefer Rust for new acquisition libraries/CLIs, reuse suitable native tools, and use mature non-Rust clients as optional references or differential test oracles. A Rust rewrite is acceptable when justified by deployment, correctness, performance, memory, packaging or maintenance evidence; respect software licenses and source rights. No mandatory Python runtime for acquisition, no speculative wholesale rewrite, and no new repository prerequisite for InvestmentOS. Scientific workers remain optional. Do not implement application code until the global design gate.
+
+## Data Layer reliability
+
+[DL-001](specifications/14-P1-data-layer-reliability.md) is a mandatory P1-D review input. Data Collection is a subsystem, not the Data Layer itself. Preserve atomic durable publication, coherent pinned snapshot sets, exact PIT and rights, explicit quality/conflicts, deterministic replay, corruption detection, recovery and bounded resource use. Close D1-C1–C4 and SR-P1; require real fault/recovery/quality tests before release, not only reference examples. Do not introduce unnecessary services, replace working tools or claim absolute reliability. The upper layers consume authorized evidence ports, never bypass the Data Layer.
