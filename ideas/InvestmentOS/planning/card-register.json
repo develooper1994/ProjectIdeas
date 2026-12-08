@@ -1,0 +1,2424 @@
+{
+  "schema_version": "1.0.0",
+  "design_revision": "0.2.0-proposed",
+  "date": "2026-12-08",
+  "status": "design-only; no implementation release published",
+  "global_core_design_gate_ids": [
+    "P0-D",
+    "P1-D",
+    "P2-D",
+    "P3-D",
+    "P4-D",
+    "P5-D",
+    "P6-D",
+    "P7-D"
+  ],
+  "semantics": "Design gate version 0.0.0-design is pre-implementation. Target versions are planning milestones, not release claims. Conditional target is earliest proposed integration, deferred to explicit later version if unmet. All core design gates must pass before coding. Parent completion waits for child_ids; children inherit original prerequisites, never depend on their parent completion.",
+  "releases": [
+    {
+      "version": "0.1.0",
+      "rank": 1,
+      "name": "Evidence Core",
+      "value": "Offline fixture-driven source registry, rights, ingestion, immutable snapshots, point-in-time query, CLI report; approved source capability only.",
+      "gate": "P0/P1 acceptance, T01–T03,T07,T14,T16 applicable subsets, restore and manifest parity; source coverage explicitly declared."
+    },
+    {
+      "version": "0.2.0",
+      "rank": 2,
+      "name": "Research Workbench",
+      "value": "Deterministic financial calculations, evidence-linked research, bounded tasks, tool registry, thesis monitoring and no-model operation.",
+      "gate": "P2 acceptance, T04,T05,T07–T09,T12,T19 applicable subsets; no unsupported material claim promoted."
+    },
+    {
+      "version": "0.3.0",
+      "rank": 3,
+      "name": "World Intelligence",
+      "value": "Calendar, temporal graph, liquidity, expectations, technical and multidisciplinary research with explicit gaps.",
+      "gate": "P3 acceptance; domain coverage fixtures, causal hypothesis labels, freshness and duplicate-origin tests."
+    },
+    {
+      "version": "0.4.0",
+      "rank": 4,
+      "name": "Quant Lab",
+      "value": "PIT datasets, forecast scoring, scenario/causal research, event-driven backtest and strategy experiment registry.",
+      "gate": "P4 engineering and sealed evaluation acceptance, T10–T12,T15; prospective evidence required for individual strategy promotion, not fixture release."
+    },
+    {
+      "version": "0.5.0",
+      "rank": 5,
+      "name": "Portfolio Decisions",
+      "value": "Reconciled private multi-currency accounting, IPS, independent risk, alternatives and decision lineage; no live orders.",
+      "gate": "P5 acceptance, T06,T07,T19,T20; exact accounting and denied/stale inputs verified."
+    },
+    {
+      "version": "0.6.0",
+      "rank": 6,
+      "name": "Continuous Personal Research",
+      "value": "Durable scheduling, alerts, web/API/MCP/CLI, recovery, cost and export, standalone package readiness.",
+      "gate": "P6 acceptance, T09,T13,T14,T17,T18,T20; measured recovery and resource targets, privacy/rights."
+    },
+    {
+      "version": "1.0.0",
+      "rank": 7,
+      "name": "Governed InvestmentOS",
+      "value": "Stable integrated personal decision support with controlled evolution, independent review, candidate registry and rollback.",
+      "gate": "P7 acceptance plus complete cumulative T01–T20 release suite, version migration/rollback, documentation and security/rights review; no live trading or paid dependency by default."
+    },
+    {
+      "version": "1.1.0",
+      "rank": 8,
+      "name": "Optional Extensions (conditional integration target)",
+      "value": "Separately gated economic simulation, paper execution, lawful distribution or independently packaged products; none required for 1.0.",
+      "gate": "RD/EXT activation, rights/legal/security and independent experiment review. If unmet remain disabled and assign a later explicit minor; never block core release."
+    }
+  ],
+  "products": {
+    "platform": {
+      "name": "InvestmentOS Platform",
+      "kind": "integration-only",
+      "package": "workspace, CI, ops",
+      "contract": "composition and release manifest",
+      "standalone": "No; orchestration and integration only.",
+      "roadmap": [
+        {
+          "product_version": "0.1.0",
+          "investmentos_version": "0.1.0",
+          "conditional": false,
+          "cards": [
+            "P0-01",
+            "P0-04"
+          ]
+        },
+        {
+          "product_version": "0.6.0",
+          "investmentos_version": "0.6.0",
+          "conditional": false,
+          "cards": [
+            "P6-03"
+          ]
+        },
+        {
+          "product_version": "1.1.0",
+          "investmentos_version": "1.1.0",
+          "conditional": true,
+          "cards": [
+            "EXT-03"
+          ]
+        }
+      ]
+    },
+    "econ-data-core": {
+      "name": "EconData Core",
+      "kind": "standalone-candidate",
+      "package": "crates/contracts, crates/storage (owned data ports), econdata CLI",
+      "contract": "SourceDescriptor, Observation, Manifest, QuerySpec/QueryPage; Arrow/Parquet",
+      "standalone": "Offline PIT data warehouse and provenance; coordinate with OEIN and existing adapters; no LLM or portfolio.",
+      "roadmap": [
+        {
+          "product_version": "0.1.0",
+          "investmentos_version": "0.1.0",
+          "conditional": false,
+          "cards": [
+            "P0-03",
+            "P1-01",
+            "P1-02",
+            "P1-03",
+            "P1-07"
+          ]
+        },
+        {
+          "product_version": "0.2.0",
+          "investmentos_version": "0.2.0",
+          "conditional": true,
+          "cards": [
+            "P7-04"
+          ]
+        }
+      ]
+    },
+    "sourceops": {
+      "name": "SourceOps",
+      "kind": "standalone-candidate",
+      "package": "crates/sourceops",
+      "contract": "SourceAdapter, HealthSnapshot, registry, drift and repair manifest",
+      "standalone": "Adapter validation and repair for arbitrary permitted structured sources; no finance or storage engine requirement beyond ports.",
+      "roadmap": [
+        {
+          "product_version": "0.1.0",
+          "investmentos_version": "0.1.0",
+          "conditional": false,
+          "cards": [
+            "P1-06",
+            "P1-08"
+          ]
+        },
+        {
+          "product_version": "0.2.0",
+          "investmentos_version": "0.2.0",
+          "conditional": true,
+          "cards": [
+            "P0-05"
+          ]
+        }
+      ]
+    },
+    "temporal-world-graph": {
+      "name": "Temporal World Graph",
+      "kind": "standalone-candidate",
+      "package": "crates/research/graph (extractable library)",
+      "contract": "versioned Entity/Edge, PIT graph query, evidence refs",
+      "standalone": "Temporal evidence-aware graph library/CLI; no investment decision dependency.",
+      "roadmap": [
+        {
+          "product_version": "0.1.0",
+          "investmentos_version": "0.3.0",
+          "conditional": false,
+          "cards": [
+            "P3-03"
+          ]
+        }
+      ]
+    },
+    "financial-math": {
+      "name": "Financial Math",
+      "kind": "standalone-candidate",
+      "package": "crates/finmath",
+      "contract": "typed units, decimal, metric inputs/outputs and calculation convention",
+      "standalone": "Pure math library and fixture CLI, no network or storage; compare existing libraries before rewriting.",
+      "roadmap": [
+        {
+          "product_version": "0.1.0",
+          "investmentos_version": "0.2.0",
+          "conditional": false,
+          "cards": [
+            "P2-02"
+          ]
+        }
+      ]
+    },
+    "research-exchange": {
+      "name": "Research Exchange",
+      "kind": "standalone-candidate",
+      "package": "crates/research (exchange and evidence ports)",
+      "contract": "Evidence/Claim/Hypothesis/ResearchRequest/Report; thesis AST",
+      "standalone": "Evidence lifecycle, research orchestration contracts and provenance across domains.",
+      "roadmap": [
+        {
+          "product_version": "0.1.0",
+          "investmentos_version": "0.2.0",
+          "conditional": false,
+          "cards": [
+            "P2-04",
+            "P2-05",
+            "P2-07"
+          ]
+        },
+        {
+          "product_version": "0.2.0",
+          "investmentos_version": "0.3.0",
+          "conditional": false,
+          "cards": [
+            "P3-05",
+            "P3-06"
+          ]
+        }
+      ]
+    },
+    "agent-runtime": {
+      "name": "Agent Runtime",
+      "kind": "standalone-candidate",
+      "package": "crates/runtime",
+      "contract": "Job/Task, ToolManifest, ModelManifest, lease, budget, result refs",
+      "standalone": "Durable bounded generic tasks; evaluate reuse with AI Holding, no finance-specific logic.",
+      "roadmap": [
+        {
+          "product_version": "0.1.0",
+          "investmentos_version": "0.2.0",
+          "conditional": false,
+          "cards": [
+            "P2-01",
+            "P2-03"
+          ]
+        },
+        {
+          "product_version": "0.2.0",
+          "investmentos_version": "0.6.0",
+          "conditional": false,
+          "cards": [
+            "P6-01"
+          ]
+        }
+      ]
+    },
+    "market-intelligence": {
+      "name": "Market Intelligence",
+      "kind": "standalone-candidate",
+      "package": "crates/market-intel, research packs",
+      "contract": "event, metric, scope and evidence-linked signal reports",
+      "standalone": "Economic/calendar/liquidity intelligence as optional library or personal service; source rights required.",
+      "roadmap": [
+        {
+          "product_version": "0.1.0",
+          "investmentos_version": "0.2.0",
+          "conditional": false,
+          "cards": [
+            "P2-06"
+          ]
+        },
+        {
+          "product_version": "0.2.0",
+          "investmentos_version": "0.3.0",
+          "conditional": false,
+          "cards": [
+            "P3-01",
+            "P3-02",
+            "P3-04"
+          ]
+        }
+      ]
+    },
+    "forecast-lab": {
+      "name": "Forecast Lab",
+      "kind": "standalone-candidate",
+      "package": "crates/forecast, optional workers/research",
+      "contract": "Forecast, resolution, calibration, Scenario, causal protocol",
+      "standalone": "Generic forecast evaluation plus optional financial methods; no portfolio dependency.",
+      "roadmap": [
+        {
+          "product_version": "0.1.0",
+          "investmentos_version": "0.4.0",
+          "conditional": false,
+          "cards": [
+            "P4-02",
+            "P4-05",
+            "P4-06"
+          ]
+        }
+      ]
+    },
+    "strategy-lab": {
+      "name": "Strategy Lab",
+      "kind": "standalone-candidate",
+      "package": "crates/strategy",
+      "contract": "DatasetManifest, StrategySpec, Experiment and simulation journal",
+      "standalone": "PIT backtest/evaluation using adapters; no real orders or provider lock-in.",
+      "roadmap": [
+        {
+          "product_version": "0.1.0",
+          "investmentos_version": "0.4.0",
+          "conditional": false,
+          "cards": [
+            "P4-01",
+            "P4-03",
+            "P4-04",
+            "P4-07"
+          ]
+        }
+      ]
+    },
+    "portfolio-ledger": {
+      "name": "Portfolio Ledger",
+      "kind": "standalone-candidate",
+      "package": "crates/portfolio/ledger, performance",
+      "contract": "JournalTransaction, Posting, Lot, ReconcileSnapshot and valuation",
+      "standalone": "Auditable multi-commodity accounting library/CLI; compare existing accounting engines.",
+      "roadmap": [
+        {
+          "product_version": "0.1.0",
+          "investmentos_version": "0.5.0",
+          "conditional": false,
+          "cards": [
+            "P5-01",
+            "P5-05"
+          ]
+        }
+      ]
+    },
+    "risk-policy": {
+      "name": "Risk & Policy",
+      "kind": "standalone-candidate",
+      "package": "crates/policy",
+      "contract": "capability, rights, immutable policy, IPS, RiskVerdict",
+      "standalone": "General capability/rights layer plus separately feature-gated finance rules; ConfigForge bridge optional.",
+      "roadmap": [
+        {
+          "product_version": "0.1.0",
+          "investmentos_version": "0.1.0",
+          "conditional": false,
+          "cards": [
+            "P0-02",
+            "P1-05"
+          ]
+        },
+        {
+          "product_version": "0.2.0",
+          "investmentos_version": "0.5.0",
+          "conditional": false,
+          "cards": [
+            "P5-02",
+            "P5-04"
+          ]
+        }
+      ]
+    },
+    "decision-journal": {
+      "name": "Decision Journal",
+      "kind": "standalone-candidate",
+      "package": "crates/portfolio/decision (journal boundary)",
+      "contract": "Proposal, DecisionEvent, outcome/postmortem refs",
+      "standalone": "General decision lineage and counterfactual record; financial synthesis optional.",
+      "roadmap": [
+        {
+          "product_version": "0.1.0",
+          "investmentos_version": "0.5.0",
+          "conditional": false,
+          "cards": [
+            "P5-03",
+            "P5-06"
+          ]
+        }
+      ]
+    },
+    "insight-edge": {
+      "name": "Insight Edge",
+      "kind": "integrated-first",
+      "package": "crates/edge, apps/web",
+      "contract": "OpenAPI, CLI JSON, scoped MCP; no DB access",
+      "standalone": "Generic adapter patterns reusable, separate product only after non-InvestmentOS consumer and independent UX.",
+      "roadmap": [
+        {
+          "product_version": "0.1.0",
+          "investmentos_version": "0.1.0",
+          "conditional": false,
+          "cards": [
+            "P1-04"
+          ]
+        },
+        {
+          "product_version": "0.2.0",
+          "investmentos_version": "0.6.0",
+          "conditional": false,
+          "cards": [
+            "P6-02",
+            "P6-04"
+          ]
+        }
+      ]
+    },
+    "research-governance": {
+      "name": "Research Governance",
+      "kind": "standalone-candidate",
+      "package": "crates/governance",
+      "contract": "Candidate, Experiment, independent review, promotion/rollback",
+      "standalone": "Model/tool/adapter/strategy governance independent of finance; no authority escalation.",
+      "roadmap": [
+        {
+          "product_version": "0.1.0",
+          "investmentos_version": "1.0.0",
+          "conditional": false,
+          "cards": [
+            "P7-01",
+            "P7-02",
+            "P7-03"
+          ]
+        }
+      ]
+    },
+    "economic-simulator": {
+      "name": "Economic Simulator",
+      "kind": "conditional-standalone",
+      "package": "workers/research/twin",
+      "contract": "model manifest, calibrated state, scenario distribution and diagnostics",
+      "standalone": "Independent scientific simulator; not mandatory for InvestmentOS.",
+      "roadmap": [
+        {
+          "product_version": "0.1.0",
+          "investmentos_version": "1.1.0",
+          "conditional": true,
+          "cards": [
+            "RD-01",
+            "RD-02"
+          ]
+        }
+      ]
+    },
+    "distribution-execution": {
+      "name": "Distribution & Execution",
+      "kind": "conditional-separate-projects",
+      "package": "crates/distribution and crates/execution (separate trust domains)",
+      "contract": "export entitlement and authorized paper order lifecycle (separate)",
+      "standalone": "Two independent optional candidates, never bundle commercial redistribution and execution privileges.",
+      "roadmap": [
+        {
+          "product_version": "0.1.0",
+          "investmentos_version": "1.1.0",
+          "conditional": true,
+          "cards": [
+            "EXT-01",
+            "EXT-02"
+          ]
+        }
+      ]
+    }
+  },
+  "cards": [
+    {
+      "id": "P0-D",
+      "title": "Design gate, no code",
+      "owner_role": "Architect + independent reviewer",
+      "product": "platform",
+      "phase": "P0-foundation",
+      "kind": "design_gate",
+      "depends_on": [],
+      "child_ids": [],
+      "target_investmentos_version": "0.0.0-design",
+      "conditional": false,
+      "activation": null,
+      "status": "BLOCKED",
+      "requirements": [],
+      "tests": [],
+      "acceptance_source": "phases/P0-foundation/Cards.md",
+      "target_product_version": "0.0.0-design"
+    },
+    {
+      "id": "P0-01",
+      "title": "Workspace and CI",
+      "owner_role": "Architect",
+      "product": "platform",
+      "phase": "P0-foundation",
+      "kind": "implementation",
+      "depends_on": [
+        "P0-D"
+      ],
+      "child_ids": [
+        "P0-01a"
+      ],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R15"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/P0-foundation/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P0-02",
+      "title": "Threat model and capability broker contract",
+      "owner_role": "Security",
+      "product": "risk-policy",
+      "phase": "P0-foundation",
+      "kind": "implementation",
+      "depends_on": [
+        "P0-D",
+        "P0-01"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R12"
+      ],
+      "tests": [
+        "T07",
+        "T08"
+      ],
+      "acceptance_source": "phases/P0-foundation/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P0-03",
+      "title": "Source registry and acquisition research",
+      "owner_role": "Data",
+      "product": "econ-data-core",
+      "phase": "P0-foundation",
+      "kind": "implementation",
+      "depends_on": [
+        "P0-D",
+        "P0-01"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R01"
+      ],
+      "tests": [
+        "T16"
+      ],
+      "acceptance_source": "phases/P0-foundation/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P0-04",
+      "title": "Local deployment, backup and fault harness",
+      "owner_role": "SRE",
+      "product": "platform",
+      "phase": "P0-foundation",
+      "kind": "implementation",
+      "depends_on": [
+        "P0-D",
+        "P0-01"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R12"
+      ],
+      "tests": [
+        "T14"
+      ],
+      "acceptance_source": "phases/P0-foundation/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P0-05",
+      "title": "Early lawful archive schedule",
+      "owner_role": "Data + SRE",
+      "product": "sourceops",
+      "phase": "P0-foundation",
+      "kind": "implementation",
+      "depends_on": [
+        "P0-03",
+        "P0-04",
+        "P1-02",
+        "P1-06"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.2.0",
+      "conditional": true,
+      "activation": "Explicit source approval plus prerequisites; initial early capture available in 0.2.0 or later lawful release.",
+      "status": "PARKED",
+      "requirements": [
+        "R01"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/P0-foundation/Cards.md",
+      "target_product_version": "0.2.0"
+    },
+    {
+      "id": "P1-D",
+      "title": "Design gate",
+      "owner_role": "Data + Architect + Security",
+      "product": "econ-data-core",
+      "phase": "P1-evidence-data",
+      "kind": "design_gate",
+      "depends_on": [
+        "P0-D"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.0.0-design",
+      "conditional": false,
+      "activation": null,
+      "status": "BLOCKED",
+      "requirements": [],
+      "tests": [],
+      "acceptance_source": "phases/P1-evidence-data/Cards.md",
+      "target_product_version": "0.0.0-design"
+    },
+    {
+      "id": "P1-01",
+      "title": "Instrument registry and bitemporal observations",
+      "owner_role": "Data",
+      "product": "econ-data-core",
+      "phase": "P1-evidence-data",
+      "kind": "implementation",
+      "depends_on": [
+        "P1-D",
+        "P0-03"
+      ],
+      "child_ids": [
+        "P1-01a",
+        "P1-01b"
+      ],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R02"
+      ],
+      "tests": [
+        "T01"
+      ],
+      "acceptance_source": "phases/P1-evidence-data/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-02",
+      "title": "Raw CAS and canonical ingest",
+      "owner_role": "Data",
+      "product": "econ-data-core",
+      "phase": "P1-evidence-data",
+      "kind": "implementation",
+      "depends_on": [
+        "P1-01",
+        "P0-04",
+        "P1-05"
+      ],
+      "child_ids": [
+        "P1-02a"
+      ],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R01"
+      ],
+      "tests": [
+        "T03"
+      ],
+      "acceptance_source": "phases/P1-evidence-data/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-03",
+      "title": "Point-in-time query and manifest reader",
+      "owner_role": "Data",
+      "product": "econ-data-core",
+      "phase": "P1-evidence-data",
+      "kind": "implementation",
+      "depends_on": [
+        "P1-02"
+      ],
+      "child_ids": [
+        "P1-03a"
+      ],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R02"
+      ],
+      "tests": [
+        "T02"
+      ],
+      "acceptance_source": "phases/P1-evidence-data/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-04",
+      "title": "Offline CLI evidence report",
+      "owner_role": "Product",
+      "product": "insight-edge",
+      "phase": "P1-evidence-data",
+      "kind": "implementation",
+      "depends_on": [
+        "P1-03"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R11"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/P1-evidence-data/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-05",
+      "title": "Policy and configuration snapshots",
+      "owner_role": "Risk + Security",
+      "product": "risk-policy",
+      "phase": "P1-evidence-data",
+      "kind": "implementation",
+      "depends_on": [
+        "P0-02",
+        "P1-D"
+      ],
+      "child_ids": [
+        "P1-05a"
+      ],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R04",
+        "R12"
+      ],
+      "tests": [
+        "T07",
+        "T16"
+      ],
+      "acceptance_source": "phases/P1-evidence-data/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-06",
+      "title": "Initial source adapters and quality",
+      "owner_role": "Data",
+      "product": "sourceops",
+      "phase": "P1-evidence-data",
+      "kind": "implementation",
+      "depends_on": [
+        "P1-02",
+        "P1-03"
+      ],
+      "child_ids": [
+        "P1-06a"
+      ],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R01"
+      ],
+      "tests": [
+        "T01",
+        "T04"
+      ],
+      "acceptance_source": "phases/P1-evidence-data/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-07",
+      "title": "Storage growth benchmark and compaction",
+      "owner_role": "SRE + Data",
+      "product": "econ-data-core",
+      "phase": "P1-evidence-data",
+      "kind": "implementation",
+      "depends_on": [
+        "P1-03",
+        "P1-06"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R12"
+      ],
+      "tests": [
+        "T18"
+      ],
+      "acceptance_source": "phases/P1-evidence-data/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-08",
+      "title": "SourceOps self-repair pilot",
+      "owner_role": "Data + SRE",
+      "product": "sourceops",
+      "phase": "P1-evidence-data",
+      "kind": "implementation",
+      "depends_on": [
+        "P1-06",
+        "P1-07"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R01"
+      ],
+      "tests": [
+        "T03"
+      ],
+      "acceptance_source": "phases/P1-evidence-data/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P2-D",
+      "title": "Design gate",
+      "owner_role": "AI + Research + Quant + Security",
+      "product": "research-exchange",
+      "phase": "P2-research-runtime",
+      "kind": "design_gate",
+      "depends_on": [
+        "P0-D",
+        "P1-D"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.0.0-design",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [],
+      "tests": [],
+      "acceptance_source": "phases/P2-research-runtime/Cards.md",
+      "target_product_version": "0.0.0-design"
+    },
+    {
+      "id": "P2-01",
+      "title": "Durable bounded workflow runtime",
+      "owner_role": "AI",
+      "product": "agent-runtime",
+      "phase": "P2-research-runtime",
+      "kind": "implementation",
+      "depends_on": [
+        "P2-D",
+        "P1-05"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.2.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R04"
+      ],
+      "tests": [
+        "T09",
+        "T13"
+      ],
+      "acceptance_source": "phases/P2-research-runtime/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P2-02",
+      "title": "Financial Math and numeraire engine",
+      "owner_role": "Quant",
+      "product": "financial-math",
+      "phase": "P2-research-runtime",
+      "kind": "implementation",
+      "depends_on": [
+        "P2-D",
+        "P1-03"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.2.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [],
+      "tests": [
+        "T12"
+      ],
+      "acceptance_source": "phases/P2-research-runtime/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P2-03",
+      "title": "Tool registry and adaptive router",
+      "owner_role": "AI + Security",
+      "product": "agent-runtime",
+      "phase": "P2-research-runtime",
+      "kind": "implementation",
+      "depends_on": [
+        "P2-01",
+        "P0-02"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.2.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R04"
+      ],
+      "tests": [
+        "T08",
+        "T09"
+      ],
+      "acceptance_source": "phases/P2-research-runtime/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P2-04",
+      "title": "Research Exchange and evidence lifecycle",
+      "owner_role": "Research",
+      "product": "research-exchange",
+      "phase": "P2-research-runtime",
+      "kind": "implementation",
+      "depends_on": [
+        "P2-02",
+        "P2-03"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.2.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R03"
+      ],
+      "tests": [
+        "T04"
+      ],
+      "acceptance_source": "phases/P2-research-runtime/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P2-05",
+      "title": "Research vertical slice acceptance",
+      "owner_role": "Independent verifier",
+      "product": "research-exchange",
+      "phase": "P2-research-runtime",
+      "kind": "implementation",
+      "depends_on": [
+        "P2-04"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.2.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R03"
+      ],
+      "tests": [
+        "T05"
+      ],
+      "acceptance_source": "phases/P2-research-runtime/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P2-06",
+      "title": "Initial reusable research packs",
+      "owner_role": "Economist + Quant",
+      "product": "market-intelligence",
+      "phase": "P2-research-runtime",
+      "kind": "implementation",
+      "depends_on": [
+        "P2-04"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.2.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R05"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/P2-research-runtime/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P2-07",
+      "title": "Thesis-as-code and trigger evaluator",
+      "owner_role": "Research + Risk",
+      "product": "research-exchange",
+      "phase": "P2-research-runtime",
+      "kind": "implementation",
+      "depends_on": [
+        "P2-04",
+        "P1-05"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.2.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R08"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/P2-research-runtime/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P3-D",
+      "title": "Design gate",
+      "owner_role": "Economist + Data + Quant",
+      "product": "market-intelligence",
+      "phase": "P3-global-intelligence",
+      "kind": "design_gate",
+      "depends_on": [
+        "P0-D",
+        "P2-D"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.0.0-design",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [],
+      "tests": [],
+      "acceptance_source": "phases/P3-global-intelligence/Cards.md",
+      "target_product_version": "0.0.0-design"
+    },
+    {
+      "id": "P3-01",
+      "title": "Event calendar and surprise",
+      "owner_role": "Economist",
+      "product": "market-intelligence",
+      "phase": "P3-global-intelligence",
+      "kind": "implementation",
+      "depends_on": [
+        "P3-D",
+        "P2-05"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.3.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R05"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/P3-global-intelligence/Cards.md",
+      "target_product_version": "0.2.0"
+    },
+    {
+      "id": "P3-02",
+      "title": "Liquidity and cross-asset transmission",
+      "owner_role": "Economist + Quant",
+      "product": "market-intelligence",
+      "phase": "P3-global-intelligence",
+      "kind": "implementation",
+      "depends_on": [
+        "P3-01",
+        "P2-02"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.3.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R05"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/P3-global-intelligence/Cards.md",
+      "target_product_version": "0.2.0"
+    },
+    {
+      "id": "P3-03",
+      "title": "Temporal World Graph",
+      "owner_role": "Data + Research",
+      "product": "temporal-world-graph",
+      "phase": "P3-global-intelligence",
+      "kind": "implementation",
+      "depends_on": [
+        "P3-D",
+        "P2-04"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.3.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R02",
+        "R05"
+      ],
+      "tests": [
+        "T04"
+      ],
+      "acceptance_source": "phases/P3-global-intelligence/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P3-04",
+      "title": "Expectations, valuation and market behavior",
+      "owner_role": "Economist + Quant",
+      "product": "market-intelligence",
+      "phase": "P3-global-intelligence",
+      "kind": "implementation",
+      "depends_on": [
+        "P3-01",
+        "P2-06"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.3.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R05"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/P3-global-intelligence/Cards.md",
+      "target_product_version": "0.2.0"
+    },
+    {
+      "id": "P3-05",
+      "title": "Domain expansion and alternative/social signals",
+      "owner_role": "Research",
+      "product": "research-exchange",
+      "phase": "P3-global-intelligence",
+      "kind": "implementation",
+      "depends_on": [
+        "P3-03",
+        "P3-04"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.3.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R05"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/P3-global-intelligence/Cards.md",
+      "target_product_version": "0.2.0"
+    },
+    {
+      "id": "P3-06",
+      "title": "Coverage, opportunity discovery and synthesis",
+      "owner_role": "Research + AI",
+      "product": "research-exchange",
+      "phase": "P3-global-intelligence",
+      "kind": "implementation",
+      "depends_on": [
+        "P3-03",
+        "P3-05"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.3.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R05",
+        "R08"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/P3-global-intelligence/Cards.md",
+      "target_product_version": "0.2.0"
+    },
+    {
+      "id": "P4-D",
+      "title": "Design gate",
+      "owner_role": "Quant + independent verifier",
+      "product": "strategy-lab",
+      "phase": "P4-quant-lab",
+      "kind": "design_gate",
+      "depends_on": [
+        "P0-D",
+        "P1-D",
+        "P2-D"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.0.0-design",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [],
+      "tests": [],
+      "acceptance_source": "phases/P4-quant-lab/Cards.md",
+      "target_product_version": "0.0.0-design"
+    },
+    {
+      "id": "P4-01",
+      "title": "PIT dataset and split builder",
+      "owner_role": "Quant + Data",
+      "product": "strategy-lab",
+      "phase": "P4-quant-lab",
+      "kind": "implementation",
+      "depends_on": [
+        "P4-D",
+        "P1-03"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.4.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R06"
+      ],
+      "tests": [
+        "T02",
+        "T11"
+      ],
+      "acceptance_source": "phases/P4-quant-lab/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P4-02",
+      "title": "Forecast, resolution and calibration",
+      "owner_role": "Quant",
+      "product": "forecast-lab",
+      "phase": "P4-quant-lab",
+      "kind": "implementation",
+      "depends_on": [
+        "P4-01",
+        "P2-02"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.4.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R06"
+      ],
+      "tests": [
+        "T10"
+      ],
+      "acceptance_source": "phases/P4-quant-lab/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P4-03",
+      "title": "Event-driven backtest reference engine",
+      "owner_role": "Quant",
+      "product": "strategy-lab",
+      "phase": "P4-quant-lab",
+      "kind": "implementation",
+      "depends_on": [
+        "P4-01",
+        "P2-02"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.4.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R07"
+      ],
+      "tests": [
+        "T11",
+        "T12"
+      ],
+      "acceptance_source": "phases/P4-quant-lab/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P4-04",
+      "title": "Sealed validation and paper protocol",
+      "owner_role": "Independent verifier",
+      "product": "strategy-lab",
+      "phase": "P4-quant-lab",
+      "kind": "implementation",
+      "depends_on": [
+        "P4-02",
+        "P4-03"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.4.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R06",
+        "R07"
+      ],
+      "tests": [
+        "T11"
+      ],
+      "acceptance_source": "phases/P4-quant-lab/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P4-05",
+      "title": "Causal and historical research toolkit",
+      "owner_role": "Quant + Economist",
+      "product": "forecast-lab",
+      "phase": "P4-quant-lab",
+      "kind": "implementation",
+      "depends_on": [
+        "P4-01",
+        "P3-06"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.4.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R06"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/P4-quant-lab/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P4-06",
+      "title": "Scenario engine and uncertainty",
+      "owner_role": "Quant + Research",
+      "product": "forecast-lab",
+      "phase": "P4-quant-lab",
+      "kind": "implementation",
+      "depends_on": [
+        "P4-02",
+        "P3-06"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.4.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R06"
+      ],
+      "tests": [
+        "T10"
+      ],
+      "acceptance_source": "phases/P4-quant-lab/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P4-07",
+      "title": "Strategy lifecycle and external benchmarks",
+      "owner_role": "Quant",
+      "product": "strategy-lab",
+      "phase": "P4-quant-lab",
+      "kind": "implementation",
+      "depends_on": [
+        "P4-03",
+        "P4-04"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.4.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R07"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/P4-quant-lab/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P5-D",
+      "title": "Design gate",
+      "owner_role": "Portfolio + Risk + Security",
+      "product": "portfolio-ledger",
+      "phase": "P5-portfolio-decisions",
+      "kind": "design_gate",
+      "depends_on": [
+        "P0-D",
+        "P1-D",
+        "P2-D",
+        "P4-D"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.0.0-design",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [],
+      "tests": [],
+      "acceptance_source": "phases/P5-portfolio-decisions/Cards.md",
+      "target_product_version": "0.0.0-design"
+    },
+    {
+      "id": "P5-01",
+      "title": "Private double-entry ledger and reconciliation",
+      "owner_role": "Portfolio",
+      "product": "portfolio-ledger",
+      "phase": "P5-portfolio-decisions",
+      "kind": "implementation",
+      "depends_on": [
+        "P5-D",
+        "P1-01",
+        "P0-04"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.5.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R09"
+      ],
+      "tests": [
+        "T06"
+      ],
+      "acceptance_source": "phases/P5-portfolio-decisions/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P5-02",
+      "title": "Independent exposure and hard risk gates",
+      "owner_role": "Risk",
+      "product": "risk-policy",
+      "phase": "P5-portfolio-decisions",
+      "kind": "implementation",
+      "depends_on": [
+        "P5-01",
+        "P1-05",
+        "P2-02"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.5.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R09"
+      ],
+      "tests": [
+        "T07"
+      ],
+      "acceptance_source": "phases/P5-portfolio-decisions/Cards.md",
+      "target_product_version": "0.2.0"
+    },
+    {
+      "id": "P5-03",
+      "title": "Decision synthesis and alternatives",
+      "owner_role": "Portfolio + Research",
+      "product": "decision-journal",
+      "phase": "P5-portfolio-decisions",
+      "kind": "implementation",
+      "depends_on": [
+        "P5-02",
+        "P4-04",
+        "P3-06"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.5.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R08",
+        "R09"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/P5-portfolio-decisions/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P5-04",
+      "title": "Dynamic IPS and behavioral journal",
+      "owner_role": "Portfolio + Risk",
+      "product": "risk-policy",
+      "phase": "P5-portfolio-decisions",
+      "kind": "implementation",
+      "depends_on": [
+        "P5-02",
+        "P1-05"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.5.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R09"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/P5-portfolio-decisions/Cards.md",
+      "target_product_version": "0.2.0"
+    },
+    {
+      "id": "P5-05",
+      "title": "Performance, numeraire, tax and costs",
+      "owner_role": "Portfolio + Quant",
+      "product": "portfolio-ledger",
+      "phase": "P5-portfolio-decisions",
+      "kind": "implementation",
+      "depends_on": [
+        "P5-01",
+        "P2-02"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.5.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R09"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/P5-portfolio-decisions/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P5-06",
+      "title": "Decision lineage and end-to-end acceptance",
+      "owner_role": "Independent verifier",
+      "product": "decision-journal",
+      "phase": "P5-portfolio-decisions",
+      "kind": "implementation",
+      "depends_on": [
+        "P5-03",
+        "P5-04",
+        "P5-05"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.5.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R09"
+      ],
+      "tests": [
+        "T06",
+        "T07",
+        "T19",
+        "T20"
+      ],
+      "acceptance_source": "phases/P5-portfolio-decisions/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P6-D",
+      "title": "Design gate",
+      "owner_role": "SRE + Product + Security",
+      "product": "insight-edge",
+      "phase": "P6-continuous-ops",
+      "kind": "design_gate",
+      "depends_on": [
+        "P0-D",
+        "P1-D",
+        "P2-D",
+        "P5-D"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.0.0-design",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [],
+      "tests": [],
+      "acceptance_source": "phases/P6-continuous-ops/Cards.md",
+      "target_product_version": "0.0.0-design"
+    },
+    {
+      "id": "P6-01",
+      "title": "Scheduler, event outbox and alert engine",
+      "owner_role": "SRE",
+      "product": "agent-runtime",
+      "phase": "P6-continuous-ops",
+      "kind": "implementation",
+      "depends_on": [
+        "P6-D",
+        "P5-06",
+        "P2-01"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.6.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R04",
+        "R12"
+      ],
+      "tests": [
+        "T09",
+        "T13"
+      ],
+      "acceptance_source": "phases/P6-continuous-ops/Cards.md",
+      "target_product_version": "0.2.0"
+    },
+    {
+      "id": "P6-02",
+      "title": "Edge API, CLI, MCP and PWA",
+      "owner_role": "Product",
+      "product": "insight-edge",
+      "phase": "P6-continuous-ops",
+      "kind": "implementation",
+      "depends_on": [
+        "P6-D",
+        "P6-01"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.6.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R11"
+      ],
+      "tests": [
+        "T17",
+        "T20"
+      ],
+      "acceptance_source": "phases/P6-continuous-ops/Cards.md",
+      "target_product_version": "0.2.0"
+    },
+    {
+      "id": "P6-03",
+      "title": "Operations, restore and observability",
+      "owner_role": "SRE + Security",
+      "product": "platform",
+      "phase": "P6-continuous-ops",
+      "kind": "implementation",
+      "depends_on": [
+        "P6-01",
+        "P6-02"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.6.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R12"
+      ],
+      "tests": [
+        "T14",
+        "T18"
+      ],
+      "acceptance_source": "phases/P6-continuous-ops/Cards.md",
+      "target_product_version": "0.6.0"
+    },
+    {
+      "id": "P6-04",
+      "title": "Exports, interoperability and product packaging",
+      "owner_role": "Product + Data",
+      "product": "insight-edge",
+      "phase": "P6-continuous-ops",
+      "kind": "implementation",
+      "depends_on": [
+        "P6-02",
+        "P6-03"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.6.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R11",
+        "R15"
+      ],
+      "tests": [
+        "T16"
+      ],
+      "acceptance_source": "phases/P6-continuous-ops/Cards.md",
+      "target_product_version": "0.2.0"
+    },
+    {
+      "id": "P7-D",
+      "title": "Design gate",
+      "owner_role": "AI + Security + independent verifier",
+      "product": "research-governance",
+      "phase": "P7-controlled-evolution",
+      "kind": "design_gate",
+      "depends_on": [
+        "P0-D",
+        "P2-D",
+        "P4-D"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.0.0-design",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [],
+      "tests": [],
+      "acceptance_source": "phases/P7-controlled-evolution/Cards.md",
+      "target_product_version": "0.0.0-design"
+    },
+    {
+      "id": "P7-01",
+      "title": "Candidate sandbox and artifact registry",
+      "owner_role": "AI + Security",
+      "product": "research-governance",
+      "phase": "P7-controlled-evolution",
+      "kind": "implementation",
+      "depends_on": [
+        "P7-D",
+        "P4-04",
+        "P6-01"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "1.0.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R10"
+      ],
+      "tests": [
+        "T08"
+      ],
+      "acceptance_source": "phases/P7-controlled-evolution/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P7-02",
+      "title": "Champion/challenger, promotion and rollback",
+      "owner_role": "Independent verifier",
+      "product": "research-governance",
+      "phase": "P7-controlled-evolution",
+      "kind": "implementation",
+      "depends_on": [
+        "P7-01"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "1.0.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R10"
+      ],
+      "tests": [
+        "T15"
+      ],
+      "acceptance_source": "phases/P7-controlled-evolution/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P7-03",
+      "title": "Meta intelligence and postmortem",
+      "owner_role": "Research + Quant",
+      "product": "research-governance",
+      "phase": "P7-controlled-evolution",
+      "kind": "implementation",
+      "depends_on": [
+        "P7-02",
+        "P5-06"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "1.0.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R10"
+      ],
+      "tests": [
+        "T19"
+      ],
+      "acceptance_source": "phases/P7-controlled-evolution/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P7-04",
+      "title": "Scale-out activation and dependency replacement tests",
+      "owner_role": "Architect + SRE",
+      "product": "econ-data-core",
+      "phase": "P7-controlled-evolution",
+      "kind": "implementation",
+      "depends_on": [
+        "P1-07",
+        "P0-04",
+        "P1-05"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.2.0",
+      "conditional": true,
+      "activation": "Measured scale trigger plus prerequisites; earliest planned integration 0.2.0; if earlier than release, dedicated pre-release patch or next minor by ADR.",
+      "status": "PARKED",
+      "requirements": [
+        "R15"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/P7-controlled-evolution/Cards.md",
+      "target_product_version": "0.2.0"
+    },
+    {
+      "id": "RD-D",
+      "title": "Research design gate",
+      "owner_role": "Economist + Quant",
+      "product": "economic-simulator",
+      "phase": "RD-economic-twin",
+      "kind": "design_gate",
+      "depends_on": [
+        "P0-D",
+        "P1-D"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.0.0-design",
+      "conditional": true,
+      "activation": "Independent scientific protocol, data rights and approved resource budget.",
+      "status": "PARKED",
+      "requirements": [
+        "R13"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/RD-economic-twin/Cards.md",
+      "target_product_version": "0.0.0-design"
+    },
+    {
+      "id": "RD-01",
+      "title": "Stock-flow consistent pilot",
+      "owner_role": "Economist",
+      "product": "economic-simulator",
+      "phase": "RD-economic-twin",
+      "kind": "implementation",
+      "depends_on": [
+        "RD-D",
+        "P1-03"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "1.1.0",
+      "conditional": true,
+      "activation": "Independent scientific protocol, data rights and approved resource budget.",
+      "status": "PARKED",
+      "requirements": [
+        "R13"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/RD-economic-twin/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "RD-02",
+      "title": "Ensemble and validation",
+      "owner_role": "Quant + Economist",
+      "product": "economic-simulator",
+      "phase": "RD-economic-twin",
+      "kind": "implementation",
+      "depends_on": [
+        "RD-01",
+        "P4-02"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "1.1.0",
+      "conditional": true,
+      "activation": "Independent scientific protocol, data rights and approved resource budget.",
+      "status": "PARKED",
+      "requirements": [
+        "R13"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/RD-economic-twin/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "EXT-D",
+      "title": "Separate legal and security gates",
+      "owner_role": "Security + Legal + Risk",
+      "product": "distribution-execution",
+      "phase": "EXT-optional-products",
+      "kind": "design_gate",
+      "depends_on": [
+        "P0-D",
+        "P5-D"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.0.0-design",
+      "conditional": true,
+      "activation": "Independent legal/security and demand/authorization gates; no live execution.",
+      "status": "PARKED",
+      "requirements": [
+        "R14"
+      ],
+      "tests": [
+        "T20"
+      ],
+      "acceptance_source": "phases/EXT-optional-products/Cards.md",
+      "target_product_version": "0.0.0-design"
+    },
+    {
+      "id": "EXT-01",
+      "title": "Paper execution adapter and reconciliation",
+      "owner_role": "Risk + SRE",
+      "product": "distribution-execution",
+      "phase": "EXT-optional-products",
+      "kind": "implementation",
+      "depends_on": [
+        "EXT-D",
+        "P5-06",
+        "P6-03"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "1.1.0",
+      "conditional": true,
+      "activation": "Independent legal/security and demand/authorization gates; no live execution.",
+      "status": "PARKED",
+      "requirements": [
+        "R14"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/EXT-optional-products/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "EXT-02",
+      "title": "Data & Signal Marketplace pilot",
+      "owner_role": "Security + Product",
+      "product": "distribution-execution",
+      "phase": "EXT-optional-products",
+      "kind": "implementation",
+      "depends_on": [
+        "EXT-D",
+        "P6-04"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "1.1.0",
+      "conditional": true,
+      "activation": "Independent legal/security and demand/authorization gates; no live execution.",
+      "status": "PARKED",
+      "requirements": [
+        "R14"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/EXT-optional-products/Cards.md",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "EXT-03",
+      "title": "Standalone product release evaluation",
+      "owner_role": "Architect",
+      "product": "platform",
+      "phase": "EXT-optional-products",
+      "kind": "implementation",
+      "depends_on": [
+        "P6-04",
+        "EXT-D"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "1.1.0",
+      "conditional": true,
+      "activation": "Independent legal/security and demand/authorization gates; no live execution.",
+      "status": "PARKED",
+      "requirements": [
+        "R15"
+      ],
+      "tests": [],
+      "acceptance_source": "phases/EXT-optional-products/Cards.md",
+      "target_product_version": "1.1.0"
+    },
+    {
+      "id": "P0-01a",
+      "title": "Workspace lock and CI",
+      "owner_role": "Architect",
+      "product": "platform",
+      "phase": "P0-foundation",
+      "kind": "subcard",
+      "depends_on": [
+        "P0-D"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R15"
+      ],
+      "tests": [],
+      "acceptance_source": "specifications/09-P0-P1-implementation-handoff.md",
+      "parent_id": "P0-01",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-01a",
+      "title": "Typed data and validation",
+      "owner_role": "Data",
+      "product": "econ-data-core",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P1-D",
+        "P0-03"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R02"
+      ],
+      "tests": [
+        "T01"
+      ],
+      "acceptance_source": "specifications/09-P0-P1-implementation-handoff.md",
+      "parent_id": "P1-01",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-01b",
+      "title": "Metadata migration",
+      "owner_role": "Data",
+      "product": "econ-data-core",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P1-D",
+        "P0-03",
+        "P1-01a"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R02"
+      ],
+      "tests": [
+        "T01"
+      ],
+      "acceptance_source": "specifications/09-P0-P1-implementation-handoff.md",
+      "parent_id": "P1-01",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-02a",
+      "title": "CAS blob and manifest",
+      "owner_role": "Data",
+      "product": "econ-data-core",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P1-01",
+        "P0-04",
+        "P1-05"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R01"
+      ],
+      "tests": [
+        "T03"
+      ],
+      "acceptance_source": "specifications/09-P0-P1-implementation-handoff.md",
+      "parent_id": "P1-02",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-03a",
+      "title": "PIT query fixtures",
+      "owner_role": "Data",
+      "product": "econ-data-core",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P1-02"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R02"
+      ],
+      "tests": [
+        "T02"
+      ],
+      "acceptance_source": "specifications/09-P0-P1-implementation-handoff.md",
+      "parent_id": "P1-03",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-05a",
+      "title": "Rights and budget",
+      "owner_role": "Risk + Security",
+      "product": "risk-policy",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P0-02",
+        "P1-D"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R04",
+        "R12"
+      ],
+      "tests": [
+        "T07",
+        "T16"
+      ],
+      "acceptance_source": "specifications/09-P0-P1-implementation-handoff.md",
+      "parent_id": "P1-05",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-06a",
+      "title": "BLS synthetic adapter",
+      "owner_role": "Data",
+      "product": "sourceops",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P1-02",
+        "P1-03"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R01"
+      ],
+      "tests": [
+        "T01",
+        "T04"
+      ],
+      "acceptance_source": "specifications/09-P0-P1-implementation-handoff.md",
+      "parent_id": "P1-06",
+      "target_product_version": "0.1.0"
+    }
+  ],
+  "requirement_map": {
+    "R01": [
+      "P0-03",
+      "P0-05",
+      "P1-02",
+      "P1-06",
+      "P1-08"
+    ],
+    "R02": [
+      "P1-01",
+      "P1-03",
+      "P3-03"
+    ],
+    "R03": [
+      "P2-04",
+      "P2-05"
+    ],
+    "R04": [
+      "P1-05",
+      "P2-01",
+      "P2-03",
+      "P6-01"
+    ],
+    "R05": [
+      "P2-06",
+      "P3-01",
+      "P3-02",
+      "P3-03",
+      "P3-04",
+      "P3-05",
+      "P3-06"
+    ],
+    "R06": [
+      "P4-01",
+      "P4-02",
+      "P4-04",
+      "P4-05",
+      "P4-06"
+    ],
+    "R07": [
+      "P4-03",
+      "P4-04",
+      "P4-07"
+    ],
+    "R08": [
+      "P2-07",
+      "P3-06",
+      "P5-03"
+    ],
+    "R09": [
+      "P5-01",
+      "P5-02",
+      "P5-03",
+      "P5-04",
+      "P5-05",
+      "P5-06"
+    ],
+    "R10": [
+      "P7-01",
+      "P7-02",
+      "P7-03"
+    ],
+    "R11": [
+      "P1-04",
+      "P6-02",
+      "P6-04"
+    ],
+    "R12": [
+      "P0-02",
+      "P0-04",
+      "P1-05",
+      "P1-07",
+      "P6-01",
+      "P6-03"
+    ],
+    "R13": [
+      "RD-D",
+      "RD-01",
+      "RD-02"
+    ],
+    "R14": [
+      "EXT-D",
+      "EXT-01",
+      "EXT-02"
+    ],
+    "R15": [
+      "P0-01",
+      "P6-04",
+      "P7-04",
+      "EXT-03"
+    ]
+  },
+  "test_map": {
+    "T01": [
+      "P1-01",
+      "P1-06"
+    ],
+    "T02": [
+      "P1-03",
+      "P4-01"
+    ],
+    "T03": [
+      "P1-02",
+      "P1-08"
+    ],
+    "T04": [
+      "P1-06",
+      "P2-04",
+      "P3-03"
+    ],
+    "T05": [
+      "P2-05"
+    ],
+    "T06": [
+      "P5-01",
+      "P5-06"
+    ],
+    "T07": [
+      "P0-02",
+      "P1-05",
+      "P5-02",
+      "P5-06"
+    ],
+    "T08": [
+      "P0-02",
+      "P2-03",
+      "P7-01"
+    ],
+    "T09": [
+      "P2-01",
+      "P2-03",
+      "P6-01"
+    ],
+    "T10": [
+      "P4-02",
+      "P4-06"
+    ],
+    "T11": [
+      "P4-01",
+      "P4-03",
+      "P4-04"
+    ],
+    "T12": [
+      "P2-02",
+      "P4-03"
+    ],
+    "T13": [
+      "P2-01",
+      "P6-01"
+    ],
+    "T14": [
+      "P0-04",
+      "P6-03"
+    ],
+    "T15": [
+      "P7-02"
+    ],
+    "T16": [
+      "P0-03",
+      "P1-05",
+      "P6-04"
+    ],
+    "T17": [
+      "P6-02"
+    ],
+    "T18": [
+      "P1-07",
+      "P6-03"
+    ],
+    "T19": [
+      "P5-06",
+      "P7-03"
+    ],
+    "T20": [
+      "P5-06",
+      "P6-02",
+      "EXT-D"
+    ]
+  },
+  "validated_topological_order": [
+    "P0-D",
+    "P0-01a",
+    "P0-01",
+    "P0-02",
+    "P0-03",
+    "P0-04",
+    "P1-D",
+    "P1-01a",
+    "P1-01b",
+    "P1-01",
+    "P1-05a",
+    "P1-05",
+    "P1-02a",
+    "P1-02",
+    "P1-03a",
+    "P1-03",
+    "P1-06a",
+    "P1-06",
+    "P0-05",
+    "P1-04",
+    "P1-07",
+    "P1-08",
+    "P2-D",
+    "P2-01",
+    "P2-02",
+    "P2-03",
+    "P2-04",
+    "P2-05",
+    "P2-06",
+    "P2-07",
+    "P3-D",
+    "P3-01",
+    "P3-02",
+    "P3-03",
+    "P3-04",
+    "P3-05",
+    "P3-06",
+    "P4-D",
+    "P4-01",
+    "P4-02",
+    "P4-03",
+    "P4-04",
+    "P4-05",
+    "P4-06",
+    "P4-07",
+    "P5-D",
+    "P5-01",
+    "P5-02",
+    "P5-03",
+    "P5-04",
+    "P5-05",
+    "P5-06",
+    "P6-D",
+    "P6-01",
+    "P6-02",
+    "P6-03",
+    "P6-04",
+    "P7-D",
+    "P7-01",
+    "P7-02",
+    "P7-03",
+    "P7-04",
+    "RD-D",
+    "RD-01",
+    "RD-02",
+    "EXT-D",
+    "EXT-01",
+    "EXT-02",
+    "EXT-03"
+  ],
+  "validation": {
+    "parent_cards": 62,
+    "subcards": 7,
+    "unique_ids": 69,
+    "missing_edges": 0,
+    "cycles": 0,
+    "release_order_violations": 0,
+    "unknown_products": 0,
+    "conditional_core_dependencies": 0,
+    "requirement_groups_mapped": 15,
+    "test_groups_mapped": 20,
+    "limitations": "Group-level mapping only; per-card exact acceptance/test fixture, subcard decomposition and independent review remain mandatory."
+  }
+}
