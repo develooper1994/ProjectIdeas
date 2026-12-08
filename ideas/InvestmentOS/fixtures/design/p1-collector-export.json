@@ -1,0 +1,515 @@
+{
+  "version": "1.0.0",
+  "synthetic": true,
+  "notes": "Placeholder content digests intentionally used for structural cases, not claimed authentic. Custom subset validator against GitHub read-back schema; date assertion included, not full standard validation. Semantic cases abstract preflight checks; no actual import, storage or entitlement.",
+  "bases": {
+    "DatasetBinding": {
+      "schema_version": "1.0.0",
+      "source_id": "00000000-0000-4000-8000-000000000010",
+      "source_version": 1,
+      "dataset_key": "synthetic",
+      "parameter_kind": "fixture_v1",
+      "transport": "synthetic",
+      "adapter_id": "fixture",
+      "adapter_version": "1.0.0",
+      "profile_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "rights_id": "00000000-0000-4000-8000-000000000030",
+      "allowed_families": [
+        "observation",
+        "instrument",
+        "corporate_action",
+        "filing_metadata"
+      ],
+      "status": "enabled",
+      "batch_policy": "atomic",
+      "limits": {
+        "max_rows": 100,
+        "max_bytes": 65536,
+        "max_record_bytes": 16384,
+        "deadline_ms": 30000,
+        "rolling_24h_calls": 0,
+        "rolling_second_calls": 0,
+        "rolling_minute_calls": 0,
+        "concurrency": 1
+      },
+      "freshness_policy_id": "synthetic-policy",
+      "rights_condition_profile_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "CollectorExportManifest": {
+      "schema_version": "1.0.0",
+      "source_id": "00000000-0000-4000-8000-000000000010",
+      "root_origin_id": "00000000-0000-4000-8000-000000000020",
+      "source_version": 1,
+      "dataset_key": "synthetic",
+      "adapter_id": "fixture",
+      "adapter_version": "1.0.0",
+      "profile_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "scope": {
+        "tenant_id": "00000000-0000-4000-8000-000000000001",
+        "user_id": null,
+        "classification": "public"
+      },
+      "rights_id": "00000000-0000-4000-8000-000000000030",
+      "format": "jsonl_v1",
+      "capture_id": "00000000-0000-4000-8000-000000000101",
+      "captured_at": "2026-02-02T00:00:00.000000Z",
+      "created_at": "2026-02-02T00:00:00.000000Z",
+      "record_count": 1,
+      "byte_count": 500,
+      "records_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "coverage": "complete",
+      "coverage_gaps": [],
+      "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "CollectorObservation": {
+      "family": "observation",
+      "source_series_key": "series-1",
+      "source_instrument_key": null,
+      "source_metric_key": "index",
+      "source_unit_key": "index_point",
+      "currency": null,
+      "value_state": "observed",
+      "decimal_value": "100",
+      "valid_from": "2026-01-01T00:00:00.000000Z",
+      "valid_to": "2026-02-01T00:00:00.000000Z",
+      "uncertainty": null
+    },
+    "CollectorInstrument": {
+      "family": "instrument",
+      "source_instrument_key": "TEST",
+      "name": "Synthetic issuer",
+      "asset_class": "equity",
+      "venue": "TEST",
+      "currency": "USD",
+      "valid_from": "2026-01-01T00:00:00.000000Z",
+      "valid_to": null
+    },
+    "CollectorAction": {
+      "family": "corporate_action",
+      "source_instrument_key": "TEST",
+      "kind": "split",
+      "status": "confirmed",
+      "effective_at": "2026-02-01T00:00:00.000000Z",
+      "entitlement_at": null,
+      "payment_at": null,
+      "split_new": "2",
+      "split_old": "1",
+      "cash_per_unit": null,
+      "currency": null
+    },
+    "CollectorFiling": {
+      "family": "filing_metadata",
+      "source_issuer_key": "TEST",
+      "filing_key": "FILING-1",
+      "form": "TEST",
+      "report_date": "2025-12-31",
+      "filing_date": "2026-02-01",
+      "acceptance_at": "2026-02-01T00:00:00.000000Z",
+      "amendment": false
+    },
+    "CollectorRecord": {
+      "schema_version": "1.0.0",
+      "record_key": "record-1",
+      "source_revision_key": "rev-1",
+      "source_revision_order": 1,
+      "captured_at": "2026-02-02T00:00:00.000000Z",
+      "published": {
+        "earliest": "2026-02-01T00:00:00.000000Z",
+        "latest": "2026-02-01T23:59:59.999999Z",
+        "precision": "day",
+        "source_timezone": "UTC",
+        "original_label": "2026-02-01"
+      },
+      "available": {
+        "earliest": "2026-02-01T00:00:00.000000Z",
+        "latest": "2026-02-01T23:59:59.999999Z",
+        "precision": "day",
+        "source_timezone": "UTC",
+        "original_label": "2026-02-01"
+      },
+      "raw_ref": null,
+      "evidence_refs": [],
+      "payload": {
+        "family": "observation",
+        "source_series_key": "series-1",
+        "source_instrument_key": null,
+        "source_metric_key": "index",
+        "source_unit_key": "index_point",
+        "currency": null,
+        "value_state": "observed",
+        "decimal_value": "100",
+        "valid_from": "2026-01-01T00:00:00.000000Z",
+        "valid_to": "2026-02-01T00:00:00.000000Z",
+        "uncertainty": null
+      },
+      "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "cases": [
+    {
+      "id": "OK-DatasetBinding",
+      "target": "DatasetBinding",
+      "patch": {},
+      "valid": true
+    },
+    {
+      "id": "OK-CollectorExportManifest",
+      "target": "CollectorExportManifest",
+      "patch": {},
+      "valid": true
+    },
+    {
+      "id": "OK-CollectorObservation",
+      "target": "CollectorObservation",
+      "patch": {},
+      "valid": true
+    },
+    {
+      "id": "OK-CollectorInstrument",
+      "target": "CollectorInstrument",
+      "patch": {},
+      "valid": true
+    },
+    {
+      "id": "OK-CollectorAction",
+      "target": "CollectorAction",
+      "patch": {},
+      "valid": true
+    },
+    {
+      "id": "OK-CollectorFiling",
+      "target": "CollectorFiling",
+      "patch": {},
+      "valid": true
+    },
+    {
+      "id": "OK-CollectorRecord",
+      "target": "CollectorRecord",
+      "patch": {},
+      "valid": true
+    },
+    {
+      "id": "OK-record-filing",
+      "target": "CollectorRecord",
+      "patch": {
+        "payload": {
+          "family": "filing_metadata",
+          "source_issuer_key": "TEST",
+          "filing_key": "FILING-1",
+          "form": "TEST",
+          "report_date": "2025-12-31",
+          "filing_date": "2026-02-01",
+          "acceptance_at": "2026-02-01T00:00:00.000000Z",
+          "amendment": false
+        }
+      },
+      "valid": true
+    },
+    {
+      "id": "OK-record-action",
+      "target": "CollectorRecord",
+      "patch": {
+        "payload": {
+          "family": "corporate_action",
+          "source_instrument_key": "TEST",
+          "kind": "split",
+          "status": "confirmed",
+          "effective_at": "2026-02-01T00:00:00.000000Z",
+          "entitlement_at": null,
+          "payment_at": null,
+          "split_new": "2",
+          "split_old": "1",
+          "cash_per_unit": null,
+          "currency": null
+        }
+      },
+      "valid": true
+    },
+    {
+      "id": "BAD-01",
+      "target": "DatasetBinding",
+      "patch": {
+        "status": "approved"
+      },
+      "valid": false
+    },
+    {
+      "id": "BAD-02",
+      "target": "DatasetBinding",
+      "patch": {
+        "allowed_families": [
+          "observation",
+          "observation"
+        ]
+      },
+      "valid": false
+    },
+    {
+      "id": "BAD-03",
+      "target": "DatasetBinding",
+      "patch": {
+        "limits": {
+          "max_rows": 100001,
+          "max_bytes": 65536,
+          "max_record_bytes": 16384,
+          "deadline_ms": 30000,
+          "rolling_24h_calls": 0,
+          "rolling_second_calls": 0,
+          "rolling_minute_calls": 0,
+          "concurrency": 1
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "BAD-04",
+      "target": "CollectorExportManifest",
+      "patch": {
+        "coverage": "partial"
+      },
+      "valid": false
+    },
+    {
+      "id": "BAD-05",
+      "target": "CollectorExportManifest",
+      "patch": {
+        "coverage_gaps": [
+          {
+            "code": "HOLE",
+            "source_key": "s",
+            "valid_from": null,
+            "valid_to": null
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "id": "BAD-06",
+      "target": "CollectorObservation",
+      "patch": {
+        "value_state": "missing"
+      },
+      "valid": false
+    },
+    {
+      "id": "OK-missing",
+      "target": "CollectorObservation",
+      "patch": {
+        "value_state": "missing",
+        "decimal_value": null
+      },
+      "valid": true
+    },
+    {
+      "id": "BAD-07",
+      "target": "CollectorObservation",
+      "patch": {
+        "value_state": "estimated"
+      },
+      "valid": false
+    },
+    {
+      "id": "BAD-08",
+      "target": "CollectorRecord",
+      "patch": {
+        "accepted_at": "2026-02-02T00:00:00.000000Z"
+      },
+      "valid": false
+    },
+    {
+      "id": "BAD-09",
+      "target": "CollectorRecord",
+      "patch": {
+        "payload": {
+          "family": "observation",
+          "source_series_key": "series-1",
+          "source_instrument_key": null,
+          "source_metric_key": "index",
+          "source_unit_key": "index_point",
+          "currency": null,
+          "value_state": "observed",
+          "decimal_value": "100",
+          "valid_from": "2026-01-01T00:00:00.000000Z",
+          "valid_to": "2026-02-01T00:00:00.000000Z",
+          "uncertainty": null,
+          "quality_grade": "V2"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "BAD-10",
+      "target": "CollectorAction",
+      "patch": {
+        "split_old": null
+      },
+      "valid": false
+    },
+    {
+      "id": "BAD-11",
+      "target": "CollectorAction",
+      "patch": {
+        "effective_at": null
+      },
+      "valid": false
+    },
+    {
+      "id": "BAD-12",
+      "target": "CollectorFiling",
+      "patch": {
+        "filing_date": "2026-02-30"
+      },
+      "valid": false
+    },
+    {
+      "id": "BAD-13",
+      "target": "CollectorRecord",
+      "patch": {
+        "payload": {
+          "family": "holdings"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "BAD-14",
+      "target": "CollectorExportManifest",
+      "patch": {
+        "records_hash": "wrong"
+      },
+      "valid": false
+    },
+    {
+      "id": "BAD-15",
+      "target": "CollectorRecord",
+      "patch": {
+        "record_key": ""
+      },
+      "valid": false
+    }
+  ],
+  "semantic_cases": [
+    {
+      "id": "EXP-01",
+      "binding_enabled": true,
+      "source_match": true,
+      "rights": true,
+      "hash_match": true,
+      "record_count_match": true,
+      "scope_match": true,
+      "duplicate": "none",
+      "capture_verified": false,
+      "expected": "ACCEPT_LOCAL_NOW_PUBLIC_UNKNOWN"
+    },
+    {
+      "id": "EXP-02",
+      "binding_enabled": true,
+      "source_match": true,
+      "rights": true,
+      "hash_match": true,
+      "record_count_match": true,
+      "scope_match": true,
+      "duplicate": "none",
+      "capture_verified": true,
+      "expected": "ACCEPT_LOCAL_NOW_VERIFIED_PUBLIC_BOUND"
+    },
+    {
+      "id": "EXP-03",
+      "binding_enabled": false,
+      "source_match": true,
+      "rights": true,
+      "hash_match": true,
+      "record_count_match": true,
+      "scope_match": true,
+      "duplicate": "none",
+      "capture_verified": false,
+      "expected": "FORBIDDEN"
+    },
+    {
+      "id": "EXP-04",
+      "binding_enabled": true,
+      "source_match": false,
+      "rights": true,
+      "hash_match": true,
+      "record_count_match": true,
+      "scope_match": true,
+      "duplicate": "none",
+      "capture_verified": false,
+      "expected": "CONFLICT"
+    },
+    {
+      "id": "EXP-05",
+      "binding_enabled": true,
+      "source_match": true,
+      "rights": false,
+      "hash_match": true,
+      "record_count_match": true,
+      "scope_match": true,
+      "duplicate": "none",
+      "capture_verified": false,
+      "expected": "RIGHTS_DENIED"
+    },
+    {
+      "id": "EXP-06",
+      "binding_enabled": true,
+      "source_match": true,
+      "rights": true,
+      "hash_match": false,
+      "record_count_match": true,
+      "scope_match": true,
+      "duplicate": "none",
+      "capture_verified": false,
+      "expected": "INTEGRITY_FAILURE"
+    },
+    {
+      "id": "EXP-07",
+      "binding_enabled": true,
+      "source_match": true,
+      "rights": true,
+      "hash_match": true,
+      "record_count_match": false,
+      "scope_match": true,
+      "duplicate": "none",
+      "capture_verified": false,
+      "expected": "INTEGRITY_FAILURE"
+    },
+    {
+      "id": "EXP-08",
+      "binding_enabled": true,
+      "source_match": true,
+      "rights": true,
+      "hash_match": true,
+      "record_count_match": true,
+      "scope_match": false,
+      "duplicate": "none",
+      "capture_verified": false,
+      "expected": "FORBIDDEN"
+    },
+    {
+      "id": "EXP-09",
+      "binding_enabled": true,
+      "source_match": true,
+      "rights": true,
+      "hash_match": true,
+      "record_count_match": true,
+      "scope_match": true,
+      "duplicate": "identical",
+      "capture_verified": false,
+      "expected": "REPLAY"
+    },
+    {
+      "id": "EXP-10",
+      "binding_enabled": true,
+      "source_match": true,
+      "rights": true,
+      "hash_match": true,
+      "record_count_match": true,
+      "scope_match": true,
+      "duplicate": "different",
+      "capture_verified": false,
+      "expected": "CONFLICT"
+    }
+  ]
+}
