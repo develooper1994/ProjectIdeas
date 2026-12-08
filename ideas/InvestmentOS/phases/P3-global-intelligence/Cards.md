@@ -1,6 +1,6 @@
 # P3 — World intelligence
 
-Status: PLANNED — specifications only; implementation prohibited until global and phase design gates close. Read [baseline](../../planning/00-baseline.md), [contract book](../../planning/03-contract-book.md), [MasterPlan](../../MasterPlan.md), [AGENTS](../../AGENTS.md).
+Status: PLANNED — specifications only; implementation prohibited until global and phase design gates close. Read [baseline](../../planning/00-baseline.md), [contract book](../../planning/03-contract-book.md), [MasterPlan](../../MasterPlan.md), [AGENTS](../../AGENTS.md), [technical specification](../../specifications/03-market-and-world-intelligence.md).
 
 Goal: Cross-domain events, economic flows, behavioral/expectation evidence, source-aware graph and research expansion.
 
