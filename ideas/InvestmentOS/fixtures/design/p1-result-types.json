@@ -1,0 +1,368 @@
+{
+  "version": "1.0.0",
+  "synthetic": true,
+  "notes": "Structural cases only use placeholder hashes except inherited PIT row; no authenticity, rights or runtime proof. Semantic cases are specified and not executed here. Full standard Draft 2020-12 and format assertion still required.",
+  "bases": {
+    "UnitDefinition": {
+      "unit_id": "share",
+      "version": 1,
+      "dimension": "asset_quantity",
+      "symbol": "share",
+      "decimal_scale": 6,
+      "currency": null,
+      "denominator_unit_id": null,
+      "definition": "Synthetic share quantity"
+    },
+    "Instrument": {
+      "schema_version": "1.0.0",
+      "id": "00000000-0000-4000-8000-000000000080",
+      "revision_id": "00000000-0000-4000-8000-000000000081",
+      "scope": {
+        "tenant_id": "00000000-0000-4000-8000-000000000001",
+        "user_id": null,
+        "classification": "public"
+      },
+      "asset_class": "equity",
+      "name": "Synthetic issuer",
+      "venue": "TEST",
+      "calendar_id": "synthetic",
+      "quote_currency": "USD",
+      "quantity_unit_id": "share",
+      "quantity_scale": 6,
+      "price_scale": 4,
+      "contract_multiplier": "1",
+      "valid_from": "2026-01-01T00:00:00.000000Z",
+      "valid_to": null,
+      "available": {
+        "earliest": "2026-02-01T00:00:00.000000Z",
+        "latest": "2026-02-01T23:59:59.999999Z",
+        "precision": "day",
+        "source_timezone": "UTC",
+        "original_label": "2026-02-01"
+      },
+      "received_at": "2026-02-02T00:00:00.000000Z",
+      "accepted_at": "2026-02-02T00:00:00.000000Z",
+      "rights_id": "00000000-0000-4000-8000-000000000030",
+      "evidence_refs": [],
+      "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "CorporateAction": {
+      "schema_version": "1.0.0",
+      "id": "00000000-0000-4000-8000-000000000082",
+      "revision_id": "00000000-0000-4000-8000-000000000083",
+      "supersedes_id": null,
+      "instrument_id": "00000000-0000-4000-8000-000000000080",
+      "scope": {
+        "tenant_id": "00000000-0000-4000-8000-000000000001",
+        "user_id": null,
+        "classification": "public"
+      },
+      "kind": "split",
+      "status": "confirmed",
+      "effective_at": "2026-02-05T00:00:00.000000Z",
+      "entitlement_at": null,
+      "payment_at": null,
+      "split_new": "2",
+      "split_old": "1",
+      "cash_per_unit": null,
+      "currency": null,
+      "available": {
+        "earliest": "2026-02-01T00:00:00.000000Z",
+        "latest": "2026-02-01T23:59:59.999999Z",
+        "precision": "day",
+        "source_timezone": "UTC",
+        "original_label": "2026-02-01"
+      },
+      "received_at": "2026-02-02T00:00:00.000000Z",
+      "accepted_at": "2026-02-02T00:00:00.000000Z",
+      "rights_id": "00000000-0000-4000-8000-000000000030",
+      "evidence_refs": [],
+      "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "QueryPage": {
+      "schema_version": "1.0.0",
+      "query_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "manifest_ref": {
+        "id": "00000000-0000-4000-8000-000000000050",
+        "dataset_id": "00000000-0000-4000-8000-000000000099",
+        "generation": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "logical_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "cutoff": "2026-02-02T23:59:59.999999Z",
+      "knowledge_mode": "LOCAL_KNOWN",
+      "completeness": "complete",
+      "rows": [
+        {
+          "schema_version": "1.0.0",
+          "id": "00000000-0000-4000-8000-000000000100",
+          "revision_id": "00000000-0000-4000-8000-000000000101",
+          "supersedes_id": null,
+          "scope": {
+            "tenant_id": "00000000-0000-4000-8000-000000000001",
+            "user_id": null,
+            "classification": "public"
+          },
+          "created_at": "2026-02-02T00:00:00.000000Z",
+          "producer_id": "fixture",
+          "producer_version": "1",
+          "lineage_refs": [],
+          "rights_id": "00000000-0000-4000-8000-000000000030",
+          "source_id": "00000000-0000-4000-8000-000000000010",
+          "root_origin_id": "00000000-0000-4000-8000-000000000020",
+          "series_id": "00000000-0000-4000-8000-000000000040",
+          "instrument_id": null,
+          "metric_id": "synthetic.index",
+          "unit_id": "index_point",
+          "currency": null,
+          "decimal_value": "100",
+          "value_state": "observed",
+          "valid_from": "2026-01-01T00:00:00.000000Z",
+          "valid_to": "2026-02-01T00:00:00.000000Z",
+          "published": {
+            "earliest": "2026-02-01T00:00:00.000000Z",
+            "latest": "2026-02-01T23:59:59.999999Z",
+            "precision": "day",
+            "source_timezone": "UTC",
+            "original_label": "2026-02-01"
+          },
+          "available": {
+            "earliest": "2026-02-01T00:00:00.000000Z",
+            "latest": "2026-02-01T23:59:59.999999Z",
+            "precision": "day",
+            "source_timezone": "UTC",
+            "original_label": "2026-02-01"
+          },
+          "received_at": "2026-02-02T00:00:00.000000Z",
+          "accepted_at": "2026-02-02T00:00:00.000000Z",
+          "source_revision_order": 1,
+          "raw_ref": null,
+          "parser_version": "fixture-1",
+          "quality_flags": [],
+          "uncertainty": null,
+          "content_hash": "dce6d2cf067492ae1168c3db90c796a34060038c491ea9f3271abd0415fb74a8"
+        }
+      ],
+      "gaps": [],
+      "conflicts": [],
+      "next_cursor": null,
+      "lineage": []
+    },
+    "IngestReceipt": {
+      "schema_version": "1.0.0",
+      "request_key": "synthetic-import",
+      "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "committed",
+      "manifest_ref": {
+        "id": "00000000-0000-4000-8000-000000000050",
+        "dataset_id": "00000000-0000-4000-8000-000000000099",
+        "generation": 1,
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "logical_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "accepted_count": 1,
+      "rejected_count": 0,
+      "diagnostics": [],
+      "source_watermark": null,
+      "replayed": false
+    }
+  },
+  "cases": [
+    {
+      "id": "VALID-UnitDefinition",
+      "target": "UnitDefinition",
+      "patch": {},
+      "valid": true
+    },
+    {
+      "id": "VALID-Instrument",
+      "target": "Instrument",
+      "patch": {},
+      "valid": true
+    },
+    {
+      "id": "VALID-CorporateAction",
+      "target": "CorporateAction",
+      "patch": {},
+      "valid": true
+    },
+    {
+      "id": "VALID-QueryPage",
+      "target": "QueryPage",
+      "patch": {},
+      "valid": true
+    },
+    {
+      "id": "VALID-IngestReceipt",
+      "target": "IngestReceipt",
+      "patch": {},
+      "valid": true
+    },
+    {
+      "id": "NEG-UNIT-SCALE",
+      "target": "UnitDefinition",
+      "patch": {
+        "decimal_scale": 19
+      },
+      "valid": false
+    },
+    {
+      "id": "NEG-INSTRUMENT-CLASS",
+      "target": "Instrument",
+      "patch": {
+        "asset_class": "unknown"
+      },
+      "valid": false
+    },
+    {
+      "id": "NEG-SPLIT-MISSING",
+      "target": "CorporateAction",
+      "patch": {
+        "split_old": null
+      },
+      "valid": false
+    },
+    {
+      "id": "NEG-SPLIT-CASH",
+      "target": "CorporateAction",
+      "patch": {
+        "cash_per_unit": "1"
+      },
+      "valid": false
+    },
+    {
+      "id": "NEG-CONFIRMED-DATE",
+      "target": "CorporateAction",
+      "patch": {
+        "effective_at": null
+      },
+      "valid": false
+    },
+    {
+      "id": "VALID-DIVIDEND",
+      "target": "CorporateAction",
+      "patch": {
+        "kind": "cash_dividend",
+        "split_new": null,
+        "split_old": null,
+        "cash_per_unit": "0.5",
+        "currency": "USD"
+      },
+      "valid": true
+    },
+    {
+      "id": "NEG-DIVIDEND-CURRENCY",
+      "target": "CorporateAction",
+      "patch": {
+        "kind": "cash_dividend",
+        "split_new": null,
+        "split_old": null,
+        "cash_per_unit": "0.5",
+        "currency": null
+      },
+      "valid": false
+    },
+    {
+      "id": "NEG-PAGE-ABSTAIN",
+      "target": "QueryPage",
+      "patch": {
+        "completeness": "abstained"
+      },
+      "valid": false
+    },
+    {
+      "id": "VALID-PAGE-ABSTAIN",
+      "target": "QueryPage",
+      "patch": {
+        "completeness": "abstained",
+        "rows": []
+      },
+      "valid": true
+    },
+    {
+      "id": "NEG-RECEIPT-MANIFEST",
+      "target": "IngestReceipt",
+      "patch": {
+        "manifest_ref": null
+      },
+      "valid": false
+    },
+    {
+      "id": "NEG-QUARANTINE-COUNT",
+      "target": "IngestReceipt",
+      "patch": {
+        "status": "quarantined",
+        "manifest_ref": null
+      },
+      "valid": false
+    },
+    {
+      "id": "VALID-QUARANTINE",
+      "target": "IngestReceipt",
+      "patch": {
+        "status": "quarantined",
+        "manifest_ref": null,
+        "accepted_count": 0,
+        "rejected_count": 1
+      },
+      "valid": true
+    },
+    {
+      "id": "NEG-EXTRA-FIELD",
+      "target": "QueryPage",
+      "patch": {
+        "arbitrary": true
+      },
+      "valid": false
+    }
+  ],
+  "semantic_cases": [
+    {
+      "id": "SPLIT-01",
+      "before_qty": "10",
+      "before_price": "100",
+      "new": "2",
+      "old": "1",
+      "after_qty": "20",
+      "after_price": "50",
+      "value_before": "1000",
+      "value_after": "1000"
+    },
+    {
+      "id": "SPLIT-02",
+      "new": "0",
+      "old": "1",
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "SPLIT-03",
+      "new": "2",
+      "old": "0",
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "DIV-01",
+      "quantity": "10",
+      "cash_per_unit": "0.5",
+      "expected_cash": "5",
+      "currency": "USD"
+    },
+    {
+      "id": "UNIT-01",
+      "unit_id": "share",
+      "scale": 6,
+      "value": "0.0000001",
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "PAGE-01",
+      "snapshot_matches": false,
+      "expected": "CONFLICT"
+    },
+    {
+      "id": "PAGE-02",
+      "rights_revoked": true,
+      "expected": "RIGHTS_DENIED"
+    }
+  ]
+}
