@@ -15,11 +15,14 @@ Read this ledger and current GitHub head first. Take the first unblocked task wh
 | D1-A0 | P1-D | Initial observation/PIT contract and eight reference outcomes checked, synthetic hashes and rights association recorded | [checkpoint](06-P0-P1-design-checkpoint.md), [schema](../contracts/v1/p1.schema.json), [fixture](../fixtures/design/p1-pit.json); full validator and remaining types excluded |
 | D0-B1 | P0-D | Single-grant reservation accounting, dispatch, settlement, release, expiry, overrun, replay rules specified; 13 sequential reference cases checked against expected results | [contract](../specifications/11-P0-budget-reservation.md), [vectors](../fixtures/design/budget-reservation-v1.json); contract commit 8b549dc931d472c064a227b00dd8ba7fe54381e4; fixture commit 6419f8d70a00b4d33377bec7e6ca22d07e09a2c5. Author-run reference logic, not production SQLite or independent acceptance. |
 
+| D0-B2a | P0-D | Role ceiling, operation rights, local identity/key design, exact internal record layout and port signatures; 18/18 role and 5/5 scalar hierarchy reference cases matched | [contract](../specifications/12-P0-privilege-and-hierarchy.md), [vectors](../fixtures/design/p0-privilege-hierarchy.json); commits 3a6c17b9278060ff306e9d417a0eca9ff9b4d1ad and cc503c3899ed75a71863fc3fbdf818a0fd819aaf. Author design only; concurrency, native SQLite, key provider and independent review not claimed. |
+
 ## Remaining queue
 | ID | Gate | Needs (design artifacts, not implementation completion) | Status | Next deliverable / unblock condition |
 |---|---|---|---|---|
 | D0-A | P0-D | D-BASE-01 | BLOCKED | Isolated actual native dependency compatibility run, pinned lock/SBOM/advisories; requires toolchain and package access. Do not repeat candidate-version research absent new evidence. |
-| D0-B2 | P0-D | D0-B0,D0-B1 | OPEN | Freeze exact budget/grant/dispatch SQL and signatures, hierarchy/fence/expiry vectors, privilege matrix and key storage; independent review recorded separately. |
+| D0-B2 | P0-D | D0-B0,D0-B1,D0-B2a,D0-B2b | OPEN | Aggregate: record completion of exact migration and remaining hierarchy/fence/expiry vectors; independent review remains D-REV-01. |
+| D0-B2b | P0-D | D0-B2a | OPEN | Executable design-only SQL schema prototype and reference vectors for late propagation, fence and expiry; verify constraints on available engine, retain approved-native-engine and implementation tests separately. |
 | D0-C | P0-D | D-BASE-01 | OPEN | Source operation rights matrix and SEC adapter profile; BLS profile already exists, do not rewrite it; live rights approval remains separate. |
 | D1-A1 | P1-D | D1-A0 | OPEN | Add missing QueryPage/receipts/instrument/action/unit schemas and actual standard validation; reconcile common primitives. |
 | D1-B | P1-D | D1-A0,D0-B2 | OPEN | Exact SQL migration spec and isolated validation; use existing table layout, not new competing design. |
@@ -35,4 +38,4 @@ Read this ledger and current GitHub head first. Take the first unblocked task wh
 | D-RD | RD-D | D-BASE-01 | PARKED | Nonblocking extension; predesign and activation condition retained. |
 | D-EXT | EXT-D | D-BASE-01 | PARKED | Nonblocking extension; legal/security approval and demand required. |
 
-Current next task: D0-B2 or disjoint D0-C/D1-A1/D2-A. No need to revisit D0-B1 unless concrete evidence contradicts it. The native dependency blocker does not block independent design artifacts. Keep working down the queue, split only when useful, and update status in this file with exact acceptance/evidence in the same checkpoint as closure. Completion of all core design work and independent gates triggers final readiness report and automation pause, never application coding.
+Current next task: D0-B2b or disjoint D0-C/D1-A1/D2-A. No need to revisit D0-B1 unless concrete evidence contradicts it. The native dependency blocker does not block independent design artifacts. Keep working down the queue, split only when useful, and update status in this file with exact acceptance/evidence in the same checkpoint as closure. Completion of all core design work and independent gates triggers final readiness report and automation pause, never application coding.
