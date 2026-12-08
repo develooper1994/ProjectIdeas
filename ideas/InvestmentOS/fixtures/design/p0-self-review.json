@@ -1,0 +1,279 @@
+{
+  "version": "1.0.0",
+  "synthetic": true,
+  "notes": "Author-side reference of newly found defects; boolean flags abstract actual authentication, ancestry, hash, rights and trusted clock. Not production security/transaction tests.",
+  "dispatch_baseline": {
+    "principal_active": true,
+    "role_ok": true,
+    "chain": [
+      {
+        "active": true,
+        "revoked": false,
+        "principal_active": true,
+        "policy_match": true,
+        "within_lifetime": true,
+        "edge_reserved": true
+      },
+      {
+        "active": true,
+        "revoked": false,
+        "principal_active": true,
+        "policy_match": true,
+        "within_lifetime": true,
+        "edge_reserved": true
+      }
+    ],
+    "chain_valid": true,
+    "descriptor_match": true,
+    "rights_ok": true,
+    "clock_ok": true,
+    "now": 9,
+    "expires": 10,
+    "claimed": false
+  },
+  "dispatch_cases": [
+    {
+      "id": "SR-01",
+      "patch": {},
+      "expected": "ALLOW"
+    },
+    {
+      "id": "SR-02",
+      "patch": {
+        "chain": [
+          {
+            "active": true,
+            "revoked": false,
+            "principal_active": true,
+            "policy_match": true,
+            "within_lifetime": true,
+            "edge_reserved": true
+          },
+          {
+            "active": true,
+            "revoked": true,
+            "principal_active": true,
+            "policy_match": true,
+            "within_lifetime": true,
+            "edge_reserved": true
+          }
+        ]
+      },
+      "expected": "FORBIDDEN"
+    },
+    {
+      "id": "SR-03",
+      "patch": {
+        "chain": [
+          {
+            "active": true,
+            "revoked": false,
+            "principal_active": true,
+            "policy_match": true,
+            "within_lifetime": true,
+            "edge_reserved": true
+          },
+          {
+            "active": false,
+            "revoked": false,
+            "principal_active": true,
+            "policy_match": true,
+            "within_lifetime": true,
+            "edge_reserved": true
+          }
+        ]
+      },
+      "expected": "FORBIDDEN"
+    },
+    {
+      "id": "SR-04",
+      "patch": {
+        "chain": [
+          {
+            "active": true,
+            "revoked": false,
+            "principal_active": true,
+            "policy_match": true,
+            "within_lifetime": true,
+            "edge_reserved": true
+          },
+          {
+            "active": true,
+            "revoked": false,
+            "principal_active": true,
+            "policy_match": true,
+            "within_lifetime": true,
+            "edge_reserved": false
+          }
+        ]
+      },
+      "expected": "FORBIDDEN"
+    },
+    {
+      "id": "SR-05",
+      "patch": {
+        "chain_valid": false
+      },
+      "expected": "INTEGRITY_FAILURE"
+    },
+    {
+      "id": "SR-06",
+      "patch": {
+        "principal_active": false
+      },
+      "expected": "FORBIDDEN"
+    },
+    {
+      "id": "SR-07",
+      "patch": {
+        "role_ok": false
+      },
+      "expected": "FORBIDDEN"
+    },
+    {
+      "id": "SR-08",
+      "patch": {
+        "descriptor_match": false
+      },
+      "expected": "CONFLICT"
+    },
+    {
+      "id": "SR-09",
+      "patch": {
+        "rights_ok": false
+      },
+      "expected": "RIGHTS_DENIED"
+    },
+    {
+      "id": "SR-10",
+      "patch": {
+        "clock_ok": false
+      },
+      "expected": "FORBIDDEN"
+    },
+    {
+      "id": "SR-11",
+      "patch": {
+        "now": 10
+      },
+      "expected": "FORBIDDEN"
+    },
+    {
+      "id": "SR-12",
+      "patch": {
+        "claimed": true
+      },
+      "expected": "CONFLICT"
+    },
+    {
+      "id": "SR-13",
+      "patch": {
+        "chain": [
+          {
+            "active": true,
+            "revoked": false,
+            "principal_active": true,
+            "policy_match": true,
+            "within_lifetime": true,
+            "edge_reserved": true
+          },
+          {
+            "active": true,
+            "revoked": false,
+            "principal_active": true,
+            "policy_match": false,
+            "within_lifetime": true,
+            "edge_reserved": true
+          }
+        ]
+      },
+      "expected": "FORBIDDEN"
+    }
+  ],
+  "settlement_cases": [
+    {
+      "id": "SR-14",
+      "now": 9,
+      "expires": 10,
+      "clock_ok": true,
+      "trusted": true,
+      "fence": true,
+      "reserved": 5,
+      "actual": 2,
+      "expected": {
+        "result": "SETTLED",
+        "charge": 2
+      }
+    },
+    {
+      "id": "SR-15",
+      "now": 10,
+      "expires": 10,
+      "clock_ok": true,
+      "trusted": true,
+      "fence": true,
+      "reserved": 5,
+      "actual": 2,
+      "expected": {
+        "result": "EXPIRED_LATE",
+        "charge": 5
+      }
+    },
+    {
+      "id": "SR-16",
+      "now": 10,
+      "expires": 10,
+      "clock_ok": true,
+      "trusted": true,
+      "fence": true,
+      "reserved": 5,
+      "actual": 7,
+      "expected": {
+        "result": "EXPIRED_LATE",
+        "charge": 7
+      }
+    },
+    {
+      "id": "SR-17",
+      "now": 9,
+      "expires": 10,
+      "clock_ok": false,
+      "trusted": true,
+      "fence": true,
+      "reserved": 5,
+      "actual": 2,
+      "expected": {
+        "result": "EXPIRED_LATE",
+        "charge": 5
+      }
+    },
+    {
+      "id": "SR-18",
+      "now": 9,
+      "expires": 10,
+      "clock_ok": true,
+      "trusted": false,
+      "fence": true,
+      "reserved": 5,
+      "actual": 2,
+      "expected": {
+        "result": "FORBIDDEN",
+        "charge": null
+      }
+    },
+    {
+      "id": "SR-19",
+      "now": 9,
+      "expires": 10,
+      "clock_ok": true,
+      "trusted": true,
+      "fence": false,
+      "reserved": 5,
+      "actual": 2,
+      "expected": {
+        "result": "FORBIDDEN",
+        "charge": null
+      }
+    }
+  ]
+}
