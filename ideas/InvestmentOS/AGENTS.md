@@ -29,3 +29,7 @@ Follow [planning operating model](planning/08-configforge-planning-model.md) for
 ## Finish, verify, advance
 
 Use [current design task ledger](planning/09-design-closure-ledger.md) as the live queue. Close finite design subtasks against their own acceptance and immutable evidence, then advance; do not rewrite DONE work without a recorded new technical/legal/security finding or failed check. Skip exact external blockers and continue disjoint open work. Design subtask DONE is not independent gate approval or implementation READY. Keep the ledger current with the checkpoint.
+
+## Layer completion self-review
+
+Before closing each layer's design, conduct one bounded skeptical self-review against requirements, contracts, boundary dependencies, failure modes, source rights, security, resource cost and fixture coverage. Record finding IDs, severity, evidence, affected tasks, fixes and regression outcomes. Correct confirmed defects, then close the checkpoint and advance; do not repeatedly re-review an unchanged layer. A new concrete finding may reopen only affected work. Self-review is not independent approval; the independent gate remains mandatory. Review incomplete layers only for concrete cross-contract defects encountered while progressing.
