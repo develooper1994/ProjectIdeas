@@ -15,7 +15,7 @@ Traceability: MasterPlan §18 P0; R01,R12,R15; T01,T07,T08,T14,T16,T20.
 | P0-02 | Security | P0-D,P0-01 | Threat model and capability broker contract |
 | P0-03 | Data | P0-D,P0-01 | Source registry and acquisition research |
 | P0-04 | SRE | P0-D,P0-01 | Local deployment, backup and fault harness |
-| P0-05 | Data + SRE | P0-03,P0-04 | Early lawful archive schedule |
+| P0-05 | Data + SRE | P0-03,P0-04,P1-02,P1-06 | Early lawful archive schedule |
 
 ## P0-D — Design gate, no code
 
@@ -89,7 +89,7 @@ Traceability: MasterPlan §18 P0; R01,R12,R15; T01,T07,T08,T14,T16,T20.
 
 ## P0-05 — Early lawful archive schedule
 
-**Owner:** Data + SRE · **Depends on:** P0-03,P0-04 · **Status:** PARKED
+**Owner:** Data + SRE · **Depends on:** P0-03,P0-04,P1-02,P1-06 · **Status:** PARKED
 
 **Target paths / artifacts:** registries/collection-plans; fixtures/P0-05 (future implementation repository unless design artifact).
 
