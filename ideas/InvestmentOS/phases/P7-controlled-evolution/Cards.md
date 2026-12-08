@@ -14,7 +14,7 @@ Traceability: R10,R12,R15; T08,T09,T15,T19; MasterPlan §12,§21; Research §15.
 | P7-01 | AI + Security | P7-D,P4-04,P6-01 | Candidate sandbox and artifact registry |
 | P7-02 | Independent verifier | P7-01 | Champion/challenger, promotion and rollback |
 | P7-03 | Research + Quant | P7-02,P5-06 | Meta intelligence and postmortem |
-| P7-04 | Architect + SRE | P7-03,P6-04 | Scale-out activation and dependency replacement tests |
+| P7-04 | Architect + SRE | P1-07,P0-04,P1-05 | Scale-out activation and dependency replacement tests |
 
 ## P7-D — Design gate
 
@@ -74,11 +74,11 @@ Traceability: R10,R12,R15; T08,T09,T15,T19; MasterPlan §12,§21; Research §15.
 
 ## P7-04 — Scale-out activation and dependency replacement tests
 
-**Owner:** Architect + SRE · **Depends on:** P7-03,P6-04 · **Status:** PARKED
+**Owner:** Architect + SRE · **Depends on:** P1-07,P0-04,P1-05 · **Status:** PARKED
 
 **Target paths / artifacts:** crates/storage/adapters; ops/migration; benchmarks; fixtures/P7-04 (future implementation repository unless design artifact).
 
-**Implementation sequence / contract:** When Storage gate fails after tuning or multi-host writes required, execute parked scale design: PostgreSQL control plane, object store/Iceberg, optional ClickHouse serving projection, distributed query or graph index only for measured bottleneck. Copy pinned snapshot and delta, verify canonical hashes/PIT/ledger, shadow read, bounded cutover, no split-brain, reversible recovery. Separately test replaceable model/source adapters.
+**Implementation sequence / contract:** Cross-phase exception: this parked card may activate as soon as its dependencies and Storage gate are satisfied, even during P1; it does not wait for P7. For any existing ledger, require its accounting acceptance tests as migration parity checks. When Storage gate fails after tuning or multi-host writes required, execute parked scale design: PostgreSQL control plane, object store/Iceberg, optional ClickHouse serving projection, distributed query or graph index only for measured bottleneck. Copy pinned snapshot and delta, verify canonical hashes/PIT/ledger, shadow read, bounded cutover, no split-brain, reversible recovery. Separately test replaceable model/source adapters.
 
 **Acceptance fixtures / expected behavior:** Parity and restore tests across old/new adapters; simulated failure before cutover retains old; missing delta stops cutover; benchmark target improvement measured against cost; if no activation remain PARKED.
 
