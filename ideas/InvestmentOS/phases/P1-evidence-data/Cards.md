@@ -145,3 +145,7 @@ Traceability: R01,R02,R11,R12; T01–T04,T07,T12,T13,T16,T17.
 **Failure handling / exclusions:** No autonomous bypass of authentication, rate limits or terms; candidate generation optional.
 
 **Before READY:** freeze exact signatures, schemas, dependencies/versions, input fixture and expected output files, test command, resource budget, threat/rights check and reviewer approval; no ambiguous design delegated. Design cards produce these artifacts, not application code. **Done:** acceptance evidence linked, docs updated, checkpoint committed and pushed.
+
+## DL-001 reliability acceptance refinement
+
+Follow [Data Layer reliability contract](../../specifications/14-P1-data-layer-reliability.md) and [reference vectors](../../fixtures/design/data-layer-invariants.json). P1-D must freeze exact SnapshotSet, quality/coverage, atomic group publication, idempotency/watermarks, integrity scrub and pin/revocation/recovery semantics. P1-06 quality levels are V0 context-only, V1 domain validated, V2 decision-grade with independent roots or explicit authoritative-source policy; no arbitrary fallback. P1-02/03/07 require actual fault and integrity checks; P0-04 restore and P1-08 repair gates apply. D1-C1–C4 and SR-P1 record remaining design work. No READY or runtime acceptance implied.
