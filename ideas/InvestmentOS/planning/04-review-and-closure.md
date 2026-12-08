@@ -41,3 +41,7 @@ Card ID and parent requirement; owner; approved contract version/hash; exact fil
 
 ## Remaining risk and closure
 No independent subagents or qualified legal reviewer were invoked in this session. Public research is documentary screening, not installation, benchmark, data-use approval or exhaustive market survey. Exact dependencies, machine-readable schemas and executable fixtures are not yet frozen. These are the current blockers, not omitted work. The proposed architecture can be reviewed without another broad brainstorming round. New decisions require a measured or legal reason and an ADR; do not reopen settled preferences by default.
+
+## P0/P1 checkpoint update (2026-12-08)
+
+See [checkpoint and verification evidence](06-P0-P1-design-checkpoint.md). DEP-002 documents fixed SQLite WAL corruption risk and linked-engine acceptance; H01–H10 refine wire and storage semantics; BLS profile defines candidate macro source; 30 schema definitions and synthetic vectors are checked in. Limited author-run reference checks passed; full validator, native dependency/SQL compatibility, complete contracts and independent review remain blocking. No status promoted.
