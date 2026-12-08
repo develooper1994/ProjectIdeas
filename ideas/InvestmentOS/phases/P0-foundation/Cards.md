@@ -93,10 +93,10 @@ Traceability: MasterPlan §18 P0; R01,R12,R15; T01,T07,T08,T14,T16,T20.
 
 **Target paths / artifacts:** registries/collection-plans; fixtures/P0-05 (future implementation repository unless design artifact).
 
-**Implementation sequence / contract:** Define cron-like UTC schedules + source timezone/calendar, collection windows, budget and rights, deterministic idempotency key per source/cursor/window; preserve vintages and option snapshots only where authorized; scheduler implementation depends P1-02; document collection gaps and date precision.
+**Implementation sequence / contract:** Define cron-like UTC schedules + source timezone/calendar, collection windows, budget and rights, deterministic idempotency key per source/cursor/window; preserve vintages and option snapshots only where authorized; use a bounded one-source timer/CLI collector runner after P1-02 and P1-06; the full P6 scheduler is not required for early capture; document collection gaps and date precision.
 
 **Acceptance fixtures / expected behavior:** Fixture clock triggers intended runs once; missed window recorded, no fabricated history; denied source never scheduled. Document no real archive begins until rights/ingest tests pass.
 
-**Failure handling / exclusions:** PARKED activation after P1-02 and explicit source approval; no live ingestion during design.
+**Failure handling / exclusions:** PARKED activation after P1-02, P1-06 and explicit source approval; parked cards are excluded from P0 release blocking; no live ingestion during design.
 
 **Before READY:** freeze exact signatures, schemas, dependencies/versions, input fixture and expected output files, test command, resource budget, threat/rights check and reviewer approval; no ambiguous design delegated. Design cards produce these artifacts, not application code. **Done:** acceptance evidence linked, docs updated, checkpoint committed and pushed.
