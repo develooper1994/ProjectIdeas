@@ -25,3 +25,7 @@
 ## ConfigForge-derived planning discipline
 
 Follow [planning operating model](planning/08-configforge-planning-model.md) for every design/implementation card: literal test-first leaf briefs, explicit TO DECIDE blockers, exact target versions and product ownership, generated index/readiness/brief/trace contracts, file ownership and claim/handoff, independent cold review and exact release evidence. Organiser makes design choices and coordinates workers; workers never improvise unresolved semantics. Adapt model/effort to the unit when actual subagents are available. Keep design-only work here; do not start application implementation or change ConfigForge. This supplements, not replaces, the eight global design gates and source/security rules.
+
+## Finish, verify, advance
+
+Use [current design task ledger](planning/09-design-closure-ledger.md) as the live queue. Close finite design subtasks against their own acceptance and immutable evidence, then advance; do not rewrite DONE work without a recorded new technical/legal/security finding or failed check. Skip exact external blockers and continue disjoint open work. Design subtask DONE is not independent gate approval or implementation READY. Keep the ledger current with the checkpoint.
