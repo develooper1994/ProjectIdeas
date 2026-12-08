@@ -24,11 +24,14 @@ Layer exit requires a finite self-review, recorded findings, fixes and regressio
 
 | SR-P0-B | P0-D | Bounded author self-review of completed authorization/budget sublayer: four concrete contract defects corrected, 19/19 reference regression cases matched | [corrected contract](../specifications/12-P0-privilege-and-hierarchy.md), commit 327bb6a75c69b3a9b85fd5fcd0fc9ae547520f0b; [regression vectors](../fixtures/design/p0-self-review.json), commit 3cebb9956ab330440bd38d9d82bd0a8195c1d909. D1-B must incorporate descriptor binding and clock/ancestry transactional checks into migration; no independent/security implementation acceptance claimed. |
 
+| D0-C1 | P0-D | SEC EDGAR candidate adapter profile, exact endpoint/mapping/availability policy and ten synthetic reference checks | [profile](../research/05-sec-edgar-profile.md), commit 2e2da548af4f18d851c25dc3a34c8714962c0057; [vectors](../fixtures/design/sec-edgar-design.json), commit bd37635b17f7ac2919b8020313dbc9de996c3446; 10/10 reference checks, no live API or parser acceptance. |
+| D0-C2 | P0-D | Twelve-operation documentary matrix for candidate sources; candidate evidence separated from runtime permission; 6/6 rights intersection cases | [screening](../research/source-operation-screening.json), commit dc0d64271640bca61aa89d9bde91467e639114d5. No runtime ALLOW or legal approval. BLS prior profile reused, not rewritten. |
+
 ## Remaining queue
 | ID | Gate | Needs (design artifacts, not implementation completion) | Status | Next deliverable / unblock condition |
 |---|---|---|---|---|
 | D0-A | P0-D | D-BASE-01 | BLOCKED | Isolated actual native dependency compatibility run, pinned lock/SBOM/advisories; requires toolchain and package access. Do not repeat candidate-version research absent new evidence. |
-| D0-C | P0-D | D-BASE-01 | OPEN | Source operation rights matrix and SEC adapter profile; BLS profile already exists, do not rewrite it; live rights approval remains separate. |
+| D0-C | P0-D | D0-C1,D0-C2 | BLOCKED | Source-specific independent rights approval and versioned runtime RightsPolicy for selected datasets; no live collection until approved. Documentary work is closed; advance D1-A1/D1-B/D2-A instead of repeating source screening. |
 | D1-A1 | P1-D | D1-A0 | OPEN | Add missing QueryPage/receipts/instrument/action/unit schemas and actual standard validation; reconcile common primitives. |
 | D1-B | P1-D | D1-A0,D0-B2 | OPEN | Exact SQL migration spec and isolated validation; use existing table layout, not new competing design. |
 | D1-C | P1-D | D1-A1 | OPEN | Arrow/Parquet physical schema and fault/cursor/revoke/compaction fixtures. |
@@ -43,4 +46,4 @@ Layer exit requires a finite self-review, recorded findings, fixes and regressio
 | D-RD | RD-D | D-BASE-01 | PARKED | Nonblocking extension; predesign and activation condition retained. |
 | D-EXT | EXT-D | D-BASE-01 | PARKED | Nonblocking extension; legal/security approval and demand required. |
 
-Current next task: D0-C (source rights and SEC profile) or disjoint D1-A1/D1-B/D2-A. D0-B2 author design is DONE; no repeat. No need to revisit D0-B1 unless concrete evidence contradicts it. The native dependency blocker does not block independent design artifacts. Keep working down the queue, split only when useful, and update status in this file with exact acceptance/evidence in the same checkpoint as closure. Completion of all core design work and independent gates triggers final readiness report and automation pause, never application coding.
+Current next task: D1-A1 (missing wire contracts and standard schema validation), D1-B (migration), or D2-A (runtime and research) as dependencies allow. D0-C awaits independent source-rights approval; do not repeat completed profiles or screening without new evidence. D0-B2 and SR-P0-B are author-side DONE; D1-B incorporates the self-review corrections. Continue the unaffected design queue, then perform the finite layer exit self-review; independent acceptance remains separate.
