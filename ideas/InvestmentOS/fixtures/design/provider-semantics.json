@@ -1,0 +1,213 @@
+{
+  "version": "1.0.0",
+  "synthetic": true,
+  "notes": "Abstract reference oracle: ALLOW means semantic preflight passes this vector, never a live entitlement or dispatch permission. All omitted conditions assumed satisfied; failures require zero network/import side effects. Actual adapter registry, date frequency, cursor verification, concurrency and rights integration tests remain future acceptance.",
+  "cases": [
+    {
+      "id": "PS-01",
+      "kind": "bls_v1",
+      "start": 2017,
+      "end": 2026,
+      "expected": "ALLOW"
+    },
+    {
+      "id": "PS-02",
+      "kind": "bls_v1",
+      "start": 2016,
+      "end": 2026,
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "PS-03",
+      "kind": "bls_v1",
+      "start": 2026,
+      "end": 2025,
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "PS-04",
+      "kind": "sec_edgar_v1",
+      "cik": "0000000000",
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "PS-05",
+      "kind": "sec_edgar_v1",
+      "cik": "0000000123",
+      "expected": "ALLOW"
+    },
+    {
+      "id": "PS-06",
+      "kind": "kap_snapshot_v1",
+      "start": "2025-01-01",
+      "end": "2025-01-01",
+      "manifest_match": true,
+      "immutable": true,
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "PS-07",
+      "kind": "tefas_snapshot_v1",
+      "start": "2025-01-01",
+      "end": "2026-01-01",
+      "manifest_match": false,
+      "immutable": true,
+      "expected": "CONFLICT"
+    },
+    {
+      "id": "PS-08",
+      "kind": "kap_snapshot_v1",
+      "start": "2025-01-01",
+      "end": "2026-01-01",
+      "manifest_match": true,
+      "immutable": false,
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "PS-09",
+      "kind": "kap_snapshot_v1",
+      "start": "2025-01-01",
+      "end": "2026-01-01",
+      "manifest_match": true,
+      "immutable": true,
+      "expected": "ALLOW"
+    },
+    {
+      "id": "PS-10",
+      "kind": "sdmx_2_1_v1",
+      "dsd_order": [
+        "FREQ",
+        "AREA"
+      ],
+      "actual_order": [
+        "AREA",
+        "FREQ"
+      ],
+      "codes_approved": true,
+      "counts": [
+        1,
+        1
+      ],
+      "period_count": 12,
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "PS-11",
+      "kind": "sdmx_2_1_v1",
+      "dsd_order": [
+        "FREQ",
+        "AREA"
+      ],
+      "actual_order": [
+        "FREQ",
+        "AREA"
+      ],
+      "codes_approved": true,
+      "counts": [
+        10,
+        11
+      ],
+      "period_count": 12,
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "PS-12",
+      "kind": "sdmx_2_1_v1",
+      "dsd_order": [
+        "FREQ",
+        "AREA"
+      ],
+      "actual_order": [
+        "FREQ",
+        "AREA"
+      ],
+      "codes_approved": true,
+      "counts": [
+        10,
+        10
+      ],
+      "period_count": 1001,
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "PS-13",
+      "kind": "sdmx_2_1_v1",
+      "dsd_order": [
+        "FREQ",
+        "AREA"
+      ],
+      "actual_order": [
+        "FREQ",
+        "AREA"
+      ],
+      "codes_approved": false,
+      "counts": [
+        1,
+        1
+      ],
+      "period_count": 12,
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "PS-14",
+      "kind": "sdmx_2_1_v1",
+      "dsd_order": [
+        "FREQ",
+        "AREA"
+      ],
+      "actual_order": [
+        "FREQ",
+        "AREA"
+      ],
+      "codes_approved": true,
+      "counts": [
+        1,
+        2
+      ],
+      "period_count": 12,
+      "expected": "ALLOW"
+    },
+    {
+      "id": "PS-15",
+      "kind": "evds_v1",
+      "start": "2026-01-01",
+      "end": "2025-01-01",
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "PS-16",
+      "kind": "fixture_v1",
+      "synthetic": false,
+      "expected": "RIGHTS_DENIED"
+    },
+    {
+      "id": "PS-17",
+      "kind": "fixture_v1",
+      "synthetic": true,
+      "expected": "ALLOW"
+    },
+    {
+      "id": "PS-18",
+      "kind": "bls_v1",
+      "start": 2025,
+      "end": 2026,
+      "registry_match": false,
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "PS-19",
+      "kind": "bls_v1",
+      "start": 2025,
+      "end": 2026,
+      "rights": false,
+      "expected": "RIGHTS_DENIED"
+    },
+    {
+      "id": "PS-20",
+      "kind": "sec_edgar_v1",
+      "cik": "0000000123",
+      "cursor": "opaque-but-unsupported",
+      "expected": "INVALID_ARGUMENT"
+    }
+  ]
+}
