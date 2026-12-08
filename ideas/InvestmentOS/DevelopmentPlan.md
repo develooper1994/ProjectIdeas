@@ -6,6 +6,10 @@ Status: PROPOSED design, 2026-12-08. No application code authorized until core d
 
 See [P0/P1 design checkpoint](planning/06-P0-P1-design-checkpoint.md), [implementation handoff](specifications/09-P0-P1-implementation-handoff.md), [metadata and ports](specifications/10-P1-metadata-and-ports.md), [P0 schema](contracts/v1/p0.schema.json), [P1 schema](contracts/v1/p1.schema.json), [P0 fixture](fixtures/design/p0-capability.json) and [P1 fixture](fixtures/design/p1-pit.json). These refine existing cards; 0 READY. No core design gate closed.
 
+## Release and product ownership
+
+[Release and product roadmap](planning/07-release-and-product-roadmap.md) and [card register](planning/card-register.json) assign every parent card and existing subcard a target integrated/product version, product owner and prerequisites. 62 parent cards + 7 subcards; all remain design-only. The register is authoritative for release assignments and expanded graph checks.
+
 ## Phase index
 
 | Phase | Cards | Technical design | Gate |
@@ -31,10 +35,10 @@ See [P0/P1 design checkpoint](planning/06-P0-P1-design-checkpoint.md), [implemen
 | [P0-02 — Threat model and capability broker contract](phases/P0-foundation/Cards.md) | Security | P0-D, P0-01 | PLANNED |
 | [P0-03 — Source registry and acquisition research](phases/P0-foundation/Cards.md) | Data | P0-D, P0-01 | PLANNED |
 | [P0-04 — Local deployment, backup and fault harness](phases/P0-foundation/Cards.md) | SRE | P0-D, P0-01 | PLANNED |
-| [P0-05 — Early lawful archive schedule](phases/P0-foundation/Cards.md) | Data + SRE | P0-03, P0-04 | PARKED |
+| [P0-05 — Early lawful archive schedule](phases/P0-foundation/Cards.md) | Data + SRE | P0-03, P0-04, P1-02, P1-06 | PARKED |
 | [P1-D — Design gate](phases/P1-evidence-data/Cards.md) | Data + Architect + Security | P0-D | PLANNED |
 | [P1-01 — Instrument registry and bitemporal observations](phases/P1-evidence-data/Cards.md) | Data | P1-D, P0-03 | PLANNED |
-| [P1-02 — Raw CAS and canonical ingest](phases/P1-evidence-data/Cards.md) | Data | P1-01, P0-04 | PLANNED |
+| [P1-02 — Raw CAS and canonical ingest](phases/P1-evidence-data/Cards.md) | Data | P1-01, P0-04, P1-05 | PLANNED |
 | [P1-03 — Point-in-time query and manifest reader](phases/P1-evidence-data/Cards.md) | Data | P1-02 | PLANNED |
 | [P1-04 — Offline CLI evidence report](phases/P1-evidence-data/Cards.md) | Product | P1-03 | PLANNED |
 | [P1-05 — Policy and configuration snapshots](phases/P1-evidence-data/Cards.md) | Risk + Security | P0-02, P1-D | PLANNED |
@@ -97,4 +101,4 @@ See [P0/P1 design checkpoint](planning/06-P0-P1-design-checkpoint.md), [implemen
 5. MVP is P1 + minimum P2 evidence-first vertical slice; the rest of the vision stays in backlog, not discarded.
 
 ## Topological order (one valid order, not a schedule)
-P0-D → P0-01 → P0-02 → P0-03 → P0-04 → P0-05 → P1-D → P1-01 → P1-02 → P1-03 → P1-04 → P1-05 → P1-06 → P1-07 → P1-08 → P2-D → P2-01 → P2-02 → P2-03 → P2-04 → P2-05 → P2-06 → P2-07 → P3-D → P3-01 → P3-02 → P3-03 → P3-04 → P3-05 → P3-06 → P4-D → P4-01 → P4-02 → P4-03 → P4-04 → P4-05 → P4-06 → P4-07 → P5-D → P5-01 → P5-02 → P5-03 → P5-04 → P5-05 → P5-06 → P6-D → P6-01 → P6-02 → P6-03 → P6-04 → P7-D → P7-01 → P7-02 → P7-03 → P7-04 → RD-D → RD-01 → RD-02 → EXT-D → EXT-01 → EXT-02 → EXT-03
+P0-D → P0-01 → P0-02 → P0-03 → P0-04 → P1-D → P1-01 → P1-05 → P1-02 → P1-03 → P1-06 → P0-05 → P1-04 → P1-07 → P1-08 → P2-D → P2-01 → P2-02 → P2-03 → P2-04 → P2-05 → P2-06 → P2-07 → P3-D → P3-01 → P3-02 → P3-03 → P3-04 → P3-05 → P3-06 → P4-D → P4-01 → P4-02 → P4-03 → P4-04 → P4-05 → P4-06 → P4-07 → P5-D → P5-01 → P5-02 → P5-03 → P5-04 → P5-05 → P5-06 → P6-D → P6-01 → P6-02 → P6-03 → P6-04 → P7-D → P7-01 → P7-02 → P7-03 → P7-04 → RD-D → RD-01 → RD-02 → EXT-D → EXT-01 → EXT-02 → EXT-03
