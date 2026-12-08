@@ -1,0 +1,459 @@
+{
+  "fixture_version": "1.0.0",
+  "synthetic": true,
+  "notes": "Zero hashes are structural placeholders, not valid semantic content hashes. Before executable acceptance compute canonical hashes and use separate rights records for both source IDs. Rows supplied directly by test harness, no live fetch.",
+  "rows": [
+    {
+      "schema_version": "1.0.0",
+      "id": "00000000-0000-4000-8000-000000000100",
+      "revision_id": "00000000-0000-4000-8000-000000000101",
+      "supersedes_id": null,
+      "scope": {
+        "tenant_id": "00000000-0000-4000-8000-000000000001",
+        "user_id": null,
+        "classification": "public"
+      },
+      "created_at": "2026-02-02T00:00:00.000000Z",
+      "producer_id": "fixture",
+      "producer_version": "1",
+      "lineage_refs": [],
+      "rights_id": "00000000-0000-4000-8000-000000000030",
+      "content_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "source_id": "00000000-0000-4000-8000-000000000010",
+      "root_origin_id": "00000000-0000-4000-8000-000000000020",
+      "series_id": "00000000-0000-4000-8000-000000000040",
+      "instrument_id": null,
+      "metric_id": "synthetic.index",
+      "unit_id": "index_point",
+      "currency": null,
+      "decimal_value": "100",
+      "value_state": "observed",
+      "valid_from": "2026-01-01T00:00:00.000000Z",
+      "valid_to": "2026-02-01T00:00:00.000000Z",
+      "published": {
+        "earliest": "2026-02-01T00:00:00.000000Z",
+        "latest": "2026-02-01T23:59:59.999999Z",
+        "precision": "day",
+        "source_timezone": "UTC",
+        "original_label": "2026-02-01"
+      },
+      "available": {
+        "earliest": "2026-02-01T00:00:00.000000Z",
+        "latest": "2026-02-01T23:59:59.999999Z",
+        "precision": "day",
+        "source_timezone": "UTC",
+        "original_label": "2026-02-01"
+      },
+      "received_at": "2026-02-02T00:00:00.000000Z",
+      "accepted_at": "2026-02-02T00:00:00.000000Z",
+      "source_revision_order": 1,
+      "raw_ref": null,
+      "parser_version": "fixture-1",
+      "quality_flags": [],
+      "uncertainty": null
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "00000000-0000-4000-8000-000000000100",
+      "revision_id": "00000000-0000-4000-8000-000000000102",
+      "supersedes_id": "00000000-0000-4000-8000-000000000101",
+      "scope": {
+        "tenant_id": "00000000-0000-4000-8000-000000000001",
+        "user_id": null,
+        "classification": "public"
+      },
+      "created_at": "2026-03-02T00:00:00.000000Z",
+      "producer_id": "fixture",
+      "producer_version": "1",
+      "lineage_refs": [],
+      "rights_id": "00000000-0000-4000-8000-000000000030",
+      "content_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "source_id": "00000000-0000-4000-8000-000000000010",
+      "root_origin_id": "00000000-0000-4000-8000-000000000020",
+      "series_id": "00000000-0000-4000-8000-000000000040",
+      "instrument_id": null,
+      "metric_id": "synthetic.index",
+      "unit_id": "index_point",
+      "currency": null,
+      "decimal_value": "103",
+      "value_state": "observed",
+      "valid_from": "2026-01-01T00:00:00.000000Z",
+      "valid_to": "2026-02-01T00:00:00.000000Z",
+      "published": {
+        "earliest": "2026-03-01T00:00:00.000000Z",
+        "latest": "2026-03-01T23:59:59.999999Z",
+        "precision": "day",
+        "source_timezone": "UTC",
+        "original_label": "2026-03-01"
+      },
+      "available": {
+        "earliest": "2026-03-01T00:00:00.000000Z",
+        "latest": "2026-03-01T23:59:59.999999Z",
+        "precision": "day",
+        "source_timezone": "UTC",
+        "original_label": "2026-03-01"
+      },
+      "received_at": "2026-03-02T00:00:00.000000Z",
+      "accepted_at": "2026-03-02T00:00:00.000000Z",
+      "source_revision_order": 2,
+      "raw_ref": null,
+      "parser_version": "fixture-1",
+      "quality_flags": [],
+      "uncertainty": null
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "00000000-0000-4000-8000-000000000110",
+      "revision_id": "00000000-0000-4000-8000-000000000111",
+      "supersedes_id": null,
+      "scope": {
+        "tenant_id": "00000000-0000-4000-8000-000000000001",
+        "user_id": null,
+        "classification": "public"
+      },
+      "created_at": "2026-03-02T00:00:00.000000Z",
+      "producer_id": "fixture",
+      "producer_version": "1",
+      "lineage_refs": [],
+      "rights_id": "00000000-0000-4000-8000-000000000030",
+      "content_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "source_id": "00000000-0000-4000-8000-000000000011",
+      "root_origin_id": "00000000-0000-4000-8000-000000000021",
+      "series_id": "00000000-0000-4000-8000-000000000040",
+      "instrument_id": null,
+      "metric_id": "synthetic.index",
+      "unit_id": "index_point",
+      "currency": null,
+      "decimal_value": "104",
+      "value_state": "observed",
+      "valid_from": "2026-01-01T00:00:00.000000Z",
+      "valid_to": "2026-02-01T00:00:00.000000Z",
+      "published": null,
+      "available": null,
+      "received_at": "2026-03-02T00:00:00.000000Z",
+      "accepted_at": "2026-03-02T00:00:00.000000Z",
+      "source_revision_order": 1,
+      "raw_ref": null,
+      "parser_version": "fixture-1",
+      "quality_flags": [],
+      "uncertainty": null
+    }
+  ],
+  "rights": {
+    "id": "00000000-0000-4000-8000-000000000030",
+    "source_id": "00000000-0000-4000-8000-000000000010",
+    "dataset_key": "synthetic",
+    "version": 1,
+    "terms_url": "https://investmentos.invalid/fixture-rights",
+    "terms_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "checked_at": "2026-01-01T00:00:00.000000Z",
+    "expires_at": "2027-01-01T00:00:00.000000Z",
+    "status": "active",
+    "operations": {
+      "collect": "DENY",
+      "transient_process": "UNKNOWN",
+      "persist_raw": "UNKNOWN",
+      "persist_normalized": "ALLOW",
+      "cache": "UNKNOWN",
+      "derive": "ALLOW",
+      "model_input": "UNKNOWN",
+      "train": "UNKNOWN",
+      "publish": "UNKNOWN",
+      "commercial_redistribute": "UNKNOWN",
+      "cross_border": "UNKNOWN",
+      "third_party_process": "UNKNOWN"
+    },
+    "conditions": [
+      "Synthetic-only design fixture; no actual URL or data entitlement."
+    ]
+  },
+  "cases": [
+    {
+      "id": "PIT-01",
+      "query": {
+        "family": "observations",
+        "ids": [
+          "00000000-0000-4000-8000-000000000040"
+        ],
+        "fields": [
+          "decimal_value"
+        ],
+        "valid_from": "2026-01-01T00:00:00.000000Z",
+        "valid_to": "2026-02-01T00:00:00.000000Z",
+        "as_of": "2026-02-01T23:59:59.999999Z",
+        "knowledge_mode": "LOCAL_KNOWN",
+        "snapshot_id": "00000000-0000-4000-8000-000000000050",
+        "source_policy_version": 1,
+        "adjustment_policy": "raw",
+        "scope": {
+          "tenant_id": "00000000-0000-4000-8000-000000000001",
+          "user_id": null,
+          "classification": "public"
+        },
+        "page_size": 100,
+        "cursor": null
+      },
+      "expected_values": []
+    },
+    {
+      "id": "PIT-02",
+      "query": {
+        "family": "observations",
+        "ids": [
+          "00000000-0000-4000-8000-000000000040"
+        ],
+        "fields": [
+          "decimal_value"
+        ],
+        "valid_from": "2026-01-01T00:00:00.000000Z",
+        "valid_to": "2026-02-01T00:00:00.000000Z",
+        "as_of": "2026-02-02T23:59:59.999999Z",
+        "knowledge_mode": "LOCAL_KNOWN",
+        "snapshot_id": "00000000-0000-4000-8000-000000000050",
+        "source_policy_version": 1,
+        "adjustment_policy": "raw",
+        "scope": {
+          "tenant_id": "00000000-0000-4000-8000-000000000001",
+          "user_id": null,
+          "classification": "public"
+        },
+        "page_size": 100,
+        "cursor": null
+      },
+      "expected_values": [
+        "100"
+      ]
+    },
+    {
+      "id": "PIT-03",
+      "query": {
+        "family": "observations",
+        "ids": [
+          "00000000-0000-4000-8000-000000000040"
+        ],
+        "fields": [
+          "decimal_value"
+        ],
+        "valid_from": "2026-01-01T00:00:00.000000Z",
+        "valid_to": "2026-02-01T00:00:00.000000Z",
+        "as_of": "2026-03-01T23:59:59.999999Z",
+        "knowledge_mode": "LOCAL_KNOWN",
+        "snapshot_id": "00000000-0000-4000-8000-000000000050",
+        "source_policy_version": 1,
+        "adjustment_policy": "raw",
+        "scope": {
+          "tenant_id": "00000000-0000-4000-8000-000000000001",
+          "user_id": null,
+          "classification": "public"
+        },
+        "page_size": 100,
+        "cursor": null
+      },
+      "expected_values": [
+        "100"
+      ]
+    },
+    {
+      "id": "PIT-04",
+      "query": {
+        "family": "observations",
+        "ids": [
+          "00000000-0000-4000-8000-000000000040"
+        ],
+        "fields": [
+          "decimal_value"
+        ],
+        "valid_from": "2026-01-01T00:00:00.000000Z",
+        "valid_to": "2026-02-01T00:00:00.000000Z",
+        "as_of": "2026-03-02T23:59:59.999999Z",
+        "knowledge_mode": "LOCAL_KNOWN",
+        "snapshot_id": "00000000-0000-4000-8000-000000000050",
+        "source_policy_version": 1,
+        "adjustment_policy": "raw",
+        "scope": {
+          "tenant_id": "00000000-0000-4000-8000-000000000001",
+          "user_id": null,
+          "classification": "public"
+        },
+        "page_size": 100,
+        "cursor": null
+      },
+      "expected_values": [
+        "103",
+        "104"
+      ]
+    },
+    {
+      "id": "PIT-05",
+      "query": {
+        "family": "observations",
+        "ids": [
+          "00000000-0000-4000-8000-000000000040"
+        ],
+        "fields": [
+          "decimal_value"
+        ],
+        "valid_from": "2026-01-01T00:00:00.000000Z",
+        "valid_to": "2026-02-01T00:00:00.000000Z",
+        "as_of": "2026-02-01T12:00:00.999999Z",
+        "knowledge_mode": "PUBLIC_RECONSTRUCTED",
+        "snapshot_id": "00000000-0000-4000-8000-000000000050",
+        "source_policy_version": 1,
+        "adjustment_policy": "raw",
+        "scope": {
+          "tenant_id": "00000000-0000-4000-8000-000000000001",
+          "user_id": null,
+          "classification": "public"
+        },
+        "page_size": 100,
+        "cursor": null
+      },
+      "expected_values": []
+    },
+    {
+      "id": "PIT-06",
+      "query": {
+        "family": "observations",
+        "ids": [
+          "00000000-0000-4000-8000-000000000040"
+        ],
+        "fields": [
+          "decimal_value"
+        ],
+        "valid_from": "2026-01-01T00:00:00.000000Z",
+        "valid_to": "2026-02-01T00:00:00.000000Z",
+        "as_of": "2026-02-01T23:59:59.999999Z",
+        "knowledge_mode": "PUBLIC_RECONSTRUCTED",
+        "snapshot_id": "00000000-0000-4000-8000-000000000050",
+        "source_policy_version": 1,
+        "adjustment_policy": "raw",
+        "scope": {
+          "tenant_id": "00000000-0000-4000-8000-000000000001",
+          "user_id": null,
+          "classification": "public"
+        },
+        "page_size": 100,
+        "cursor": null
+      },
+      "expected_values": [
+        "100"
+      ]
+    },
+    {
+      "id": "PIT-07",
+      "query": {
+        "family": "observations",
+        "ids": [
+          "00000000-0000-4000-8000-000000000040"
+        ],
+        "fields": [
+          "decimal_value"
+        ],
+        "valid_from": "2026-01-01T00:00:00.000000Z",
+        "valid_to": "2026-02-01T00:00:00.000000Z",
+        "as_of": "2026-03-01T23:59:59.999999Z",
+        "knowledge_mode": "PUBLIC_RECONSTRUCTED",
+        "snapshot_id": "00000000-0000-4000-8000-000000000050",
+        "source_policy_version": 1,
+        "adjustment_policy": "raw",
+        "scope": {
+          "tenant_id": "00000000-0000-4000-8000-000000000001",
+          "user_id": null,
+          "classification": "public"
+        },
+        "page_size": 100,
+        "cursor": null
+      },
+      "expected_values": [
+        "103"
+      ]
+    },
+    {
+      "id": "PIT-08",
+      "query": {
+        "family": "observations",
+        "ids": [
+          "00000000-0000-4000-8000-000000000040"
+        ],
+        "fields": [
+          "decimal_value"
+        ],
+        "valid_from": "2026-01-01T00:00:00.000000Z",
+        "valid_to": "2026-02-01T00:00:00.000000Z",
+        "as_of": "2026-03-02T23:59:59.999999Z",
+        "knowledge_mode": "PUBLIC_RECONSTRUCTED",
+        "snapshot_id": "00000000-0000-4000-8000-000000000050",
+        "source_policy_version": 1,
+        "adjustment_policy": "raw",
+        "scope": {
+          "tenant_id": "00000000-0000-4000-8000-000000000001",
+          "user_id": null,
+          "classification": "public"
+        },
+        "page_size": 100,
+        "cursor": null
+      },
+      "expected_values": [
+        "103"
+      ]
+    }
+  ],
+  "negative_cases": [
+    {
+      "id": "NEG-01",
+      "target": "Observation",
+      "mutation": {
+        "decimal_value": 0
+      },
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "NEG-02",
+      "target": "Observation",
+      "mutation": {
+        "decimal_value": null
+      },
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "NEG-03",
+      "target": "QuerySpec",
+      "mutation": {
+        "page_size": 1001
+      },
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "NEG-04",
+      "target": "QuerySpec",
+      "mutation": {
+        "knowledge_mode": "LATEST"
+      },
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "NEG-05",
+      "target": "QuerySpec",
+      "mutation": {
+        "valid_to": "2025-12-31T00:00:00.000000Z"
+      },
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "NEG-06",
+      "target": "RightsPolicy",
+      "operation": "train",
+      "expected": "RIGHTS_DENIED",
+      "network_calls": 0,
+      "staged_files": 0
+    },
+    {
+      "id": "NEG-07",
+      "target": "RightsPolicy",
+      "operation": "collect",
+      "expected": "RIGHTS_DENIED",
+      "network_calls": 0,
+      "staged_files": 0
+    }
+  ]
+}
