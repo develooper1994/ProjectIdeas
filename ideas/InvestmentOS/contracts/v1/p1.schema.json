@@ -1189,6 +1189,849 @@
         "scope"
       ],
       "additionalProperties": false
+    },
+    "UnitDefinition": {
+      "type": "object",
+      "properties": {
+        "unit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dimension": {
+          "type": "string",
+          "enum": [
+            "currency",
+            "asset_quantity",
+            "price",
+            "index",
+            "ratio",
+            "percentage_point",
+            "count",
+            "mass",
+            "volume",
+            "energy",
+            "power",
+            "time",
+            "area",
+            "distance",
+            "other"
+          ]
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decimal_scale": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "denominator_unit_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "unit_id",
+        "version",
+        "dimension",
+        "symbol",
+        "decimal_scale",
+        "currency",
+        "denominator_unit_id",
+        "definition"
+      ],
+      "additionalProperties": false
+    },
+    "Instrument": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "revision_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "asset_class": {
+          "type": "string",
+          "enum": [
+            "equity",
+            "etf",
+            "fund",
+            "bond",
+            "fx",
+            "crypto",
+            "commodity",
+            "future",
+            "option",
+            "index",
+            "cash",
+            "other"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "venue": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calendar_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quote_currency": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quantity_unit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantity_scale": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18
+        },
+        "price_scale": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18
+        },
+        "contract_multiplier": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "valid_from": {
+          "$ref": "#/$defs/Instant"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "available": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeBound"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "received_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "accepted_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "rights_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "revision_id",
+        "scope",
+        "asset_class",
+        "name",
+        "venue",
+        "calendar_id",
+        "quote_currency",
+        "quantity_unit_id",
+        "quantity_scale",
+        "price_scale",
+        "contract_multiplier",
+        "valid_from",
+        "valid_to",
+        "available",
+        "received_at",
+        "accepted_at",
+        "rights_id",
+        "evidence_refs",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "CorporateAction": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "revision_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "supersedes_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "split",
+            "cash_dividend",
+            "other"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "announced",
+            "confirmed",
+            "cancelled",
+            "unsupported"
+          ]
+        },
+        "effective_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "entitlement_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "payment_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "split_new": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Decimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "split_old": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Decimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cash_per_unit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Decimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "available": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeBound"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "received_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "accepted_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "rights_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "revision_id",
+        "supersedes_id",
+        "instrument_id",
+        "scope",
+        "kind",
+        "status",
+        "effective_at",
+        "entitlement_at",
+        "payment_at",
+        "split_new",
+        "split_old",
+        "cash_per_unit",
+        "currency",
+        "available",
+        "received_at",
+        "accepted_at",
+        "rights_id",
+        "evidence_refs",
+        "content_hash"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "split"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "split_new": {
+                "$ref": "#/$defs/Decimal"
+              },
+              "split_old": {
+                "$ref": "#/$defs/Decimal"
+              },
+              "cash_per_unit": {
+                "type": "null"
+              },
+              "currency": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "cash_dividend"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "split_new": {
+                "type": "null"
+              },
+              "split_old": {
+                "type": "null"
+              },
+              "cash_per_unit": {
+                "$ref": "#/$defs/Decimal"
+              },
+              "currency": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "other"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "unsupported"
+              },
+              "split_new": {
+                "type": "null"
+              },
+              "split_old": {
+                "type": "null"
+              },
+              "cash_per_unit": {
+                "type": "null"
+              },
+              "currency": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "confirmed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "effective_at": {
+                "$ref": "#/$defs/Instant"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ManifestRef": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "dataset_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "logical_digest": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "id",
+        "dataset_id",
+        "generation",
+        "content_hash",
+        "logical_digest"
+      ],
+      "additionalProperties": false
+    },
+    "Diagnostic": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_key_hash": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Hash"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message",
+        "record_key_hash"
+      ],
+      "additionalProperties": false
+    },
+    "IngestReceipt": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "request_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "request_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "committed",
+            "partial",
+            "quarantined"
+          ]
+        },
+        "manifest_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ManifestRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "accepted_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "rejected_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          }
+        },
+        "source_watermark": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "replayed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_key",
+        "request_hash",
+        "status",
+        "manifest_ref",
+        "accepted_count",
+        "rejected_count",
+        "diagnostics",
+        "source_watermark",
+        "replayed"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "committed",
+                  "partial"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "manifest_ref": {
+                "$ref": "#/$defs/ManifestRef"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "manifest_ref": {
+                "type": "null"
+              },
+              "accepted_count": {
+                "const": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Gap": {
+      "type": "object",
+      "properties": {
+        "series_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "valid_from": {
+          "$ref": "#/$defs/Instant"
+        },
+        "valid_to": {
+          "$ref": "#/$defs/Instant"
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "missing",
+            "stale",
+            "unknown_availability",
+            "unsupported",
+            "rights_denied",
+            "source_unavailable"
+          ]
+        }
+      },
+      "required": [
+        "series_id",
+        "valid_from",
+        "valid_to",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "Conflict": {
+      "type": "object",
+      "properties": {
+        "series_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "valid_from": {
+          "$ref": "#/$defs/Instant"
+        },
+        "valid_to": {
+          "$ref": "#/$defs/Instant"
+        },
+        "revision_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "source_order_unknown",
+            "cross_source_disagreement",
+            "mapping_conflict"
+          ]
+        }
+      },
+      "required": [
+        "series_id",
+        "valid_from",
+        "valid_to",
+        "revision_refs",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "QueryPage": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "query_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "manifest_ref": {
+          "$ref": "#/$defs/ManifestRef"
+        },
+        "cutoff": {
+          "$ref": "#/$defs/Instant"
+        },
+        "knowledge_mode": {
+          "$ref": "#/$defs/KnowledgeMode"
+        },
+        "completeness": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "partial",
+            "abstained"
+          ]
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Observation"
+          },
+          "maxItems": 1000
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Gap"
+          }
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Conflict"
+          }
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lineage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "query_hash",
+        "manifest_ref",
+        "cutoff",
+        "knowledge_mode",
+        "completeness",
+        "rows",
+        "gaps",
+        "conflicts",
+        "next_cursor",
+        "lineage"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "completeness": {
+                "const": "abstained"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rows": {
+                "maxItems": 0
+              },
+              "next_cursor": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }
