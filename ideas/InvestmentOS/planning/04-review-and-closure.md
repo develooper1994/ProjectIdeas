@@ -49,3 +49,7 @@ See [checkpoint and verification evidence](06-P0-P1-design-checkpoint.md). DEP-0
 ## Source-rights gate clarification (SRC-002)
 
 [Source activation policy](../research/06-free-first-source-activation.md) supersedes any blanket external source-rights approval prerequisite. Review the rights mechanism and candidate source contracts at the core design gate; actual source-specific activation/redistribution/training permission is conditional and required only for the corresponding operation. Offline synthetic implementation does not need external provider permission. Independent engineering cold review remains mandatory.
+
+## Mandatory Data Layer reliability review (DL-001)
+
+[DL-001](../specifications/14-P1-data-layer-reliability.md) refines P1-D acceptance. Complete D1-C1–C4, then bounded SR-P1 with concrete fixes/regression evidence before independent cold review. Require exact integrity, atomic publication/replay, snapshot-set, coverage/quality, source-rights, backup/restore and degradation specifications; actual implementation tests remain separate release gates. The 17 reference checks do not establish production durability.
