@@ -19,6 +19,7 @@ Start with [DevelopmentPlan.md](DevelopmentPlan.md) — 62 development cards, ph
 | [Source rights](research/02-source-rights.md) | Source-specific restrictions and original publisher roadmap; FRED/ALFRED disabled by default |
 | [Release and product roadmap](planning/07-release-and-product-roadmap.md) | Versioned release scope, independent product boundaries and package roadmaps |
 | [Machine-readable card register](planning/card-register.json) | 62 parent cards + 7 subcards, product and release ownership, verified dependency structure |
+| [Source and acquisition roadmap](research/07-source-project-roadmap.md) | 15 independent connector candidates, source references, reuse and conditional release targets |
 | [Agent workflow](AGENTS.md) | Incremental commit/push and coordination |
 
 Phase-specific cards and technical specifications are linked in the development plan. The documents below remain useful detailed historical design references; conflicts are resolved in the engineering baseline and source-rights decisions rather than silently overwritten.
