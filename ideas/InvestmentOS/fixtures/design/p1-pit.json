@@ -1,7 +1,7 @@
 {
   "fixture_version": "1.0.0",
   "synthetic": true,
-  "notes": "Zero hashes are structural placeholders, not valid semantic content hashes. Before executable acceptance compute canonical hashes and use separate rights records for both source IDs. Rows supplied directly by test harness, no live fetch.",
+  "notes": "All rows are synthetic, not investment data. Canonical hashes use sorted-key compact JSON for this ASCII-only fixture, matching RFC 8785 for these values. Rights records are synthetic, one per source. The full implementation must use audited RFC 8785 and SHA-256 libraries.",
   "rows": [
     {
       "schema_version": "1.0.0",
@@ -18,7 +18,6 @@
       "producer_version": "1",
       "lineage_refs": [],
       "rights_id": "00000000-0000-4000-8000-000000000030",
-      "content_hash": "0000000000000000000000000000000000000000000000000000000000000000",
       "source_id": "00000000-0000-4000-8000-000000000010",
       "root_origin_id": "00000000-0000-4000-8000-000000000020",
       "series_id": "00000000-0000-4000-8000-000000000040",
@@ -50,7 +49,8 @@
       "raw_ref": null,
       "parser_version": "fixture-1",
       "quality_flags": [],
-      "uncertainty": null
+      "uncertainty": null,
+      "content_hash": "dce6d2cf067492ae1168c3db90c796a34060038c491ea9f3271abd0415fb74a8"
     },
     {
       "schema_version": "1.0.0",
@@ -67,7 +67,6 @@
       "producer_version": "1",
       "lineage_refs": [],
       "rights_id": "00000000-0000-4000-8000-000000000030",
-      "content_hash": "0000000000000000000000000000000000000000000000000000000000000000",
       "source_id": "00000000-0000-4000-8000-000000000010",
       "root_origin_id": "00000000-0000-4000-8000-000000000020",
       "series_id": "00000000-0000-4000-8000-000000000040",
@@ -99,7 +98,8 @@
       "raw_ref": null,
       "parser_version": "fixture-1",
       "quality_flags": [],
-      "uncertainty": null
+      "uncertainty": null,
+      "content_hash": "66f445be5d432a17dcc02a0b72a5362101487bd3b3c59fd3086532f43b073eac"
     },
     {
       "schema_version": "1.0.0",
@@ -115,8 +115,7 @@
       "producer_id": "fixture",
       "producer_version": "1",
       "lineage_refs": [],
-      "rights_id": "00000000-0000-4000-8000-000000000030",
-      "content_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rights_id": "00000000-0000-4000-8000-000000000031",
       "source_id": "00000000-0000-4000-8000-000000000011",
       "root_origin_id": "00000000-0000-4000-8000-000000000021",
       "series_id": "00000000-0000-4000-8000-000000000040",
@@ -136,37 +135,68 @@
       "raw_ref": null,
       "parser_version": "fixture-1",
       "quality_flags": [],
-      "uncertainty": null
+      "uncertainty": null,
+      "content_hash": "1c6101a0babf5be1bd6331a3c256f7fed770018d00fa4079998cab3911817c15"
     }
   ],
-  "rights": {
-    "id": "00000000-0000-4000-8000-000000000030",
-    "source_id": "00000000-0000-4000-8000-000000000010",
-    "dataset_key": "synthetic",
-    "version": 1,
-    "terms_url": "https://investmentos.invalid/fixture-rights",
-    "terms_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-    "checked_at": "2026-01-01T00:00:00.000000Z",
-    "expires_at": "2027-01-01T00:00:00.000000Z",
-    "status": "active",
-    "operations": {
-      "collect": "DENY",
-      "transient_process": "UNKNOWN",
-      "persist_raw": "UNKNOWN",
-      "persist_normalized": "ALLOW",
-      "cache": "UNKNOWN",
-      "derive": "ALLOW",
-      "model_input": "UNKNOWN",
-      "train": "UNKNOWN",
-      "publish": "UNKNOWN",
-      "commercial_redistribute": "UNKNOWN",
-      "cross_border": "UNKNOWN",
-      "third_party_process": "UNKNOWN"
+  "rights": [
+    {
+      "id": "00000000-0000-4000-8000-000000000030",
+      "source_id": "00000000-0000-4000-8000-000000000010",
+      "dataset_key": "synthetic",
+      "version": 1,
+      "terms_url": "https://investmentos.invalid/fixture-rights",
+      "terms_hash": "f0124988ca69b2d9620db946dd5d1893629dd0fb5b647dbfab037f5dad0c7be9",
+      "checked_at": "2026-01-01T00:00:00.000000Z",
+      "expires_at": "2027-01-01T00:00:00.000000Z",
+      "status": "active",
+      "operations": {
+        "collect": "DENY",
+        "transient_process": "ALLOW",
+        "persist_raw": "DENY",
+        "persist_normalized": "ALLOW",
+        "cache": "UNKNOWN",
+        "derive": "ALLOW",
+        "model_input": "UNKNOWN",
+        "train": "UNKNOWN",
+        "publish": "UNKNOWN",
+        "commercial_redistribute": "UNKNOWN",
+        "cross_border": "UNKNOWN",
+        "third_party_process": "UNKNOWN"
+      },
+      "conditions": [
+        "Synthetic-only design fixture; no actual URL or data entitlement."
+      ]
     },
-    "conditions": [
-      "Synthetic-only design fixture; no actual URL or data entitlement."
-    ]
-  },
+    {
+      "id": "00000000-0000-4000-8000-000000000031",
+      "source_id": "00000000-0000-4000-8000-000000000011",
+      "dataset_key": "synthetic",
+      "version": 1,
+      "terms_url": "https://investmentos.invalid/fixture-rights",
+      "terms_hash": "f0124988ca69b2d9620db946dd5d1893629dd0fb5b647dbfab037f5dad0c7be9",
+      "checked_at": "2026-01-01T00:00:00.000000Z",
+      "expires_at": "2027-01-01T00:00:00.000000Z",
+      "status": "active",
+      "operations": {
+        "collect": "DENY",
+        "transient_process": "ALLOW",
+        "persist_raw": "DENY",
+        "persist_normalized": "ALLOW",
+        "cache": "UNKNOWN",
+        "derive": "ALLOW",
+        "model_input": "UNKNOWN",
+        "train": "UNKNOWN",
+        "publish": "UNKNOWN",
+        "commercial_redistribute": "UNKNOWN",
+        "cross_border": "UNKNOWN",
+        "third_party_process": "UNKNOWN"
+      },
+      "conditions": [
+        "Synthetic-only design fixture; no actual URL or data entitlement."
+      ]
+    }
+  ],
   "cases": [
     {
       "id": "PIT-01",
@@ -455,5 +485,6 @@
       "network_calls": 0,
       "staged_files": 0
     }
-  ]
+  ],
+  "synthetic_terms_text": "Synthetic-only fixture rights; no live fetch or third-party data. Normalized persistence, derivation and local test reads permitted. Raw persistence not permitted."
 }
