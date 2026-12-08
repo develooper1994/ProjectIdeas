@@ -1,0 +1,816 @@
+{
+  "version": "1.0.0",
+  "synthetic": true,
+  "notes": "Reference sequential state transitions, abstract clock/dispatch authority. IDs are case-local symbols; actual integration uses UUID, exact hashes, fences, timestamps and SQLite transaction. No concurrency or runtime implementation proof.",
+  "cases": [
+    {
+      "id": "BUD-01",
+      "cap": {
+        "calls": 2,
+        "bytes": 0,
+        "runtime_ms": 0,
+        "cost_minor": 0,
+        "tokens": 0
+      },
+      "events": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "amount": {
+            "calls": 2,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        },
+        {
+          "op": "reserve",
+          "id": "b",
+          "amount": {
+            "calls": 2,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        }
+      ],
+      "expected_results": [
+        "ALLOW",
+        "BUDGET_EXHAUSTED"
+      ],
+      "expected_final": {
+        "available": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "charged": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "held": {
+          "calls": 2,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "suspended": false
+      }
+    },
+    {
+      "id": "BUD-02",
+      "cap": {
+        "calls": 2,
+        "bytes": 0,
+        "runtime_ms": 0,
+        "cost_minor": 0,
+        "tokens": 0
+      },
+      "events": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "amount": {
+            "calls": 2,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        },
+        {
+          "op": "dispatch",
+          "id": "a"
+        },
+        {
+          "op": "settle",
+          "id": "a",
+          "actual": {
+            "calls": 1,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        }
+      ],
+      "expected_results": [
+        "ALLOW",
+        "ALLOW",
+        "SETTLED"
+      ],
+      "expected_final": {
+        "available": {
+          "calls": 1,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "charged": {
+          "calls": 1,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "held": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "suspended": false
+      }
+    },
+    {
+      "id": "BUD-03",
+      "cap": {
+        "calls": 2,
+        "bytes": 0,
+        "runtime_ms": 0,
+        "cost_minor": 0,
+        "tokens": 0
+      },
+      "events": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "amount": {
+            "calls": 2,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        },
+        {
+          "op": "dispatch",
+          "id": "a"
+        },
+        {
+          "op": "settle",
+          "id": "a",
+          "actual": {
+            "calls": 3,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        },
+        {
+          "op": "reserve",
+          "id": "b",
+          "amount": {
+            "calls": 1,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        }
+      ],
+      "expected_results": [
+        "ALLOW",
+        "ALLOW",
+        "OVERRUN",
+        "BUDGET_EXHAUSTED"
+      ],
+      "expected_final": {
+        "available": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "charged": {
+          "calls": 3,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "held": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "suspended": true
+      }
+    },
+    {
+      "id": "BUD-04",
+      "cap": {
+        "calls": 2,
+        "bytes": 0,
+        "runtime_ms": 0,
+        "cost_minor": 0,
+        "tokens": 0
+      },
+      "events": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "amount": {
+            "calls": 1,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        },
+        {
+          "op": "reserve",
+          "id": "a",
+          "amount": {
+            "calls": 1,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        },
+        {
+          "op": "reserve",
+          "id": "a",
+          "amount": {
+            "calls": 2,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        }
+      ],
+      "expected_results": [
+        "ALLOW",
+        "REPLAY",
+        "CONFLICT"
+      ],
+      "expected_final": {
+        "available": {
+          "calls": 1,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "charged": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "held": {
+          "calls": 1,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "suspended": false
+      }
+    },
+    {
+      "id": "BUD-05",
+      "cap": {
+        "calls": 2,
+        "bytes": 0,
+        "runtime_ms": 0,
+        "cost_minor": 0,
+        "tokens": 0
+      },
+      "events": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "amount": {
+            "calls": 2,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        },
+        {
+          "op": "release",
+          "id": "a"
+        },
+        {
+          "op": "reserve",
+          "id": "b",
+          "amount": {
+            "calls": 2,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        }
+      ],
+      "expected_results": [
+        "ALLOW",
+        "RELEASED",
+        "ALLOW"
+      ],
+      "expected_final": {
+        "available": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "charged": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "held": {
+          "calls": 2,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "suspended": false
+      }
+    },
+    {
+      "id": "BUD-06",
+      "cap": {
+        "calls": 2,
+        "bytes": 0,
+        "runtime_ms": 0,
+        "cost_minor": 0,
+        "tokens": 0
+      },
+      "events": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "amount": {
+            "calls": 2,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        },
+        {
+          "op": "dispatch",
+          "id": "a"
+        },
+        {
+          "op": "expire",
+          "id": "a"
+        },
+        {
+          "op": "late",
+          "id": "a",
+          "actual": {
+            "calls": 1,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        }
+      ],
+      "expected_results": [
+        "ALLOW",
+        "ALLOW",
+        "EXPIRED",
+        "RECONCILED_NO_CREDIT"
+      ],
+      "expected_final": {
+        "available": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "charged": {
+          "calls": 2,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "held": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "suspended": false
+      }
+    },
+    {
+      "id": "BUD-07",
+      "cap": {
+        "calls": 2,
+        "bytes": 100,
+        "runtime_ms": 0,
+        "cost_minor": 0,
+        "tokens": 0
+      },
+      "events": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "amount": {
+            "calls": 1,
+            "bytes": 101,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        }
+      ],
+      "expected_results": [
+        "BUDGET_EXHAUSTED"
+      ],
+      "expected_final": {
+        "available": {
+          "calls": 2,
+          "bytes": 100,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "charged": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "held": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "suspended": false
+      }
+    },
+    {
+      "id": "BUD-08",
+      "cap": {
+        "calls": 2,
+        "bytes": 0,
+        "runtime_ms": 0,
+        "cost_minor": 0,
+        "tokens": 0
+      },
+      "events": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "amount": {
+            "calls": 2,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        },
+        {
+          "op": "dispatch",
+          "id": "a"
+        },
+        {
+          "op": "release",
+          "id": "a"
+        }
+      ],
+      "expected_results": [
+        "ALLOW",
+        "ALLOW",
+        "CONFLICT"
+      ],
+      "expected_final": {
+        "available": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "charged": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "held": {
+          "calls": 2,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "suspended": false
+      }
+    },
+    {
+      "id": "BUD-09",
+      "cap": {
+        "calls": 2,
+        "bytes": 0,
+        "runtime_ms": 0,
+        "cost_minor": 0,
+        "tokens": 0
+      },
+      "events": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "amount": {
+            "calls": 2,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        },
+        {
+          "op": "expire",
+          "id": "a"
+        }
+      ],
+      "expected_results": [
+        "ALLOW",
+        "EXPIRED"
+      ],
+      "expected_final": {
+        "available": {
+          "calls": 2,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "charged": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "held": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "suspended": false
+      }
+    },
+    {
+      "id": "BUD-10",
+      "cap": {
+        "calls": 2,
+        "bytes": 0,
+        "runtime_ms": 0,
+        "cost_minor": 0,
+        "tokens": 0
+      },
+      "events": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "amount": {
+            "calls": 2,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        },
+        {
+          "op": "dispatch",
+          "id": "a"
+        },
+        {
+          "op": "settle",
+          "id": "a",
+          "actual": {
+            "calls": 1,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        },
+        {
+          "op": "settle",
+          "id": "a",
+          "actual": {
+            "calls": 1,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        },
+        {
+          "op": "settle",
+          "id": "a",
+          "actual": {
+            "calls": 2,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        }
+      ],
+      "expected_results": [
+        "ALLOW",
+        "ALLOW",
+        "SETTLED",
+        "REPLAY",
+        "CONFLICT"
+      ],
+      "expected_final": {
+        "available": {
+          "calls": 1,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "charged": {
+          "calls": 1,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "held": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "suspended": false
+      }
+    },
+    {
+      "id": "BUD-11",
+      "cap": {
+        "calls": 2,
+        "bytes": 0,
+        "runtime_ms": 0,
+        "cost_minor": 0,
+        "tokens": 0
+      },
+      "events": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "amount": {
+            "calls": 2,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        },
+        {
+          "op": "dispatch",
+          "id": "a"
+        },
+        {
+          "op": "dispatch",
+          "id": "a"
+        }
+      ],
+      "expected_results": [
+        "ALLOW",
+        "ALLOW",
+        "CONFLICT"
+      ],
+      "expected_final": {
+        "available": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "charged": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "held": {
+          "calls": 2,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "suspended": false
+      }
+    },
+    {
+      "id": "BUD-12",
+      "cap": {
+        "calls": 2,
+        "bytes": 0,
+        "runtime_ms": 0,
+        "cost_minor": 0,
+        "tokens": 0
+      },
+      "events": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "amount": {
+            "calls": 2,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        },
+        {
+          "op": "dispatch",
+          "id": "a"
+        },
+        {
+          "op": "expire",
+          "id": "a"
+        },
+        {
+          "op": "late",
+          "id": "a",
+          "actual": {
+            "calls": 3,
+            "bytes": 0,
+            "runtime_ms": 0,
+            "cost_minor": 0,
+            "tokens": 0
+          }
+        }
+      ],
+      "expected_results": [
+        "ALLOW",
+        "ALLOW",
+        "EXPIRED",
+        "OVERRUN"
+      ],
+      "expected_final": {
+        "available": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "charged": {
+          "calls": 3,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "held": {
+          "calls": 0,
+          "bytes": 0,
+          "runtime_ms": 0,
+          "cost_minor": 0,
+          "tokens": 0
+        },
+        "suspended": true
+      }
+    }
+  ]
+}
