@@ -34,3 +34,25 @@ Coverage: complete requires all requested windows/keys accounted for under froze
 [Collector fixture](../fixtures/design/p1-collector-export.json): 25/25 custom subset structural checks against the GitHub read-back schema (including date assertion), 10/10 abstract semantic preflight cases matched. 176 local schema references resolve; one external provider-parameters reference must resolve from local registry. Hash placeholders in fixture are explicitly not authentic, no claimed real ingestion. D1-A1b2b still requires actual standard validation of exact full P0/P1/provider bundles, combined fixture validation including canonical byte hashes and remaining unit/action/receipt semantics. D1-B specifies SQL constraints and D1-C1–C4 storage/quality/fault/recovery. No production or independent acceptance.
 
 Future files crates/contracts/src/{source,collector}.rs, crates/sourceops/src/{registry,import}.rs, crates/storage/src/source_registry.rs, tests/source_registry.rs and tests/collector_import.rs. Test-first: each negative vector fails before implementation; validate standard schemas with no remote resolution, reject path injection, malformed manifests and spoofed authority; verify exact hash/count, canonical identity and actual capture eligibility, no writes on deny, retry and gap behavior. Commands cargo test --locked -p investmentos-contracts and -p investmentos-sourceops, names/version pin under P0-D. Stop on unknown format/version, absent entitlement, ambiguous mapping or contradicting source contract. Do not make coding agent decide new source family semantics.
+
+## Registry activation and integrity clarification
+
+DatasetBinding.status expresses the immutable version's activation intent; an enabled binding is only eligible for a separate active projection, not an effective permission. Effective activation requires the source and dataset projections active, matching current rights and exact binding/profile versions. Candidate-to-enabled intent changes create a new immutable version; activate_dataset changes only the current projection after checking that intent and evidence. A suspension changes the projection and generation, never rewrites the bound historical version. Current rights changes require a newly bound rights version before renewed activation; historical records keep their original rights reference, evaluated against current entitlement/revocation lineage.
+
+[Known-answer byte fixture](../fixtures/design/collector-integrity.json), exact tested Git blob c6f8b9b3cc6ee401eb4dcd57fce7f05aa1b5bf7f (GitHub read-back matched): actual isolated Python 3.13.5 hashlib + strict duplicate-key/UTF-8 parser, SHA-256 abc reference checked, ASCII/integer subset of canonical JSON. 11/11 cases matched. Base stream exactly 616 bytes, one LF-terminated record; actual SHA-256 digests sealed in the fixture. For reproducible test mutations, calculate manifest content hash excluding its own content_hash. rebind(stream, overrides) means recalculate byte_count and records_hash from stream, apply overrides, recalculate manifest content_hash; never recalculate record hash unless specified. Test order: manifest hash, length, stream hash, framing, line count, per-line strict parse, canonical bytes, record hash. Internal diagnostic codes map to INTEGRITY_FAILURE (untrusted malformed input may be INVALID_ARGUMENT before staging); never return input data in error.
+
+| Case | Exact mutation from fixture | Expected internal diagnostic |
+|---|---|---|
+| OK | None | OK |
+| MANIFEST | Change manifest record_count to 2, no reseal | MANIFEST_HASH |
+| TRUNCATE | Remove final LF, unchanged manifest | BYTE_COUNT |
+| ALTER | Replace ASCII quoted value 100 with 101, unchanged manifest | STREAM_HASH |
+| COUNT | Rebind unchanged stream with record_count=2 | ROW_COUNT |
+| NO_LF | Remove final LF and rebind | FRAMING |
+| RECORD_HASH | Replace quoted 100 with 101 and rebind, keep original record hash | RECORD_HASH |
+| DUP_KEY | Insert ASCII `"record_key":"duplicate",` immediately after first opening brace, rebind | RECORD_PARSE |
+| NONCANONICAL | Insert one ASCII space after first colon, rebind | NONCANONICAL |
+| BLANK_LINE | Append LF, rebind with record_count=2 | RECORD_PARSE |
+| BAD_UTF8 | Replace ASCII row-1 with bytes FF 6F 77 2D 31, rebind | RECORD_PARSE |
+
+This reference check does not validate all RFC 8785 Unicode/number edge cases, full standard schema validation, actual file durability, source identity or independent reviewer acceptance. Production canonicalization dependency remains under D0-A and combined standard validation D1-A1b2b. D1-A1b2a author-side registry/export design is finite and complete; D1-B implements design-only migration contracts, D1-C handles fault/recovery. Do not repeat this completed work without a concrete finding.
