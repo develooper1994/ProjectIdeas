@@ -1,0 +1,319 @@
+{
+  "version": "1.0.0",
+  "synthetic": true,
+  "notes": "Author-run scalar reference cases. Abstract trusted authority, immutable receipts and transaction timing. Late cases use one dispatch conservative charge of 4 and a chain of grants; root available capacity is zero when suspended. No concurrent transaction, crash, approved SQLite, key provider or independent acceptance claimed.",
+  "late_cases": [
+    {
+      "id": "LATE-01",
+      "grants": [
+        {
+          "id": "leaf",
+          "parent": "middle",
+          "edge": "closed",
+          "charged": 4
+        },
+        {
+          "id": "middle",
+          "parent": "root",
+          "edge": "closed",
+          "charged": 4
+        },
+        {
+          "id": "root",
+          "parent": null,
+          "edge": null,
+          "charged": 4
+        }
+      ],
+      "events": [
+        {
+          "hash": "r1",
+          "actual": 7
+        },
+        {
+          "hash": "r1",
+          "actual": 7
+        }
+      ],
+      "expected": {
+        "results": [
+          "ACCEPTED",
+          "REPLAY"
+        ],
+        "charged": [
+          7,
+          7,
+          7
+        ],
+        "suspended": [
+          true,
+          true,
+          true
+        ],
+        "postings": [
+          "middle:3",
+          "root:3"
+        ]
+      }
+    },
+    {
+      "id": "LATE-02",
+      "grants": [
+        {
+          "id": "leaf",
+          "parent": "middle",
+          "edge": "closed",
+          "charged": 4
+        },
+        {
+          "id": "middle",
+          "parent": "root",
+          "edge": "held",
+          "charged": 4
+        },
+        {
+          "id": "root",
+          "parent": null,
+          "edge": null,
+          "charged": 0
+        }
+      ],
+      "events": [
+        {
+          "hash": "r1",
+          "actual": 7
+        }
+      ],
+      "expected": {
+        "results": [
+          "ACCEPTED"
+        ],
+        "charged": [
+          7,
+          7,
+          0
+        ],
+        "suspended": [
+          true,
+          true,
+          true
+        ],
+        "postings": [
+          "middle:3"
+        ]
+      }
+    },
+    {
+      "id": "LATE-03",
+      "grants": [
+        {
+          "id": "leaf",
+          "parent": "root",
+          "edge": "closed",
+          "charged": 4
+        },
+        {
+          "id": "root",
+          "parent": null,
+          "edge": null,
+          "charged": 4
+        }
+      ],
+      "events": [
+        {
+          "hash": "r1",
+          "actual": 2
+        }
+      ],
+      "expected": {
+        "results": [
+          "ACCEPTED"
+        ],
+        "charged": [
+          4,
+          4
+        ],
+        "suspended": [
+          false,
+          false
+        ],
+        "postings": []
+      }
+    },
+    {
+      "id": "LATE-04",
+      "grants": [
+        {
+          "id": "leaf",
+          "parent": "root",
+          "edge": "closed",
+          "charged": 4
+        },
+        {
+          "id": "root",
+          "parent": null,
+          "edge": null,
+          "charged": 4
+        }
+      ],
+      "events": [
+        {
+          "hash": "r1",
+          "actual": 7
+        },
+        {
+          "hash": "r2",
+          "actual": 9
+        }
+      ],
+      "expected": {
+        "results": [
+          "ACCEPTED",
+          "CONFLICT"
+        ],
+        "charged": [
+          7,
+          7
+        ],
+        "suspended": [
+          true,
+          true
+        ],
+        "postings": [
+          "root:3"
+        ]
+      }
+    },
+    {
+      "id": "LATE-05",
+      "grants": [
+        {
+          "id": "leaf",
+          "parent": "root",
+          "edge": "held",
+          "charged": 4
+        },
+        {
+          "id": "root",
+          "parent": null,
+          "edge": null,
+          "charged": 0
+        }
+      ],
+      "events": [
+        {
+          "hash": "r1",
+          "actual": 7
+        }
+      ],
+      "expected": {
+        "results": [
+          "ACCEPTED"
+        ],
+        "charged": [
+          7,
+          0
+        ],
+        "suspended": [
+          true,
+          true
+        ],
+        "postings": []
+      }
+    }
+  ],
+  "fence_expiry_depth_cases": [
+    {
+      "id": "FENCE-01",
+      "state": "reserved",
+      "now": 10,
+      "expires": 11,
+      "dispatched": false,
+      "action": "claim",
+      "fence_match": true,
+      "expected": "ALLOW"
+    },
+    {
+      "id": "FENCE-02",
+      "state": "reserved",
+      "now": 10,
+      "expires": 11,
+      "dispatched": true,
+      "action": "claim",
+      "fence_match": true,
+      "expected": "CONFLICT"
+    },
+    {
+      "id": "FENCE-03",
+      "state": "reserved",
+      "now": 10,
+      "expires": 11,
+      "dispatched": true,
+      "action": "settle",
+      "fence_match": false,
+      "expected": "FORBIDDEN"
+    },
+    {
+      "id": "FENCE-04",
+      "state": "reserved",
+      "now": 10,
+      "expires": 11,
+      "dispatched": true,
+      "action": "settle",
+      "fence_match": true,
+      "expected": "SETTLED"
+    },
+    {
+      "id": "EXP-01",
+      "state": "reserved",
+      "now": 11,
+      "expires": 11,
+      "dispatched": false,
+      "action": "claim",
+      "fence_match": true,
+      "expected": "FORBIDDEN"
+    },
+    {
+      "id": "EXP-02",
+      "state": "reserved",
+      "now": 11,
+      "expires": 11,
+      "dispatched": true,
+      "action": "expire",
+      "fence_match": true,
+      "expected": "EXPIRED_CHARGE_RESERVED"
+    },
+    {
+      "id": "EXP-03",
+      "state": "reserved",
+      "now": 11,
+      "expires": 11,
+      "dispatched": false,
+      "action": "expire",
+      "fence_match": true,
+      "expected": "EXPIRED_CHARGE_ZERO"
+    },
+    {
+      "id": "EXP-04",
+      "state": "reserved",
+      "now": 10,
+      "expires": 11,
+      "dispatched": true,
+      "action": "expire",
+      "fence_match": true,
+      "expected": "FORBIDDEN"
+    },
+    {
+      "id": "DEPTH-01",
+      "parent_depth": 7,
+      "action": "allocate",
+      "expected": "ALLOW"
+    },
+    {
+      "id": "DEPTH-02",
+      "parent_depth": 8,
+      "action": "allocate",
+      "expected": "FORBIDDEN"
+    }
+  ]
+}
