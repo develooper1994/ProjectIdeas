@@ -17,6 +17,9 @@ Status: proposed binding design for new cards, 2026-12-08; not implemented or be
 | B11 | Preserve legacy domain specifics: dynamic IPS cooldown, override journal, thesis DSL, numeraire and deflators, shadow user/system books, US-first multi-asset, future geographic plugins, early options/vintage archive where lawful. | Explicit measured or regulatory reason. |
 | B12 | Deterministic policy ordering: hard security/rights > risk ceilings > user-authorized investment policy > task configuration > default preferences. ConfigForge adapter optional; core must expose provenance and immutable effective config hash. | Invariant. |
 
+## Source-specific override
+SRC-001 ([source rights](../research/02-source-rights.md)) supersedes FRED/ALFRED archival and AI-use assumptions in older documents. Use original publishers with verified per-operation rights; FRED remains disabled unless specific permission is obtained. No ingestion through another wrapper to evade restrictions.
+
 ## Authority and readiness
 For new cards: security and user authorization > this reconciliation and storage architecture > frozen phase contracts and approved cards > compatible legacy detail > MasterPlan overview. A remaining conflict is a design blocker; no coding agent may choose silently. These are proposed decisions by the planning author; no independent review has been executed yet.
 
