@@ -1751,7 +1751,8 @@
           "enum": [
             "committed",
             "partial",
-            "quarantined"
+            "quarantined",
+            "empty"
           ]
         },
         "manifest_ref": {
@@ -1789,7 +1790,8 @@
             {
               "type": "null"
             }
-          ]
+          ],
+          "description": "Opaque coverage-stream checkpoint identifier, not a provider cursor or proof of current completeness. Null for multiple streams or no eligible checkpoint."
         },
         "replayed": {
           "type": "boolean"
@@ -1813,10 +1815,7 @@
           "if": {
             "properties": {
               "status": {
-                "enum": [
-                  "committed",
-                  "partial"
-                ]
+                "const": "committed"
               }
             }
           },
@@ -1824,15 +1823,74 @@
             "properties": {
               "manifest_ref": {
                 "$ref": "#/$defs/ManifestRef"
+              },
+              "accepted_count": {
+                "minimum": 1
+              },
+              "rejected_count": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "partial"
               }
             }
           },
-          "else": {
+          "then": {
+            "properties": {
+              "manifest_ref": {
+                "$ref": "#/$defs/ManifestRef"
+              },
+              "accepted_count": {
+                "minimum": 1
+              },
+              "diagnostics": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "quarantined",
+                  "empty"
+                ]
+              }
+            }
+          },
+          "then": {
             "properties": {
               "manifest_ref": {
                 "type": "null"
               },
               "accepted_count": {
+                "const": 0
+              },
+              "diagnostics": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "empty"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rejected_count": {
                 "const": 0
               }
             }
@@ -2960,6 +3018,48 @@
         "evidence_refs",
         "payload",
         "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "GroupPublicationReceipt": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "request_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "request_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "manifest_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ManifestRef"
+          },
+          "minItems": 2,
+          "maxItems": 64
+        },
+        "event_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "committed_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "replayed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_key",
+        "request_hash",
+        "manifest_refs",
+        "event_id",
+        "committed_at",
+        "replayed"
       ],
       "additionalProperties": false
     }
