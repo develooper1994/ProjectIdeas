@@ -1,0 +1,186 @@
+{
+  "fixture_version": "1.0.0",
+  "synthetic": true,
+  "notes": "All identity, policy hash and resource data are synthetic opaque tokens; no real authorization. Each case is independent and starts with full grant budget. Denials require zero side effects. Concurrency acceptance is separate.",
+  "grant": {
+    "schema_version": "1.0.0",
+    "grant_id": "00000000-0000-4000-8000-000000000002",
+    "principal_id": "00000000-0000-4000-8000-000000000003",
+    "task_id": "00000000-0000-4000-8000-000000000004",
+    "scope": {
+      "tenant_id": "00000000-0000-4000-8000-000000000001",
+      "user_id": null,
+      "classification": "public"
+    },
+    "action": "collect",
+    "resource": {
+      "kind": "source",
+      "id": "00000000-0000-4000-8000-000000000005"
+    },
+    "issued_at": "2026-01-01T11:00:00.000000Z",
+    "expires_at": "2026-01-01T13:00:00.000000Z",
+    "budget": {
+      "calls": 2,
+      "bytes": 1000,
+      "runtime_ms": 5000,
+      "cost_minor": 0,
+      "tokens": 0
+    },
+    "policy_snapshot_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "revoked_at": null
+  },
+  "request": {
+    "request_id": "00000000-0000-4000-8000-000000000006",
+    "grant_id": "00000000-0000-4000-8000-000000000002",
+    "principal_id": "00000000-0000-4000-8000-000000000003",
+    "task_id": "00000000-0000-4000-8000-000000000004",
+    "scope": {
+      "tenant_id": "00000000-0000-4000-8000-000000000001",
+      "user_id": null,
+      "classification": "public"
+    },
+    "action": "collect",
+    "resource": {
+      "kind": "source",
+      "id": "00000000-0000-4000-8000-000000000005"
+    },
+    "now": "2026-01-01T12:00:00.000000Z",
+    "effective_policy_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "requested_budget": {
+      "calls": 1,
+      "bytes": 100,
+      "runtime_ms": 1000,
+      "cost_minor": 0,
+      "tokens": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "CAP-01",
+      "request_patch": {},
+      "grant_patch": {},
+      "rights": "ALLOW",
+      "expected": "ALLOW"
+    },
+    {
+      "id": "CAP-02",
+      "request_patch": {
+        "now": "2026-01-01T13:00:00.000000Z"
+      },
+      "grant_patch": {},
+      "rights": "ALLOW",
+      "expected": "FORBIDDEN"
+    },
+    {
+      "id": "CAP-03",
+      "request_patch": {
+        "action": "export"
+      },
+      "grant_patch": {},
+      "rights": "ALLOW",
+      "expected": "FORBIDDEN"
+    },
+    {
+      "id": "CAP-04",
+      "request_patch": {
+        "resource": {
+          "kind": "source",
+          "id": "00000000-0000-4000-8000-000000000009"
+        }
+      },
+      "grant_patch": {},
+      "rights": "ALLOW",
+      "expected": "FORBIDDEN"
+    },
+    {
+      "id": "CAP-05",
+      "request_patch": {
+        "effective_policy_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "grant_patch": {},
+      "rights": "ALLOW",
+      "expected": "FORBIDDEN"
+    },
+    {
+      "id": "CAP-06",
+      "request_patch": {},
+      "grant_patch": {
+        "revoked_at": "2026-01-01T12:00:00.000000Z"
+      },
+      "rights": "ALLOW",
+      "expected": "FORBIDDEN"
+    },
+    {
+      "id": "CAP-07",
+      "request_patch": {},
+      "grant_patch": {},
+      "rights": "UNKNOWN",
+      "expected": "RIGHTS_DENIED"
+    },
+    {
+      "id": "CAP-08",
+      "request_patch": {
+        "requested_budget": {
+          "calls": 3,
+          "bytes": 100,
+          "runtime_ms": 1000,
+          "cost_minor": 0,
+          "tokens": 0
+        }
+      },
+      "grant_patch": {},
+      "rights": "ALLOW",
+      "expected": "BUDGET_EXHAUSTED"
+    },
+    {
+      "id": "CAP-09",
+      "request_patch": {
+        "principal_id": "00000000-0000-4000-8000-000000000009"
+      },
+      "grant_patch": {},
+      "rights": "ALLOW",
+      "expected": "FORBIDDEN"
+    },
+    {
+      "id": "CAP-10",
+      "request_patch": {
+        "scope": {
+          "tenant_id": "00000000-0000-4000-8000-000000000009",
+          "user_id": null,
+          "classification": "public"
+        }
+      },
+      "grant_patch": {},
+      "rights": "ALLOW",
+      "expected": "FORBIDDEN"
+    }
+  ],
+  "concurrent_cases": [
+    {
+      "id": "BUD-01",
+      "initial_calls": 2,
+      "parallel_reservations": [
+        2,
+        2
+      ],
+      "expected_successes": 1,
+      "expected_denials": 1,
+      "final_available_calls": 0
+    },
+    {
+      "id": "BUD-02",
+      "initial_calls": 2,
+      "reserved_calls": 2,
+      "actual_calls": 1,
+      "expected_available_after_settle": 1
+    },
+    {
+      "id": "BUD-03",
+      "initial_calls": 2,
+      "reserved_calls": 2,
+      "actual_calls": 3,
+      "expected": "BUDGET_EXHAUSTED_AND_INCIDENT",
+      "expected_further_calls": 0
+    }
+  ]
+}
