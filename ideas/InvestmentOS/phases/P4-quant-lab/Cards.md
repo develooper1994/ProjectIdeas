@@ -1,6 +1,6 @@
 # P4 — Forecast and strategy laboratory
 
-Status: PLANNED — specifications only; implementation prohibited until global and phase design gates close. Read [baseline](../../planning/00-baseline.md), [contract book](../../planning/03-contract-book.md), [MasterPlan](../../MasterPlan.md), [AGENTS](../../AGENTS.md).
+Status: PLANNED — specifications only; implementation prohibited until global and phase design gates close. Read [baseline](../../planning/00-baseline.md), [contract book](../../planning/03-contract-book.md), [MasterPlan](../../MasterPlan.md), [AGENTS](../../AGENTS.md), [technical specification](../../specifications/04-forecast-and-quant.md).
 
 Goal: Separate prediction, causal inference, backtest, prospective validation and strategy lifecycle.
 
