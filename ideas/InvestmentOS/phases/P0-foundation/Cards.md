@@ -1,0 +1,102 @@
+# P0 — Foundation
+
+Status: PLANNED — specifications only; implementation prohibited until global and phase design gates close. Read [baseline](../../planning/00-baseline.md), [contract book](../../planning/03-contract-book.md), [MasterPlan](../../MasterPlan.md), [AGENTS](../../AGENTS.md).
+
+Goal: Architecture and reproducible offline skeleton; lawful source discovery before any live ingestion.
+
+Traceability: MasterPlan §18 P0; R01,R12,R15; T01,T07,T08,T14,T16,T20.
+
+## Card index
+
+| Card | Owner | Dependencies | Title |
+|---|---|---|---|
+| P0-D | Architect + independent reviewer | — | Design gate, no code |
+| P0-01 | Architect | P0-D | Workspace and CI |
+| P0-02 | Security | P0-D,P0-01 | Threat model and capability broker contract |
+| P0-03 | Data | P0-D,P0-01 | Source registry and acquisition research |
+| P0-04 | SRE | P0-D,P0-01 | Local deployment, backup and fault harness |
+| P0-05 | Data + SRE | P0-03,P0-04 | Early lawful archive schedule |
+
+## P0-D — Design gate, no code
+
+**Owner:** Architect + independent reviewer · **Depends on:** — · **Status:** PLANNED
+
+**Target paths / artifacts:** planning/; contracts/v1/ design; dependency approval register (future implementation repository unless design artifact).
+
+**Implementation sequence / contract:** Reconcile B01–B12 and storage; freeze dependency version/feature/license matrix, module import DAG, schema fields/types and compatibility examples, offline build plan; enumerate every phase design gate and unresolved requirement. Require independent review, not a self-approval.
+
+**Acceptance fixtures / expected behavior:** All dependency versions and source conditions pinned; no critical open conflicts; exact reference commands and fixture hashes recorded; all planned phase design cards tracked.
+
+**Failure handling / exclusions:** BLOCKED until independent review and compatibility/rights evidence. No dependency installation or implementation in this planning repository.
+
+**Before READY:** freeze exact signatures, schemas, dependencies/versions, input fixture and expected output files, test command, resource budget, threat/rights check and reviewer approval; no ambiguous design delegated. Design cards produce these artifacts, not application code. **Done:** acceptance evidence linked, docs updated, checkpoint committed and pushed.
+
+## P0-01 — Workspace and CI
+
+**Owner:** Architect · **Depends on:** P0-D · **Status:** PLANNED
+
+**Target paths / artifacts:** Cargo.toml; rust-toolchain.toml; Cargo.lock; crates/contracts; .github/workflows/ci.yml (future implementation repository unless design artifact).
+
+**Implementation sequence / contract:** Create minimal Rust workspace following contract book; feature flags default no external providers; enforce crate layering; pin toolchain/dependencies from gate; lockfile, format, lint, tests, license audit, SBOM and reproducible fixture runner. Use temporary directory per test; no environment credentials.
+
+**Acceptance fixtures / expected behavior:** Clean checkout cargo test --locked succeeds in declared reference environment after dependency provisioning; cargo fmt --check and cargo clippy --locked -- -D warnings pass; no optional services needed; forbidden dependency edge fails CI.
+
+**Failure handling / exclusions:** No business logic, no Python web server, no Kubernetes. Missing package version/license blocks card.
+
+**Before READY:** freeze exact signatures, schemas, dependencies/versions, input fixture and expected output files, test command, resource budget, threat/rights check and reviewer approval; no ambiguous design delegated. Design cards produce these artifacts, not application code. **Done:** acceptance evidence linked, docs updated, checkpoint committed and pushed.
+
+## P0-02 — Threat model and capability broker contract
+
+**Owner:** Security · **Depends on:** P0-D,P0-01 · **Status:** PLANNED
+
+**Target paths / artifacts:** crates/policy; contracts/v1/capability.schema.json; fixtures/P0-02 (future implementation repository unless design artifact).
+
+**Implementation sequence / contract:** Define principals user/service/worker/model, scopes read_public/read_private/collect/export/compute/admin, default deny; one capability token scoped to task, action, resource, expiry and budget; enforcement at Edge and storage/tool boundary. Host allowlist, deny private/link-local/metadata IPs after resolution and redirects, no shell, isolated worker, redact logs; deny unknown rights.
+
+**Acceptance fixtures / expected behavior:** F07 hostile text cannot invoke private export; expired/changed scope/unknown rights rejected; request to loopback via remote redirect denied; no outbound call in mock. Negative fixture per permission.
+
+**Failure handling / exclusions:** Threat findings unresolved = BLOCKED; no real network in unit tests; no model may mint token.
+
+**Before READY:** freeze exact signatures, schemas, dependencies/versions, input fixture and expected output files, test command, resource budget, threat/rights check and reviewer approval; no ambiguous design delegated. Design cards produce these artifacts, not application code. **Done:** acceptance evidence linked, docs updated, checkpoint committed and pushed.
+
+## P0-03 — Source registry and acquisition research
+
+**Owner:** Data · **Depends on:** P0-D,P0-01 · **Status:** PLANNED
+
+**Target paths / artifacts:** registries/sources/; contracts/v1/source.schema.json; fixtures/P0-03 (future implementation repository unless design artifact).
+
+**Implementation sequence / contract:** Inventory FRED/ALFRED, SEC EDGAR, Treasury, price/ETF candidate, FX/crypto/commodity/options and reference calendars; record root origin, availability precision, terms snapshot, permitted uses/retention, rate limit, access/cost, fallback, fixture license. Prefer official API; compare OpenBB adapter-only; choose 1 macro and 1 filing or price path plus synthetic fixture for all.
+
+**Acceptance fixtures / expected behavior:** Every source record validates; unknown collection/redistribution permissions deny; FRED and EDGAR candidate terms dated; 429 honors provider delay; no secrets in repo; at least 3 approved sources before continuous live archival; fixture-only acceptable for initial design gate.
+
+**Failure handling / exclusions:** No scrape bypass; no purchased data; candidate not approved until exact rights and access verified.
+
+**Before READY:** freeze exact signatures, schemas, dependencies/versions, input fixture and expected output files, test command, resource budget, threat/rights check and reviewer approval; no ambiguous design delegated. Design cards produce these artifacts, not application code. **Done:** acceptance evidence linked, docs updated, checkpoint committed and pushed.
+
+## P0-04 — Local deployment, backup and fault harness
+
+**Owner:** SRE · **Depends on:** P0-D,P0-01 · **Status:** PLANNED
+
+**Target paths / artifacts:** ops/systemd; ops/compose; crates/storage; fixtures/P0-04 (future implementation repository unless design artifact).
+
+**Implementation sequence / contract:** Specify XDG/local directories and restricted permissions; single writer, SQLite online backup to staging; pin dataset manifest and verify all object digests; encrypted private backup; restore to empty directory with consistency checks. Add fake clock/disk-full/crash injection, structured logging.
+
+**Acceptance fixtures / expected behavior:** Backup of synthetic 10-record DB and pinned objects restored with identical logical digests; corrupt object fails restore without serving; initial RPO 24h/RTO 4h measured; secret absent from log. Default local binding only.
+
+**Failure handling / exclusions:** No production deployment; test compose optional; recovery never overwrites sole good backup.
+
+**Before READY:** freeze exact signatures, schemas, dependencies/versions, input fixture and expected output files, test command, resource budget, threat/rights check and reviewer approval; no ambiguous design delegated. Design cards produce these artifacts, not application code. **Done:** acceptance evidence linked, docs updated, checkpoint committed and pushed.
+
+## P0-05 — Early lawful archive schedule
+
+**Owner:** Data + SRE · **Depends on:** P0-03,P0-04 · **Status:** PARKED
+
+**Target paths / artifacts:** registries/collection-plans; fixtures/P0-05 (future implementation repository unless design artifact).
+
+**Implementation sequence / contract:** Define cron-like UTC schedules + source timezone/calendar, collection windows, budget and rights, deterministic idempotency key per source/cursor/window; preserve vintages and option snapshots only where authorized; scheduler implementation depends P1-02; document collection gaps and date precision.
+
+**Acceptance fixtures / expected behavior:** Fixture clock triggers intended runs once; missed window recorded, no fabricated history; denied source never scheduled. Document no real archive begins until rights/ingest tests pass.
+
+**Failure handling / exclusions:** PARKED activation after P1-02 and explicit source approval; no live ingestion during design.
+
+**Before READY:** freeze exact signatures, schemas, dependencies/versions, input fixture and expected output files, test command, resource budget, threat/rights check and reviewer approval; no ambiguous design delegated. Design cards produce these artifacts, not application code. **Done:** acceptance evidence linked, docs updated, checkpoint committed and pushed.
