@@ -1,6 +1,27 @@
 # InvestmentOS
 
-Kişisel, otonom, kanıta dayalı ekonomik ve finansal araştırma ve karar destek sistemi.
+Personal, autonomous, evidence-first economic and financial research and decision support. Independently reusable products; optional integrations; no mandatory paid provider or live execution.
+
+## Current development baseline (proposed)
+
+Start with [DevelopmentPlan.md](DevelopmentPlan.md) — 62 development cards, phase specifications, dependency graph and design gates. **Design only; application coding is blocked until the eight core design gates are closed.** No runtime acceptance tests have been executed.
+
+| Document | Purpose |
+|---|---|
+| [Master plan](MasterPlan.md) | Overall vision and architecture (proposed) |
+| [Engineering baseline](planning/00-baseline.md) | Explicit reconciliation of older and newer ADRs; takes precedence for new cards |
+| [Storage architecture](planning/01-storage.md) | Local SQLite control plane, Parquet analytical data, migration gates |
+| [Product boundaries](planning/02-products.md) | Independent packages and optional products |
+| [Contract book](planning/03-contract-book.md) | Shared data/API/fixture design |
+| [Review and closure](planning/04-review-and-closure.md) | Findings, blockers, expert roles and mandatory readiness |
+| [Development traceability](planning/05-development-traceability.md) | Requirements → cards → tests |
+| [Ecosystem research](research/01-ecosystem.md) | Source-backed reference patterns and research queue |
+| [Source rights](research/02-source-rights.md) | Source-specific restrictions and original publisher roadmap; FRED/ALFRED disabled by default |
+| [Agent workflow](AGENTS.md) | Incremental commit/push and coordination |
+
+Phase-specific cards and technical specifications are linked in the development plan. The documents below remain useful detailed historical design references; conflicts are resolved in the engineering baseline and source-rights decisions rather than silently overwritten.
+
+## Existing design documents
 
 | Belge | İçerik | Durum |
 | --- | --- | --- |
