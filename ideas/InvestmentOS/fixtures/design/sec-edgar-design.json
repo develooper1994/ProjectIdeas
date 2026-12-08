@@ -1,0 +1,236 @@
+{
+  "version": "1.0.0",
+  "synthetic": true,
+  "notes": "Abstract one CIK, taxonomy and concept. Numeric values invented; no actual SEC data. available_latest represents independently supported availability, not acceptance time. Reference checks cover grouping and period conversion, not production JSON parser, transport or authorization.",
+  "cases": [
+    {
+      "id": "SEC-01",
+      "rows": [
+        {
+          "accn": "0000000001-26-000001",
+          "unit": "USD",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "val": "100"
+        }
+      ],
+      "submissions": [
+        "0000000001-26-000001"
+      ],
+      "expected": {
+        "accepted": 1,
+        "quarantine": 0,
+        "conflicts": 0,
+        "missing_join": 0,
+        "strict_pit": 0
+      }
+    },
+    {
+      "id": "SEC-02",
+      "rows": [
+        {
+          "accn": "0000000001-26-000001",
+          "unit": "USD",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "val": "100"
+        },
+        {
+          "accn": "0000000001-26-000002",
+          "unit": "USD",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "val": "103"
+        }
+      ],
+      "submissions": [
+        "0000000001-26-000001",
+        "0000000001-26-000002"
+      ],
+      "expected": {
+        "accepted": 2,
+        "quarantine": 0,
+        "conflicts": 0,
+        "missing_join": 0,
+        "strict_pit": 0
+      }
+    },
+    {
+      "id": "SEC-03",
+      "rows": [
+        {
+          "accn": "0000000001-26-000001",
+          "unit": "USD",
+          "end": "2025-12-31",
+          "val": "100"
+        },
+        {
+          "accn": "0000000001-26-000001",
+          "unit": "USD",
+          "end": "2025-12-31",
+          "val": "103"
+        }
+      ],
+      "submissions": [
+        "0000000001-26-000001"
+      ],
+      "expected": {
+        "accepted": 2,
+        "quarantine": 0,
+        "conflicts": 1,
+        "missing_join": 0,
+        "strict_pit": 0
+      }
+    },
+    {
+      "id": "SEC-04",
+      "rows": [
+        {
+          "accn": "0000000001-26-000001",
+          "unit": "USD",
+          "end": "2025-12-31",
+          "val": "100"
+        },
+        {
+          "accn": "0000000001-26-000001",
+          "unit": "USD",
+          "end": "2025-12-31",
+          "val": "100"
+        }
+      ],
+      "submissions": [
+        "0000000001-26-000001"
+      ],
+      "expected": {
+        "accepted": 1,
+        "quarantine": 0,
+        "conflicts": 0,
+        "missing_join": 0,
+        "strict_pit": 0
+      }
+    },
+    {
+      "id": "SEC-05",
+      "rows": [
+        {
+          "accn": "0000000001-26-000001",
+          "unit": "UNKNOWN",
+          "end": "2025-12-31",
+          "val": "100"
+        }
+      ],
+      "submissions": [
+        "0000000001-26-000001"
+      ],
+      "expected": {
+        "accepted": 0,
+        "quarantine": 1,
+        "conflicts": 0,
+        "missing_join": 0,
+        "strict_pit": 0
+      }
+    },
+    {
+      "id": "SEC-06",
+      "rows": [
+        {
+          "accn": "0000000001-26-000001",
+          "unit": "USD",
+          "end": "2025-12-31",
+          "val": "100"
+        }
+      ],
+      "submissions": [],
+      "expected": {
+        "accepted": 1,
+        "quarantine": 0,
+        "conflicts": 0,
+        "missing_join": 1,
+        "strict_pit": 0
+      }
+    },
+    {
+      "id": "SEC-07",
+      "rows": [
+        {
+          "accn": "0000000001-26-000001",
+          "unit": "USD",
+          "end": "2025-12-31",
+          "val": "100",
+          "available_latest": "2026-02-01T12:00:00.000000Z"
+        }
+      ],
+      "submissions": [
+        "0000000001-26-000001"
+      ],
+      "cutoff": "2026-02-01T12:00:00.000000Z",
+      "expected": {
+        "accepted": 1,
+        "quarantine": 0,
+        "conflicts": 0,
+        "missing_join": 0,
+        "strict_pit": 1
+      }
+    },
+    {
+      "id": "SEC-08",
+      "rows": [
+        {
+          "accn": "0000000001-26-000001",
+          "unit": "USD",
+          "end": "2025-12-31",
+          "val": "100",
+          "available_latest": "2026-02-01T12:00:00.000000Z"
+        }
+      ],
+      "submissions": [
+        "0000000001-26-000001"
+      ],
+      "cutoff": "2026-02-01T11:59:59.999999Z",
+      "expected": {
+        "accepted": 1,
+        "quarantine": 0,
+        "conflicts": 0,
+        "missing_join": 0,
+        "strict_pit": 0
+      }
+    }
+  ],
+  "periods": [
+    {
+      "id": "PER-01",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "expected_from": "2025-01-01T00:00:00.000000Z",
+      "expected_to": "2026-01-01T00:00:00.000000Z"
+    },
+    {
+      "id": "PER-02",
+      "end": "2024-02-29",
+      "expected_from": "2024-02-29T00:00:00.000000Z",
+      "expected_to": "2024-03-01T00:00:00.000000Z"
+    }
+  ],
+  "unexecuted": [
+    {
+      "id": "SEC-09",
+      "scenario": "rights approval absent",
+      "expected": "RIGHTS_DENIED before HTTP"
+    },
+    {
+      "id": "SEC-10",
+      "scenario": "submission parallel arrays differ in length",
+      "expected": "SCHEMA_MISMATCH"
+    },
+    {
+      "id": "SEC-11",
+      "scenario": "aggregate exceeds size limit",
+      "expected": "PARTIAL"
+    },
+    {
+      "id": "SEC-12",
+      "scenario": "429 with retry after deadline",
+      "expected": "UNAVAILABLE without retry"
+    }
+  ]
+}
