@@ -20,6 +20,10 @@ Status: proposed binding design for new cards, 2026-12-08; not implemented or be
 ## Source-specific override
 SRC-001 ([source rights](../research/02-source-rights.md)) supersedes FRED/ALFRED archival and AI-use assumptions in older documents. Use original publishers with verified per-operation rights; FRED remains disabled unless specific permission is obtained. No ingestion through another wrapper to evade restrictions.
 
+## P0/P1 refinements
+
+DEP-001/002 ([dependency research](../research/03-dependency-security.md)) and H01–H10 ([handoff](../specifications/09-P0-P1-implementation-handoff.md)) refine this baseline for new P0/P1 cards: fixed engine minimum, exact wire primitives and versions, cursor/rights, same-database outbox. [Checkpoint](06-P0-P1-design-checkpoint.md) tracks open validation. No design gate closed.
+
 ## Authority and readiness
 For new cards: security and user authorization > this reconciliation and storage architecture > frozen phase contracts and approved cards > compatible legacy detail > MasterPlan overview. A remaining conflict is a design blocker; no coding agent may choose silently. These are proposed decisions by the planning author; no independent review has been executed yet.
 
