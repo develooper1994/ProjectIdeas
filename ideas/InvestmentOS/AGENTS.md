@@ -33,3 +33,7 @@ Use [current design task ledger](planning/09-design-closure-ledger.md) as the li
 ## Layer completion self-review
 
 Before closing each layer's design, conduct one bounded skeptical self-review against requirements, contracts, boundary dependencies, failure modes, source rights, security, resource cost and fixture coverage. Record finding IDs, severity, evidence, affected tasks, fixes and regression outcomes. Correct confirmed defects, then close the checkpoint and advance; do not repeatedly re-review an unchanged layer. A new concrete finding may reopen only affected work. Self-review is not independent approval; the independent gate remains mandatory. Review incomplete layers only for concrete cross-contract defects encountered while progressing.
+
+## Free-first source activation
+
+Follow [SRC-002](research/06-free-first-source-activation.md): reuse existing independent acquisition projects and prefer free lawful sources. Source-specific operation approval is not a global design or offline implementation blocker; document ordinary clearly permitted uses, escalate ambiguous/restricted uses only, disable unknown operations, preserve independent engineering review. No WAF or access-control bypass. No external legal signature required for synthetic adapter work.
