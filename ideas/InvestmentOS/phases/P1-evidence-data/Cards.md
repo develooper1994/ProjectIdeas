@@ -12,7 +12,7 @@ Traceability: R01,R02,R11,R12; T01–T04,T07,T12,T13,T16,T17.
 |---|---|---|---|
 | P1-D | Data + Architect + Security | P0-D | Design gate |
 | P1-01 | Data | P1-D,P0-03 | Instrument registry and bitemporal observations |
-| P1-02 | Data | P1-01,P0-04 | Raw CAS and canonical ingest |
+| P1-02 | Data | P1-01,P0-04,P1-05 | Raw CAS and canonical ingest |
 | P1-03 | Data | P1-02 | Point-in-time query and manifest reader |
 | P1-04 | Product | P1-03 | Offline CLI evidence report |
 | P1-05 | Risk + Security | P0-02,P1-D | Policy and configuration snapshots |
@@ -50,7 +50,7 @@ Traceability: R01,R02,R11,R12; T01–T04,T07,T12,T13,T16,T17.
 
 ## P1-02 — Raw CAS and canonical ingest
 
-**Owner:** Data · **Depends on:** P1-01,P0-04 · **Status:** PLANNED
+**Owner:** Data · **Depends on:** P1-01,P0-04,P1-05 · **Status:** PLANNED
 
 **Target paths / artifacts:** crates/storage; crates/sourceops; fixtures/P1-02 (future implementation repository unless design artifact).
 
