@@ -108,13 +108,13 @@ Traceability: R01,R02,R11,R12; T01–T04,T07,T12,T13,T16,T17.
 
 **Owner:** Data · **Depends on:** P1-02,P1-03 · **Status:** PLANNED
 
-**Target paths / artifacts:** crates/sourceops/adapters/{fred,edgar,fixture}; fixtures/P1-06 (future implementation repository unless design artifact).
+**Target paths / artifacts:** crates/sourceops/adapters/{macro_original,edgar,fixture}; fixtures/P1-06 (future implementation repository unless design artifact).
 
-**Implementation sequence / contract:** Map approved FRED observation/vintage endpoints with date bounds and explicit missing; map SEC accession, filing acceptance and XBRL context, taxonomy, units; separate filing facts from restatements. Add approved price adapter after rights pilot, fixture price until then. Source reliability/freshness metadata, type/range/unit checks, root-origin clusters; V0 quarantine, V1 format/source, V2 corroboration only with independent origin.
+**Implementation sequence / contract:** Map approved original-publisher macro observation/release endpoints (BLS/BEA/Treasury as candidates) with date bounds and explicit missing; collect vintages only if permitted, FRED/ALFRED disabled per SRC-001; map SEC accession, filing acceptance and XBRL context, taxonomy, units; separate filing facts from restatements. Add approved price adapter after rights pilot, fixture price until then. Source reliability/freshness metadata, type/range/unit checks, root-origin clusters; V0 quarantine, V1 format/source, V2 corroboration only with independent origin.
 
-**Acceptance fixtures / expected behavior:** Two archived vintages replay; amended filing no overwrite; same copied press source counts once; broken payload triggers degraded health; 3 lawful sources flowing required for live collector release (not claimed yet).
+**Acceptance fixtures / expected behavior:** Two synthetic or expressly licensed vintages replay; amended filing no overwrite; same copied press source counts once; broken payload triggers degraded health; 3 lawful sources flowing required for live collector release (not claimed yet).
 
-**Failure handling / exclusions:** No fabricated price feed, no blanket SEC/FRED redistribution assumption; source-specific rate limits frozen in design.
+**Failure handling / exclusions:** No fabricated price feed, no blanket source redistribution assumption; FRED/ALFRED denied for storage/model use by default; source-specific rate limits frozen in design.
 
 **Before READY:** freeze exact signatures, schemas, dependencies/versions, input fixture and expected output files, test command, resource budget, threat/rights check and reviewer approval; no ambiguous design delegated. Design cards produce these artifacts, not application code. **Done:** acceptance evidence linked, docs updated, checkpoint committed and pushed.
 
