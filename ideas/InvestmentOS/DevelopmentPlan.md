@@ -2,6 +2,10 @@
 
 Status: PROPOSED design, 2026-12-08. No application code authorized until core design gates. Read [engineering baseline](planning/00-baseline.md), [storage](planning/01-storage.md), [products](planning/02-products.md), [contract book](planning/03-contract-book.md), [source rights](research/02-source-rights.md) and [review/closure ledger](planning/04-review-and-closure.md). [MasterPlan](MasterPlan.md) is the vision/architecture baseline with documented overrides; [AGENTS](AGENTS.md) mandates checkpoints.
 
+## Latest design evidence
+
+See [P0/P1 design checkpoint](planning/06-P0-P1-design-checkpoint.md), [implementation handoff](specifications/09-P0-P1-implementation-handoff.md), [metadata and ports](specifications/10-P1-metadata-and-ports.md), [P0 schema](contracts/v1/p0.schema.json), [P1 schema](contracts/v1/p1.schema.json), [P0 fixture](fixtures/design/p0-capability.json) and [P1 fixture](fixtures/design/p1-pit.json). These refine existing cards; 0 READY. No core design gate closed.
+
 ## Phase index
 
 | Phase | Cards | Technical design | Gate |
