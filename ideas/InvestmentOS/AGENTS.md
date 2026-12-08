@@ -45,3 +45,7 @@ Follow SRC-003 in [source project roadmap](research/07-source-project-roadmap.md
 ## Data Layer reliability
 
 [DL-001](specifications/14-P1-data-layer-reliability.md) is a mandatory P1-D review input. Data Collection is a subsystem, not the Data Layer itself. Preserve atomic durable publication, coherent pinned snapshot sets, exact PIT and rights, explicit quality/conflicts, deterministic replay, corruption detection, recovery and bounded resource use. Close D1-C1–C4 and SR-P1; require real fault/recovery/quality tests before release, not only reference examples. Do not introduce unnecessary services, replace working tools or claim absolute reliability. The upper layers consume authorized evidence ports, never bypass the Data Layer.
+
+## Storage backend abstraction
+
+Follow [STOR-001](specifications/18-storage-abstraction-and-conformance.md). Keep domain contracts independent of SQL/driver/ORM; use backend-private migrations and capability-specific typed atomic ports, never lowest-common-denominator semantics. SQLite is the initial reference adapter. No silent fallback or unverified backend activation. Preserve DL-001 and existing test evidence. Do not implement a general ORM or alternate engine without a measured/approved trigger and real conformance.
