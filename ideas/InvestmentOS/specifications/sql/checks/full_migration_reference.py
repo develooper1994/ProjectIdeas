@@ -40,7 +40,7 @@ def main():
         check('no-partial-history',db.execute('SELECT version FROM schema_migration').fetchall()==[(1,)])
         check('source-preserved',db.execute('SELECT id FROM source').fetchall()==[('s',)])
         check('successful-upgrade',apply(db,[M1,M2],backup_verified=True)==1)
-        check('repeat-upgrade',apply(db,[M1,M2],backup_verified=True)==0)
+        check('repeat-upgrade',apply(db,[M1,M2])==0)
         check('integrity',db.execute('PRAGMA integrity_check').fetchone()==('ok',))
         check('fk',db.execute('PRAGMA foreign_key_check').fetchall()==[])
         check('backup-old-schema',backup.execute('SELECT version FROM schema_migration').fetchall()==[(1,)])
