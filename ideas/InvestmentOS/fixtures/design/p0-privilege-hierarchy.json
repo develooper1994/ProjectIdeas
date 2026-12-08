@@ -1,0 +1,382 @@
+{
+  "version": "1.0.0",
+  "synthetic": true,
+  "notes": "Reference role and scalar sibling-allocation cases only. grant_ok abstracts full CAP checks, conditions_ok abstracts mandatory operation conditions, rights_ok abstracts current rights intersection. Sibling admission precedes settlement in all cases. No concurrency, encryption, runtime or independent proof.",
+  "role_allowlist": {
+    "owner": [
+      "read_public",
+      "read_internal",
+      "read_personal",
+      "collect",
+      "persist_raw",
+      "persist_normalized",
+      "derive",
+      "model_input",
+      "train",
+      "export",
+      "manage_source",
+      "manage_policy",
+      "run_worker"
+    ],
+    "organiser": [
+      "read_public",
+      "read_internal",
+      "collect",
+      "persist_raw",
+      "persist_normalized",
+      "derive",
+      "model_input",
+      "run_worker"
+    ],
+    "collector": [
+      "collect",
+      "persist_raw",
+      "persist_normalized"
+    ],
+    "research_worker": [
+      "read_public",
+      "read_internal",
+      "derive",
+      "run_worker"
+    ],
+    "model_gateway": [
+      "model_input"
+    ],
+    "governance_reviewer": [
+      "read_public",
+      "read_internal",
+      "derive",
+      "promote_candidate"
+    ],
+    "ledger_service": [
+      "read_personal",
+      "derive"
+    ],
+    "model": []
+  },
+  "operation_rights_minimum": {
+    "collect": "collect",
+    "persist_raw": "persist_raw",
+    "persist_normalized": "persist_normalized",
+    "derive": "derive",
+    "model_input": "model_input",
+    "train": "train",
+    "export": "publish"
+  },
+  "authorization_cases": [
+    {
+      "id": "ACL-01",
+      "role": "collector",
+      "action": "collect",
+      "grant_ok": true,
+      "conditions_ok": true,
+      "rights_ok": true,
+      "expected": "ALLOW",
+      "reason": "approved source"
+    },
+    {
+      "id": "ACL-02",
+      "role": "model",
+      "action": "collect",
+      "grant_ok": true,
+      "conditions_ok": true,
+      "rights_ok": true,
+      "expected": "FORBIDDEN",
+      "reason": "model may propose but never execute"
+    },
+    {
+      "id": "ACL-03",
+      "role": "research_worker",
+      "action": "read_personal",
+      "grant_ok": true,
+      "conditions_ok": true,
+      "rights_ok": true,
+      "expected": "FORBIDDEN",
+      "reason": "default worker not private"
+    },
+    {
+      "id": "ACL-04",
+      "role": "owner",
+      "action": "promote_candidate",
+      "grant_ok": true,
+      "conditions_ok": true,
+      "rights_ok": true,
+      "expected": "FORBIDDEN",
+      "reason": "independent promotion principal"
+    },
+    {
+      "id": "ACL-05",
+      "role": "governance_reviewer",
+      "action": "promote_candidate",
+      "grant_ok": true,
+      "conditions_ok": true,
+      "rights_ok": true,
+      "expected": "ALLOW",
+      "reason": "independent approval and all sealed gates assumed"
+    },
+    {
+      "id": "ACL-06",
+      "role": "governance_reviewer",
+      "action": "promote_candidate",
+      "grant_ok": true,
+      "conditions_ok": false,
+      "rights_ok": true,
+      "expected": "FORBIDDEN",
+      "reason": "candidate author cannot approve"
+    },
+    {
+      "id": "ACL-07",
+      "role": "organiser",
+      "action": "manage_policy",
+      "grant_ok": true,
+      "conditions_ok": true,
+      "rights_ok": true,
+      "expected": "FORBIDDEN",
+      "reason": "agent cannot change authority"
+    },
+    {
+      "id": "ACL-08",
+      "role": "model_gateway",
+      "action": "model_input",
+      "grant_ok": true,
+      "conditions_ok": true,
+      "rights_ok": false,
+      "expected": "RIGHTS_DENIED",
+      "reason": "data model-input right missing"
+    },
+    {
+      "id": "ACL-09",
+      "role": "collector",
+      "action": "persist_raw",
+      "grant_ok": true,
+      "conditions_ok": true,
+      "rights_ok": false,
+      "expected": "RIGHTS_DENIED",
+      "reason": "raw retention denied"
+    },
+    {
+      "id": "ACL-10",
+      "role": "owner",
+      "action": "export",
+      "grant_ok": true,
+      "conditions_ok": true,
+      "rights_ok": false,
+      "expected": "RIGHTS_DENIED",
+      "reason": "ownership does not bypass rights"
+    },
+    {
+      "id": "ACL-11",
+      "role": "owner",
+      "action": "read_personal",
+      "grant_ok": false,
+      "conditions_ok": true,
+      "rights_ok": true,
+      "expected": "FORBIDDEN",
+      "reason": "scope or grant mismatch"
+    },
+    {
+      "id": "ACL-12",
+      "role": "ledger_service",
+      "action": "read_personal",
+      "grant_ok": true,
+      "conditions_ok": true,
+      "rights_ok": true,
+      "expected": "ALLOW",
+      "reason": "local scoped private access"
+    },
+    {
+      "id": "ACL-13",
+      "role": "research_worker",
+      "action": "run_worker",
+      "grant_ok": true,
+      "conditions_ok": false,
+      "rights_ok": true,
+      "expected": "FORBIDDEN",
+      "reason": "sandbox required"
+    },
+    {
+      "id": "ACL-14",
+      "role": "owner",
+      "action": "manage_source",
+      "grant_ok": true,
+      "conditions_ok": true,
+      "rights_ok": true,
+      "expected": "ALLOW",
+      "reason": "registry change does not grant source rights"
+    },
+    {
+      "id": "ACL-15",
+      "role": "collector",
+      "action": "read_internal",
+      "grant_ok": true,
+      "conditions_ok": true,
+      "rights_ok": true,
+      "expected": "FORBIDDEN",
+      "reason": "collector not general reader"
+    },
+    {
+      "id": "ACL-16",
+      "role": "model_gateway",
+      "action": "train",
+      "grant_ok": true,
+      "conditions_ok": true,
+      "rights_ok": true,
+      "expected": "FORBIDDEN",
+      "reason": "inference gateway cannot train"
+    },
+    {
+      "id": "ACL-17",
+      "role": "owner",
+      "action": "train",
+      "grant_ok": true,
+      "conditions_ok": false,
+      "rights_ok": true,
+      "expected": "FORBIDDEN",
+      "reason": "optional training not activated"
+    },
+    {
+      "id": "ACL-18",
+      "role": "owner",
+      "action": "export",
+      "grant_ok": true,
+      "conditions_ok": false,
+      "rights_ok": true,
+      "expected": "FORBIDDEN",
+      "reason": "explicit export purpose missing"
+    }
+  ],
+  "hierarchy_cases": [
+    {
+      "id": "HIER-01",
+      "cap": 10,
+      "children": [
+        {
+          "allocation": 6,
+          "usage": 4
+        },
+        {
+          "allocation": 5,
+          "usage": 0
+        }
+      ],
+      "expected_admitted": [
+        true,
+        false
+      ],
+      "expected_parent_charge": 4,
+      "expected_available": 6
+    },
+    {
+      "id": "HIER-02",
+      "cap": 10,
+      "children": [
+        {
+          "allocation": 6,
+          "usage": 4
+        },
+        {
+          "allocation": 4,
+          "usage": 2
+        }
+      ],
+      "expected_admitted": [
+        true,
+        true
+      ],
+      "expected_parent_charge": 6,
+      "expected_available": 4
+    },
+    {
+      "id": "HIER-03",
+      "cap": 10,
+      "children": [
+        {
+          "allocation": 6,
+          "usage": 8
+        },
+        {
+          "allocation": 4,
+          "usage": 1
+        }
+      ],
+      "expected_admitted": [
+        true,
+        true
+      ],
+      "expected_parent_charge": 9,
+      "expected_available": 0
+    },
+    {
+      "id": "HIER-04",
+      "cap": 10,
+      "children": [
+        {
+          "allocation": 10,
+          "usage": 10
+        }
+      ],
+      "expected_admitted": [
+        true
+      ],
+      "expected_parent_charge": 10,
+      "expected_available": 0
+    },
+    {
+      "id": "HIER-05",
+      "cap": 10,
+      "children": [
+        {
+          "allocation": 0,
+          "usage": 0
+        },
+        {
+          "allocation": 10,
+          "usage": 0
+        }
+      ],
+      "expected_admitted": [
+        true,
+        true
+      ],
+      "expected_parent_charge": 0,
+      "expected_available": 10
+    }
+  ],
+  "additional_unexecuted_cases": [
+    {
+      "id": "HIER-06",
+      "scenario": "depth 8 root-to-leaf accepted, depth 9 refused",
+      "expected": "FORBIDDEN for ninth edge"
+    },
+    {
+      "id": "HIER-07",
+      "scenario": "late child receipt after ancestor allocation terminal; charge excess once along closed edges",
+      "expected": "ancestor suspended; duplicate receipt no additional charge"
+    },
+    {
+      "id": "FENCE-01",
+      "scenario": "two dispatch claims for same reservation; first fence accepted, second refused",
+      "expected": "CONFLICT for second"
+    },
+    {
+      "id": "FENCE-02",
+      "scenario": "settlement with stale fence",
+      "expected": "FORBIDDEN; no accounting change"
+    },
+    {
+      "id": "EXP-01",
+      "scenario": "dispatch at exact expiry instant",
+      "expected": "FORBIDDEN; no external effect"
+    },
+    {
+      "id": "EXP-02",
+      "scenario": "expired allocation with unfinished child dispatch",
+      "expected": "bottom-up conservative charge before release"
+    },
+    {
+      "id": "KEY-01",
+      "scenario": "private volume or key unavailable",
+      "expected": "private feature unavailable; no plaintext fallback"
+    }
+  ]
+}
