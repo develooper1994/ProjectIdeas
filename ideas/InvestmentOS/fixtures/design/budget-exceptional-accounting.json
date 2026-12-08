@@ -1,0 +1,319 @@
+{
+  "version": "1.0.0",
+  "synthetic": true,
+  "notes": "Scalar reference cases, independently applied per budget dimension. All authority and input receipt validation assumed satisfied. BigInt exact arithmetic in author-run JS. Invalid indexes mean projection outside safe wire range; receipt/propagation preserved. Not actual SQL transactions, clock/authentication or production acceptance. Index 0 is effect grant; indexes ascending ancestors. Blocked closed grants retain closed lifecycle.",
+  "late_cases": [
+    {
+      "id": "E01",
+      "terminal": "8",
+      "measured": "5",
+      "edges": [],
+      "expected": {
+        "delta": "0",
+        "postings": [
+          "0"
+        ],
+        "blocked": [],
+        "invalid": []
+      }
+    },
+    {
+      "id": "E02",
+      "terminal": "8",
+      "measured": "11",
+      "edges": [],
+      "expected": {
+        "delta": "3",
+        "postings": [
+          "3"
+        ],
+        "blocked": [
+          0
+        ],
+        "invalid": []
+      }
+    },
+    {
+      "id": "E03",
+      "terminal": "8",
+      "measured": "11",
+      "edges": [
+        "closed",
+        "closed"
+      ],
+      "expected": {
+        "delta": "3",
+        "postings": [
+          "3",
+          "3",
+          "3"
+        ],
+        "blocked": [
+          0,
+          1,
+          2
+        ],
+        "invalid": []
+      }
+    },
+    {
+      "id": "E04",
+      "terminal": "8",
+      "measured": "11",
+      "edges": [
+        "held",
+        "closed"
+      ],
+      "expected": {
+        "delta": "3",
+        "postings": [
+          "3",
+          "0",
+          "0"
+        ],
+        "blocked": [
+          0,
+          1,
+          2
+        ],
+        "invalid": []
+      }
+    },
+    {
+      "id": "E05",
+      "terminal": "8",
+      "measured": "11",
+      "edges": [
+        "closed",
+        "held",
+        "closed"
+      ],
+      "expected": {
+        "delta": "3",
+        "postings": [
+          "3",
+          "3",
+          "0",
+          "0"
+        ],
+        "blocked": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "invalid": []
+      }
+    },
+    {
+      "id": "E06",
+      "terminal": "8",
+      "measured": "11",
+      "edges": [
+        "closed"
+      ],
+      "charged": [
+        "9007199254740990",
+        "20"
+      ],
+      "expected": {
+        "delta": "3",
+        "postings": [
+          "3",
+          "3"
+        ],
+        "blocked": [
+          0,
+          1
+        ],
+        "invalid": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "E07",
+      "terminal": "8",
+      "measured": "11",
+      "edges": [
+        "closed"
+      ],
+      "charged": [
+        "10",
+        "9007199254740991"
+      ],
+      "expected": {
+        "delta": "3",
+        "postings": [
+          "3",
+          "3"
+        ],
+        "blocked": [
+          0,
+          1
+        ],
+        "invalid": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "E08",
+      "terminal": "8",
+      "measured": "8",
+      "edges": [
+        "closed"
+      ],
+      "expected": {
+        "delta": "0",
+        "postings": [
+          "0",
+          "0"
+        ],
+        "blocked": [],
+        "invalid": []
+      }
+    },
+    {
+      "id": "E09",
+      "terminal": "0",
+      "measured": "9007199254740991",
+      "edges": [
+        "closed",
+        "closed"
+      ],
+      "charged": [
+        "0",
+        "1",
+        "0"
+      ],
+      "expected": {
+        "delta": "9007199254740991",
+        "postings": [
+          "9007199254740991",
+          "9007199254740991",
+          "9007199254740991"
+        ],
+        "blocked": [
+          0,
+          1,
+          2
+        ],
+        "invalid": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "E10",
+      "terminal": "8",
+      "measured": "11",
+      "edges": [
+        "closed",
+        "closed",
+        "closed",
+        "closed",
+        "closed",
+        "closed",
+        "closed",
+        "closed"
+      ],
+      "expected": {
+        "delta": "3",
+        "postings": [
+          "3",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3"
+        ],
+        "blocked": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "invalid": []
+      }
+    }
+  ],
+  "replay_cases": [
+    {
+      "id": "R01",
+      "existing": "hash1",
+      "incoming": "hash1",
+      "expected": "REPLAY"
+    },
+    {
+      "id": "R02",
+      "existing": "hash1",
+      "incoming": "hash2",
+      "expected": "CONFLICT"
+    },
+    {
+      "id": "R03",
+      "existing": null,
+      "incoming": "hash1",
+      "expected": "INSERT"
+    }
+  ],
+  "clock_cases": [
+    {
+      "id": "T01",
+      "now": 9,
+      "deadline": 10,
+      "clock": 8,
+      "expected": "SETTLE"
+    },
+    {
+      "id": "T02",
+      "now": 10,
+      "deadline": 10,
+      "clock": 8,
+      "expected": "EXPIRE_THEN_LATE"
+    },
+    {
+      "id": "T03",
+      "now": 8,
+      "deadline": 10,
+      "clock": 9,
+      "expected": "CONSERVATIVE_EXPIRY_THEN_LATE"
+    },
+    {
+      "id": "T04",
+      "now": 11,
+      "deadline": 10,
+      "clock": 9,
+      "expected": "EXPIRE_THEN_LATE"
+    }
+  ],
+  "closure_cases": [
+    {
+      "id": "C01",
+      "childAtClose": "11",
+      "laterDelta": "3",
+      "expectedParent": "14"
+    },
+    {
+      "id": "C02",
+      "childAtClose": "8",
+      "laterDelta": "3",
+      "expectedParent": "11"
+    },
+    {
+      "id": "C03",
+      "childAtClose": "9007199254740991",
+      "laterDelta": "1",
+      "expectedParent": "9007199254740992"
+    }
+  ]
+}
