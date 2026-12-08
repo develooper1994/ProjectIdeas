@@ -1,0 +1,1194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://investmentos.invalid/contracts/v1/p1.schema.json",
+  "title": "InvestmentOS P1 contract definitions (proposed)",
+  "description": "Resolve locally only. Validate a selected $defs member. Structural validation plus semantic checks in handoff; not a generic catch-all schema.",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "format": "uuid"
+    },
+    "Hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "Instant": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+    },
+    "Decimal": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$",
+      "maxLength": 31,
+      "not": {
+        "const": "-0"
+      }
+    },
+    "Scope": {
+      "type": "object",
+      "properties": {
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "user_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "classification": {
+          "type": "string",
+          "enum": [
+            "public",
+            "internal",
+            "personal",
+            "restricted"
+          ]
+        }
+      },
+      "required": [
+        "tenant_id",
+        "user_id",
+        "classification"
+      ],
+      "additionalProperties": false
+    },
+    "TimeBound": {
+      "type": "object",
+      "properties": {
+        "earliest": {
+          "$ref": "#/$defs/Instant"
+        },
+        "latest": {
+          "$ref": "#/$defs/Instant"
+        },
+        "precision": {
+          "type": "string",
+          "enum": [
+            "instant",
+            "day",
+            "month"
+          ]
+        },
+        "source_timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_label": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "earliest",
+        "latest",
+        "precision",
+        "source_timezone",
+        "original_label"
+      ],
+      "additionalProperties": false
+    },
+    "Ref": {
+      "type": "object",
+      "properties": {
+        "object_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "object_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "revision_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "hash": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "object_type",
+        "object_id",
+        "revision_id",
+        "hash"
+      ],
+      "additionalProperties": false
+    },
+    "ValueState": {
+      "type": "string",
+      "enum": [
+        "observed",
+        "missing",
+        "suppressed",
+        "estimated",
+        "not_applicable",
+        "revoked"
+      ]
+    },
+    "KnowledgeMode": {
+      "type": "string",
+      "enum": [
+        "LOCAL_KNOWN",
+        "PUBLIC_RECONSTRUCTED"
+      ]
+    },
+    "Operation": {
+      "type": "string",
+      "enum": [
+        "collect",
+        "transient_process",
+        "persist_raw",
+        "persist_normalized",
+        "cache",
+        "derive",
+        "model_input",
+        "train",
+        "publish",
+        "commercial_redistribute",
+        "cross_border",
+        "third_party_process"
+      ]
+    },
+    "RightsPolicy": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "source_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "dataset_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "terms_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "terms_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "checked_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "revoked",
+            "suspended"
+          ]
+        },
+        "operations": {
+          "type": "object",
+          "properties": {
+            "collect": {
+              "type": "string",
+              "enum": [
+                "ALLOW",
+                "DENY",
+                "UNKNOWN"
+              ]
+            },
+            "transient_process": {
+              "type": "string",
+              "enum": [
+                "ALLOW",
+                "DENY",
+                "UNKNOWN"
+              ]
+            },
+            "persist_raw": {
+              "type": "string",
+              "enum": [
+                "ALLOW",
+                "DENY",
+                "UNKNOWN"
+              ]
+            },
+            "persist_normalized": {
+              "type": "string",
+              "enum": [
+                "ALLOW",
+                "DENY",
+                "UNKNOWN"
+              ]
+            },
+            "cache": {
+              "type": "string",
+              "enum": [
+                "ALLOW",
+                "DENY",
+                "UNKNOWN"
+              ]
+            },
+            "derive": {
+              "type": "string",
+              "enum": [
+                "ALLOW",
+                "DENY",
+                "UNKNOWN"
+              ]
+            },
+            "model_input": {
+              "type": "string",
+              "enum": [
+                "ALLOW",
+                "DENY",
+                "UNKNOWN"
+              ]
+            },
+            "train": {
+              "type": "string",
+              "enum": [
+                "ALLOW",
+                "DENY",
+                "UNKNOWN"
+              ]
+            },
+            "publish": {
+              "type": "string",
+              "enum": [
+                "ALLOW",
+                "DENY",
+                "UNKNOWN"
+              ]
+            },
+            "commercial_redistribute": {
+              "type": "string",
+              "enum": [
+                "ALLOW",
+                "DENY",
+                "UNKNOWN"
+              ]
+            },
+            "cross_border": {
+              "type": "string",
+              "enum": [
+                "ALLOW",
+                "DENY",
+                "UNKNOWN"
+              ]
+            },
+            "third_party_process": {
+              "type": "string",
+              "enum": [
+                "ALLOW",
+                "DENY",
+                "UNKNOWN"
+              ]
+            }
+          },
+          "required": [
+            "collect",
+            "transient_process",
+            "persist_raw",
+            "persist_normalized",
+            "cache",
+            "derive",
+            "model_input",
+            "train",
+            "publish",
+            "commercial_redistribute",
+            "cross_border",
+            "third_party_process"
+          ],
+          "additionalProperties": false
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "source_id",
+        "dataset_key",
+        "version",
+        "terms_url",
+        "terms_hash",
+        "checked_at",
+        "expires_at",
+        "status",
+        "operations",
+        "conditions"
+      ],
+      "additionalProperties": false
+    },
+    "SourceDescriptor": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "root_origin_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approved_hosts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "dataset_keys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rights_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "auth_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requests_per_minute": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_concurrency": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_response_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "candidate",
+            "approved",
+            "disabled",
+            "degraded",
+            "quarantined"
+          ]
+        },
+        "fallback_group": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "freshness_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "retention_seconds": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "root_origin_id",
+        "name",
+        "approved_hosts",
+        "dataset_keys",
+        "rights_ids",
+        "auth_ref",
+        "requests_per_minute",
+        "max_concurrency",
+        "max_response_bytes",
+        "status",
+        "fallback_group",
+        "freshness_seconds",
+        "retention_seconds"
+      ],
+      "additionalProperties": false
+    },
+    "Observation": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "revision_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "supersedes_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "created_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "producer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "producer_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lineage_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "rights_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "source_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "root_origin_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "series_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "instrument_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metric_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decimal_value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Decimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value_state": {
+          "$ref": "#/$defs/ValueState"
+        },
+        "valid_from": {
+          "$ref": "#/$defs/Instant"
+        },
+        "valid_to": {
+          "$ref": "#/$defs/Instant"
+        },
+        "published": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeBound"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "available": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeBound"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "received_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "accepted_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "source_revision_order": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "raw_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Hash"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parser_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quality_flags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "revision_id",
+        "supersedes_id",
+        "scope",
+        "created_at",
+        "producer_id",
+        "producer_version",
+        "lineage_refs",
+        "rights_id",
+        "content_hash",
+        "source_id",
+        "root_origin_id",
+        "series_id",
+        "instrument_id",
+        "metric_id",
+        "unit_id",
+        "currency",
+        "decimal_value",
+        "value_state",
+        "valid_from",
+        "valid_to",
+        "published",
+        "available",
+        "received_at",
+        "accepted_at",
+        "source_revision_order",
+        "raw_ref",
+        "parser_version",
+        "quality_flags",
+        "uncertainty"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "value_state": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "decimal_value": {
+                "$ref": "#/$defs/Decimal"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "decimal_value": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "value_state": {
+                "const": "estimated"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "uncertainty": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InstrumentMapping": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "scheme": {
+          "type": "string",
+          "minLength": 1
+        },
+        "external_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "valid_from": {
+          "$ref": "#/$defs/Instant"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "known_from": {
+          "$ref": "#/$defs/Instant"
+        },
+        "known_to": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "revision_id": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "id",
+        "instrument_id",
+        "scheme",
+        "external_id",
+        "venue",
+        "valid_from",
+        "valid_to",
+        "known_from",
+        "known_to",
+        "evidence_ref",
+        "revision_id"
+      ],
+      "additionalProperties": false
+    },
+    "QuerySpec": {
+      "type": "object",
+      "properties": {
+        "family": {
+          "type": "string",
+          "enum": [
+            "observations"
+          ]
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "valid_from": {
+          "$ref": "#/$defs/Instant"
+        },
+        "valid_to": {
+          "$ref": "#/$defs/Instant"
+        },
+        "as_of": {
+          "$ref": "#/$defs/Instant"
+        },
+        "knowledge_mode": {
+          "$ref": "#/$defs/KnowledgeMode"
+        },
+        "snapshot_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "source_policy_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "adjustment_policy": {
+          "type": "string",
+          "enum": [
+            "raw",
+            "split_adjusted",
+            "total_return"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "page_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "family",
+        "ids",
+        "fields",
+        "valid_from",
+        "valid_to",
+        "as_of",
+        "knowledge_mode",
+        "snapshot_id",
+        "source_policy_version",
+        "adjustment_policy",
+        "scope",
+        "page_size",
+        "cursor"
+      ],
+      "additionalProperties": false
+    },
+    "ManifestFile": {
+      "type": "object",
+      "properties": {
+        "hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "relative_path": {
+          "type": "string",
+          "pattern": "^datasets/[a-z0-9_-]+/schema=1/year=[0-9]{4}/month=(0[1-9]|1[0-2])/[0-9a-f]{64}\\.parquet$"
+        },
+        "byte_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "row_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min_valid_from": {
+          "$ref": "#/$defs/Instant"
+        },
+        "max_valid_to": {
+          "$ref": "#/$defs/Instant"
+        }
+      },
+      "required": [
+        "hash",
+        "relative_path",
+        "byte_count",
+        "row_count",
+        "min_valid_from",
+        "max_valid_to"
+      ],
+      "additionalProperties": false
+    },
+    "Manifest": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "dataset_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ManifestFile"
+          }
+        },
+        "logical_digest": {
+          "$ref": "#/$defs/Hash"
+        },
+        "rights_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "source_versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "source_id",
+              "version"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "created_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "partition_spec": {
+          "const": "family/schema/year/month"
+        },
+        "producer_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "dataset_id",
+        "parent_id",
+        "generation",
+        "files",
+        "logical_digest",
+        "rights_ids",
+        "source_versions",
+        "created_at",
+        "partition_spec",
+        "producer_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "IngestRequest": {
+      "type": "object",
+      "properties": {
+        "source_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "dataset_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "series_codes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "start_year": {
+              "type": "integer",
+              "minimum": 1900,
+              "maximum": 9999
+            },
+            "end_year": {
+              "type": "integer",
+              "minimum": 1900,
+              "maximum": 9999
+            }
+          },
+          "required": [
+            "series_codes",
+            "start_year",
+            "end_year"
+          ],
+          "additionalProperties": false
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_schema_major": {
+          "const": 1
+        },
+        "policy_snapshot_hash": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "source_id",
+        "dataset_key",
+        "parameters",
+        "cursor",
+        "idempotency_key",
+        "expected_schema_major",
+        "policy_snapshot_hash"
+      ],
+      "additionalProperties": false
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "INVALID_ARGUMENT",
+            "UNAUTHENTICATED",
+            "FORBIDDEN",
+            "RIGHTS_DENIED",
+            "NOT_FOUND",
+            "CONFLICT",
+            "STALE",
+            "UNRECONCILED",
+            "RATE_LIMIT",
+            "BUDGET_EXHAUSTED",
+            "BUSY",
+            "UNAVAILABLE",
+            "TIMEOUT",
+            "NUMERIC_OVERFLOW",
+            "SCHEMA_MISMATCH",
+            "INTEGRITY_FAILURE"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "trace_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "field_errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "field",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable",
+        "trace_id",
+        "field_errors"
+      ],
+      "additionalProperties": false
+    },
+    "Event": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "event_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "entity_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "revision_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "producer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurred_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "trace_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "causation_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "payload_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        }
+      },
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "entity_id",
+        "revision_id",
+        "producer_id",
+        "occurred_at",
+        "trace_id",
+        "causation_id",
+        "payload_ref",
+        "idempotency_key",
+        "scope"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
