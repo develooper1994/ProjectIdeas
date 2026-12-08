@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "synthetic": true,
-  "notes": "Structural cases only use placeholder hashes except inherited PIT row; no authenticity, rights or runtime proof. Semantic cases are specified and not executed here. Full standard Draft 2020-12 and format assertion still required.",
+  "notes": "Structural cases only use placeholder hashes except inherited PIT row; no authenticity, rights or runtime proof. Semantic cases are specified and not executed here. Full standard Draft 2020-12 and format assertion still required. Receipt cases amended for verified empty and partial coverage semantics; receipt subset rechecked, not full Draft 2020-12 validation.",
   "bases": {
     "UnitDefinition": {
       "unit_id": "share",
@@ -303,7 +303,15 @@
         "status": "quarantined",
         "manifest_ref": null,
         "accepted_count": 0,
-        "rejected_count": 1
+        "rejected_count": 1,
+        "diagnostics": [
+          {
+            "code": "QUARANTINED",
+            "severity": "error",
+            "message": "Synthetic invalid data",
+            "record_key_hash": null
+          }
+        ]
       },
       "valid": true
     },
@@ -312,6 +320,113 @@
       "target": "QueryPage",
       "patch": {
         "arbitrary": true
+      },
+      "valid": false
+    },
+    {
+      "id": "VALID-EMPTY",
+      "target": "IngestReceipt",
+      "patch": {
+        "status": "empty",
+        "manifest_ref": null,
+        "accepted_count": 0,
+        "rejected_count": 0,
+        "diagnostics": [
+          {
+            "code": "NO_RECORDS_VERIFIED",
+            "severity": "info",
+            "message": "Synthetic verified empty window",
+            "record_key_hash": null
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "id": "NEG-EMPTY-MANIFEST",
+      "target": "IngestReceipt",
+      "patch": {
+        "status": "empty",
+        "accepted_count": 0,
+        "rejected_count": 0,
+        "diagnostics": [
+          {
+            "code": "NO_RECORDS_VERIFIED",
+            "severity": "info",
+            "message": "Synthetic verified empty window",
+            "record_key_hash": null
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "id": "NEG-EMPTY-REJECTED",
+      "target": "IngestReceipt",
+      "patch": {
+        "status": "empty",
+        "manifest_ref": null,
+        "accepted_count": 0,
+        "rejected_count": 1,
+        "diagnostics": [
+          {
+            "code": "NO_RECORDS_VERIFIED",
+            "severity": "info",
+            "message": "Synthetic verified empty window",
+            "record_key_hash": null
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "id": "NEG-EMPTY-NO-DIAGNOSTIC",
+      "target": "IngestReceipt",
+      "patch": {
+        "status": "empty",
+        "manifest_ref": null,
+        "accepted_count": 0,
+        "rejected_count": 0
+      },
+      "valid": false
+    },
+    {
+      "id": "NEG-COMMITTED-ZERO",
+      "target": "IngestReceipt",
+      "patch": {
+        "accepted_count": 0
+      },
+      "valid": false
+    },
+    {
+      "id": "NEG-COMMITTED-REJECTED",
+      "target": "IngestReceipt",
+      "patch": {
+        "rejected_count": 1
+      },
+      "valid": false
+    },
+    {
+      "id": "VALID-PARTIAL-GAP",
+      "target": "IngestReceipt",
+      "patch": {
+        "status": "partial",
+        "diagnostics": [
+          {
+            "code": "COVERAGE_GAP",
+            "severity": "warning",
+            "message": "Synthetic verified empty window",
+            "record_key_hash": null
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "id": "NEG-PARTIAL-NO-DIAGNOSTIC",
+      "target": "IngestReceipt",
+      "patch": {
+        "status": "partial"
       },
       "valid": false
     }
