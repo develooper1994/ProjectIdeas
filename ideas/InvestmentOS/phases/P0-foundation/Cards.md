@@ -65,9 +65,9 @@ Traceability: MasterPlan §18 P0; R01,R12,R15; T01,T07,T08,T14,T16,T20.
 
 **Target paths / artifacts:** registries/sources/; contracts/v1/source.schema.json; fixtures/P0-03 (future implementation repository unless design artifact).
 
-**Implementation sequence / contract:** Inventory FRED/ALFRED, SEC EDGAR, Treasury, price/ETF candidate, FX/crypto/commodity/options and reference calendars; record root origin, availability precision, terms snapshot, permitted uses/retention, rate limit, access/cost, fallback, fixture license. Prefer official API; compare OpenBB adapter-only; choose 1 macro and 1 filing or price path plus synthetic fixture for all.
+**Implementation sequence / contract:** Inventory original publishers BLS/BEA, SEC EDGAR, Treasury, CFTC, price/ETF candidate, FX/crypto/commodity/options and reference calendars; FRED/ALFRED disabled per SRC-001; record root origin, availability precision, terms snapshot, permitted uses/retention, rate limit, access/cost, fallback, fixture license. Prefer official API; compare OpenBB adapter-only; choose 1 macro and 1 filing or price path plus synthetic fixture for all.
 
-**Acceptance fixtures / expected behavior:** Every source record validates; unknown collection/redistribution permissions deny; FRED and EDGAR candidate terms dated; 429 honors provider delay; no secrets in repo; at least 3 approved sources before continuous live archival; fixture-only acceptable for initial design gate.
+**Acceptance fixtures / expected behavior:** Every source record validates; unknown collection/redistribution permissions deny; Original publisher and EDGAR candidate terms dated; FRED restrictions tested as deny; 429 honors provider delay; no secrets in repo; at least 3 approved sources before continuous live archival; fixture-only acceptable for initial design gate.
 
 **Failure handling / exclusions:** No scrape bypass; no purchased data; candidate not approved until exact rights and access verified.
 
