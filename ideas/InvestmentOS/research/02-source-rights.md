@@ -32,3 +32,7 @@ Acceptance: denied FRED retention fixture yields RIGHTS_DENIED before any networ
 ## Remaining research work
 
 P0-03 freezes source registry and first lawful source paths; P1-06 implements only approved adapters. Source discovery keeps searching original publishers and open datasets, not circumventing terms. Geographic and alternative data research under P3-05; commercial/distribution under EXT-D. Unavailable historical vintages become coverage gaps or prospective collection, not inferred past snapshots. No paid subscription or legal representation is assumed.
+
+## SRC-002 scope correction
+
+[Free-first acquisition and scoped activation](06-free-first-source-activation.md) refines the approval process above. Documentary screening and synthetic/offline design do not depend on live-source approval; ordinary clearly permitted operation approval uses documented current terms and accountable review; ambiguous/restricted operations remain disabled pending clarification. SRC-001 stays in force. D0-C design is closed, source activation conditional and nonblocking.
