@@ -34,6 +34,8 @@ Layer exit requires a finite self-review, recorded findings, fixes and regressio
 
 | D1-A1b1 | P1-D | Seven typed provider request variants, canonical IngestRequest link, exact provider semantics; 20/20 actual Draft 2020-12 structural cases and 20/20 abstract semantic reference cases matched | [schema](../contracts/v1/provider-parameters.schema.json) commit ea78b927bcbd44355fdee69a2da52e50fe698f6e; [fixture](../fixtures/design/provider-parameters.json) commit c314513e54a403bea358cc54f22915f66312c1a5; [p1 link](../contracts/v1/p1.schema.json) commit fb9a26618c565338b2195bb19475a9d338989fe8; [contract](../specifications/13-P1-provider-request-contract.md) commit 91cd48a63084b54ff5e600acbe85fb1ac9636607; [semantic vectors](../fixtures/design/provider-semantics.json) commit 7ea948974d9aa7126182289ac101eeb907cbfa26. Standard validator run on local provider files with exact Git blob read-back; combined p0/p1 validation, live providers, independent review and runtime tests remain open. |
 
+| D-DL-01 | P1-D | Data Layer ownership, ten reliability invariants, concrete quality and coherent snapshot contract refinements, 17/17 abstract reference cases | [DL-001](../specifications/14-P1-data-layer-reliability.md) commit b3363e99a6a13405e75de611f3cc953310f75395; [fixtures](../fixtures/design/data-layer-invariants.json) commit 88cbe7847bf8dd1a2e9f2b4ba31c67384b6c89d1. Author design only; real crash/recovery/performance tests, exact schemas and independent review remain open. |
+
 ## Remaining queue
 | ID | Gate | Needs (design artifacts, not implementation completion) | Status | Next deliverable / unblock condition |
 |---|---|---|---|---|
@@ -43,7 +45,12 @@ Layer exit requires a finite self-review, recorded findings, fixes and regressio
 | D1-A1b | P1-D | D1-A1b1,D1-A1b2 | OPEN | Aggregate provider request/registry/export design and full standard schema validation. |
 | D1-A1b2 | P1-D | D1-A1b1 | OPEN | Complete source registry/export envelope and combined standard validation of exact p0/p1 bytes using local registry and format assertion; reconcile remaining unit/action/receipt semantic fixtures. Provider parameter validation already complete; do not repeat. |
 | D1-B | P1-D | D1-A0,D0-B2 | OPEN | Exact SQL migration spec and isolated validation; use existing table layout, not new competing design. |
-| D1-C | P1-D | D1-A1 | OPEN | Arrow/Parquet physical schema and fault/cursor/revoke/compaction fixtures. |
+| D1-C | P1-D | D1-C1,D1-C2,D1-C3,D1-C4 | OPEN | Aggregate storage, query, quality and recovery design; close after all four finite subtasks. |
+| D1-C1 | P1-D | D1-A1,D-DL-01 | OPEN | Exact Arrow/Parquet and SnapshotSet wire/port, logical hash, manifest/cursor/pin/GC contracts. |
+| D1-C2 | P1-D | D1-C1,D1-B | OPEN | Complete fault-injection design matrix and expected outputs for durable steps, corruption, lost ack, disk-full, pin/rights races. |
+| D1-C3 | P1-D | D1-A1,D-DL-01 | OPEN | Exact metric-quality, coverage/freshness, independent origin and authority exceptions, repair/rollback policy and fixtures. |
+| D1-C4 | P1-D | D1-C1,D1-B | OPEN | Backup/restore, scrub, compaction, migration parity and measured workload acceptance protocol. |
+| SR-P1 | P1-D | D1-A1,D1-B,D1-C | OPEN | Once complete, finite Data Layer self-review against DL-001; fix concrete defects and verify regression before independent review. |
 | D2-A | P2-D | D0-B0,D1-A0 | OPEN | Runtime/job/evidence/thesis/math schemas, state transitions and exact known-answer vectors; split into finite subtasks. |
 | D3-A | P3-D | D1-A0,D2-A | OPEN | Event/graph/metric/domain contracts and fixture coverage. |
 | D4-A | P4-D | D1-A0,D2-A | OPEN | Forecast/strategy/split/backtest contracts and sealed-evaluation protocol; parallel with D3-A where disjoint. |
@@ -51,8 +58,8 @@ Layer exit requires a finite self-review, recorded findings, fixes and regressio
 | D6-A | P6-D | D2-A,D5-A | OPEN | API/MCP scope and alert/operations design, exact wire contracts and runbook tests. |
 | D7-A | P7-D | D2-A,D4-A | OPEN | Governance/sandbox/rollback contract and failure vectors. |
 | D-PLAN-03 | All | D-PLAN-01,D-PLAN-02 | OPEN | Planning-tool contracts and acceptance fixtures, decision index, leaf-card decomposition in canonical register, exact release assignments; progressive disjoint work allowed. |
-| D-REV-01 | P0-D–P7-D | D0-A,D0-B2,D0-C,D1-A1,D1-B,D1-C,D2-A,D3-A,D4-A,D5-A,D6-A,D7-A,D-PLAN-03 | BLOCKED | Actual independent cold reviewers and all required evidence; record reviewer IDs/results by gate. |
+| D-REV-01 | P0-D–P7-D | D0-A,D0-B2,D0-C,D1-A1,D1-B,D1-C,SR-P1,D2-A,D3-A,D4-A,D5-A,D6-A,D7-A,D-PLAN-03 | BLOCKED | Actual independent cold reviewers and all required evidence; record reviewer IDs/results by gate. |
 | D-RD | RD-D | D-BASE-01 | PARKED | Nonblocking extension; predesign and activation condition retained. |
 | D-EXT | EXT-D | D-BASE-01 | PARKED | Nonblocking extension; legal/security approval and demand required. |
 
-Current next task: D1-A1b2 (registry/export envelope and combined standard validation), D1-B (migration), or D2-A (runtime and research) as dependencies allow. D-SOURCE-01 and D1-A1a are author-design DONE; no repeat absent concrete new evidence. D0-C design DONE under SRC-002; D0-C-LIVE is per-source conditional activation, not a core design blocker. Do not repeat completed profiles or screening without new evidence. D0-B2 and SR-P0-B are author-side DONE; D1-B incorporates the self-review corrections. Continue the unaffected design queue, then perform the finite layer exit self-review; independent acceptance remains separate.
+Current next task: D1-A1b2 (registry/export envelope and combined standard validation), D1-B (migration), or D2-A (runtime and research) as dependencies allow. D-SOURCE-01 and D1-A1a are author-design DONE; no repeat absent concrete new evidence. D0-C design DONE under SRC-002; D0-C-LIVE is per-source conditional activation, not a core design blocker. Do not repeat completed profiles or screening without new evidence. D0-B2 and SR-P0-B are author-side DONE; D1-B incorporates the self-review corrections. DL-001 is binding design refinement; D1-C1–C4 and SR-P1 carry the concrete remaining Data Layer reliability work. Do not reauthor DL-001 unless evidence changes. Continue the unaffected design queue, then perform the finite layer exit self-review; independent acceptance remains separate.
