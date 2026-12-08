@@ -1,0 +1,177 @@
+{
+  "version": "1.0.0",
+  "synthetic": true,
+  "engine": "SQLite 3.46.1 / Python 3.13.5",
+  "sql_git_blob": "f24b5c1105900475f3ce0114d4c9d7b196b0cffb",
+  "sql_sha256": "c9b1764b9d9c0c81b3597773d23b10b5871382cdd70863ee35c2465086bf36e3",
+  "notes": "SQL constraint-only fixture. Symbolic IDs, hashes and short dates intentionally not wire records. Each negative statement runs in separate BEGIN IMMEDIATE, attempt COMMIT, expect sqlite3.IntegrityError then rollback. Run seed after schema. WAL, foreign_keys ON, synchronous FULL. No runtime or native approved version proof.",
+  "seed_sql": "BEGIN;\nINSERT INTO source VALUES('s','root',NULL,'candidate'),('other','otherroot',NULL,'candidate');\nINSERT INTO source_version VALUES('s',1,'{}','h','2026-01-01'),('other',1,'{}','h','2026-01-01');\nUPDATE source SET active_version=1,status='approved';\nINSERT INTO rights_version VALUES('r','s','d',1,'https://test.invalid','h','2026-01-01','2027-01-01','{}'),('ro','other','d',1,'https://test.invalid','h','2026-01-01','2027-01-01','{}');\nINSERT INTO rights_state VALUES('s','d','r','active',1);\nINSERT INTO dataset_binding VALUES('s',1,'d','r','h','h','{}','enabled');\nINSERT INTO source_dataset_state VALUES('s','d',1,'active',1);\nINSERT INTO instrument VALUES('i','equity','2026-01-01');\nINSERT INTO instrument_mapping VALUES('map','i','ticker','ABC','X','2026-01-01',NULL,'2026-01-01',NULL,'ref','rev1');\nINSERT INTO ingest_request VALUES('req','scope','hash','s',1,'d',1,1,'running',NULL,1,'2026-02-01','fence',NULL);\nINSERT INTO object_catalog VALUES('obj',10,'none','objects/a','2026-01-01','verified');\nINSERT INTO object_access VALUES('obj','r','s','d');\nINSERT INTO dataset VALUES('ds','observations','scope',NULL,0),('ds2','observations','scope',NULL,0);\nINSERT INTO manifest VALUES('m1','ds',NULL,NULL,1,'logical','desc','2026-01-01','published'),('m2','ds2',NULL,NULL,1,'logical','desc','2026-01-01','published');\nUPDATE dataset SET generation=1,active_manifest_id='m1' WHERE id='ds';\nUPDATE dataset SET generation=1,active_manifest_id='m2' WHERE id='ds2';\nINSERT INTO snapshot_pin VALUES('pin','m1','owner',NULL);\nINSERT INTO outbox VALUES('evt','ds','m1','published','1.0.0','ref','ik','2026-01-01',NULL);\nINSERT INTO consumer_receipt VALUES('worker','evt','2026-01-01');\nINSERT INTO schema_migration VALUES(1,'checksum','2026-01-01');\nCOMMIT;",
+  "negative_cases": [
+    {
+      "id": "source_fk",
+      "sql": "UPDATE source SET active_version=99 WHERE id='s'",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "source_origin",
+      "sql": "UPDATE source SET root_origin_id='x' WHERE id='s'",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "rights_cross_source",
+      "sql": "UPDATE rights_state SET rights_id='ro',generation=2 WHERE source_id='s'",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "rights_generation",
+      "sql": "UPDATE rights_state SET status='revoked' WHERE source_id='s'",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "binding_cross_source",
+      "sql": "INSERT INTO dataset_binding VALUES('s',1,'x','ro','h','h','{}','enabled')",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "activation_missing",
+      "sql": "INSERT INTO source_dataset_state VALUES('s','x',1,'active',1)",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "activation_generation",
+      "sql": "UPDATE source_dataset_state SET status='suspended' WHERE source_id='s'",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "mapping_interval",
+      "sql": "INSERT INTO instrument_mapping VALUES('map2','i','ticker','ABC','X','2026-01-02','2026-01-01','2026-01-01',NULL,'ref','rev2')",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "mapping_mutation",
+      "sql": "UPDATE instrument_mapping SET known_to='2026-02-01' WHERE revision_id='rev1'",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "lease_missing",
+      "sql": "UPDATE ingest_request SET fence=NULL WHERE key='req'",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "receipt_missing",
+      "sql": "UPDATE ingest_request SET state='committed',lease_until=NULL,fence=NULL WHERE key='req'",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "request_identity",
+      "sql": "UPDATE ingest_request SET request_hash='different' WHERE key='req'",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "object_entitlement",
+      "sql": "INSERT INTO object_access VALUES('obj','ro','s','d')",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "object_negative",
+      "sql": "INSERT INTO object_catalog VALUES('x',-1,'none','objects/x','2026-01-01','verified')",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "manifest_cross_parent",
+      "sql": "INSERT INTO manifest VALUES('x','ds','m2',1,2,'l','d','2026-02-01','published')",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "manifest_null_parent_generation",
+      "sql": "INSERT INTO manifest VALUES('x','ds','m1',NULL,2,'l','d','2026-02-01','published')",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "manifest_immutable",
+      "sql": "UPDATE manifest SET logical_digest='different' WHERE id='m1'",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "dataset_generation_skip",
+      "sql": "UPDATE dataset SET generation=3,active_manifest_id='m1' WHERE id='ds'",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "dataset_cross_manifest",
+      "sql": "UPDATE dataset SET generation=2,active_manifest_id='m2' WHERE id='ds'",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "pin_missing_manifest",
+      "sql": "INSERT INTO snapshot_pin VALUES('x','none','owner',NULL)",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "outbox_duplicate",
+      "sql": "INSERT INTO outbox VALUES('evt2','ds','m1','published','1.0.0','ref','ik','2026-01-01',NULL)",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "outbox_mutation",
+      "sql": "UPDATE outbox SET payload_ref='other' WHERE event_id='evt'",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "receipt_duplicate",
+      "sql": "INSERT INTO consumer_receipt VALUES('worker','evt','2026-02-01')",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "migration_mutation",
+      "sql": "UPDATE schema_migration SET checksum='x' WHERE version=1",
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "invalid_json",
+      "sql": "INSERT INTO source_version VALUES('s',2,'{','h','2026-01-01')",
+      "expected": "IntegrityError"
+    }
+  ],
+  "transaction_cases": [
+    {
+      "id": "rollback",
+      "steps": [
+        "BEGIN IMMEDIATE",
+        "INSERT INTO manifest VALUES('m3','ds','m1',1,2,'l2','d2','2026-02-01','published')",
+        "UPDATE dataset SET generation=2,active_manifest_id='m3' WHERE id='ds' AND generation=1",
+        "INSERT INTO outbox VALUES('bad','ds','m3','published','1.0.0','ref','ik','2026-02-01',NULL)"
+      ],
+      "expected": "IntegrityError on final insert, rollback, ds generation 1/m1, m3 absent"
+    },
+    {
+      "id": "publish",
+      "steps": [
+        "BEGIN IMMEDIATE",
+        "INSERT INTO manifest VALUES('m3','ds','m1',1,2,'l2','d2','2026-02-01','published')",
+        "UPDATE dataset SET generation=2,active_manifest_id='m3' WHERE id='ds' AND generation=1",
+        "INSERT INTO outbox VALUES('evt3','ds','m3','published','1.0.0','ref','ik3','2026-02-01',NULL)",
+        "UPDATE ingest_request SET state='committed',result_ref='m3',lease_until=NULL,fence=NULL WHERE key='req'",
+        "COMMIT"
+      ],
+      "expected": "ds generation 2/m3, request committed/m3, evt3 exists once"
+    },
+    {
+      "id": "receipt_immutable",
+      "steps": [
+        "UPDATE ingest_request SET result_ref='m1' WHERE key='req'"
+      ],
+      "expected": "IntegrityError"
+    },
+    {
+      "id": "backup",
+      "steps": [
+        "SQLite Connection.backup to new database",
+        "PRAGMA integrity_check",
+        "PRAGMA foreign_key_check",
+        "read ds, evt3, pin"
+      ],
+      "expected": "ok, empty, ds generation 2/m3, evt3 once, pin m1"
+    }
+  ]
+}
