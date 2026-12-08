@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://investmentos.invalid/contracts/v1/p0.schema.json",
+  "title": "InvestmentOS P0 capability and budget contracts (proposed)",
+  "description": "Validate named $defs locally, enforce cross-field semantics separately. Exact resource ID only, no wildcard. All counters limited to JSON interoperable safe integers.",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "Hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "Instant": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+    },
+    "Action": {
+      "type": "string",
+      "enum": [
+        "read_public",
+        "read_internal",
+        "read_personal",
+        "collect",
+        "persist_raw",
+        "persist_normalized",
+        "derive",
+        "model_input",
+        "train",
+        "export",
+        "manage_source",
+        "manage_policy",
+        "promote_candidate",
+        "run_worker"
+      ]
+    },
+    "Budget": {
+      "type": "object",
+      "properties": {
+        "calls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "runtime_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "cost_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "calls",
+        "bytes",
+        "runtime_ms",
+        "cost_minor",
+        "tokens"
+      ],
+      "additionalProperties": false
+    },
+    "Scope": {
+      "type": "object",
+      "properties": {
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "user_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "classification": {
+          "type": "string",
+          "enum": [
+            "public",
+            "internal",
+            "personal",
+            "restricted"
+          ]
+        }
+      },
+      "required": [
+        "tenant_id",
+        "user_id",
+        "classification"
+      ],
+      "additionalProperties": false
+    },
+    "Resource": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "source",
+            "dataset",
+            "artifact",
+            "book",
+            "job",
+            "tool",
+            "model",
+            "configuration",
+            "candidate"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "CapabilityGrant": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "grant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "principal_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "action": {
+          "$ref": "#/$defs/Action"
+        },
+        "resource": {
+          "$ref": "#/$defs/Resource"
+        },
+        "issued_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "budget": {
+          "$ref": "#/$defs/Budget"
+        },
+        "policy_snapshot_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "revoked_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "grant_id",
+        "principal_id",
+        "task_id",
+        "scope",
+        "action",
+        "resource",
+        "issued_at",
+        "expires_at",
+        "budget",
+        "policy_snapshot_hash",
+        "revoked_at"
+      ],
+      "additionalProperties": false
+    },
+    "CapabilityRequest": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "grant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "principal_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "action": {
+          "$ref": "#/$defs/Action"
+        },
+        "resource": {
+          "$ref": "#/$defs/Resource"
+        },
+        "now": {
+          "$ref": "#/$defs/Instant"
+        },
+        "effective_policy_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "requested_budget": {
+          "$ref": "#/$defs/Budget"
+        }
+      },
+      "required": [
+        "request_id",
+        "grant_id",
+        "principal_id",
+        "task_id",
+        "scope",
+        "action",
+        "resource",
+        "now",
+        "effective_policy_hash",
+        "requested_budget"
+      ],
+      "additionalProperties": false
+    },
+    "BudgetReservation": {
+      "type": "object",
+      "properties": {
+        "reservation_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "grant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "request_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "reserved": {
+          "$ref": "#/$defs/Budget"
+        },
+        "actual": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Budget"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "reserved",
+            "settled",
+            "released",
+            "expired"
+          ]
+        },
+        "created_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Instant"
+        }
+      },
+      "required": [
+        "reservation_id",
+        "grant_id",
+        "request_id",
+        "reserved",
+        "actual",
+        "state",
+        "created_at",
+        "expires_at"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
