@@ -1,0 +1,227 @@
+{
+  "version": "1.0.0",
+  "synthetic": true,
+  "notes": "Contract-level reference only. Origin count after root clustering, domain and exception checks assumed already verified. Snapshot publication abstracts atomic transaction, not actual storage. No runtime proof.",
+  "quality_cases": [
+    {
+      "id": "DL-Q01",
+      "structural": true,
+      "domain": true,
+      "rights": true,
+      "origins": 1,
+      "conflict": false,
+      "stale": false,
+      "required": "V1",
+      "expected": "ELIGIBLE"
+    },
+    {
+      "id": "DL-Q02",
+      "structural": true,
+      "domain": false,
+      "rights": true,
+      "origins": 1,
+      "conflict": false,
+      "stale": false,
+      "required": "V1",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "DL-Q03",
+      "structural": true,
+      "domain": true,
+      "rights": true,
+      "origins": 1,
+      "conflict": false,
+      "stale": false,
+      "required": "V2",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "DL-Q04",
+      "structural": true,
+      "domain": true,
+      "rights": true,
+      "origins": 2,
+      "conflict": false,
+      "stale": false,
+      "required": "V2",
+      "expected": "ELIGIBLE"
+    },
+    {
+      "id": "DL-Q05",
+      "structural": true,
+      "domain": true,
+      "rights": true,
+      "origins": 2,
+      "conflict": true,
+      "stale": false,
+      "required": "V2",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "DL-Q06",
+      "structural": true,
+      "domain": true,
+      "rights": true,
+      "origins": 2,
+      "conflict": false,
+      "stale": true,
+      "required": "V2",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "DL-Q07",
+      "structural": false,
+      "domain": true,
+      "rights": true,
+      "origins": 2,
+      "conflict": false,
+      "stale": false,
+      "required": "V0",
+      "expected": "QUARANTINE"
+    },
+    {
+      "id": "DL-Q08",
+      "structural": true,
+      "domain": true,
+      "rights": false,
+      "origins": 2,
+      "conflict": false,
+      "stale": false,
+      "required": "V0",
+      "expected": "RIGHTS_DENIED"
+    },
+    {
+      "id": "DL-Q09",
+      "structural": true,
+      "domain": true,
+      "rights": true,
+      "origins": 1,
+      "conflict": true,
+      "stale": false,
+      "required": "V0",
+      "expected": "CONTEXT_ONLY"
+    },
+    {
+      "id": "DL-Q10",
+      "structural": true,
+      "domain": true,
+      "rights": true,
+      "origins": 1,
+      "conflict": false,
+      "stale": true,
+      "required": "V0",
+      "expected": "CONTEXT_ONLY"
+    },
+    {
+      "id": "DL-Q11",
+      "structural": true,
+      "domain": true,
+      "rights": true,
+      "origins": 1,
+      "authoritative_exception": true,
+      "conflict": false,
+      "stale": false,
+      "required": "V2",
+      "expected": "ELIGIBLE"
+    },
+    {
+      "id": "DL-Q12",
+      "structural": true,
+      "domain": false,
+      "rights": true,
+      "origins": 2,
+      "conflict": false,
+      "stale": false,
+      "required": "V2",
+      "expected": "ABSTAIN"
+    }
+  ],
+  "snapshot_cases": [
+    {
+      "id": "DL-S01",
+      "old": [
+        1,
+        1
+      ],
+      "next": [
+        2,
+        2
+      ],
+      "failure": "before_commit",
+      "expected": [
+        1,
+        1
+      ],
+      "ack": false
+    },
+    {
+      "id": "DL-S02",
+      "old": [
+        1,
+        1
+      ],
+      "next": [
+        2,
+        2
+      ],
+      "failure": "after_commit_before_ack",
+      "expected": [
+        2,
+        2
+      ],
+      "ack": false
+    },
+    {
+      "id": "DL-S03",
+      "old": [
+        1,
+        1
+      ],
+      "next": [
+        2,
+        2
+      ],
+      "failure": "none",
+      "expected": [
+        2,
+        2
+      ],
+      "ack": true
+    },
+    {
+      "id": "DL-S04",
+      "old": [
+        1,
+        1
+      ],
+      "next": [
+        2,
+        2
+      ],
+      "failure": "missing_file",
+      "expected": [
+        1,
+        1
+      ],
+      "ack": false
+    },
+    {
+      "id": "DL-S05",
+      "old": [
+        1,
+        1
+      ],
+      "next": [
+        2,
+        2
+      ],
+      "failure": "stale_generation",
+      "expected": [
+        1,
+        1
+      ],
+      "ack": false
+    }
+  ]
+}
