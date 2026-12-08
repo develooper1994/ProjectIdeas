@@ -40,3 +40,7 @@ Backup uses SQLite online backup/checkpoint plus pinned manifest and object hash
 
 ## Dependency rules
 No engine-specific SDK leaks beyond adapters. Do not install PostgreSQL/ClickHouse/Iceberg until scale-out card activation. Storage migration cards are mandatory designs, PARKED implementations. The initial product must boot offline with SQLite and Parquet only.
+
+## STOR-001 backend-neutral contract
+
+[STOR-001](../specifications/18-storage-abstraction-and-conformance.md) is the owner-approved refinement. SQLite is the reference transactional adapter, not a permanent domain dependency. Capability-specific Rust ports, typed atomic commands, backend-private native SQL/optional ORM, conformance suite and explicit migration/activation checks are mandatory. Initial local profile and existing SQLite schema evidence retained; no other backend supported until validated. No general-purpose ORM project.
