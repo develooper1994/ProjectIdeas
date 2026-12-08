@@ -45,3 +45,7 @@ No independent subagents or qualified legal reviewer were invoked in this sessio
 ## P0/P1 checkpoint update (2026-12-08)
 
 See [checkpoint and verification evidence](06-P0-P1-design-checkpoint.md). DEP-002 documents fixed SQLite WAL corruption risk and linked-engine acceptance; H01–H10 refine wire and storage semantics; BLS profile defines candidate macro source; 30 schema definitions and synthetic vectors are checked in. Limited author-run reference checks passed; full validator, native dependency/SQL compatibility, complete contracts and independent review remain blocking. No status promoted.
+
+## Source-rights gate clarification (SRC-002)
+
+[Source activation policy](../research/06-free-first-source-activation.md) supersedes any blanket external source-rights approval prerequisite. Review the rights mechanism and candidate source contracts at the core design gate; actual source-specific activation/redistribution/training permission is conditional and required only for the corresponding operation. Offline synthetic implementation does not need external provider permission. Independent engineering cold review remains mandatory.
