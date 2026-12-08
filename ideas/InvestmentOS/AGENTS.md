@@ -37,3 +37,7 @@ Before closing each layer's design, conduct one bounded skeptical self-review ag
 ## Free-first source activation
 
 Follow [SRC-002](research/06-free-first-source-activation.md): reuse existing independent acquisition projects and prefer free lawful sources. Source-specific operation approval is not a global design or offline implementation blocker; document ordinary clearly permitted uses, escalate ambiguous/restricted uses only, disable unknown operations, preserve independent engineering review. No WAF or access-control bypass. No external legal signature required for synthetic adapter work.
+
+## Rust-first acquisition
+
+Follow SRC-003 in [source project roadmap](research/07-source-project-roadmap.md). Prefer Rust for new acquisition libraries/CLIs, reuse suitable native tools, and use mature non-Rust clients as optional references or differential test oracles. A Rust rewrite is acceptable when justified by deployment, correctness, performance, memory, packaging or maintenance evidence; respect software licenses and source rights. No mandatory Python runtime for acquisition, no speculative wholesale rewrite, and no new repository prerequisite for InvestmentOS. Scientific workers remain optional. Do not implement application code until the global design gate.
