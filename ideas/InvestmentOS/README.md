@@ -21,6 +21,10 @@ Start with [DevelopmentPlan.md](DevelopmentPlan.md) — 62 development cards, ph
 
 Phase-specific cards and technical specifications are linked in the development plan. The documents below remain useful detailed historical design references; conflicts are resolved in the engineering baseline and source-rights decisions rather than silently overwritten.
 
+## Latest design checkpoint
+
+[P0/P1 design checkpoint](planning/06-P0-P1-design-checkpoint.md) — dependency/security research, first macro adapter profile, 30 JSON Schema definitions, synthetic capability/PIT fixtures, metadata/port handoff and recorded limited design checks. P0-D/P1-D still blocked; no READY card or production implementation.
+
 ## Existing design documents
 
 | Belge | İçerik | Durum |
