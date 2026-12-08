@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-08",
+  "status": "documentary screening; not a runtime RightsPolicy or legal approval",
+  "operations": [
+    "collect",
+    "transient_process",
+    "persist_raw",
+    "persist_normalized",
+    "cache",
+    "derive",
+    "model_input",
+    "train",
+    "publish",
+    "commercial_redistribute",
+    "cross_border",
+    "third_party_process"
+  ],
+  "rows": [
+    {
+      "source": "BLS",
+      "dataset": "BLS-produced CPI-U numeric series CUUR0000SA0 only",
+      "evidence": "04-bls-source-profile.md",
+      "supported": [
+        "collect",
+        "transient_process",
+        "persist_raw",
+        "persist_normalized",
+        "derive",
+        "publish"
+      ],
+      "denied": [],
+      "conditions": "Attribution, retrieval date, required BLS disclaimer, no endorsement or logo, current terms and dataset review.",
+      "documentary": {
+        "collect": "CANDIDATE_SUPPORTED",
+        "transient_process": "CANDIDATE_SUPPORTED",
+        "persist_raw": "CANDIDATE_SUPPORTED",
+        "persist_normalized": "CANDIDATE_SUPPORTED",
+        "cache": "UNKNOWN",
+        "derive": "CANDIDATE_SUPPORTED",
+        "model_input": "UNKNOWN",
+        "train": "UNKNOWN",
+        "publish": "CANDIDATE_SUPPORTED",
+        "commercial_redistribute": "UNKNOWN",
+        "cross_border": "UNKNOWN",
+        "third_party_process": "UNKNOWN"
+      },
+      "effective_runtime": {
+        "collect": "UNKNOWN",
+        "transient_process": "UNKNOWN",
+        "persist_raw": "UNKNOWN",
+        "persist_normalized": "UNKNOWN",
+        "cache": "UNKNOWN",
+        "derive": "UNKNOWN",
+        "model_input": "UNKNOWN",
+        "train": "UNKNOWN",
+        "publish": "UNKNOWN",
+        "commercial_redistribute": "UNKNOWN",
+        "cross_border": "UNKNOWN",
+        "third_party_process": "UNKNOWN"
+      },
+      "review_status": "pending"
+    },
+    {
+      "source": "SEC",
+      "dataset": "Public EDGAR standard-taxonomy entity-wide numeric facts and filing metadata only",
+      "evidence": "05-sec-edgar-profile.md",
+      "supported": [
+        "collect",
+        "transient_process",
+        "persist_raw",
+        "persist_normalized",
+        "derive",
+        "publish"
+      ],
+      "denied": [],
+      "conditions": "Declared bot, aggregate rate limits, no unreviewed exhibits, proprietary identifiers or personal data; attribution and current dataset review.",
+      "documentary": {
+        "collect": "CANDIDATE_SUPPORTED",
+        "transient_process": "CANDIDATE_SUPPORTED",
+        "persist_raw": "CANDIDATE_SUPPORTED",
+        "persist_normalized": "CANDIDATE_SUPPORTED",
+        "cache": "UNKNOWN",
+        "derive": "CANDIDATE_SUPPORTED",
+        "model_input": "UNKNOWN",
+        "train": "UNKNOWN",
+        "publish": "CANDIDATE_SUPPORTED",
+        "commercial_redistribute": "UNKNOWN",
+        "cross_border": "UNKNOWN",
+        "third_party_process": "UNKNOWN"
+      },
+      "effective_runtime": {
+        "collect": "UNKNOWN",
+        "transient_process": "UNKNOWN",
+        "persist_raw": "UNKNOWN",
+        "persist_normalized": "UNKNOWN",
+        "cache": "UNKNOWN",
+        "derive": "UNKNOWN",
+        "model_input": "UNKNOWN",
+        "train": "UNKNOWN",
+        "publish": "UNKNOWN",
+        "commercial_redistribute": "UNKNOWN",
+        "cross_border": "UNKNOWN",
+        "third_party_process": "UNKNOWN"
+      },
+      "review_status": "pending"
+    },
+    {
+      "source": "FRED/ALFRED",
+      "dataset": "All FRED/ALFRED paths, including third-party wrappers",
+      "evidence": "02-source-rights.md#critical-finding-fredalfred-is-not-an-unrestricted-archive",
+      "supported": [],
+      "denied": [
+        "collect",
+        "transient_process",
+        "persist_raw",
+        "persist_normalized",
+        "cache",
+        "derive",
+        "model_input",
+        "train",
+        "publish",
+        "commercial_redistribute",
+        "cross_border",
+        "third_party_process"
+      ],
+      "conditions": "Project deny policy SRC-001, not an assertion that every listed operation is legally prohibited. Specific permission plus reviewed change to policy required.",
+      "documentary": {
+        "collect": "PROJECT_DENY",
+        "transient_process": "PROJECT_DENY",
+        "persist_raw": "PROJECT_DENY",
+        "persist_normalized": "PROJECT_DENY",
+        "cache": "PROJECT_DENY",
+        "derive": "PROJECT_DENY",
+        "model_input": "PROJECT_DENY",
+        "train": "PROJECT_DENY",
+        "publish": "PROJECT_DENY",
+        "commercial_redistribute": "PROJECT_DENY",
+        "cross_border": "PROJECT_DENY",
+        "third_party_process": "PROJECT_DENY"
+      },
+      "effective_runtime": {
+        "collect": "DENY",
+        "transient_process": "DENY",
+        "persist_raw": "DENY",
+        "persist_normalized": "DENY",
+        "cache": "DENY",
+        "derive": "DENY",
+        "model_input": "DENY",
+        "train": "DENY",
+        "publish": "DENY",
+        "commercial_redistribute": "DENY",
+        "cross_border": "DENY",
+        "third_party_process": "DENY"
+      },
+      "review_status": "pending"
+    },
+    {
+      "source": "BEA/Treasury/CFTC/ECB/BIS",
+      "dataset": "Not yet approved datasets",
+      "evidence": "02-source-rights.md",
+      "supported": [],
+      "denied": [],
+      "conditions": "Each dataset separately reviewed before adapter activation; not necessary to repeat BLS/SEC research.",
+      "documentary": {
+        "collect": "UNKNOWN",
+        "transient_process": "UNKNOWN",
+        "persist_raw": "UNKNOWN",
+        "persist_normalized": "UNKNOWN",
+        "cache": "UNKNOWN",
+        "derive": "UNKNOWN",
+        "model_input": "UNKNOWN",
+        "train": "UNKNOWN",
+        "publish": "UNKNOWN",
+        "commercial_redistribute": "UNKNOWN",
+        "cross_border": "UNKNOWN",
+        "third_party_process": "UNKNOWN"
+      },
+      "effective_runtime": {
+        "collect": "UNKNOWN",
+        "transient_process": "UNKNOWN",
+        "persist_raw": "UNKNOWN",
+        "persist_normalized": "UNKNOWN",
+        "cache": "UNKNOWN",
+        "derive": "UNKNOWN",
+        "model_input": "UNKNOWN",
+        "train": "UNKNOWN",
+        "publish": "UNKNOWN",
+        "commercial_redistribute": "UNKNOWN",
+        "cross_border": "UNKNOWN",
+        "third_party_process": "UNKNOWN"
+      },
+      "review_status": "pending"
+    },
+    {
+      "source": "Market and alternative data",
+      "dataset": "Unselected providers",
+      "evidence": "02-source-rights.md",
+      "supported": [],
+      "denied": [],
+      "conditions": "Per-provider/dataset review; no live collection by default.",
+      "documentary": {
+        "collect": "UNKNOWN",
+        "transient_process": "UNKNOWN",
+        "persist_raw": "UNKNOWN",
+        "persist_normalized": "UNKNOWN",
+        "cache": "UNKNOWN",
+        "derive": "UNKNOWN",
+        "model_input": "UNKNOWN",
+        "train": "UNKNOWN",
+        "publish": "UNKNOWN",
+        "commercial_redistribute": "UNKNOWN",
+        "cross_border": "UNKNOWN",
+        "third_party_process": "UNKNOWN"
+      },
+      "effective_runtime": {
+        "collect": "UNKNOWN",
+        "transient_process": "UNKNOWN",
+        "persist_raw": "UNKNOWN",
+        "persist_normalized": "UNKNOWN",
+        "cache": "UNKNOWN",
+        "derive": "UNKNOWN",
+        "model_input": "UNKNOWN",
+        "train": "UNKNOWN",
+        "publish": "UNKNOWN",
+        "commercial_redistribute": "UNKNOWN",
+        "cross_border": "UNKNOWN",
+        "third_party_process": "UNKNOWN"
+      },
+      "review_status": "pending"
+    }
+  ],
+  "activation": "Independent per-dataset review must create the existing RightsPolicy record with exact terms URL/hash/version, proof, expiry and each allowed operation. Candidate support never grants runtime permission. UNKNOWN and missing deny. No live source enabled.",
+  "reference_cases": [
+    {
+      "id": "RIGHTS-01",
+      "states": [
+        "ALLOW",
+        "ALLOW"
+      ],
+      "active": true,
+      "expected": "ALLOW"
+    },
+    {
+      "id": "RIGHTS-02",
+      "states": [
+        "ALLOW",
+        "UNKNOWN"
+      ],
+      "active": true,
+      "expected": "RIGHTS_DENIED"
+    },
+    {
+      "id": "RIGHTS-03",
+      "states": [
+        "ALLOW",
+        "DENY"
+      ],
+      "active": true,
+      "expected": "RIGHTS_DENIED"
+    },
+    {
+      "id": "RIGHTS-04",
+      "states": [
+        "ALLOW"
+      ],
+      "active": false,
+      "expected": "RIGHTS_DENIED"
+    },
+    {
+      "id": "RIGHTS-05",
+      "states": [],
+      "active": true,
+      "expected": "RIGHTS_DENIED"
+    },
+    {
+      "id": "RIGHTS-06",
+      "states": [
+        "CANDIDATE_SUPPORTED"
+      ],
+      "active": true,
+      "expected": "RIGHTS_DENIED"
+    }
+  ]
+}
