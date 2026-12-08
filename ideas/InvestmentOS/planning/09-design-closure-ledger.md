@@ -5,6 +5,8 @@ As of 2026-12-08. This is the live design-work queue, not a second implementatio
 ## Work discipline
 Read this ledger and current GitHub head first. Take the first unblocked task whose design prerequisites are DONE, or a disjoint task when an earlier one is blocked. Verify acceptance once; commit artifacts and DONE evidence; move on. Never repeat a DONE task simply to improve prose or generate a similar artifact. Reopen only on a specific new failed check, contradiction, changed dependency/security/legal evidence or owner scope change; record affected IDs and evidence. BLOCKED requires an exact missing input and an unblock condition, not another recurring status report. Independent reviews are separate tasks; no author may self-certify them. Coordinate claims and SHA before writes. Preserve completed work and use existing artifacts.
 
+Layer exit requires a finite self-review, recorded findings, fixes and regression evidence. Self-review is separate from independent acceptance; the P0-B sublayer review does not close P0-D.
+
 ## Closed subtasks — do not repeat
 | ID | Gate | Acceptance satisfied | Evidence / scope |
 |---|---|---|---|
@@ -19,6 +21,8 @@ Read this ledger and current GitHub head first. Take the first unblocked task wh
 
 | D0-B2b | P0-D | Exact eight-table SQL prototype and hierarchy late/fence/expiry/depth reference vectors | [SQL](../specifications/sql/p0-budget-schema.sql) commit 25990c0d8ed396a1e69df4ba7f443659a4207433, blob a3e51dd9727a49601d5686fe87eec3759ad1b1fb matched locally executed bytes; SQLite 3.46.1: 18 negative constraint checks, integrity_check ok, foreign_key_check empty. [Vectors](../fixtures/design/p0-late-fence-expiry.json) commit 8271432d6ed43eb99868a4b19f28df2a7383dc04: 15/15 abstract reference cases matched. Cross-row transaction checks (five dimensions, receipt/state consistency, matching actual, legal transition, aggregate charge, outbox), actual simultaneous writer/crash, approved native SQLite >=3.53.4 and key-provider tests not established. Production migration remains D1-B; independent acceptance remains D-REV-01. |
 | D0-B2 | P0-D | Author-side privilege, hierarchy, exact schema prototype and port contract completed by D0-B2a/b | See those two closed subtasks. Author design closure only; D1-B integrates the tested schema, validates cross-row transactional invariants and migration/native-engine acceptance; D-REV-01 independent security review remains blocked. |
+
+| SR-P0-B | P0-D | Bounded author self-review of completed authorization/budget sublayer: four concrete contract defects corrected, 19/19 reference regression cases matched | [corrected contract](../specifications/12-P0-privilege-and-hierarchy.md), commit 327bb6a75c69b3a9b85fd5fcd0fc9ae547520f0b; [regression vectors](../fixtures/design/p0-self-review.json), commit 3cebb9956ab330440bd38d9d82bd0a8195c1d909. D1-B must incorporate descriptor binding and clock/ancestry transactional checks into migration; no independent/security implementation acceptance claimed. |
 
 ## Remaining queue
 | ID | Gate | Needs (design artifacts, not implementation completion) | Status | Next deliverable / unblock condition |
