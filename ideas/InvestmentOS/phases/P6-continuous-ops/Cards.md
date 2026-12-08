@@ -1,6 +1,6 @@
 # P6 — Continuous operations and user interfaces
 
-Status: PLANNED — specifications only; implementation prohibited until global and phase design gates close. Read [baseline](../../planning/00-baseline.md), [contract book](../../planning/03-contract-book.md), [MasterPlan](../../MasterPlan.md), [AGENTS](../../AGENTS.md).
+Status: PLANNED — specifications only; implementation prohibited until global and phase design gates close. Read [baseline](../../planning/00-baseline.md), [contract book](../../planning/03-contract-book.md), [MasterPlan](../../MasterPlan.md), [AGENTS](../../AGENTS.md), [technical specification](../../specifications/06-operations-and-evolution.md).
 
 Goal: Proactive monitoring, durable notifications, minimal interfaces, recovery and cost controls.
 
