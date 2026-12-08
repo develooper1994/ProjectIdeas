@@ -999,32 +999,7 @@
           "minLength": 1
         },
         "parameters": {
-          "type": "object",
-          "properties": {
-            "series_codes": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "start_year": {
-              "type": "integer",
-              "minimum": 1900,
-              "maximum": 9999
-            },
-            "end_year": {
-              "type": "integer",
-              "minimum": 1900,
-              "maximum": 9999
-            }
-          },
-          "required": [
-            "series_codes",
-            "start_year",
-            "end_year"
-          ],
-          "additionalProperties": false
+          "$ref": "https://investmentos.invalid/contracts/v1/provider-parameters.schema.json"
         },
         "cursor": {
           "anyOf": [
@@ -1035,7 +1010,8 @@
             {
               "type": "null"
             }
-          ]
+          ],
+          "description": "Opaque connector-issued cursor, bound to source/version, dataset, request parameters, rights/policy and expiry; never a URL or filesystem path."
         },
         "idempotency_key": {
           "type": "string",
