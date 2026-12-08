@@ -25,3 +25,7 @@ Each product has a stable input/output contract, independent fixture runner/CLI,
 Dependency direction: contracts ← storage/math/runtime libraries ← domain products ← application orchestrator ← Edge. No cycle; no product directly reads another product's private database. IPC for isolated workers is versioned structured messages, Arrow for bulk data; no arbitrary eval. Each product has minimal fixture configuration, test target and export/import roundtrip. Compatibility uses explicit major schema versions; unknown major is rejected. Separate repository only if independent consumer, deployment or maintenance benefit outweighs coordination cost.
 
 External dependencies: ConfigForge (optional configuration adapter), OEIN (optional shared data contracts), AI Holding (optional orchestration adapter), Dynamic GUI (optional presentation). Provide default implementations so none blocks InvestmentOS. Economic Simulator and Marketplace are standalone extensions. No user forced into AI, paid data or a specific broker. Monetization only after licensing, security and legal review; derived signals not automatically redistribution-safe.
+
+## Storage abstraction extraction candidate
+
+[STOR-001](../specifications/18-storage-abstraction-and-conformance.md): storage-contracts, storage-conformance and storage-sqlite are proposed reusable package boundaries inside EconData Core. Extraction/alternative backend implementation conditional on second consumer, measured need, stable contracts and real conformance; not an additional mandatory product or service.
