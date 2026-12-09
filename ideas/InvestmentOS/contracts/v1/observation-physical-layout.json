@@ -141,7 +141,7 @@
     {
       "name": "raw_ref",
       "nullable": true,
-      "type": "struct{object_type:utf8,object_id:utf8,revision_id:utf8,hash:utf8}"
+      "type": "utf8"
     },
     {
       "name": "parser_version",
