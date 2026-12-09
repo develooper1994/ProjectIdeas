@@ -43,12 +43,12 @@ def replay(db,desc,scope='scope'):
         row=one(db,'SELECT g.request_hash,g.member_count,s.request_json,s.request_hash,s.result_json,s.result_hash FROM publication_group g LEFT JOIN publication_group_seal s ON s.group_id=g.id WHERE g.id=? AND g.scope_hash=?',(gid,scope))
         if not row:return 'NOT_FOUND',None
         if not row[2]:return 'INTEGRITY_FAILURE',None
-        if digest(desc)!=row[0]:return 'CONFLICT',None
         # Check every member's current rights before exposing any result or detailed diagnostics.
         members=db.execute('SELECT r.request_key,r.id,r.receipt_hash,r.manifest_id,m.dataset_id,m.generation,m.parent_id,m.descriptor_hash,m.logical_digest,s.body_json,s.body_hash FROM ingest_receipt r JOIN manifest m ON m.id=r.manifest_id LEFT JOIN ingest_receipt_seal s ON s.receipt_id=r.id WHERE r.group_id=? ORDER BY m.dataset_id',(gid,)).fetchall()
         if len(members)!=row[1]:return 'INTEGRITY_FAILURE',None
         for k,*_ in members:
             if guard(db,k,'unused',NOW)!='REPLAY':return 'RIGHTS_DENIED',None
+        if digest(desc)!=row[0]:return 'CONFLICT',None
         if sha(row[2].encode())!=row[3] or row[0]!=row[3] or row[2]!=canon(desc) or sha(row[4].encode())!=row[5]:return 'INTEGRITY_FAILURE',None
         result=json.loads(row[4]);expected=[]
         if len(desc['members'])!=len(members):return 'INTEGRITY_FAILURE',None
@@ -94,6 +94,7 @@ def main():
         check('no-latest-substitution',replay(db,desc)[1]['members'][0]['manifest_id']=='m-a')
         db.execute("UPDATE rights_state SET status='revoked',generation=2 WHERE dataset_key='b'")
         check('one-revoked-denies-all',replay(db,desc)==('RIGHTS_DENIED',None))
+        check('revoked-before-conflict',replay(db,{**desc,'policy_snapshot_hash':'changed'})==('RIGHTS_DENIED',None))
         db.execute("UPDATE rights_state SET status='active',generation=3 WHERE dataset_key='b'")
         # Test corruption by deliberately removing the defensive trigger in this disposable DB.
         db.execute('DROP TRIGGER receipt_seal_no_update');db.execute("UPDATE ingest_receipt_seal SET body_json='{}' WHERE receipt_id='receipt-b'")
