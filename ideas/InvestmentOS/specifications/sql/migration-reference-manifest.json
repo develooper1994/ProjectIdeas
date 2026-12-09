@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "status": "reference_only",
+  "engine": "SQLite 3.46.1",
+  "source_blobs": {
+    "p1-metadata-schema.sql": "f24b5c1105900475f3ce0114d4c9d7b196b0cffb",
+    "p0-budget-schema.sql": "a3e51dd9727a49601d5686fe87eec3759ad1b1fb",
+    "p0-budget-guards.sql": "415e9269e827e25d98d4f2ef5764e978939c0a4c",
+    "p0-budget-accounting-guards.sql": "0e5e683d183c55cb41f517c46c9746f64b39e3f2",
+    "budget-exceptional-guards.sql": "0cdf8c15321ee6e39103d8b5bb8c1f0c2433bf4f",
+    "p1-publication-schema.sql": "5e9d218e73a67b71f64ad231ec2d62979dda5faa"
+  },
+  "migrations": [
+    {
+      "version": 1,
+      "files": [
+        "p1-metadata-schema.sql"
+      ],
+      "sha256": "c9b1764b9d9c0c81b3597773d23b10b5871382cdd70863ee35c2465086bf36e3",
+      "schema_fingerprint": "05f461c95d91a35e043576b34fca1f4d8331f4465566b0c5d1bf50dae9e6335b"
+    },
+    {
+      "version": 2,
+      "files": [
+        "p0-budget-schema.sql",
+        "p0-budget-guards.sql",
+        "p0-budget-accounting-guards.sql",
+        "budget-exceptional-guards.sql"
+      ],
+      "transform": "strip exact outer PRAGMA foreign_keys = ON;\\nBEGIN IMMEDIATE;\\n and final COMMIT;\\n from first file; concatenate raw UTF-8 source text in listed order without additional separators",
+      "sha256": "d112a61d4d95cc1fe79c31f3937072f56f9183350304319c2c940b114eef53bc",
+      "schema_fingerprint": "8dc69810dfd01f1f224dac3cfa24dde0277e656c25ea19e2a58c407a5f2d24ae"
+    },
+    {
+      "version": 3,
+      "files": [
+        "p1-publication-schema.sql"
+      ],
+      "sha256": "2987f1f074380374951649ee589c9bf5eab2d259a60cb84c34e42f5cd25da13f",
+      "schema_fingerprint": "5cd22071dbdf3cfcac10cbb45fce181385c92e297b19fa0237f05abcee8a58a0"
+    }
+  ],
+  "fingerprint_algorithm": "SHA-256 over compact UTF-8 JSON array of [type,name,tbl_name,sql] rows from main.sqlite_schema ordered by type/name/tbl_name COLLATE BINARY, excluding only sqlite_stat1/sqlite_stat4; preserve SQL text and null autoindex DDL, omit rootpage",
+  "checks": [
+    {
+      "script": "migration_fingerprint_reference.py",
+      "git_blob": "e470c841d62f11bad3a88dd4a983a04316f4e7a6",
+      "passed": 27,
+      "total": 27
+    },
+    {
+      "script": "group_publication_reference.py",
+      "git_blob": "fcf06a6cc4caed6ed7abd00a3b2b5f8a374f88ee",
+      "passed": 25,
+      "total": 25
+    }
+  ],
+  "tables": 37,
+  "limitations": [
+    "Below production minimum SQLite 3.53.4",
+    "Synthetic identities, time, stage and operation authorization",
+    "No physical Arrow/Parquet references or pin/GC migration",
+    "No independent review or production conformance"
+  ]
+}
