@@ -1,0 +1,338 @@
+{
+  "version": "1.0.0",
+  "synthetic": true,
+  "notes": "Abstract semantic oracle over validated source profile/calendar/epoch and synthetic expected-key evidence. true evidence means independently verified under frozen source policy, not trust in provider flag. No live acquisition, source calendar, physical file, standard schema or production proof.",
+  "cases": [
+    {
+      "id": "P01",
+      "expected_keys": [
+        "a@0",
+        "b@0"
+      ],
+      "records": [
+        [
+          "a@0",
+          "present",
+          true
+        ],
+        [
+          "b@0",
+          "present",
+          true
+        ]
+      ],
+      "window": [
+        0,
+        1
+      ],
+      "authorized": true,
+      "profile_match": true,
+      "epoch_match": true,
+      "calendar": true,
+      "expected": "complete"
+    },
+    {
+      "id": "P02",
+      "expected_keys": [
+        "a@0",
+        "b@0"
+      ],
+      "records": [
+        [
+          "a@0",
+          "present",
+          true
+        ]
+      ],
+      "window": [
+        0,
+        1
+      ],
+      "authorized": true,
+      "profile_match": true,
+      "epoch_match": true,
+      "calendar": true,
+      "expected": "partial"
+    },
+    {
+      "id": "P03",
+      "expected_keys": [
+        "a@0"
+      ],
+      "records": [
+        [
+          "a@0",
+          "absent",
+          true
+        ]
+      ],
+      "absence_allowed": true,
+      "window": [
+        0,
+        1
+      ],
+      "authorized": true,
+      "profile_match": true,
+      "epoch_match": true,
+      "calendar": true,
+      "expected": "complete"
+    },
+    {
+      "id": "P04",
+      "expected_keys": [
+        "a@0"
+      ],
+      "records": [
+        [
+          "a@0",
+          "absent",
+          true
+        ]
+      ],
+      "absence_allowed": false,
+      "window": [
+        0,
+        1
+      ],
+      "authorized": true,
+      "profile_match": true,
+      "epoch_match": true,
+      "calendar": true,
+      "expected": "partial"
+    },
+    {
+      "id": "P05",
+      "expected_keys": [
+        "a@0"
+      ],
+      "records": [
+        [
+          "a@0",
+          "present",
+          false
+        ]
+      ],
+      "window": [
+        0,
+        1
+      ],
+      "authorized": true,
+      "profile_match": true,
+      "epoch_match": true,
+      "calendar": true,
+      "expected": "partial"
+    },
+    {
+      "id": "P06",
+      "expected_keys": [
+        "a@0"
+      ],
+      "records": [
+        [
+          "a@0",
+          "present",
+          true
+        ],
+        [
+          "a@0",
+          "absent",
+          true
+        ]
+      ],
+      "window": [
+        0,
+        1
+      ],
+      "authorized": true,
+      "profile_match": true,
+      "epoch_match": true,
+      "calendar": true,
+      "expected": "INTEGRITY_FAILURE"
+    },
+    {
+      "id": "P07",
+      "expected_keys": [
+        "a@0"
+      ],
+      "records": [
+        [
+          "b@0",
+          "present",
+          true
+        ]
+      ],
+      "window": [
+        0,
+        1
+      ],
+      "authorized": true,
+      "profile_match": true,
+      "epoch_match": true,
+      "calendar": true,
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "P08",
+      "expected_keys": [],
+      "records": [],
+      "no_due_verified": true,
+      "window": [
+        0,
+        1
+      ],
+      "authorized": true,
+      "profile_match": true,
+      "epoch_match": true,
+      "calendar": true,
+      "expected": "complete"
+    },
+    {
+      "id": "P09",
+      "expected_keys": [],
+      "records": [],
+      "no_due_verified": false,
+      "window": [
+        0,
+        1
+      ],
+      "authorized": true,
+      "profile_match": true,
+      "epoch_match": true,
+      "calendar": true,
+      "expected": "unknown"
+    },
+    {
+      "id": "P10",
+      "expected_keys": [
+        "a@0"
+      ],
+      "records": [
+        [
+          "a@0",
+          "present",
+          true
+        ]
+      ],
+      "window": [
+        1,
+        1
+      ],
+      "authorized": true,
+      "profile_match": true,
+      "epoch_match": true,
+      "calendar": true,
+      "expected": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "P11",
+      "expected_keys": [
+        "a@0"
+      ],
+      "records": [
+        [
+          "a@0",
+          "present",
+          true
+        ]
+      ],
+      "window": [
+        0,
+        1
+      ],
+      "authorized": false,
+      "profile_match": true,
+      "epoch_match": true,
+      "calendar": true,
+      "expected": "RIGHTS_DENIED"
+    },
+    {
+      "id": "P12",
+      "expected_keys": [
+        "a@0"
+      ],
+      "records": [
+        [
+          "a@0",
+          "present",
+          true
+        ]
+      ],
+      "window": [
+        0,
+        1
+      ],
+      "authorized": true,
+      "profile_match": false,
+      "epoch_match": true,
+      "calendar": true,
+      "expected": "CONFLICT"
+    },
+    {
+      "id": "P13",
+      "expected_keys": [
+        "a@0"
+      ],
+      "records": [
+        [
+          "a@0",
+          "present",
+          true
+        ]
+      ],
+      "window": [
+        0,
+        1
+      ],
+      "authorized": true,
+      "profile_match": true,
+      "epoch_match": false,
+      "calendar": true,
+      "expected": "CONFLICT"
+    },
+    {
+      "id": "P14",
+      "expected_keys": [
+        "a@0"
+      ],
+      "records": [
+        [
+          "a@0",
+          "present",
+          true
+        ]
+      ],
+      "window": [
+        0,
+        1
+      ],
+      "authorized": true,
+      "profile_match": true,
+      "epoch_match": true,
+      "calendar": false,
+      "expected": "unknown"
+    },
+    {
+      "id": "P15",
+      "expected_keys": [
+        "a@0",
+        "a@0"
+      ],
+      "records": [
+        [
+          "a@0",
+          "present",
+          true
+        ]
+      ],
+      "window": [
+        0,
+        1
+      ],
+      "authorized": true,
+      "profile_match": true,
+      "epoch_match": true,
+      "calendar": true,
+      "expected": "INVALID_ARGUMENT"
+    }
+  ]
+}
