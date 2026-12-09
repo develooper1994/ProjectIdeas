@@ -8,7 +8,8 @@
     "p0-budget-guards.sql": "415e9269e827e25d98d4f2ef5764e978939c0a4c",
     "p0-budget-accounting-guards.sql": "0e5e683d183c55cb41f517c46c9746f64b39e3f2",
     "budget-exceptional-guards.sql": "0cdf8c15321ee6e39103d8b5bb8c1f0c2433bf4f",
-    "p1-publication-schema.sql": "5e9d218e73a67b71f64ad231ec2d62979dda5faa"
+    "p1-publication-schema.sql": "5e9d218e73a67b71f64ad231ec2d62979dda5faa",
+    "p1-publication-seals.sql": "0975ef9fb97b3fb5ef990793205db909ad7ee975"
   },
   "migrations": [
     {
@@ -38,6 +39,15 @@
       ],
       "sha256": "2987f1f074380374951649ee589c9bf5eab2d259a60cb84c34e42f5cd25da13f",
       "schema_fingerprint": "5cd22071dbdf3cfcac10cbb45fce181385c92e297b19fa0237f05abcee8a58a0"
+    },
+    {
+      "version": 4,
+      "files": [
+        "p1-publication-seals.sql"
+      ],
+      "sha256": "ef3e4b27e299fee276543b41e31647c373ae95e774b548f47441ea91cf0271ec",
+      "schema_fingerprint": "60cf163c3cf2de49ff1fd9a49bde96b3a94be078e8cb5812a291ec437b332f8c",
+      "precondition": "empty pre-release ingest_receipt/publication_group history, never silently backfill unsealed receipts"
     }
   ],
   "fingerprint_algorithm": "SHA-256 over compact UTF-8 JSON array of [type,name,tbl_name,sql] rows from main.sqlite_schema ordered by type/name/tbl_name COLLATE BINARY, excluding only sqlite_stat1/sqlite_stat4; preserve SQL text and null autoindex DDL, omit rootpage",
@@ -53,9 +63,15 @@
       "git_blob": "fcf06a6cc4caed6ed7abd00a3b2b5f8a374f88ee",
       "passed": 25,
       "total": 25
+    },
+    {
+      "script": "publication_seals_reference.py",
+      "git_blob": "391faf05be79bf5c8118f6b595d5f06b96ccb355",
+      "passed": 25,
+      "total": 25
     }
   ],
-  "tables": 37,
+  "tables": 39,
   "limitations": [
     "Below production minimum SQLite 3.53.4",
     "Synthetic identities, time, stage and operation authorization",
