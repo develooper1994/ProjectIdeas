@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0.0",
+  "family": "observations",
+  "schema_major": 1,
+  "arrow_fields": [
+    {
+      "name": "schema_version",
+      "nullable": false,
+      "type": "utf8"
+    },
+    {
+      "name": "id",
+      "nullable": false,
+      "type": "utf8"
+    },
+    {
+      "name": "revision_id",
+      "nullable": false,
+      "type": "utf8"
+    },
+    {
+      "name": "supersedes_id",
+      "nullable": true,
+      "type": "utf8"
+    },
+    {
+      "name": "scope",
+      "nullable": false,
+      "type": "struct{tenant_id:utf8,user_id:utf8?,classification:utf8}"
+    },
+    {
+      "name": "created_at",
+      "nullable": false,
+      "type": "timestamp_us_utc"
+    },
+    {
+      "name": "producer_id",
+      "nullable": false,
+      "type": "utf8"
+    },
+    {
+      "name": "producer_version",
+      "nullable": false,
+      "type": "utf8"
+    },
+    {
+      "name": "lineage_refs",
+      "nullable": false,
+      "type": "list<struct{object_type:utf8,object_id:utf8,revision_id:utf8,hash:utf8}>"
+    },
+    {
+      "name": "rights_id",
+      "nullable": false,
+      "type": "utf8"
+    },
+    {
+      "name": "content_hash",
+      "nullable": false,
+      "type": "utf8"
+    },
+    {
+      "name": "source_id",
+      "nullable": false,
+      "type": "utf8"
+    },
+    {
+      "name": "root_origin_id",
+      "nullable": false,
+      "type": "utf8"
+    },
+    {
+      "name": "series_id",
+      "nullable": false,
+      "type": "utf8"
+    },
+    {
+      "name": "instrument_id",
+      "nullable": true,
+      "type": "utf8"
+    },
+    {
+      "name": "metric_id",
+      "nullable": false,
+      "type": "utf8"
+    },
+    {
+      "name": "unit_id",
+      "nullable": false,
+      "type": "utf8"
+    },
+    {
+      "name": "currency",
+      "nullable": true,
+      "type": "utf8"
+    },
+    {
+      "name": "decimal_value",
+      "nullable": true,
+      "type": "utf8"
+    },
+    {
+      "name": "value_state",
+      "nullable": false,
+      "type": "utf8"
+    },
+    {
+      "name": "valid_from",
+      "nullable": false,
+      "type": "timestamp_us_utc"
+    },
+    {
+      "name": "valid_to",
+      "nullable": false,
+      "type": "timestamp_us_utc"
+    },
+    {
+      "name": "published",
+      "nullable": true,
+      "type": "struct{earliest:timestamp_us_utc,latest:timestamp_us_utc,precision:utf8,source_timezone:utf8,original_label:utf8}"
+    },
+    {
+      "name": "available",
+      "nullable": true,
+      "type": "struct{earliest:timestamp_us_utc,latest:timestamp_us_utc,precision:utf8,source_timezone:utf8,original_label:utf8}"
+    },
+    {
+      "name": "received_at",
+      "nullable": false,
+      "type": "timestamp_us_utc"
+    },
+    {
+      "name": "accepted_at",
+      "nullable": false,
+      "type": "timestamp_us_utc"
+    },
+    {
+      "name": "source_revision_order",
+      "nullable": true,
+      "type": "int64"
+    },
+    {
+      "name": "raw_ref",
+      "nullable": true,
+      "type": "struct{object_type:utf8,object_id:utf8,revision_id:utf8,hash:utf8}"
+    },
+    {
+      "name": "parser_version",
+      "nullable": false,
+      "type": "utf8"
+    },
+    {
+      "name": "quality_flags",
+      "nullable": false,
+      "type": "list<utf8>"
+    },
+    {
+      "name": "uncertainty",
+      "nullable": true,
+      "type": "utf8"
+    }
+  ],
+  "notation": "utf8=Arrow Utf8; int64=Arrow Int64 signed; timestamp_us_utc=Arrow Timestamp(Microsecond,Some(\"UTC\")); ?=nullable field; list<T>=Arrow List with non-null elements named item; struct children in listed order; all other fields non-null",
+  "parquet": {
+    "format_version": "2.6",
+    "compression": "zstd",
+    "compression_level": 3,
+    "row_group_max_rows": 65536,
+    "max_uncompressed_row_bytes": 1048576,
+    "target_file_compressed_bytes": 134217728,
+    "max_file_compressed_bytes": 536870912,
+    "statistics": true,
+    "dictionary_encoding": false,
+    "partition": "UTC valid_from year/month",
+    "sort": [
+      "series_id",
+      "valid_from",
+      "source_id",
+      "available.latest nulls first",
+      "revision_id"
+    ]
+  },
+  "canonical": "lossless Observation JSON roundtrip, no floating conversion, timestamp original canonical UTC micros, include nested provenance, preserve exact list order",
+  "notes": "Proposed physical schema; native writer compatibility not yet proven. Schema hash = SHA256 RFC8785 of this descriptor excluding notes."
+}
