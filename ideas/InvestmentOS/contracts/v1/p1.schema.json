@@ -3062,6 +3062,268 @@
         "replayed"
       ],
       "additionalProperties": false
+    },
+    "SnapshotMember": {
+      "type": "object",
+      "properties": {
+        "dataset_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "manifest_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "manifest_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "logical_digest": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "manifest_id",
+        "generation",
+        "manifest_hash",
+        "logical_digest"
+      ],
+      "additionalProperties": false
+    },
+    "SnapshotSet": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "generation_vector": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SnapshotMember"
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "created_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "generation_vector",
+        "created_at",
+        "scope",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "SnapshotLease": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "pin_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "snapshot_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "owner_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "created_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "state": {
+          "enum": [
+            "active",
+            "released",
+            "expired"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "pin_id",
+        "snapshot_id",
+        "owner_id",
+        "scope",
+        "created_at",
+        "expires_at",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "PhysicalFileRef": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "byte_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "row_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "physical_schema_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "partition_year": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999
+        },
+        "partition_month": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "family": {
+          "const": "observations"
+        },
+        "schema_major": {
+          "const": 1
+        },
+        "codec": {
+          "const": "parquet_zstd"
+        },
+        "min_valid_from": {
+          "$ref": "#/$defs/Instant"
+        },
+        "max_valid_to": {
+          "$ref": "#/$defs/Instant"
+        }
+      },
+      "required": [
+        "schema_version",
+        "hash",
+        "byte_count",
+        "row_count",
+        "physical_schema_hash",
+        "partition_year",
+        "partition_month",
+        "family",
+        "schema_major",
+        "codec",
+        "min_valid_from",
+        "max_valid_to"
+      ],
+      "additionalProperties": false
+    },
+    "PageCursorClaims": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "key_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "scope_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "principal_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "snapshot_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "snapshot_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "pin_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "query_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "policy_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "rights_epoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "last_key": {
+          "type": "object",
+          "properties": {
+            "series_id": {
+              "$ref": "#/$defs/Id"
+            },
+            "valid_from": {
+              "$ref": "#/$defs/Instant"
+            },
+            "source_id": {
+              "$ref": "#/$defs/Id"
+            },
+            "revision_id": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "series_id",
+            "valid_from",
+            "source_id",
+            "revision_id"
+          ],
+          "additionalProperties": false
+        },
+        "issued_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Instant"
+        }
+      },
+      "required": [
+        "schema_version",
+        "key_id",
+        "scope_hash",
+        "principal_id",
+        "snapshot_id",
+        "snapshot_hash",
+        "pin_id",
+        "query_hash",
+        "policy_version",
+        "rights_epoch",
+        "last_key",
+        "issued_at",
+        "expires_at"
+      ],
+      "additionalProperties": false
     }
   }
 }
