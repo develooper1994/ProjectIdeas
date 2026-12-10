@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "design_revision": "0.2.0-proposed",
-  "date": "2026-12-08",
+  "design_revision": "0.3.0-proposed",
+  "date": "2026-12-10",
   "status": "design-only; no implementation release published",
   "global_core_design_gate_ids": [
     "P0-D",
@@ -491,7 +491,8 @@
         "P0-D"
       ],
       "child_ids": [
-        "P0-01a"
+        "P0-01a",
+        "P0-01b"
       ],
       "target_investmentos_version": "0.1.0",
       "conditional": false,
@@ -515,7 +516,10 @@
         "P0-D",
         "P0-01"
       ],
-      "child_ids": [],
+      "child_ids": [
+        "P0-02a",
+        "P0-02b"
+      ],
       "target_investmentos_version": "0.1.0",
       "conditional": false,
       "activation": null,
@@ -541,7 +545,9 @@
         "P0-D",
         "P0-01"
       ],
-      "child_ids": [],
+      "child_ids": [
+        "P0-03a"
+      ],
       "target_investmentos_version": "0.1.0",
       "conditional": false,
       "activation": null,
@@ -566,7 +572,10 @@
         "P0-D",
         "P0-01"
       ],
-      "child_ids": [],
+      "child_ids": [
+        "P0-04a",
+        "P0-04b"
+      ],
       "target_investmentos_version": "0.1.0",
       "conditional": false,
       "activation": null,
@@ -638,7 +647,8 @@
       ],
       "child_ids": [
         "P1-01a",
-        "P1-01b"
+        "P1-01b",
+        "P1-01c"
       ],
       "target_investmentos_version": "0.1.0",
       "conditional": false,
@@ -666,7 +676,9 @@
         "P1-05"
       ],
       "child_ids": [
-        "P1-02a"
+        "P1-02a",
+        "P1-02b",
+        "P1-02c"
       ],
       "target_investmentos_version": "0.1.0",
       "conditional": false,
@@ -692,7 +704,9 @@
         "P1-02"
       ],
       "child_ids": [
-        "P1-03a"
+        "P1-03a",
+        "P1-03b",
+        "P1-03c"
       ],
       "target_investmentos_version": "0.1.0",
       "conditional": false,
@@ -715,9 +729,12 @@
       "phase": "P1-evidence-data",
       "kind": "implementation",
       "depends_on": [
-        "P1-03"
+        "P1-03",
+        "P1-06"
       ],
-      "child_ids": [],
+      "child_ids": [
+        "P1-04a"
+      ],
       "target_investmentos_version": "0.1.0",
       "conditional": false,
       "activation": null,
@@ -738,10 +755,12 @@
       "kind": "implementation",
       "depends_on": [
         "P0-02",
-        "P1-D"
+        "P1-D",
+        "P1-01"
       ],
       "child_ids": [
-        "P1-05a"
+        "P1-05a",
+        "P1-05b"
       ],
       "target_investmentos_version": "0.1.0",
       "conditional": false,
@@ -770,7 +789,10 @@
         "P1-03"
       ],
       "child_ids": [
-        "P1-06a"
+        "P1-06a",
+        "P1-06b",
+        "P1-06c",
+        "P1-06d"
       ],
       "target_investmentos_version": "0.1.0",
       "conditional": false,
@@ -797,7 +819,11 @@
         "P1-03",
         "P1-06"
       ],
-      "child_ids": [],
+      "child_ids": [
+        "P1-07a",
+        "P1-07b",
+        "P1-07c"
+      ],
       "target_investmentos_version": "0.1.0",
       "conditional": false,
       "activation": null,
@@ -822,7 +848,10 @@
         "P1-06",
         "P1-07"
       ],
-      "child_ids": [],
+      "child_ids": [
+        "P1-08a",
+        "P1-08b"
+      ],
       "target_investmentos_version": "0.1.0",
       "conditional": false,
       "activation": null,
@@ -1976,7 +2005,7 @@
     },
     {
       "id": "P0-01a",
-      "title": "Workspace lock and CI",
+      "title": "Reproducible workspace",
       "owner_role": "Architect",
       "product": "platform",
       "phase": "P0-foundation",
@@ -1993,13 +2022,13 @@
         "R15"
       ],
       "tests": [],
-      "acceptance_source": "specifications/09-P0-P1-implementation-handoff.md",
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
       "parent_id": "P0-01",
       "target_product_version": "0.1.0"
     },
     {
       "id": "P1-01a",
-      "title": "Typed data and validation",
+      "title": "Canonical wire primitives and envelopes",
       "owner_role": "Data",
       "product": "econ-data-core",
       "phase": "P1-evidence-data",
@@ -2019,13 +2048,13 @@
       "tests": [
         "T01"
       ],
-      "acceptance_source": "specifications/09-P0-P1-implementation-handoff.md",
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
       "parent_id": "P1-01",
       "target_product_version": "0.1.0"
     },
     {
       "id": "P1-01b",
-      "title": "Metadata migration",
+      "title": "Seven-prefix migration runner",
       "owner_role": "Data",
       "product": "econ-data-core",
       "phase": "P1-evidence-data",
@@ -2046,13 +2075,13 @@
       "tests": [
         "T01"
       ],
-      "acceptance_source": "specifications/09-P0-P1-implementation-handoff.md",
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
       "parent_id": "P1-01",
       "target_product_version": "0.1.0"
     },
     {
       "id": "P1-02a",
-      "title": "CAS blob and manifest",
+      "title": "Bounded CAS and staging",
       "owner_role": "Data",
       "product": "econ-data-core",
       "phase": "P1-evidence-data",
@@ -2073,19 +2102,20 @@
       "tests": [
         "T03"
       ],
-      "acceptance_source": "specifications/09-P0-P1-implementation-handoff.md",
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
       "parent_id": "P1-02",
       "target_product_version": "0.1.0"
     },
     {
       "id": "P1-03a",
-      "title": "PIT query fixtures",
+      "title": "Bounded native PIT query",
       "owner_role": "Data",
       "product": "econ-data-core",
       "phase": "P1-evidence-data",
       "kind": "subcard",
       "depends_on": [
-        "P1-02"
+        "P1-02",
+        "P1-03b"
       ],
       "child_ids": [],
       "target_investmentos_version": "0.1.0",
@@ -2098,20 +2128,22 @@
       "tests": [
         "T02"
       ],
-      "acceptance_source": "specifications/09-P0-P1-implementation-handoff.md",
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
       "parent_id": "P1-03",
       "target_product_version": "0.1.0"
     },
     {
       "id": "P1-05a",
-      "title": "Rights and budget",
+      "title": "Durable rights and budget commands",
       "owner_role": "Risk + Security",
       "product": "risk-policy",
       "phase": "P1-evidence-data",
       "kind": "subcard",
       "depends_on": [
         "P0-02",
-        "P1-D"
+        "P1-D",
+        "P1-01",
+        "P1-05b"
       ],
       "child_ids": [],
       "target_investmentos_version": "0.1.0",
@@ -2126,7 +2158,7 @@
         "T07",
         "T16"
       ],
-      "acceptance_source": "specifications/09-P0-P1-implementation-handoff.md",
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
       "parent_id": "P1-05",
       "target_product_version": "0.1.0"
     },
@@ -2153,8 +2185,571 @@
         "T01",
         "T04"
       ],
-      "acceptance_source": "specifications/09-P0-P1-implementation-handoff.md",
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
       "parent_id": "P1-06",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P0-01b",
+      "title": "Planning validation and module boundaries",
+      "owner_role": "Architect",
+      "product": "platform",
+      "phase": "P0-foundation",
+      "kind": "subcard",
+      "depends_on": [
+        "P0-D",
+        "P0-01a"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R15"
+      ],
+      "tests": [],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P0-01",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P0-02a",
+      "title": "Typed capability predicates",
+      "owner_role": "Security",
+      "product": "risk-policy",
+      "phase": "P0-foundation",
+      "kind": "subcard",
+      "depends_on": [
+        "P0-D",
+        "P0-01"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R12"
+      ],
+      "tests": [
+        "T07",
+        "T08"
+      ],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P0-02",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P0-02b",
+      "title": "Local identity and key boundary",
+      "owner_role": "Security",
+      "product": "risk-policy",
+      "phase": "P0-foundation",
+      "kind": "subcard",
+      "depends_on": [
+        "P0-D",
+        "P0-01",
+        "P0-02a"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R12"
+      ],
+      "tests": [
+        "T07",
+        "T08"
+      ],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P0-02",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P0-03a",
+      "title": "Source registry and operation screening",
+      "owner_role": "Data",
+      "product": "econ-data-core",
+      "phase": "P0-foundation",
+      "kind": "subcard",
+      "depends_on": [
+        "P0-D",
+        "P0-01"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R01"
+      ],
+      "tests": [
+        "T16"
+      ],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P0-03",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P0-04a",
+      "title": "Local paths and fault harness",
+      "owner_role": "SRE",
+      "product": "platform",
+      "phase": "P0-foundation",
+      "kind": "subcard",
+      "depends_on": [
+        "P0-D",
+        "P0-01"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R12"
+      ],
+      "tests": [
+        "T14"
+      ],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P0-04",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P0-04b",
+      "title": "Reduced backup/recovery harness",
+      "owner_role": "SRE",
+      "product": "platform",
+      "phase": "P0-foundation",
+      "kind": "subcard",
+      "depends_on": [
+        "P0-D",
+        "P0-01",
+        "P0-04a",
+        "P0-02b"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R12"
+      ],
+      "tests": [
+        "T14"
+      ],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P0-04",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-01c",
+      "title": "Instrument, unit and revision identity",
+      "owner_role": "Data",
+      "product": "econ-data-core",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P1-D",
+        "P0-03",
+        "P1-01b"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R02"
+      ],
+      "tests": [
+        "T01"
+      ],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P1-01",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-05b",
+      "title": "Effective configuration and epoch",
+      "owner_role": "Risk + Security",
+      "product": "risk-policy",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P0-02",
+        "P1-D",
+        "P1-01"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R04",
+        "R12"
+      ],
+      "tests": [
+        "T07",
+        "T16"
+      ],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P1-05",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-02b",
+      "title": "Canonical batch publication and coverage",
+      "owner_role": "Data",
+      "product": "econ-data-core",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P1-01",
+        "P0-04",
+        "P1-05",
+        "P1-02a"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R01"
+      ],
+      "tests": [
+        "T03"
+      ],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P1-02",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-02c",
+      "title": "Atomic group and lost-ack replay",
+      "owner_role": "Data",
+      "product": "econ-data-core",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P1-01",
+        "P0-04",
+        "P1-05",
+        "P1-02b"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R01"
+      ],
+      "tests": [
+        "T03"
+      ],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P1-02",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-03b",
+      "title": "SnapshotSet, lease and cursor",
+      "owner_role": "Data",
+      "product": "econ-data-core",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P1-02"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R02"
+      ],
+      "tests": [
+        "T02"
+      ],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P1-03",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-03c",
+      "title": "Current-rights output fence",
+      "owner_role": "Data",
+      "product": "econ-data-core",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P1-02",
+        "P1-03a"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R02"
+      ],
+      "tests": [
+        "T02"
+      ],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P1-03",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-06b",
+      "title": "SEC synthetic facts and filings",
+      "owner_role": "Data",
+      "product": "sourceops",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P1-02",
+        "P1-03"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R01"
+      ],
+      "tests": [
+        "T01",
+        "T04"
+      ],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P1-06",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-06c",
+      "title": "Registry activation and collector import",
+      "owner_role": "Data",
+      "product": "sourceops",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P1-02",
+        "P1-03",
+        "P1-06a",
+        "P1-06b"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R01"
+      ],
+      "tests": [
+        "T01",
+        "T04"
+      ],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P1-06",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-06d",
+      "title": "Metric quality and source independence",
+      "owner_role": "Data",
+      "product": "sourceops",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P1-02",
+        "P1-03",
+        "P1-06c"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R01"
+      ],
+      "tests": [
+        "T01",
+        "T04"
+      ],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P1-06",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-04a",
+      "title": "Offline evidence CLI",
+      "owner_role": "Product",
+      "product": "insight-edge",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P1-03",
+        "P1-06"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R11"
+      ],
+      "tests": [],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P1-04",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-07a",
+      "title": "Scrub and compaction maintenance",
+      "owner_role": "SRE + Data",
+      "product": "econ-data-core",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P1-03",
+        "P1-06"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R12"
+      ],
+      "tests": [
+        "T18"
+      ],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P1-07",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-07b",
+      "title": "Full backup, restore and fault matrix",
+      "owner_role": "SRE + Data",
+      "product": "econ-data-core",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P1-03",
+        "P1-06",
+        "P1-07a"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R12"
+      ],
+      "tests": [
+        "T18"
+      ],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P1-07",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-07c",
+      "title": "Measured reference workload",
+      "owner_role": "SRE + Data",
+      "product": "econ-data-core",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P1-03",
+        "P1-06",
+        "P1-07b"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R12"
+      ],
+      "tests": [
+        "T18"
+      ],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P1-07",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-08a",
+      "title": "Drift containment and candidate repair",
+      "owner_role": "Data + SRE",
+      "product": "sourceops",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P1-06",
+        "P1-07"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R01"
+      ],
+      "tests": [
+        "T03"
+      ],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P1-08",
+      "target_product_version": "0.1.0"
+    },
+    {
+      "id": "P1-08b",
+      "title": "Shadow review, promotion and rollback",
+      "owner_role": "Data + SRE",
+      "product": "sourceops",
+      "phase": "P1-evidence-data",
+      "kind": "subcard",
+      "depends_on": [
+        "P1-06",
+        "P1-07",
+        "P1-08a"
+      ],
+      "child_ids": [],
+      "target_investmentos_version": "0.1.0",
+      "conditional": false,
+      "activation": null,
+      "status": "PLANNED",
+      "requirements": [
+        "R01"
+      ],
+      "tests": [
+        "T03"
+      ],
+      "acceptance_source": "planning/11-P0-P1-leaf-briefs.md",
+      "parent_id": "P1-08",
       "target_product_version": "0.1.0"
     }
   ],
@@ -2339,79 +2934,100 @@
   },
   "validated_topological_order": [
     "P0-D",
-    "P0-01a",
-    "P0-01",
-    "P0-02",
-    "P0-03",
-    "P0-04",
     "P1-D",
+    "P0-01a",
+    "P2-D",
+    "RD-D",
+    "P0-01b",
+    "P0-01",
+    "P3-D",
+    "P4-D",
+    "P5-D",
+    "P7-D",
+    "P0-02a",
+    "P0-03a",
+    "P0-04a",
+    "P0-03",
+    "P6-D",
+    "EXT-D",
+    "P0-02b",
+    "P0-02",
     "P1-01a",
+    "P0-04b",
+    "P0-04",
     "P1-01b",
+    "P1-01c",
     "P1-01",
+    "P5-01",
+    "P1-05b",
     "P1-05a",
     "P1-05",
-    "P1-02a",
-    "P1-02",
-    "P1-03a",
-    "P1-03",
-    "P1-06a",
-    "P1-06",
-    "P0-05",
-    "P1-04",
-    "P1-07",
-    "P1-08",
-    "P2-D",
     "P2-01",
-    "P2-02",
+    "P1-02a",
     "P2-03",
+    "P1-02b",
+    "P1-02c",
+    "P1-02",
+    "P1-03b",
+    "P1-03a",
+    "P1-03c",
+    "P1-03",
+    "P2-02",
+    "P4-01",
+    "RD-01",
+    "P1-06a",
+    "P1-06b",
     "P2-04",
+    "P4-02",
+    "P4-03",
+    "P5-02",
+    "P5-05",
+    "P1-06c",
     "P2-05",
     "P2-06",
     "P2-07",
-    "P3-D",
-    "P3-01",
-    "P3-02",
     "P3-03",
-    "P3-04",
-    "P3-05",
-    "P3-06",
-    "P4-D",
-    "P4-01",
-    "P4-02",
-    "P4-03",
     "P4-04",
+    "P5-04",
+    "RD-02",
+    "P1-06d",
+    "P1-06",
+    "P3-01",
+    "P4-07",
+    "P0-05",
+    "P3-02",
+    "P3-04",
+    "P1-04a",
+    "P1-07a",
+    "P1-04",
+    "P3-05",
+    "P1-07b",
+    "P3-06",
+    "P1-07c",
+    "P1-07",
     "P4-05",
     "P4-06",
-    "P4-07",
-    "P5-D",
-    "P5-01",
-    "P5-02",
     "P5-03",
-    "P5-04",
-    "P5-05",
     "P5-06",
-    "P6-D",
-    "P6-01",
-    "P6-02",
-    "P6-03",
-    "P6-04",
-    "P7-D",
-    "P7-01",
-    "P7-02",
-    "P7-03",
     "P7-04",
-    "RD-D",
-    "RD-01",
-    "RD-02",
-    "EXT-D",
+    "P1-08a",
+    "P6-01",
+    "P1-08b",
+    "P1-08",
+    "P6-02",
+    "P7-01",
+    "P6-03",
+    "P7-02",
+    "P6-04",
+    "P7-03",
     "EXT-01",
     "EXT-02",
     "EXT-03"
   ],
   "validation": {
     "parent_cards": 62,
-    "subcards": 7,
-    "unique_ids": 69,
+    "subcards": 28,
+    "unique_ids": 90,
     "missing_edges": 0,
     "cycles": 0,
     "release_order_violations": 0,
@@ -2419,6 +3035,6 @@
     "conditional_core_dependencies": 0,
     "requirement_groups_mapped": 15,
     "test_groups_mapped": 20,
-    "limitations": "Group-level mapping only; per-card exact acceptance/test fixture, subcard decomposition and independent review remain mandatory."
+    "limitations": "Expanded DAG validated including parent completion edges. P0/P1 exact design briefs; native lock and independent review pending; no READY. Other phases remain parent-level."
   }
 }
