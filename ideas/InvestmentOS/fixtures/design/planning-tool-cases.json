@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "reference_register_blob": "7978583741208cd9f0bbe497f60d8bdfac0ae98d",
+  "actual_graph_cards": 90,
+  "actual_live_eligible": 0,
+  "checks": [
+    {
+      "id": "G00",
+      "description": "Current exact canonical register",
+      "expected": "PASS",
+      "actual": "PASS"
+    },
+    {
+      "id": "G01",
+      "description": "duplicate",
+      "expected": "DUPLICATE_ID",
+      "actual": "DUPLICATE_ID"
+    },
+    {
+      "id": "G02",
+      "description": "unknown edge",
+      "expected": "UNKNOWN_EDGE",
+      "actual": "UNKNOWN_EDGE"
+    },
+    {
+      "id": "G03",
+      "description": "cycle",
+      "expected": "CYCLE",
+      "actual": "CYCLE"
+    },
+    {
+      "id": "G04",
+      "description": "parent completion dependency",
+      "expected": "PARENT_INHERITANCE",
+      "actual": "PARENT_INHERITANCE"
+    },
+    {
+      "id": "G05",
+      "description": "missing inherited prerequisite",
+      "expected": "PARENT_INHERITANCE",
+      "actual": "PARENT_INHERITANCE"
+    },
+    {
+      "id": "G06",
+      "description": "unknown product",
+      "expected": "UNKNOWN_PRODUCT",
+      "actual": "UNKNOWN_PRODUCT"
+    },
+    {
+      "id": "G07",
+      "description": "unknown release",
+      "expected": "UNKNOWN_RELEASE",
+      "actual": "UNKNOWN_RELEASE"
+    },
+    {
+      "id": "G08",
+      "description": "forward release edge",
+      "expected": "RELEASE_ORDER",
+      "actual": "RELEASE_ORDER"
+    },
+    {
+      "id": "G09",
+      "description": "mandatory conditional edge",
+      "expected": "CONDITIONAL_EDGE",
+      "actual": "CONDITIONAL_EDGE"
+    },
+    {
+      "id": "G10",
+      "description": "broken trace",
+      "expected": "TRACE_MISMATCH",
+      "actual": "TRACE_MISMATCH"
+    },
+    {
+      "id": "R01",
+      "description": "all gates not verified",
+      "expected": "GLOBAL_GATE",
+      "actual": "GLOBAL_GATE"
+    },
+    {
+      "id": "R02",
+      "description": "missing prerequisite",
+      "expected": "DEPENDENCY",
+      "actual": "DEPENDENCY"
+    },
+    {
+      "id": "R03",
+      "description": "missing independent review",
+      "expected": "REVIEW",
+      "actual": "REVIEW"
+    },
+    {
+      "id": "R04",
+      "description": "missing lock",
+      "expected": "NATIVE_LOCK",
+      "actual": "NATIVE_LOCK"
+    },
+    {
+      "id": "R05",
+      "description": "missing pinned brief",
+      "expected": "BRIEF",
+      "actual": "BRIEF"
+    },
+    {
+      "id": "R06",
+      "description": "all hypothetical gates passed",
+      "expected": "READY_ELIGIBLE",
+      "actual": "READY_ELIGIBLE"
+    }
+  ],
+  "limitations": "Actual code-mode author reference checks against current register and synthetic mutated graphs; readiness booleans are abstract predicates, not real approval evidence. Future executable planning tools not written."
+}
