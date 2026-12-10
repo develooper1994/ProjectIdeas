@@ -84,7 +84,7 @@ Owner instruction 2026-12-08: finish one layer at a time. Active scope is P1, it
 ## Remaining queue
 | ID | Gate | Needs (design artifacts, not implementation completion) | Status | Next deliverable / unblock condition |
 |---|---|---|---|---|
-| D0-A | P0-D | D-BASE-01 | BLOCKED | Isolated actual native dependency compatibility run, pinned lock/SBOM/advisories; requires toolchain and package access. Do not repeat candidate-version research absent new evidence. |
+| D0-A | P0-D | D-BASE-01 | BLOCKED | [Native pilot execution handoff](../research/08-native-pilot-execution.md) commit 1e2bb54e39d9c3615f1ea6c9b6f88a01b92451c9, NP01–08 acceptance and actual [host preflight](../specifications/checks/native_preflight.py) commit 54c1bfa42ffe3483b0a8fcdb513745ee1cd5a7d2 exact executed blob dc00b9a84efc11ff728fe1ce4a2fa903ba53b84b. Actual exit 2: no Rust toolchain, failed package/GitHub DNS, reference Python SQLite 3.46.1 only. Requires approved isolated host/toolchain and package or offline cache, resolved lock/SBOM/advisory/native engine evidence. No actual native build or independent acceptance. Do not repeat unchanged preflight/candidate research until environment changes. |
 | D0-C-LIVE | Source activation (conditional) | D0-C | PARKED | Per dataset/operation: documentary permission evidence and accountable review, provider/qualified review only if needed, actual acquisition validation before enabling. Unknown operations disabled. Not a global design predecessor. |
 | D2-A | P2-D | D0-B0,D1-A0 | OPEN | Runtime/job/evidence/thesis/math schemas, state transitions and exact known-answer vectors; split into finite subtasks. |
 | D3-A | P3-D | D1-A0,D2-A | OPEN | Event/graph/metric/domain contracts and fixture coverage. |
