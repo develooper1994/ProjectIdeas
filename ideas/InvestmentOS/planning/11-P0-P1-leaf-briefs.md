@@ -359,7 +359,7 @@ Every leaf has one owner, goal, prerequisites, exact allowed file set and future
 
 **Goal / why:** SEC synthetic facts and filings; deliver the observable acceptance below within the parent product boundary.
 
-**Needs:** P1-02, P1-03 plus global design gate and approved lock.
+**Needs:** P1-02, P1-03, P1-06a plus global design gate and approved lock.
 
 **Decided:** 13,15,research/05; exact CIK/accession/context, filing acceptance is not availability.
 
@@ -471,7 +471,7 @@ Every leaf has one owner, goal, prerequisites, exact allowed file set and future
 
 **Decided:** 26 deterministic population, CAP-01; 1m smoke/100m required/1b exploratory; measured scale gate.
 
-**Allowed files:** benchmarks/storage/{Cargo.toml,src/main.rs,README.md}; crates/storage/tests/capacity.rs; fixtures/P1-07c/.
+**Allowed files:** benchmarks/storage/{Cargo.toml,src/main.rs,README.md}; crates/storage/tests/capacity.rs; Cargo.toml and Cargo.lock (exclusive workspace claim, add local benchmark member only; no unapproved dependency change); fixtures/P1-07c/.
 
 **Test-first command(s):** `cargo test --locked -p investmentos-storage --test capacity; cargo run --locked --release -p investmentos-storage-bench -- --profile reference-100m --seed 20261210` (future acceptance; shared steps apply).
 
@@ -521,5 +521,5 @@ Owner Data + SRE; product sourceops; version 0.2.0 / product 0.2.0; PARKED. Need
 
 ## Graph checks and decisions
 
-P1-05 additionally depends on P1-01 (typed metadata before config/budget). P1-04 additionally depends on P1-06 (assessed quality before report). P1-05b precedes P1-05a; P1-03b precedes P1-03a. P0-04 reduced harness before P1-02; full native backup/fault acceptance P1-07b avoids cycle. Python stdlib planning scripts are developer-only, not Rust runtime dependency. No new product/repo, mandatory provider or alternate engine. Expanded graph includes parent completion edges: 90 unique IDs, 28 subcards, 0 missing edges/cycles/version violations, 0 READY. Other phase decomposition remains D-PLAN-03 backlog. Actual planning tool contract separate; no application code.
+P1-05 additionally depends on P1-01 (typed metadata before config/budget). P1-04 additionally depends on P1-06 (assessed quality before report). P1-05b precedes P1-05a; P1-03b precedes P1-03a; P1-06a precedes P1-06b because it owns the shared adapter/transport contract. P0-04 reduced harness before P1-02; full native backup/fault acceptance P1-07b avoids cycle. Python stdlib planning scripts are developer-only, not Rust runtime dependency. No new product/repo, mandatory provider or alternate engine. Expanded graph includes parent completion edges: 90 unique IDs, 28 subcards, 0 missing edges/cycles/version violations, 0 READY. Other phase decomposition remains D-PLAN-03 backlog. Actual planning tool contract separate; no application code.
 
