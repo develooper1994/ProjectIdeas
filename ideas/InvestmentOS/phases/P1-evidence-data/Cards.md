@@ -96,7 +96,7 @@ Traceability: R01,R02,R11,R12; T01–T04,T07,T12,T13,T16,T17.
 
 **Target paths / artifacts:** crates/policy; contracts/v1/policy.schema.json; fixtures/P1-05 (future implementation repository unless design artifact).
 
-**Implementation sequence / contract:** Layer hard security/rights, risk ceilings, authorized user policy, task settings, defaults; immutable effective hash and per-key provenance; validate unknown/duplicate rules and deterministic priority; reserve budgets atomically, charge actual use, release unused; ConfigForge optional adapter.
+**Implementation sequence / contract:** Use specification 27: closed typed registry, operator ceiling and task narrowing, explicit root/task identity, atomic config activation+epoch/outbox and current composite policy hash. Hard security/rights/risk/IPS separately intersect. Use specifications 11–12 and 19–21 for atomic budget reservation, trusted actual/late usage and release. ConfigForge optional parity adapter.
 
 **Acceptance fixtures / expected behavior:** Higher-priority denial cannot be overridden; expired token fails; same snapshot stable hash; concurrent budget reservations cannot overspend; no ConfigForge required to boot.
 
