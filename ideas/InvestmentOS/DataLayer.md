@@ -1,7 +1,7 @@
 # InvestmentOS Data Layer — API-first, kendini onaran veri katmanı
 
 > **Sürüm:** 0.1 · **Tarih:** 29 Kasım 2026
-> **Durum:** Tasarım taslağı, doğrulanmamış
+> **Durum:** Historical overview, reconciled 2026-12-10. Normative Data Layer contracts: [DL-001](specifications/14-P1-data-layer-reliability.md), [STOR-001](specifications/18-storage-abstraction-and-conformance.md), [specifications 22–26](specifications/22-P1-publication-and-coverage.md), [source rights](research/02-source-rights.md). Author design evidence is not production or independent acceptance.
 > **İlgili:** [Core](Core.md) · [AI](AI.md) · [Edge](Edge.md) · [Research](Research.md) · [Vizyon](Vision.md) · [Open Economic Intelligence Network](../etl_pipeline/open-economic-intelligence-concept.md) (ortak veri altyapısı adayı; §7 zaman ve revizyon modeli ile uyumlu tutulmalı)
 
 ## 1. İlkeler
@@ -9,11 +9,11 @@
 | ID | İlke |
 | --- | --- |
 | DL-P1 | **API-first.** HTML parse yalnızca veri taşıyan bir API çağrısı bulunamadığında kullanılır. |
-| DL-P2 | **Yalnızca herkese açık sayfalar.** Giriş, ödeme veya erişim duvarı aşılmaz. CAPTCHA çözülmez. |
-| DL-P3 | **Ham veri değiştirilmeden arşivlenir.** Her çekim içerik hash'i ve `fetched_at` ile saklanır. |
+| DL-P2 | **Authorized access only.** Public accessibility does not establish storage or reuse rights. Optional licensed sources may be used through approved access. No access-control bypass. |
+| DL-P3 | **Rights-scoped immutable raw archive.** Retain original bytes, hash and capture time only when the exact persistence/retention operation is authorized; otherwise use permitted normalized data or safe diagnostics. Unknown rights deny. |
 | DL-P4 | **LLM veri değil adaptör kodu üretir.** Üretilen kod test edilir, sürümlenir ve deterministik çalışır. |
 | DL-P5 | **Doğrulama riske göre yapılır.** Öneriye girdi olan veri daha sıkı doğrulanır. |
-| DL-P6 | **Bozulma sessiz olmaz.** Doğrulanamayan veri yazılmaz; adaptör `degraded` durumuna düşer ve bu durum tüketicilere yayılır. |
+| DL-P6 | **No silent degradation.** Invalid records are rejected or lawfully quarantined; eligible contextual evidence remains V0 only. Integrity/rights failures block affected output and publication. |
 | DL-P7 | **Üçüncü taraf araçlar soyutlama arkasında kullanılır.** Hiçbir araç adaptör sözleşmesini delerek çekirdeğe bağlanmaz. |
 | DL-P8 | **Nezaket.** Rate limit, cache ve robots.txt'ye uyulur. Ölçeklendirme, kaynağa yükü artırmadan yapılır. |
 | DL-P9 | **Kaynak verimliliği.** En ucuz çalışan katman kullanılır; ağır yöntemler (headless tarayıcı, LLM) yalnızca gerektiğinde ve bütçe sınırlarıyla devreye girer (Core §11.3). |
@@ -22,21 +22,21 @@
 
 | Katman | Yöntem | Kırılganlık | Örnek |
 | --- | --- | --- | --- |
-| T1 | Resmî/belgelenmiş API | Düşük | TCMB EVDS, FRED/ALFRED, SEC EDGAR |
+| T1 | Resmî/belgelenmiş API | Düşük | TCMB EVDS, SEC EDGAR; FRED/ALFRED disabled for restricted operations under SRC-001 |
 | T2 | Sitenin kendi sayfalarının kullandığı iç JSON/XHR çağrısı | Orta | TEFAS ([tefas-cli](https://github.com/develooper1994/tefas-cli)), KAP ([kap-cli](https://github.com/develooper1994/kap-cli)), api-anything ile öğrenilen işlemler |
 | T3 | HTML parse | Yüksek | Yalnızca T2 bulunamazsa |
 | T4 | Headless tarayıcı içinde çağrı/render | Yüksek, yavaş | Düz HTTP'nin çalışmadığı herkese açık sayfalar |
-| T5 | LLM ile çıkarım | Pahalı, deterministik değil | Son çare; çıktı her zaman V1+ doğrulamadan geçer |
+| T5 | LLM ile çıkarım | Pahalı, deterministik değil | Optional contextual extraction only; deterministic verified provenance and all intended-use quality gates required. No LLM-generated canonical values. |
 
-Aynı veri için birden fazla katman ve kaynak tanımlanabilir. Seçim sırası: katman, kaynak güvenilirlik skoru, maliyet.
+Select authorized collection methods by cost and reliability. Numerical source selection follows the frozen metric policy and all-pairs conflict checks, not a trust score.
 
 ### 2.1 Veri aileleri
 
 | Aile | İçerik | Özel kural |
 | --- | --- | --- |
-| Piyasa | Fiyat, hacim, getiri eğrisi, vadeli eğri, opsiyon zinciri, kur, kripto | Zaman damgası ve borsa takvimi; opsiyon zinciri snapshot'ları ilk günden arşivlenir |
-| İhraççı | Finansal tablolar, bildirimler, kurumsal olaylar, fon portföyleri | Yayın zamanı `known_time`'dır; restatement revizyon olarak saklanır |
-| Ekonometrik / makro | Enflasyon, istihdam, büyüme, para ve kredi, bütçe, ticaret, anketler, pozisyon raporları | **Araştırma havuzu:** öneriye doğrudan girmese de toplanır. Her açıklama vintage olarak saklanır; ALFRED gibi vintage sunan kaynaklar tercih edilir, sunmayanlar için kendi vintage arşivi tutulur |
+| Piyasa | Fiyat, hacim, getiri eğrisi, vadeli eğri, opsiyon zinciri, kur, kripto | Zaman damgası ve borsa takvimi; option-chain snapshots archived early only with operation-specific rights |
+| İhraççı | Finansal tablolar, bildirimler, kurumsal olaylar, fon portföyleri | publication/availability bounds, trusted receipt and acceptance kept separately; restatements append revisions |
+| Ekonometrik / makro | Enflasyon, istihdam, büyüme, para ve kredi, bütçe, ticaret, anketler, pozisyon raporları | **Araştırma havuzu:** öneriye doğrudan girmese de toplanır. retain lawful vintages from original publishers or approved vintage sources; FRED/ALFRED restricted by SRC-001, no assumed archival permission |
 | Olay ve takvim | Merkez bankası toplantıları, veri açıklama takvimleri, bilanço tarihleri, vade ve rebalancing tarihleri | Planlanan tarih ile gerçekleşen tarih ayrı tutulur |
 | Metin | Bildirim metinleri, konuşma ve tutanaklar, haberler | Provenance doğrulaması (§10); metinden çıkarılan sayılar ayrı `Record` olur |
 
@@ -99,7 +99,7 @@ Record
   snapshot_id, parser_version
 ```
 
-`fetch` ile `parse` ayrımı bilinçlidir. Parser değiştiğinde ağa çıkmadan bütün arşiv yeniden işlenebilir.
+`fetch` ile `parse` ayrımı bilinçlidir. Replay only authorized retained captures offline with the original parser/config or an explicitly versioned correction.
 
 ### 3.1 Bildirimsel adaptörler
 
@@ -127,12 +127,12 @@ AdapterSpec:
 | Alan | Anlam |
 | --- | --- |
 | `valid_time` | Değerin dünyada geçerli olduğu an/dönem |
-| `known_time` | Sistemin değeri öğrendiği an: `fetched_at`; kaynak daha geç yayın beyan ediyorsa `max(published_at, fetched_at)` |
+| Knowledge eligibility | LOCAL_KNOWN requires both trusted received_at and accepted_at <= cutoff; PUBLIC_RECONSTRUCTED requires independently evidenced available.latest <= cutoff. Do not substitute fetched_at or publication time for availability. |
 | `revision_of` | Aynı `valid_time` için önceki değer; revizyonlar silinmez |
 | `snapshot_id`, `parser_version` | Provenance |
 
-- Scraping ile elde edilen veride `known_time` doğal olarak `fetched_at`'tir. Kendi arşivin, toplamaya başladığın günden itibaren point-in-time kaynağın olur. **Toplayıcı her şeyden önce devreye alınmalıdır.**
-- Kaynağın sunduğu geçmiş seriler (ör. 5 yıllık fiyat), `known_time = fetched_at` ile işaretlenir ve "geriye dönük alınmış" (backfilled) etiketi taşır. Bu kayıtlar, o tarihte gerçekten bilinmiş veri yerine geçmez.
+- Local archives establish local knowledge only after trusted receipt and acceptance, never historical public availability. Early archive activation is conditional on source/operation permission and ready prerequisites.
+- Backfilled history preserves actual receipt/acceptance; it is not locally known at earlier dates. Public reconstruction requires separate availability evidence, never a guessed timestamp.
 
 Depolama: ham gövdeler için içerik-adresli dosya deposu; kayıtlar için kolon bazlı depo (ör. Parquet + DuckDB). Tek makinede başlanır, ölçümle büyütülür. Teknoloji kararları: [Core](Core.md) §11.
 
@@ -140,7 +140,7 @@ Depolama: ham gövdeler için içerik-adresli dosya deposu; kayıtlar için kolo
 
 ```mermaid
 flowchart TD
-    H["Health Monitor"] -->|drift / hata / invariant ihlali| C["Capture<br/>headless tarayıcı + HAR"]
+    H["Health Monitor"] -->|drift / hata / invariant ihlali| C["Capture<br/>approved golden or synthetic inputs"]
     C --> D["Discover<br/>veri taşıyan JSON çağrıları"]
     D --> G["Generate<br/>adaptör spec'i (§3.1)<br/>(api-anything veya coding agent)"]
     G --> V["Validate<br/>altın snapshot'lar + invariant + çapraz kaynak"]
@@ -169,7 +169,7 @@ flowchart TD
 - Yeni sürüm, önceki sürümün desteklediği tüm `capabilities` öğelerini destekliyor veya eksiklik açıkça kaydedildi.
 - Değişiklik audit log'a yazıldı; geri alma tek komut.
 
-Terfi otomatik olabilir. Ancak bir öneriye V2 girdisi sağlayan adaptörlerde ilk terfiler kullanıcı onayıyla yapılır; güven oluştukça otomatiğe geçilir.
+Initial V2-affecting promotion requires independent reviewer approval under specification 25. Routine V0/V1 repairs may use preauthorized bounded policy; no automatic promotion based merely on accumulated trust.
 
 `★ Not:` Bu döngü, vizyon belgesindeki Controlled RSI'ın ilk somut ve ölçülebilir uygulamasıdır. Başarı ölçütü nettir: adaptör kullanılabilirlik oranı ve doğrulanmış kayıt oranı.
 
@@ -179,23 +179,23 @@ Terfi otomatik olabilir. Ancak bir öneriye V2 girdisi sağlayan adaptörlerde i
 
 | Seviye | Ne zaman | Yöntem |
 | --- | --- | --- |
-| V0 | Keşif ve bağlam verisi | Şema ve aralık kontrolü |
-| V1 | Analizde kullanılan veri | İç tutarlılık (ör. pay fiyatı × tedavüldeki pay ≈ fon büyüklüğü), süreksizlik, takvim tutarlılığı |
-| V2 | Bir öneriye girdi olan veri | İkinci bağımsız kaynakla karşılaştırma; resmî kaynak varsa periyodik örnekleme |
+| V0 | Context only | Lawful structural evidence; labelled gaps/stale/conflict, never eligible numerical decision input |
+| V1 | Eligible numerical research | All domain, PIT, unit, integrity, rights, required coverage and freshness gates; no material conflict |
+| V2 | Decision-grade eligibility | V1 plus at least two verified independent roots or reviewed metric-specific authoritative exception |
 
-Doğrulama yapılamazsa öneri engellenmez, ama `input_validation: unvalidated` etiketi taşır ve güven skoru düşer (Core §3.4).
+**Required grade is a hard eligibility gate.** If unmet, abstain or emit an explicit gap. V0 contextual evidence is never a numerical decision input. A confidence label cannot override the gate.
 
 ### 6.2 Kaynak güvenilirlik skoru
 
 - Her kaynak için geçmiş sapma oranı, kesinti oranı, gecikme ve revizyon sıklığı izlenir.
-- Skor, aynı veri için kaynak seçiminde ve çelişki çözümünde kullanılır.
+- Operational health metrics may inform reviewed precedence changes, never override material conflict or required quality gates.
 - **Bağımsızlık kontrolü:** İki kaynak aynı üst kaynaktan besleniyorsa (ör. ikisi de aynı veri sağlayıcısını gösteriyor) çapraz doğrulamada bağımsız sayılmaz. Bağımlılık ilişkisi kaynak kaydında tutulur.
 
 ### 6.3 Çelişki politikası
 
 1. Kayıtlar silinmez; çelişki ayrı bir nesne olarak saklanır.
-2. Resmî kaynak varsa ve gecikmesi kabul edilebilirse resmî kaynak esas alınır.
-3. Yoksa güvenilirlik skoru yüksek kaynak esas alınır, çelişki öneriye etiket olarak taşınır.
+2. Compare all material comparable candidates with metric-specific exact tolerances; unresolved conflict blocks V1/V2.
+3. Select by frozen priority only after gates pass; V2 requires independent origin clusters or a reviewed exact-context authoritative exception. No blanket official-source or trust-score override.
 4. Kalıcı çelişki, ilgili adaptörlerde drift incelemesini tetikler.
 
 ## 7. api-anything değerlendirmesi
@@ -251,10 +251,10 @@ Doğrulama yapılamazsa öneri engellenmez, ama `input_validation: unvalidated` 
 
 ## 9. Kabul kriterleri (Data Layer v1)
 
-- [ ] Adaptör sözleşmesi en az bir T1 ve iki T2 kaynağı için uygulanmış.
-- [ ] Ham snapshot arşivi içerik-adresli; parser değişince arşiv ağa çıkmadan yeniden işleniyor.
+- [ ] Offline adapter contract passes synthetic acceptance; live source coverage is a separate conditional release gate, subject to per-operation permission.
+- [ ] Lawfully retained snapshots are content-addressed; authorized offline replay passes.
 - [ ] Drift tespiti, bilinçli bozulmuş bir snapshot ile test edilmiş (fault injection).
-- [ ] Onarım döngüsü en az bir gerçek site değişikliğinde uçtan uca çalışmış ve audit log'da kayıtlı.
+- [ ] Seeded drift and controlled repair pass offline; real source repair evidence required only for live repair activation.
 - [ ] V2 doğrulama en az bir veri türü için iki bağımsız kaynakla çalışıyor.
 - [ ] Adaptör sağlık panosu: kullanılabilirlik, doğrulanmış kayıt oranı, onarım sayısı.
 
@@ -263,7 +263,7 @@ Doğrulama yapılamazsa öneri engellenmez, ama `input_validation: unvalidated` 
 | Konu | Karar | Yeniden açma koşulu |
 | --- | --- | --- |
 | Altın snapshot seti | Her dataset için: (1) adaptör ilk doğrulandığında alınan snapshot'lar, (2) haftalık dönen bir örnek, (3) geçmişte drift veya hata üreten her snapshot (regresyon). Set içerik hash'iyle sabitlenir. Yeni sürüm hepsini aynı sonuçla parse etmek zorundadır; bilinçli şema değişikliği yeni beklenen çıktıyla kaydedilir | Set test süresini kabul edilemez uzatırsa örnekleme |
-| Shadow run | En az 20 başarılı çekim **ve** en az 3 gün, hangisi sonra gelirse. Eşik veri türüne göre: ham fiyat/değer birebir; türetilmiş metrik göreli 1e-6; metin alanları normalize edilmiş eşitlik | Kaynak çok seyrek güncelleniyorsa yalnızca çekim sayısı |
+| Shadow run | At least 20 successful authorized scheduled comparisons AND 72h; exact raw values, derived metric-specific approved tolerance, specification 25 | Sparse source requires an independently reviewed protocol frozen before candidate; no extra requests merely to satisfy count |
 | Metin kaynakları | Değer doğrulaması yerine provenance: kaynak URL, içerik hash'i, yayın zamanı, kaynak kimliği (ör. KAP bildirim numarası) ve kopya tespiti. Metinden çıkarılan sayısal iddialar ayrı `Record` olur ve normal V-seviyelerinden geçer | Yok |
 | OEIN ile ilişki | Adaptör sözleşmesi, snapshot arşivi ve bitemporal şema ortak bir kütüphanedir (çalışma adı `econ-data-core`). InvestmentOS ve Open Economic Intelligence Network bu kütüphanenin tüketicileridir; uygulamalar ayrı kalır | Ortak kütüphanenin bakım maliyeti faydasını aşarsa |
-| Ham arşiv retention | T1/T2 JSON yanıtları: süresiz, sıkıştırılmış (küçük ve point-in-time kaynağı). T3/T4 HTML ve render çıktıları: 180 gün; altın sete veya bir defter kaydına girdi olanlar süresiz. T5 LLM çıkarım girdi/çıktıları: süresiz (denetim) | Disk bütçesi aşılırsa önce T3/T4 süresi kısaltılır |
+| Raw archive retention | Per-source/per-operation rights, user-approved bounded retention and lawful deletion; no indefinite default, no golden-set/ledger exemption. Backup and model input/derived artifact rights checked separately. | Reviewed policy/rights change; never use disk policy to extend permission |
