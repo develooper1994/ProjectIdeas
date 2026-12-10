@@ -51,7 +51,7 @@ Traceability: MasterPlan §18 P0; R01,R12,R15; T01,T07,T08,T14,T16,T20.
 
 **Target paths / artifacts:** crates/policy; contracts/v1/capability.schema.json; fixtures/P0-02 (future implementation repository unless design artifact).
 
-**Implementation sequence / contract:** Define principals user/service/worker/model, scopes read_public/read_private/collect/export/compute/admin, default deny; one capability token scoped to task, action, resource, expiry and budget; enforcement at Edge and storage/tool boundary. Host allowlist, deny private/link-local/metadata IPs after resolution and redirects, no shell, isolated worker, redact logs; deny unknown rights.
+**Implementation sequence / contract:** Use exact principal roles, classification/action/resource selectors, five-dimensional budgets and typed broker commands from specifications 11, 12, 19–21; model has zero direct authority. Enforce current rights at reserve/dispatch and access/output boundary; deny unknown. Host allowlist, deny private/link-local/metadata IPs after resolution and redirects, no shell, isolated worker, redact logs; deny unknown rights.
 
 **Acceptance fixtures / expected behavior:** F07 hostile text cannot invoke private export; expired/changed scope/unknown rights rejected; request to loopback via remote redirect denied; no outbound call in mock. Negative fixture per permission.
 
@@ -67,7 +67,7 @@ Traceability: MasterPlan §18 P0; R01,R12,R15; T01,T07,T08,T14,T16,T20.
 
 **Implementation sequence / contract:** Inventory original publishers BLS/BEA, SEC EDGAR, Treasury, CFTC, price/ETF candidate, FX/crypto/commodity/options and reference calendars; FRED/ALFRED disabled per SRC-001; record root origin, availability precision, terms snapshot, permitted uses/retention, rate limit, access/cost, fallback, fixture license. Prefer official API; compare OpenBB adapter-only; choose 1 macro and 1 filing or price path plus synthetic fixture for all.
 
-**Acceptance fixtures / expected behavior:** Every source record validates; unknown collection/redistribution permissions deny; Original publisher and EDGAR candidate terms dated; FRED restrictions tested as deny; 429 honors provider delay; no secrets in repo; at least 3 approved sources before continuous live archival; fixture-only acceptable for initial design gate.
+**Acceptance fixtures / expected behavior:** Every source record validates; unknown collection/redistribution permissions deny; Original publisher and EDGAR candidate terms dated; FRED restrictions tested as deny; 429 honors provider delay; no secrets in repo; at least 3 approved sources before declared continuous live archival; fixture-only Evidence Core is independently releasable once offline mandatory gates pass.
 
 **Failure handling / exclusions:** No scrape bypass; no purchased data; candidate not approved until exact rights and access verified.
 
