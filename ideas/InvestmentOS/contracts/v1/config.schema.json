@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://investmentos.invalid/contracts/v1/config.schema.json",
+  "title": "Evidence Core configuration",
+  "type": "object",
+  "properties": {
+    "storage.metadata.backend": {
+      "type": "string",
+      "enum": [
+        "sqlite"
+      ]
+    },
+    "storage.ledger.backend": {
+      "type": "string",
+      "enum": [
+        "sqlite"
+      ]
+    },
+    "storage.analytics.backend": {
+      "type": "string",
+      "enum": [
+        "duckdb_parquet"
+      ]
+    },
+    "storage.blob.backend": {
+      "type": "string",
+      "enum": [
+        "local_cas"
+      ]
+    },
+    "storage.search.backend": {
+      "type": "string",
+      "enum": [
+        "local"
+      ]
+    },
+    "storage.writer_queue": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128
+    },
+    "storage.writer_wait_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "storage.read_timeout_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30000
+    },
+    "storage.page_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "storage.analytics_memory_bytes": {
+      "type": "integer",
+      "minimum": 67108864,
+      "maximum": 4294967296
+    },
+    "storage.analytics_threads": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "storage.file_max_bytes": {
+      "type": "integer",
+      "minimum": 1048576,
+      "maximum": 536870912
+    },
+    "storage.pin_ttl_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 900
+    },
+    "source.max_attempts": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "source.response_max_bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216
+    },
+    "source.deadline_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30000
+    },
+    "source.paid_enabled": {
+      "type": "boolean"
+    },
+    "source.live_enabled": {
+      "type": "boolean"
+    },
+    "edge.loopback_web_enabled": {
+      "type": "boolean"
+    },
+    "edge.telemetry_enabled": {
+      "type": "boolean",
+      "enum": [
+        false
+      ]
+    },
+    "storage.emergency_min_bytes": {
+      "type": "integer",
+      "minimum": 1073741824,
+      "maximum": 9007199254740991
+    },
+    "storage.emergency_percent": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 100
+    },
+    "storage.wal_headroom_bytes": {
+      "type": "integer",
+      "minimum": 1073741824,
+      "maximum": 9007199254740991
+    },
+    "storage.scrub_max_age_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 604800
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "EffectiveValues": {
+      "type": "object",
+      "properties": {
+        "storage.metadata.backend": {
+          "type": "string",
+          "enum": [
+            "sqlite"
+          ]
+        },
+        "storage.ledger.backend": {
+          "type": "string",
+          "enum": [
+            "sqlite"
+          ]
+        },
+        "storage.analytics.backend": {
+          "type": "string",
+          "enum": [
+            "duckdb_parquet"
+          ]
+        },
+        "storage.blob.backend": {
+          "type": "string",
+          "enum": [
+            "local_cas"
+          ]
+        },
+        "storage.search.backend": {
+          "type": "string",
+          "enum": [
+            "local"
+          ]
+        },
+        "storage.writer_queue": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "storage.writer_wait_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "storage.read_timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30000
+        },
+        "storage.page_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "storage.analytics_memory_bytes": {
+          "type": "integer",
+          "minimum": 67108864,
+          "maximum": 4294967296
+        },
+        "storage.analytics_threads": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "storage.file_max_bytes": {
+          "type": "integer",
+          "minimum": 1048576,
+          "maximum": 536870912
+        },
+        "storage.pin_ttl_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 900
+        },
+        "source.max_attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "source.response_max_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16777216
+        },
+        "source.deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30000
+        },
+        "source.paid_enabled": {
+          "type": "boolean"
+        },
+        "source.live_enabled": {
+          "type": "boolean"
+        },
+        "edge.loopback_web_enabled": {
+          "type": "boolean"
+        },
+        "edge.telemetry_enabled": {
+          "type": "boolean",
+          "enum": [
+            false
+          ]
+        },
+        "storage.emergency_min_bytes": {
+          "type": "integer",
+          "minimum": 1073741824,
+          "maximum": 9007199254740991
+        },
+        "storage.emergency_percent": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 100
+        },
+        "storage.wal_headroom_bytes": {
+          "type": "integer",
+          "minimum": 1073741824,
+          "maximum": 9007199254740991
+        },
+        "storage.scrub_max_age_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 604800
+        }
+      },
+      "required": [
+        "storage.metadata.backend",
+        "storage.ledger.backend",
+        "storage.analytics.backend",
+        "storage.blob.backend",
+        "storage.search.backend",
+        "storage.writer_queue",
+        "storage.writer_wait_ms",
+        "storage.read_timeout_ms",
+        "storage.page_size",
+        "storage.analytics_memory_bytes",
+        "storage.analytics_threads",
+        "storage.file_max_bytes",
+        "storage.pin_ttl_seconds",
+        "source.max_attempts",
+        "source.response_max_bytes",
+        "source.deadline_ms",
+        "source.paid_enabled",
+        "source.live_enabled",
+        "edge.loopback_web_enabled",
+        "edge.telemetry_enabled",
+        "storage.emergency_min_bytes",
+        "storage.emergency_percent",
+        "storage.wal_headroom_bytes",
+        "storage.scrub_max_age_seconds"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
