@@ -143,7 +143,7 @@ Recommendation:
       risk_contribution: {portfolio_vol_delta, drawdown_est, concentration}
       expected_outcome: {distribution_ref, base_rate_ref}
       cost_estimate: {commission, spread, tax}
-      input_validation: V0|V1|V2|unvalidated
+      input_validation: V2 # required for actionable recommendations; abstention is separate
       confidence
   alternatives_considered[]
   do_nothing_case                 # işlem yapmamanın beklenen sonucu
@@ -347,7 +347,7 @@ Proje aşamalarla büyür. Her aşamanın çıkış kriteri ölçülebilirdir; b
 | Aşama | Kapsam | Çıkış kriteri |
 | --- | --- | --- |
 | **0. Temel** | Bitemporal store, adaptör sözleşmesi, ham snapshot arşivi, karar defteri iskeleti, Edge gateway iskeleti ve yerel MCP. Vizyon §21'deki açık kaynak adaylarının lisans, bakım ve uygunluk değerlendirmesi. **Toplayıcılar hemen çalışmaya başlar** (arşiv zamanla değer kazanır) | `as_of` sorgu testleri geçiyor; en az 3 kaynak düzenli akıyor; arşiv ağa çıkmadan yeniden parse edilebiliyor; kaynak bütçeleri ölçülmüş |
-| **1. ABD çok varlıklı veri** | Hisse/ETF, Treasury, emtia, FX/forex, kripto, opsiyon zinciri snapshot'ları; ekonometrik havuz (FRED/ALFRED, BLS, BEA, Treasury, CFTC); kendini onaran adaptörler; V0–V2 doğrulama | Adaptör sağlık panosu; drift testi ile onarım döngüsü kanıtlanmış; kapsam beyanı üretiliyor |
+| **1. ABD çok varlıklı veri** | Hisse/ETF, Treasury, emtia, FX/forex, kripto, opsiyon zinciri snapshot'ları; ekonometrik havuz (BLS, BEA, Treasury, CFTC; FRED/ALFRED disabled for restricted operations under SRC-001); kendini onaran adaptörler; V0–V2 doğrulama | Adaptör sağlık panosu; drift testi ile onarım döngüsü kanıtlanmış; kapsam beyanı üretiliyor |
 | **2. Araştırma araçları** | Numeraire motoru, portföy risk ve maruziyet, temel makro/rejim göstergeleri, thesis-as-code, tetikleyici motoru, haftalık brifing; Research Exchange nesneleri ve temel bilgi grafiği ([Research](Research.md) §2–§3); vektörize backtest ve deneme kaydı ([Quant](Quant.md)); AI katmanı v1 ([AI](AI.md)): orchestrator, MCP araç katmanı, kanıt erişimi, validator, değerlendirme seti; Edge v1 ([Edge](Edge.md)): HTTP API ve web (brifing, araştırma, seri gezgini, tezler, veri sağlığı) | Tezler otomatik izleniyor; brifing MCP/CLI'dan üretiliyor; maliyet raporu var; AI değerlendirme eşikleri geçiliyor |
 | **3. Öneri ve karar** | Öneri nesnesi, IPS ve kural motoru, portföy karar motoru, olay güdümlü backtest, point-in-time replay, model portföyler ve dış benchmark ([Quant](Quant.md)); nowcast, tahmin, senaryo motoru, tarihsel benzerlik, nedensellik araçları ve olay takvimi v1 ([Research](Research.md)); gölge defterler, tahmin defteri ve kalibrasyon; ileriye dönük kayıt başlar; web karar ekranları (öneriler, portföy, IPS, defter) ve bildirimler | Kural motoru IPS ihlallerini engelliyor; tahminler otomatik çözülüyor; override ölçümü çalışıyor |
 | **4. Coğrafi genişleme** | Gelişmiş piyasalar → gelişmekte olan piyasalar → sınır piyasalar; her ülke kendine özgü kaynaklarıyla (DataLayer §2.2). Kapsam veri erişilebilirliğiyle sınırlı; yatırım fonu platformları kendi ülkelerinin sonunda | Her yeni piyasa için çekirdek kod değişmeden yalnızca adaptör ve eklenti eklenmiş |
@@ -433,3 +433,8 @@ Bazı katmanlar ayrı projelerdir ve InvestmentOS dışında da kullanılabilir.
 - Rust crate'leri semver ile sürümlenir; genel arayüzü kıran değişiklikler yeni ana sürümle ve gerekçesiyle (ADR) yapılır. Değişken davranış spec ve yapılandırmayla gelir (§11.1-5).
 - Bağımlılık yönü tek yönlüdür; döngü yoktur. Projeler arası arayüzler sürümlüdür (semver); Arrow şemaları da sürümlüdür.
 - Başlangıçta tek bir Cargo workspace içinde, her proje ayrı crate olarak geliştirilir. Crate sınırları gelecekteki depo sınırlarıdır. İkinci bir tüketici (ör. OEIN) ortaya çıktığında ilgili crate ayrı depoya taşınır.
+
+
+## Data Layer eligibility precedence (2026-12-10)
+
+[DL-001](specifications/14-P1-data-layer-reliability.md) and [metric quality specification](specifications/25-P1-quality-and-source-repair.md) govern all downstream evidence use. Missing required grade means abstention/gap, not an actionable recommendation with a reduced confidence label. V0 is contextual only; V1 is eligible research input; V2 is required for actionable decision evidence. Existing recommendation sketch is a proposal, not the final P5 wire contract. Source rights SRC-001/002 supersede all example source lists; no FRED/ALFRED activation by default.
