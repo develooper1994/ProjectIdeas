@@ -19,7 +19,7 @@ Traceability: MasterPlan §18 P0; R01,R12,R15; T01,T07,T08,T14,T16,T20.
 
 ## P0-D — Design gate, no code
 
-**Owner:** Architect + independent reviewer · **Depends on:** — · **Status:** PLANNED
+**Owner:** Architect + independent reviewer · **Depends on:** — · **Status:** BLOCKED
 
 **Target paths / artifacts:** planning/; contracts/v1/ design; dependency approval register (future implementation repository unless design artifact).
 
@@ -100,3 +100,18 @@ Traceability: MasterPlan §18 P0; R01,R12,R15; T01,T07,T08,T14,T16,T20.
 **Failure handling / exclusions:** PARKED activation after P1-02, P1-06 and explicit source approval; parked cards are excluded from P0 release blocking; no live ingestion during design.
 
 **Before READY:** freeze exact signatures, schemas, dependencies/versions, input fixture and expected output files, test command, resource budget, threat/rights check and reviewer approval; no ambiguous design delegated. Design cards produce these artifacts, not application code. **Done:** acceptance evidence linked, docs updated, checkpoint committed and pushed.
+
+
+## Executable leaf index — 2026-12-10
+
+Canonical [register](../../planning/card-register.json), [leaf briefs](../../planning/11-P0-P1-leaf-briefs.md), [pinned manifest](../../planning/p0-p1-brief-manifest.json), [tool contract](../../planning/12-planning-tool-contract.md). Every leaf remains PLANNED, not READY. Parent completion requires its children and acceptance; native lock and independent review are blocked.
+
+| Leaf | Prerequisites | Title |
+|---|---|---|
+| P0-01a | P0-D | Reproducible workspace |
+| P0-01b | P0-D, P0-01a | Planning validation and module boundaries |
+| P0-02a | P0-D, P0-01 | Typed capability predicates |
+| P0-02b | P0-D, P0-01, P0-02a | Local identity and key boundary |
+| P0-03a | P0-D, P0-01 | Source registry and operation screening |
+| P0-04a | P0-D, P0-01 | Local paths and fault harness |
+| P0-04b | P0-D, P0-01, P0-04a, P0-02b | Reduced backup/recovery harness |
