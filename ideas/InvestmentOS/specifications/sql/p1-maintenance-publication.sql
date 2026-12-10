@@ -34,3 +34,11 @@ BEGIN
  SELECT CASE WHEN EXISTS(SELECT 1 FROM manifest_file f WHERE f.manifest_id=OLD.expected_manifest_id AND NOT EXISTS(SELECT 1 FROM physical_retention_hold h WHERE h.file_hash=f.file_hash AND h.kind='retention' AND h.owner_id=OLD.id AND h.state='active')) THEN RAISE(ABORT,'missing maintenance input hold') END;
 END;
 CREATE TRIGGER maintenance_no_delete BEFORE DELETE ON maintenance_publication BEGIN SELECT RAISE(ABORT,'immutable maintenance history'); END;
+-- Normal retirement must preserve a live pinned snapshot, not only its bytes.
+CREATE TRIGGER physical_retire_pinned BEFORE UPDATE OF state ON manifest_storage_state
+WHEN NEW.state='retired' AND EXISTS(
+ SELECT 1 FROM physical_snapshot_member m JOIN physical_snapshot_lease l ON l.snapshot_id=m.snapshot_id
+ LEFT JOIN physical_read_guard g ON g.pin_id=l.pin_id
+ WHERE m.manifest_id=OLD.manifest_id AND (l.state='active' OR g.state='active')
+)
+BEGIN SELECT RAISE(ABORT,'pinned manifest cannot retire'); END;
