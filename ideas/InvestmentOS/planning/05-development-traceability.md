@@ -28,3 +28,8 @@ T01 P1-01/06; T02 P1-03/P4-01; T03 P1-02/08; T04 P1-06/P2-04/P3-03; T05 P2-05; T
 
 ## Remaining closure
 This mapping is group-level and reviewed by the planning author only. P0-D and each phase design gate must freeze requirement-level test IDs and exact machine-readable contracts, enumerate legacy subrequirements (including every specialist department, source family and UX state), and independently verify no omitted scope. Do not interpret mapped as implemented, ready, or externally validated.
+
+
+## P0/P1 leaf trace checkpoint — 2026-12-10
+
+[Canonical register](card-register.json) expands 28 P0/P1 leaf cards. Parent requirement/test mapping remains authoritative; each child inherits its parent's coverage and has its own observable acceptance in [leaf briefs](11-P0-P1-leaf-briefs.md). [Pinned manifest](p0-p1-brief-manifest.json) freezes exact allowed files, commands and candidate input refs; [planning tool contract](12-planning-tool-contract.md) specifies trace/readiness/release checks. Group mapping parity and expanded graph verified against 90 IDs. No native implementation/test coverage or independent review claimed. Do not double count inherited groups as new tests. Other phase detailed coverage remains open.
