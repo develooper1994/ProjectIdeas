@@ -68,6 +68,8 @@ Layer exit requires a finite self-review, recorded findings, fixes and regressio
 
 | D1-C2 | P1-D | 46 normative fault cases, boot/uncertain commit/orphan/GC reconciliation contract, actual 12/12 reduced-catalog process-death checks | [contract](../specifications/24-P1-fault-injection-and-reconciliation.md) 61a4122bf79678489f12a78abc36f69b8189d3b3; [oracle](../specifications/checks/fault_reference.py) 93ab8b095370012e472b0b011be468dba0bfd7e5 exact tested blob 1f006050934469a59e208a7f7233e51103909f2d. Actual SIGKILL, SQLite 3.46.1 WAL/FULL/FK, synthetic five-table catalog and byte files, not full 52-table schema or power-loss/native approval. All 46 actual native fault tests remain implementation acceptance. |
 
+| D1-C3 | P1-D | Immutable metric policy and assessment, exact all-pairs tolerance and origin independence, conservative freshness bounds and bounded repair/promotion design; 27/27 synthetic rational quality vectors in both orders | [contract](../specifications/25-P1-quality-and-source-repair.md) 7491a094b46bbdb9b59edfb773a595f4d7fd534a; [oracle](../specifications/checks/quality_reference.py) a0f58ba61ccb9a9b54f6130fa14268072762d508 exact tested blob f44d1a35aa3239060cd9c61600f7cae364cae4be. Abstract inputs, no real source graph/calendar/rights or repair execution; production leaf tests and independent review remain. |
+
 ## Active design layer: P1 — Data Layer
 
 Owner instruction 2026-12-08: finish one layer at a time. Active scope is P1, its indispensable P0 prerequisites, and its own implementation-card planning and independent review. D2-A through D7-A are not eligible for work until P1 passes required closure; their OPEN status records backlog only. D-PLAN-03 work is restricted to P0/P1 requirements. D0-A remains an explicit prerequisite blocker, not a reason to work on unrelated layers. Complete all unblocked P1 work first; when only external blockers remain, record the required evidence and pause. P1 completion requires D1-A1, D1-B, D1-C1–C4, SR-P1, exact P1 leaf briefs and actual independent gate evidence. D0-C-LIVE and optional backend activation do not block offline design. Do not claim P1 DONE based on author review alone. A next layer may become active only after documented exit acceptance. No application implementation.
@@ -78,7 +80,6 @@ Owner instruction 2026-12-08: finish one layer at a time. Active scope is P1, it
 | D0-A | P0-D | D-BASE-01 | BLOCKED | Isolated actual native dependency compatibility run, pinned lock/SBOM/advisories; requires toolchain and package access. Do not repeat candidate-version research absent new evidence. |
 | D0-C-LIVE | Source activation (conditional) | D0-C | PARKED | Per dataset/operation: documentary permission evidence and accountable review, provider/qualified review only if needed, actual acquisition validation before enabling. Unknown operations disabled. Not a global design predecessor. |
 | D1-C | P1-D | D1-C1,D1-C2,D1-C3,D1-C4 | OPEN | Aggregate storage, query, quality and recovery design; close after all four finite subtasks. |
-| D1-C3 | P1-D | D1-A1,D-DL-01 | OPEN | Exact metric-quality, coverage/freshness, independent origin and authority exceptions, repair/rollback policy and fixtures. |
 | D1-C4 | P1-D | D1-C1,D1-B | OPEN | Backup/restore, scrub, compaction, migration parity and measured workload acceptance protocol. |
 | SR-P1 | P1-D | D1-A1,D1-B,D1-C | OPEN | Once complete, finite Data Layer self-review against DL-001; fix concrete defects and verify regression before independent review. |
 | D2-A | P2-D | D0-B0,D1-A0 | OPEN | Runtime/job/evidence/thesis/math schemas, state transitions and exact known-answer vectors; split into finite subtasks. |
@@ -92,4 +93,4 @@ Owner instruction 2026-12-08: finish one layer at a time. Active scope is P1, it
 | D-RD | RD-D | D-BASE-01 | PARKED | Nonblocking extension; predesign and activation condition retained. |
 | D-EXT | EXT-D | D-BASE-01 | PARKED | Nonblocking extension; legal/security approval and demand required. |
 
-Current next task: D1-C3 metric quality/coverage/freshness/repair, then D1-C4 recovery/scrub/compaction/workload, SR-P1 and exact P1 leaf briefs/independent gate. D1-C2 author design complete; production fault acceptance remains. Only Data Layer; automation stays disabled.
+Current next task: D1-C4 recovery/scrub/compaction/workload, SR-P1 and exact P1 leaf briefs/independent gate. D1-C2 and D1-C3 author design complete; native fault/quality/repair acceptance remains. Only Data Layer; automation stays disabled.
