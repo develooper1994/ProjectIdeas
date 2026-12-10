@@ -68,7 +68,7 @@ Traceability: R01,R02,R11,R12; T01–T04,T07,T12,T13,T16,T17.
 
 **Target paths / artifacts:** crates/storage; crates/edge (read port); fixtures/P1-03 (future implementation repository unless design artifact).
 
-**Implementation sequence / contract:** Pin manifest; check rights/scope; push filter and projection to DuckDB; filter by valid interval, cutoff and mode BEFORE revision ranking; retain source conflict; deterministic sort/paginate bound to query hash. Local-known requires receipt+acceptance, public-known documented latest availability; return lineage, stale/gaps.
+**Implementation sequence / contract:** Capture or pin exact SnapshotSet; check current rights/scope; push filter and projection to DuckDB; filter by valid interval, cutoff and mode BEFORE revision ranking; retain source conflict; deterministic sort/paginate bound to query hash. Local-known requires receipt+acceptance, public-known documented latest availability; return lineage, stale/gaps.
 
 **Acceptance fixtures / expected behavior:** F01 exact cutoffs; F03 conflicts and duplicate origin; unknown publication cannot enter public replay; F09 revoked data blocked even old query; cursor from other snapshot rejected; same query same canonical results.
 
@@ -110,9 +110,9 @@ Traceability: R01,R02,R11,R12; T01–T04,T07,T12,T13,T16,T17.
 
 **Target paths / artifacts:** crates/sourceops/adapters/{macro_original,edgar,fixture}; fixtures/P1-06 (future implementation repository unless design artifact).
 
-**Implementation sequence / contract:** Map approved original-publisher macro observation/release endpoints (BLS/BEA/Treasury as candidates) with date bounds and explicit missing; collect vintages only if permitted, FRED/ALFRED disabled per SRC-001; map SEC accession, filing acceptance and XBRL context, taxonomy, units; separate filing facts from restatements. Add approved price adapter after rights pilot, fixture price until then. Source reliability/freshness metadata, type/range/unit checks, root-origin clusters; V0 quarantine, V1 format/source, V2 corroboration only with independent origin.
+**Implementation sequence / contract:** Map approved original-publisher macro observation/release endpoints (BLS/BEA/Treasury as candidates) with date bounds and explicit missing; collect vintages only if permitted, FRED/ALFRED disabled per SRC-001; map SEC accession, filing acceptance and XBRL context, taxonomy, units; separate filing facts from restatements. Add approved price adapter after rights pilot, fixture price until then. Source reliability/freshness metadata, type/range/unit checks, root-origin clusters; V0 contextual only (structural invalidity is rejected or lawfully quarantined); V1 all domain/rights/PIT/freshness/coverage gates and no unresolved material conflict; V2 also independent origin clusters or reviewed metric-specific authoritative exception (DL-001/specification 25).
 
-**Acceptance fixtures / expected behavior:** Two synthetic or expressly licensed vintages replay; amended filing no overwrite; same copied press source counts once; broken payload triggers degraded health; 3 lawful sources flowing required for live collector release (not claimed yet).
+**Acceptance fixtures / expected behavior:** Two synthetic or expressly licensed vintages replay; amended filing no overwrite; same copied press source counts once; broken payload triggers degraded health; 3 lawful sources flowing required only for declared live collector release; offline fixture-driven Evidence Core remains independently releasable after its mandatory gates.
 
 **Failure handling / exclusions:** No fabricated price feed, no blanket source redistribution assumption; FRED/ALFRED denied for storage/model use by default; source-specific rate limits frozen in design.
 
