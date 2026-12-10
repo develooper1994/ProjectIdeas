@@ -1,36 +1,37 @@
 # InvestmentOS — Engineering handoff
 
-**Checkpoint:** 2026-12-10, interactive design author work. **Branch:** main. **Active layer:** P1 Data Layer. **Scope:** design, contracts, synthetic reference validation, planning only. No application code. Scheduled automation remains disabled per owner; no 13:00 deadline, do not restart automation.
+**Checkpoint:** 2026-12-10. **Branch:** main. **Active layer:** P1 Data Layer. **Scope:** design and reference verification only. **No application code, no P2 entry, no automatic task restart.** Owner removed the 13:00 deadline; scheduled automation remains disabled.
 
-## Start here
+## Read first
 
-Read [AGENTS.md](AGENTS.md), [live design ledger](planning/09-design-closure-ledger.md), [author review](planning/10-P1-author-self-review.md), [development plan](DevelopmentPlan.md), [card register](planning/card-register.json), [P0](phases/P0-foundation/Cards.md) and [P1](phases/P1-evidence-data/Cards.md). Always inspect latest main. Ledger is authoritative; previous handoff's 0006 integration task is now closed. Latest ledger commit 4207ce10735700bba32a7734abd9ceba0dbde11b (blob 63b3ec6308b48f432cb7ad3901e8d6010df67800).
+[AGENTS.md](AGENTS.md), [live design ledger](planning/09-design-closure-ledger.md), [author review](planning/10-P1-author-self-review.md), [decision index](planning/13-P0-P1-decision-index.md), [development plan](DevelopmentPlan.md), [canonical card register](planning/card-register.json), [leaf briefs](planning/11-P0-P1-leaf-briefs.md), [pinned manifest](planning/p0-p1-brief-manifest.json) and [planning-tool contract](planning/12-planning-tool-contract.md). Always inspect latest main; ledger is authoritative. Current ledger commit 4750371e37838ca5e31d2b3a1a5811a35ae1fae7, blob 52e100c6e4f3a24207e175bf79836f0acb59b18e.
 
-Owner intent: robust modular Rust-first Data Layer, SQLite reference control plane behind typed storage ports (not a universal ORM), Arrow/Parquet/DuckDB bulk evidence, free-first lawful sources, optional ConfigForge and other integrations. Work exactly one layer at a time; no P2 until actual P1 design exit. Global gates prohibit application implementation. Preserve all previous evidence, no fabricated test/agent or source approval. Commit coherent increments to main, use current SHA, no force.
+Owner intent: modular robust Rust-first Data Layer; SQLite reference control plane behind typed storage ports, not universal ORM; immutable CAS/Arrow/Parquet/DuckDB bulk evidence; free-first lawful sources; optional ConfigForge and other integrations. One layer at a time. Do not repeat closed work without concrete defects. Do not invent tests, permissions, native versions or reviewers. Commit coherent increments to main, no force.
 
-## Status
+## Status at handoff
 
 | Task | Author status | Evidence |
 |---|---|---|
 | D1-A1 | DONE | Exact P0/P1/provider wire validation, source/export and PIT contracts |
 | D1-B | DONE | Metadata, budget, publication and sealed coverage |
-| D1-C1–C4 | DONE | Physical storage, SnapshotSet, fault, quality, backup and maintenance reference design |
-| D1-C | DONE | Aggregate |
-| SR-P1 | DONE | Nine concrete findings corrected and recorded, author-only |
-| D-PLAN-03 (P0/P1 subset) | OPEN | Exact implementation leaves and planning-tool contract; all remain not READY |
-| D0-A | BLOCKED | Native dependency/toolchain/lock/SBOM/engine compatibility |
-| P0-D, P1-D independent gates | BLOCKED | Actual cold reviewer and required native design evidence |
+| D1-C1–C4, D1-C | DONE | Physical storage, SnapshotSet, fault, quality, backup and maintenance reference design |
+| SR-P1 | DONE | Nine concrete findings corrected, author-only |
+| D-PLAN-03-P01 | DONE | P0/P1 candidate leaves, decision index, planning tools and synchronized graph |
+| D0-A | BLOCKED | Native compatibility pilot, exact dependency lock/SBOM/advisories |
+| P0-D/P1-D independent gate | BLOCKED | Genuine cold review and required native design evidence |
+| D-PLAN-03 global, P2–P7 | OPEN backlog | Not active; do not advance before P1 exit |
 
-[Migration reference manifest](specifications/sql/migration-reference-manifest.json), commit d9423c27c475eed16a6e9d88a2ab6eddb69ce1f4: **7 reference migrations, 55 user tables**, 11 SQL input blobs. First six fingerprints unchanged. Seventh SHA-256 6c79d4b31ed8df81f76368bed68fc7d501012388e6bd3ee8a60d59f5fa1d9384; fingerprint 61eeb986619ac714f1472402a485fdc604b17288cb31749f67bf5600656604c2. These are reference SQL designs, not deployed schemas.
+All finite unblocked P0/P1 author tasks complete. No core design gate promoted to VERIFIED; 0 READY implementation cards. Actual source activation, alternate engines and parked P0-05 remain conditional.
 
-## Actual recent evidence
+## Verified evidence
 
-- Previous maintenance integration 39/39 rerun successfully, exact six prefixes and pinned snapshot retirement protection. [spec 26](specifications/26-P1-recovery-and-capacity.md), [oracle](specifications/sql/maintenance_integration_reference.py).
-- [Config registry/schema](contracts/v1/config.schema.json) and [spec 27](specifications/27-P1-effective-configuration.md): exact 24 keys, default offline, operator ceiling/task narrowing, independent rights and risk gates, no implicit backend change, immutable root/task config with distinct kind/base root hash, activation+outbox+epoch atomicity. Final resolver 28/28 with real Draft 2020-12, reduced activation 15/15, exact seven-prefix integration 34/34. All exact local tested/read-back blobs pinned in spec/manifest. No real authorization or native engine acceptance.
-- [Author review](planning/10-P1-author-self-review.md): 9 findings corrected; 14/14 actual targeted document read-back checks. Old quality, retention/PIT, CAS/replay, pin, budget and config contradictions reconciled. Not independent review.
-- Previous fault matrix FI-01–46; actual reduced SIGKILL 12/12, quality 27/27, backup 12/12, reduced maintenance 16/16, exact six-prefix maintenance 39/39; other exact physical/wire/digest checks in ledger. Do not sum repeated runs as new tests.
+- [Migration reference manifest](specifications/sql/migration-reference-manifest.json), commit d9423c27c475eed16a6e9d88a2ab6eddb69ce1f4: seven reference migrations, 55 user tables, eleven exact SQL input blobs. First six fingerprints unchanged. Seventh SHA-256 6c79d4b31ed8df81f76368bed68fc7d501012388e6bd3ee8a60d59f5fa1d9384; fingerprint 61eeb986619ac714f1472402a485fdc604b17288cb31749f67bf5600656604c2. Reference SQLite, not deployed schema.
+- [Config contract](specifications/27-P1-effective-configuration.md): final resolver 28/28 actual standard-validator checks, 15/15 reduced activation checks, 34/34 exact full-schema integration checks. Distinct root/task identity even same scope/empty task; operator ceiling, task narrowing and atomic root/event/epoch. Previous six-prefix maintenance 39/39 rerun (regression, not new unique cases).
+- [SR-P1](planning/10-P1-author-self-review.md): nine findings and 14/14 current document consistency checks. Earlier wire, publication, physical, fault, quality and recovery evidence retained in ledger.
+- P0/P1 planning: 28 mandatory leaf briefs + parked P0-05, 90 IDs (62 parents + 28 subcards), 17/17 actual graph/abstract-readiness checks, 13/13 synchronized-view and pin checks. 61 unique input blobs pinned; 319 leaf-reference entries and 151 allowed-file entries. Graph has no cycles, missing edges, version or conditional dependency violation; 0 READY. Register blob 7978583741208cd9f0bbe497f60d8bdfac0ae98d; leaf brief blob e9746601dcbf6d96418aa2a8dc51a1bf34e14a48; manifest blob 88d30babc5cf05231165299d57ee9eedd7403694. Manifest brief_anchor is a logical lowercase card ID selector for the heading beginning with that card ID, not a generated HTML URL fragment. Future planning-tool commands are design specifications, not implemented tools. Native expected-output refs, lock and review refs are deliberately empty until actual evidence.
 
-Reproduce from checkout:
+Reference commands from authorized checkout:
+
 ```sh
 python ideas/InvestmentOS/specifications/checks/config_reference.py
 python ideas/InvestmentOS/specifications/sql/config_activation_reference.py
@@ -38,11 +39,12 @@ python ideas/InvestmentOS/specifications/sql/config_integration_reference.py
 python ideas/InvestmentOS/specifications/sql/maintenance_integration_reference.py
 ```
 
-Local environment Python 3.13.5 / SQLite 3.46.1, no cargo/rustc, pyarrow or DuckDB, GitHub DNS exit 2. The exact previous SQL and oracle were still cached in /tmp/investmentos-p1; newer complete reference checkout was constructed in /tmp/iosconfig (do not assume persists for another agent). GitHub connector works; normal authorized Claude checkout should use repo bytes. No credentials committed. Native linked SQLite requirement remains the documented >=3.53.4 profile pending D0-A, not the reference runtime.
+Current session environment verified Python 3.13.5/SQLite 3.46.1, no cargo/rustc, pyarrow or DuckDB; GitHub DNS lookup failed (exit 2). GitHub connector read/write works. Previously cached exact SQL was found in /tmp/investmentos-p1 and copied into /tmp/iosconfig; do not assume another agent has those files. A normal authorized checkout should use actual repository bytes.
 
-## Next finite work
+## Next tasks — external gates only
 
-1. D-PLAN-03 P0/P1 subset: decompose existing parent cards into literal executable leaves using [planning model](planning/08-configforge-planning-model.md). Keep stable existing IDs; canonical card-register.json owns IDs, dependencies, parent-child edges, release/product version/status. Every child inherits parent prerequisites, never depends on own parent completion; parent completes after children. Specify exact files, ports, order, named future Rust tests and expected outputs, negative fixtures, rollback/stop conditions, immutable spec refs and reviewer evidence pending. Synchronize phase indexes, release roadmap, development plan and traceability. Validate full expanded DAG (including parent completion edges), version/conditional ordering, product ownership, requirements/tests, no duplicate IDs. D0-A exact dependency versions remain an explicit blocker; no READY. No implementation in ProjectIdeas.
-2. Freeze design-only planning-tool input/output and acceptance vectors for index/readiness/brief/trace/release commands; actual code later. Close only P0/P1 subset, not global D-PLAN-03. Existing release scope unchanged. No new services/repos.
-3. Native compatibility pilot D0-A: provision approved isolated Rust toolchain and actual library/engine/codec tests, pin exact lock/license/SBOM/advisory record, full canonical and Arrow/Parquet roundtrip. Never substitute Python SQLite for native approval. Separate design-pilot evidence from future release acceptance (full fault, power-loss, real backup, benchmark and permission-gated source tests). Obtain actual independent Data/Architecture/Security reviewer and record findings/evidence; no self-approval. If unavailable, report exact blocker and remain at P1.
-4. Only after documented P1 exit advance to P2. D0-C-LIVE and alternate backends remain conditional. Global P0–P7 design gates still prohibit coding. Update this handoff on material checkpoints. No scheduled automation.
+1. **D0-A native compatibility pilot:** obtain an approved isolated Rust environment with dependency access. Read [DEP-001/002](research/03-dependency-security.md), S00, STOR-001, H01–H10 and exact physical schema. Test actual linked SQLite minimum specified in DEP-002, WAL/FULL/FK, native driver/Arrow/Parquet/DuckDB interoperability, exact canonicalization/decimal/UTC roundtrip and OS key/encryption compatibility. Pin actual compatible versions, feature matrix, dependency lock, license/SBOM and advisory evidence. This is a narrow isolated design pilot, not application implementation. Do not substitute Python SQLite or unverified candidate versions. Reconcile any actual incompatibility and update only affected specs/fixtures/pins.
+2. **Independent cold review:** actual distinct Architecture/Data/Security reviewer(s) review P0/P1 contracts, source-rights/authority, storage/temporal invariants, fault/backup design, 28 candidate briefs, native pilot evidence and decision index. Record reviewer identity, exact immutable evidence, findings, disposition and actual decision. Author self-review is not independent approval. No fabricated subagent or signed-off status.
+3. Record actual P0-D/P1-D acceptance only after required evidence. If either gate remains blocked, stay at P1. After documented P1 exit, next active layer is P2; global P0-D–P7-D design gates still prohibit app coding until all pass. Future native production fault/recovery, authority concurrency, encrypted backup, full benchmark and lawful source tests are separate implementation/release gates.
+
+Do not reopen P1 merely to keep busy. Do not implement app, deploy, trade, buy data or enable automation. Continue only when concrete blocker evidence becomes available; update handoff on material changes.
