@@ -8,7 +8,7 @@ See [P0/P1 design checkpoint](planning/06-P0-P1-design-checkpoint.md), [implemen
 
 ## Release and product ownership
 
-[Release and product roadmap](planning/07-release-and-product-roadmap.md) and [card register](planning/card-register.json) assign every parent card and existing subcard a target integrated/product version, product owner and prerequisites. 62 parent cards + 7 subcards; all remain design-only. The register is authoritative for release assignments and expanded graph checks.
+[Release and product roadmap](planning/07-release-and-product-roadmap.md) and [card register](planning/card-register.json) assign every parent card and existing subcard a target integrated/product version, product owner and prerequisites. 62 parent cards + 28 subcards; all remain design-only. The register is authoritative for release assignments and expanded graph checks.
 
 ## Phase index
 
@@ -30,18 +30,18 @@ See [P0/P1 design checkpoint](planning/06-P0-P1-design-checkpoint.md), [implemen
 ## Dependency register
 | Card | Owner | Prerequisites | Status |
 |---|---|---|---|
-| [P0-D — Design gate, no code](phases/P0-foundation/Cards.md) | Architect + independent reviewer | None | PLANNED |
+| [P0-D — Design gate, no code](phases/P0-foundation/Cards.md) | Architect + independent reviewer | None | BLOCKED |
 | [P0-01 — Workspace and CI](phases/P0-foundation/Cards.md) | Architect | P0-D | PLANNED |
 | [P0-02 — Threat model and capability broker contract](phases/P0-foundation/Cards.md) | Security | P0-D, P0-01 | PLANNED |
 | [P0-03 — Source registry and acquisition research](phases/P0-foundation/Cards.md) | Data | P0-D, P0-01 | PLANNED |
 | [P0-04 — Local deployment, backup and fault harness](phases/P0-foundation/Cards.md) | SRE | P0-D, P0-01 | PLANNED |
 | [P0-05 — Early lawful archive schedule](phases/P0-foundation/Cards.md) | Data + SRE | P0-03, P0-04, P1-02, P1-06 | PARKED |
-| [P1-D — Design gate](phases/P1-evidence-data/Cards.md) | Data + Architect + Security | P0-D | PLANNED |
+| [P1-D — Design gate](phases/P1-evidence-data/Cards.md) | Data + Architect + Security | P0-D | BLOCKED |
 | [P1-01 — Instrument registry and bitemporal observations](phases/P1-evidence-data/Cards.md) | Data | P1-D, P0-03 | PLANNED |
 | [P1-02 — Raw CAS and canonical ingest](phases/P1-evidence-data/Cards.md) | Data | P1-01, P0-04, P1-05 | PLANNED |
 | [P1-03 — Point-in-time query and manifest reader](phases/P1-evidence-data/Cards.md) | Data | P1-02 | PLANNED |
-| [P1-04 — Offline CLI evidence report](phases/P1-evidence-data/Cards.md) | Product | P1-03 | PLANNED |
-| [P1-05 — Policy and configuration snapshots](phases/P1-evidence-data/Cards.md) | Risk + Security | P0-02, P1-D | PLANNED |
+| [P1-04 — Offline CLI evidence report](phases/P1-evidence-data/Cards.md) | Product | P1-03, P1-06 | PLANNED |
+| [P1-05 — Policy and configuration snapshots](phases/P1-evidence-data/Cards.md) | Risk + Security | P0-02, P1-D, P1-01 | PLANNED |
 | [P1-06 — Initial source adapters and quality](phases/P1-evidence-data/Cards.md) | Data | P1-02, P1-03 | PLANNED |
 | [P1-07 — Storage growth benchmark and compaction](phases/P1-evidence-data/Cards.md) | SRE + Data | P1-03, P1-06 | PLANNED |
 | [P1-08 — SourceOps self-repair pilot](phases/P1-evidence-data/Cards.md) | Data + SRE | P1-06, P1-07 | PLANNED |
@@ -102,3 +102,8 @@ See [P0/P1 design checkpoint](planning/06-P0-P1-design-checkpoint.md), [implemen
 
 ## Topological order (one valid order, not a schedule)
 P0-D → P0-01 → P0-02 → P0-03 → P0-04 → P1-D → P1-01 → P1-05 → P1-02 → P1-03 → P1-06 → P0-05 → P1-04 → P1-07 → P1-08 → P2-D → P2-01 → P2-02 → P2-03 → P2-04 → P2-05 → P2-06 → P2-07 → P3-D → P3-01 → P3-02 → P3-03 → P3-04 → P3-05 → P3-06 → P4-D → P4-01 → P4-02 → P4-03 → P4-04 → P4-05 → P4-06 → P4-07 → P5-D → P5-01 → P5-02 → P5-03 → P5-04 → P5-05 → P5-06 → P6-D → P6-01 → P6-02 → P6-03 → P6-04 → P7-D → P7-01 → P7-02 → P7-03 → P7-04 → RD-D → RD-01 → RD-02 → EXT-D → EXT-01 → EXT-02 → EXT-03
+
+
+## P0/P1 leaf planning checkpoint — 2026-12-10
+
+[28 exact candidate briefs](planning/11-P0-P1-leaf-briefs.md), [machine-readable file scopes and pinned inputs](planning/p0-p1-brief-manifest.json), [planning tool contract](planning/12-planning-tool-contract.md) and [live closure ledger](planning/09-design-closure-ledger.md). Current register contains 90 IDs, 28 subcards, zero READY. The parent-only phase table/topological illustration above is not the expanded execution order; the register recomputes the graph with child completion edges. P0-D/P1-D remain blocked; author review is not independent approval.
