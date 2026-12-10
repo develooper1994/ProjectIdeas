@@ -14,15 +14,15 @@ Traceability: R01,R02,R11,R12; T01–T04,T07,T12,T13,T16,T17.
 | P1-01 | Data | P1-D,P0-03 | Instrument registry and bitemporal observations |
 | P1-02 | Data | P1-01,P0-04,P1-05 | Raw CAS and canonical ingest |
 | P1-03 | Data | P1-02 | Point-in-time query and manifest reader |
-| P1-04 | Product | P1-03 | Offline CLI evidence report |
-| P1-05 | Risk + Security | P0-02,P1-D | Policy and configuration snapshots |
+| P1-04 | Product | P1-03,P1-06 | Offline CLI evidence report |
+| P1-05 | Risk + Security | P0-02,P1-D,P1-01 | Policy and configuration snapshots |
 | P1-06 | Data | P1-02,P1-03 | Initial source adapters and quality |
 | P1-07 | SRE + Data | P1-03,P1-06 | Storage growth benchmark and compaction |
 | P1-08 | Data + SRE | P1-06,P1-07 | SourceOps self-repair pilot |
 
 ## P1-D — Design gate
 
-**Owner:** Data + Architect + Security · **Depends on:** P0-D · **Status:** PLANNED
+**Owner:** Data + Architect + Security · **Depends on:** P0-D · **Status:** BLOCKED
 
 **Target paths / artifacts:** contracts/v1/{observation,instrument,source,query,manifest,event,rights}.schema.json specifications (future implementation repository unless design artifact).
 
@@ -78,7 +78,7 @@ Traceability: R01,R02,R11,R12; T01–T04,T07,T12,T13,T16,T17.
 
 ## P1-04 — Offline CLI evidence report
 
-**Owner:** Product · **Depends on:** P1-03 · **Status:** PLANNED
+**Owner:** Product · **Depends on:** P1-03,P1-06 · **Status:** PLANNED
 
 **Target paths / artifacts:** crates/edge; docs/cli; fixtures/P1-04 (future implementation repository unless design artifact).
 
@@ -92,7 +92,7 @@ Traceability: R01,R02,R11,R12; T01–T04,T07,T12,T13,T16,T17.
 
 ## P1-05 — Policy and configuration snapshots
 
-**Owner:** Risk + Security · **Depends on:** P0-02,P1-D · **Status:** PLANNED
+**Owner:** Risk + Security · **Depends on:** P0-02,P1-D,P1-01 · **Status:** PLANNED
 
 **Target paths / artifacts:** crates/policy; contracts/v1/policy.schema.json; fixtures/P1-05 (future implementation repository unless design artifact).
 
@@ -149,3 +149,32 @@ Traceability: R01,R02,R11,R12; T01–T04,T07,T12,T13,T16,T17.
 ## DL-001 reliability acceptance refinement
 
 Follow [Data Layer reliability contract](../../specifications/14-P1-data-layer-reliability.md) and [reference vectors](../../fixtures/design/data-layer-invariants.json). P1-D must freeze exact SnapshotSet, quality/coverage, atomic group publication, idempotency/watermarks, integrity scrub and pin/revocation/recovery semantics. P1-06 quality levels are V0 context-only, V1 domain validated, V2 decision-grade with independent roots or explicit authoritative-source policy; no arbitrary fallback. P1-02/03/07 require actual fault and integrity checks; P0-04 restore and P1-08 repair gates apply. D1-C1–C4 and SR-P1 record remaining design work. No READY or runtime acceptance implied.
+
+
+## Executable leaf index — 2026-12-10
+
+Canonical [register](../../planning/card-register.json), [leaf briefs](../../planning/11-P0-P1-leaf-briefs.md), [pinned manifest](../../planning/p0-p1-brief-manifest.json), [tool contract](../../planning/12-planning-tool-contract.md). Every leaf remains PLANNED, not READY. Parent completion requires its children and acceptance; native lock and independent review are blocked.
+
+| Leaf | Prerequisites | Title |
+|---|---|---|
+| P1-01a | P1-D, P0-03 | Canonical wire primitives and envelopes |
+| P1-01b | P1-D, P0-03, P1-01a | Seven-prefix migration runner |
+| P1-02a | P1-01, P0-04, P1-05 | Bounded CAS and staging |
+| P1-03a | P1-02, P1-03b | Bounded native PIT query |
+| P1-05a | P0-02, P1-D, P1-01, P1-05b | Durable rights and budget commands |
+| P1-06a | P1-02, P1-03 | BLS synthetic adapter |
+| P1-01c | P1-D, P0-03, P1-01b | Instrument, unit and revision identity |
+| P1-05b | P0-02, P1-D, P1-01 | Effective configuration and epoch |
+| P1-02b | P1-01, P0-04, P1-05, P1-02a | Canonical batch publication and coverage |
+| P1-02c | P1-01, P0-04, P1-05, P1-02b | Atomic group and lost-ack replay |
+| P1-03b | P1-02 | SnapshotSet, lease and cursor |
+| P1-03c | P1-02, P1-03a | Current-rights output fence |
+| P1-06b | P1-02, P1-03, P1-06a | SEC synthetic facts and filings |
+| P1-06c | P1-02, P1-03, P1-06a, P1-06b | Registry activation and collector import |
+| P1-06d | P1-02, P1-03, P1-06c | Metric quality and source independence |
+| P1-04a | P1-03, P1-06 | Offline evidence CLI |
+| P1-07a | P1-03, P1-06 | Scrub and compaction maintenance |
+| P1-07b | P1-03, P1-06, P1-07a | Full backup, restore and fault matrix |
+| P1-07c | P1-03, P1-06, P1-07b | Measured reference workload |
+| P1-08a | P1-06, P1-07 | Drift containment and candidate repair |
+| P1-08b | P1-06, P1-07, P1-08a | Shadow review, promotion and rollback |
