@@ -21,7 +21,7 @@ def grade(c):
                 return ('V0', None)
     ranked = sorted(rows, key=lambda r: (r['priority'], r['id']))
     # Ties in configured source precedence cannot choose a different numerical value.
-    if len(ranked)>1 and ranked[0]['priority']==ranked[1]['priority'] and Fraction(ranked[0]['value'])!=Fraction(ranked[1]['value']):
+    if any(r['priority']==ranked[0]['priority'] and Fraction(r['value'])!=Fraction(ranked[0]['value']) for r in ranked[1:]):
         return ('V0', None)
     chosen=ranked[0]
     # Only independently attested original clusters count. Unknown independence is not evidence.
@@ -59,6 +59,7 @@ CASES=[
 ('authority cannot override disagreement',{'rows':withrow(1,value='102'),'exception':True,'exception_current':True},('V0',None)),
 ('all pairs not anchor only',{'rows':[row('a','100','root-a',1),row('b','99.9','root-b',2),row('c','100.1','root-c',3)]},('V0',None)),
 ('ambiguous precedence',{'rows':withrow(1,priority=1)},('V0',None)),
+('third tied value differs',{'rows':[row('a','100','root-a',1),row('b','100','root-b',1),row('c','100.1','root-c',1)]},('V0',None)),
 ('equal precedence equal value',{'rows':withrow(1,priority=1,value='100')},('V2','a')),
 ('signed values',{'rows':[row('a','-0.1','root-a',1),row('b','0','root-b',2)]},('V2','a')),
 ]
