@@ -12,7 +12,7 @@ FILES={
 'p1-publication-seals.sql':'0975ef9fb97b3fb5ef990793205db909ad7ee975',
 'p1-physical-catalog.sql':'7140ab79868bd474d7810c385fa8069293673f27',
 'p1-physical-holds.sql':'0562ea37b4bd59670b2765ca852d0dce4de1fe07',
-'p1-maintenance-publication.sql':'84a93da96f9790a47a04468ddb96c10c69ebf0e5'}
+'p1-maintenance-publication.sql':'2ae3dda33c04659d5cc35e809097ce28cb5bad75'}
 PREFIX=['05f461c95d91a35e043576b34fca1f4d8331f4465566b0c5d1bf50dae9e6335b','8dc69810dfd01f1f224dac3cfa24dde0277e656c25ea19e2a58c407a5f2d24ae','5cd22071dbdf3cfcac10cbb45fce181385c92e297b19fa0237f05abcee8a58a0','60cf163c3cf2de49ff1fd9a49bde96b3a94be078e8cb5812a291ec437b332f8c','b7b4bb951c5da7e8af726eb0bccce382867b6666e09a597ec3357af24d24b301']
 HASHES=['c9b1764b9d9c0c81b3597773d23b10b5871382cdd70863ee35c2465086bf36e3','d112a61d4d95cc1fe79c31f3937072f56f9183350304319c2c940b114eef53bc','2987f1f074380374951649ee589c9bf5eab2d259a60cb84c34e42f5cd25da13f','ef3e4b27e299fee276543b41e31647c373ae95e774b548f47441ea91cf0271ec','2ed084bb034de3136adae9cfd405092b4f6900555bc66780077b47e9e9f21034']
 T='2026-12-10T00:00:00.000000Z';NOW='2026-12-10T00:01:00.000000Z';END='2026-12-10T00:15:00.000000Z'
@@ -77,10 +77,10 @@ def seed(db,root):
     db.execute("INSERT INTO physical_snapshot VALUES('snap','scope',?,'snapshot-hash',1,0)",(NOW,));db.execute("INSERT INTO physical_snapshot_member SELECT 'snap',dataset_id,generation,id,descriptor_hash,logical_digest FROM manifest WHERE id='m1'");db.execute("UPDATE physical_snapshot SET sealed=1 WHERE id='snap'");db.execute("INSERT INTO physical_snapshot_lease VALUES('pin','snap','owner','scope',?,?,'active')",(NOW,END));return h
 SOURCE_TABLES=('ingest_request','ingest_receipt','ingest_receipt_seal','coverage_stream','coverage_epoch','coverage_projection','coverage_proof','source','source_dataset_state')
 def source_state(db):return [db.execute('SELECT * FROM '+t+' ORDER BY 1').fetchall() for t in SOURCE_TABLES]
-def eligible(db,mid,now):
-    if one(db,"SELECT state FROM manifest_storage_state WHERE manifest_id=?",(mid,))!=('available',):return False
+def entitled(db,mid,now):
     e=db.execute("SELECT e.source_id,e.dataset_key,e.rights_id,r.status,r.rights_id,v.expires_at FROM physical_file_entitlement e LEFT JOIN rights_state r ON r.source_id=e.source_id AND r.dataset_key=e.dataset_key LEFT JOIN rights_version v ON v.id=r.rights_id WHERE e.manifest_id=?",(mid,)).fetchall()
     return bool(e) and all(x[3]=='active' and x[2]==x[4] and x[5]>now for x in e)
+def available(db,mid):return one(db,'SELECT state FROM manifest_storage_state WHERE manifest_id=?',(mid,))==('available',)
 def hold(db,j,h):db.execute("INSERT INTO physical_retention_hold VALUES(?,?,'retention',?,?,'active')",(j+'-'+h,h,j,NOW))
 def plan(j,parent,g,scope='scope'):return {'scope_hash':scope,'request_key':j,'dataset_id':'d','expected_manifest_id':parent,'expected_generation':g,'logical_digest':L,'policy_snapshot_hash':'policy'}
 def begin(db,j,p,h):
@@ -107,7 +107,8 @@ def publish(db,root,j,h,fence,now=NOW,fail=False):
         r=one(db,'SELECT state,fence,expires_at,expected_manifest_id,expected_generation,logical_digest FROM maintenance_publication WHERE id=?',(j,));assert r
         state,ef,expiry,parent,g,ld=r
         if state!='running' or fence!=ef or now>=expiry:raise ValueError('STALE')
-        if not eligible(db,parent,now):raise ValueError('RIGHTS_DENIED')
+        if not entitled(db,parent,now):raise ValueError('RIGHTS_DENIED')
+        if not available(db,parent):raise ValueError('UNAVAILABLE')
         if one(db,"SELECT active_manifest_id,generation FROM dataset WHERE id='d'")!=(parent,g):raise ValueError('CONFLICT')
         old=verify_bytes(db,root,parent);b=(root/h).read_bytes();new=json.loads(b)
         if sha(b)!=h or logical(new)!=ld or sorted(map(canon,new))!=sorted(map(canon,old)):raise ValueError('INTEGRITY_FAILURE')
@@ -122,8 +123,8 @@ def replay(db,root,j,p,scope='scope'):
     try:
         r=one(db,'SELECT scope_hash,request_json,request_hash,state,expected_manifest_id,result_manifest_id,result_json,result_hash,event_id FROM maintenance_publication WHERE id=? AND scope_hash=?',(j,scope))
         if not r:return 'NOT_FOUND',None
-        if any(one(db,"SELECT state FROM manifest_storage_state WHERE manifest_id=?",(mid,))!=('available',) for mid in (r[4],r[5]) if mid):return 'UNAVAILABLE',None
-        if not eligible(db,r[4],NOW) or (r[5] and not eligible(db,r[5],NOW)):return 'RIGHTS_DENIED',None
+        if any(not entitled(db,mid,NOW) for mid in (r[4],r[5]) if mid):return 'RIGHTS_DENIED',None
+        if any(not available(db,mid) for mid in (r[4],r[5]) if mid):return 'UNAVAILABLE',None
         if digest(p)!=r[2]:return 'CONFLICT',None
         if r[3]!='committed':return r[3].upper(),None
         try:
@@ -154,7 +155,10 @@ def main():
         reject('stale parent',lambda:publish(db,root,'stale',h2,'f-stale'),'CONFLICT');reject('terminal immutable',lambda:db.execute("UPDATE maintenance_publication SET state='aborted' WHERE id='job'"));reject('history immutable',lambda:db.execute("DELETE FROM maintenance_publication WHERE id='job'"));check('different digest',replay(db,root,'job',{**p,'policy_snapshot_hash':'changed'})==('CONFLICT',None));check('foreign replay',replay(db,root,'job',p,'foreign')==('FORBIDDEN',None))
         db.execute('BEGIN IMMEDIATE');db.execute("UPDATE maintenance_publication SET state='aborted' WHERE id='stale'");db.execute("UPDATE physical_retention_hold SET state='released' WHERE owner_id='stale'");db.commit()
         p2=plan('next','m-job',2);begin(db,'next',p2,h2);h3=output(db,root,'next',ROWS);publish(db,root,'next',h3,'f-next');check('original replay not latest',replay(db,root,'job',p)==('REPLAY',result) and one(db,"SELECT generation FROM dataset WHERE id='d'")== (3,));check('no duplicate event',one(db,"SELECT count(*) FROM outbox WHERE event_type='catalog.compacted'")== (2,));check('source invariant later',source_state(db)==base)
-        db.execute("UPDATE manifest_storage_state SET state='retired',generation=3 WHERE manifest_id='m1'");reject('old pin blocks GC',lambda:db.execute("UPDATE physical_file SET state='deleting' WHERE hash=?",(h1,)));check('old bytes retained',(root/h1).exists());check('retired replay unavailable',replay(db,root,'job',p)==('UNAVAILABLE',None))
-        db.execute("UPDATE rights_state SET status='revoked',generation=2 WHERE source_id='s' AND dataset_key='k'");check('revocation denies replay',replay(db,root,'next',p2)==('RIGHTS_DENIED',None));check('rights before conflict',replay(db,root,'next',{**p2,'policy_snapshot_hash':'changed'})==('RIGHTS_DENIED',None));check('FK integrity',one(db,'PRAGMA integrity_check')==('ok',) and not db.execute('PRAGMA foreign_key_check').fetchall());db.close()
+        retire=lambda:db.execute("UPDATE manifest_storage_state SET state='retired',generation=3 WHERE manifest_id='m1'")
+        reject('active pin blocks retirement',retire,'pinned manifest cannot retire');reject('old pin blocks GC',lambda:db.execute("UPDATE physical_file SET state='deleting' WHERE hash=?",(h1,)));check('old bytes retained',(root/h1).exists())
+        db.execute("INSERT INTO physical_read_guard VALUES('guard','pin','boot','active')");db.execute("UPDATE physical_snapshot_lease SET state='expired' WHERE pin_id='pin'");reject('guard blocks retirement after expiry',retire,'pinned manifest cannot retire')
+        db.execute("UPDATE physical_read_guard SET state='released' WHERE guard_id='guard'");retire();check('retired replay unavailable',replay(db,root,'job',p)==('UNAVAILABLE',None))
+        db.execute("UPDATE rights_state SET status='revoked',generation=2 WHERE source_id='s' AND dataset_key='k'");check('revocation denies replay',replay(db,root,'next',p2)==('RIGHTS_DENIED',None));check('rights before conflict',replay(db,root,'next',{**p2,'policy_snapshot_hash':'changed'})==('RIGHTS_DENIED',None));check('rights before retired status',replay(db,root,'job',p)==('RIGHTS_DENIED',None));check('FK integrity',one(db,'PRAGMA integrity_check')==('ok',) and not db.execute('PRAGMA foreign_key_check').fetchall());db.close()
     print(json.dumps({'sqlite':sqlite3.sqlite_version,'passed':len(checks),'checks':checks,'migration6_sha256':sha(ms[5].encode()),'fingerprint6':six,'script_blob':blob(Path(__file__).read_bytes())},indent=2))
 if __name__=='__main__':main()
