@@ -1,0 +1,2033 @@
+{
+  "schema_version": "1.0.0",
+  "status": "AUTHOR_CANDIDATE_NOT_READY",
+  "register_ref": {
+    "path": "planning/card-register.json",
+    "git_blob": "7978583741208cd9f0bbe497f60d8bdfac0ae98d"
+  },
+  "brief_ref": {
+    "path": "planning/11-P0-P1-leaf-briefs.md",
+    "git_blob": "e9746601dcbf6d96418aa2a8dc51a1bf34e14a48"
+  },
+  "semantics": "Exact author candidate allowlist and Git blob input pins; canonical register owns dependency/status. Future evidence must also record verified SHA-256, actual native expected outputs and reviewer. Empty native evidence blocks READY. Fixture roots permit only test data and expected outputs; no arbitrary code. Shared root writes need exclusive claim.",
+  "leaves": [
+    {
+      "id": "P0-01a",
+      "brief_anchor": "p0-01a",
+      "allowed_files": [
+        ".cargo/config.toml",
+        ".github/workflows/ci.yml",
+        "Cargo.lock",
+        "Cargo.toml",
+        "crates/contracts/Cargo.toml",
+        "crates/contracts/src/lib.rs",
+        "crates/edge/Cargo.toml",
+        "crates/edge/src/lib.rs",
+        "crates/policy/Cargo.toml",
+        "crates/policy/src/lib.rs",
+        "crates/sourceops/Cargo.toml",
+        "crates/sourceops/src/lib.rs",
+        "crates/storage/Cargo.toml",
+        "crates/storage/src/lib.rs",
+        "rust-toolchain.toml"
+      ],
+      "fixture_roots": [
+        "fixtures/P0-01a/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo fmt --check",
+        "cargo test --locked --offline --workspace",
+        "cargo clippy --locked --workspace -- -D warnings"
+      ],
+      "accept": "Clean checkout after approved dependency provisioning exits 0; no paid provider or secrets; lock/SBOM exact.",
+      "stop": "Missing approved toolchain, lock or license. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/00-engineering-and-security.md",
+          "git_blob": "6de1db3418481e22f3280349a8cfaee4ad95fa4b"
+        },
+        {
+          "path": "specifications/18-storage-abstraction-and-conformance.md",
+          "git_blob": "383dbe7c2bbed24d33054e70dc93df5a3502cd1a"
+        },
+        {
+          "path": "research/03-dependency-security.md",
+          "git_blob": "c1600894b27de109e3c4bbd90583ac9642d2fee7"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P0-01b",
+      "brief_anchor": "p0-01b",
+      "allowed_files": [
+        "tests/planning/test_plan.py",
+        "tools/plan/brief.py",
+        "tools/plan/index.py",
+        "tools/plan/ready.py",
+        "tools/plan/release.py",
+        "tools/plan/trace.py"
+      ],
+      "fixture_roots": [
+        "fixtures/P0-01b/",
+        "tests/planning/fixtures/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "python -m unittest discover -s tests/planning -p test_plan.py",
+        "cargo metadata --locked --offline --format-version 1"
+      ],
+      "accept": "All frozen tool vectors match; reject cycles, unknown edges, premature READY and cross-layer driver imports; no brief for blocked leaf.",
+      "stop": "Planning-tool spec/fixture or dependency lock missing. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "planning/08-configforge-planning-model.md",
+          "git_blob": "4a0437f547f3e6830740ecc1c1cc1e63c77c4e22"
+        },
+        {
+          "path": "planning/12-planning-tool-contract.md",
+          "git_blob": "833f2390583508a14404da0812e5f73d99497aa7"
+        },
+        {
+          "path": "fixtures/design/planning-tool-cases.json",
+          "git_blob": "cf0ed5f18bb1c9aacdb7170f76be1fe231d95598"
+        },
+        {
+          "path": "specifications/18-storage-abstraction-and-conformance.md",
+          "git_blob": "383dbe7c2bbed24d33054e70dc93df5a3502cd1a"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P0-02a",
+      "brief_anchor": "p0-02a",
+      "allowed_files": [
+        "crates/contracts/src/capability.rs",
+        "crates/policy/src/authorize.rs",
+        "crates/policy/src/capability.rs",
+        "crates/policy/tests/authorization.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P0-02a/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-policy --test authorization"
+      ],
+      "accept": "Pinned p0-capability, p0-privilege-hierarchy, p0-self-review roles/scope/expiry/ancestor; unauthorized effect zero; no caller time.",
+      "stop": "Unknown role/permission or ambiguous scope. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/00-engineering-and-security.md",
+          "git_blob": "6de1db3418481e22f3280349a8cfaee4ad95fa4b"
+        },
+        {
+          "path": "specifications/11-P0-budget-reservation.md",
+          "git_blob": "2cb6a04f7743bb89110417b01ead04cca25c339b"
+        },
+        {
+          "path": "specifications/11-P0-capability-budget-auth.md",
+          "git_blob": "30114434a8bf31c507f757e23b0762973dca75d7"
+        },
+        {
+          "path": "specifications/12-P0-privilege-and-hierarchy.md",
+          "git_blob": "611a304fa0ff844ccd7db4850a6fe97e5baafe24"
+        },
+        {
+          "path": "contracts/v1/p0.schema.json",
+          "git_blob": "0b84533409c50c7c36600a8794370b708ddf03f7"
+        },
+        {
+          "path": "fixtures/design/p0-capability.json",
+          "git_blob": "a06d76382616cb7f747ca0b8d0aa9c63da22efa6"
+        },
+        {
+          "path": "fixtures/design/p0-privilege-hierarchy.json",
+          "git_blob": "34ac1eef310043159ead2b59f60d74aa300473c7"
+        },
+        {
+          "path": "fixtures/design/p0-self-review.json",
+          "git_blob": "de81e06d0e6453e3d1a6c69a26ebb728b95d5964"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P0-02b",
+      "brief_anchor": "p0-02b",
+      "allowed_files": [
+        "crates/edge/src/local_auth.rs",
+        "crates/edge/src/session.rs",
+        "crates/edge/tests/local_auth.rs",
+        "crates/policy/src/secret_ref.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P0-02b/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-edge --test local_auth"
+      ],
+      "accept": "Wrong UID/expired or reused bootstrap/wrong Origin/CSRF/key unavailable deny; default no listener, no secret log; private path encryption preflight.",
+      "stop": "Missing approved key provider/encryption pilot. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/00-engineering-and-security.md",
+          "git_blob": "6de1db3418481e22f3280349a8cfaee4ad95fa4b"
+        },
+        {
+          "path": "specifications/12-P0-privilege-and-hierarchy.md",
+          "git_blob": "611a304fa0ff844ccd7db4850a6fe97e5baafe24"
+        },
+        {
+          "path": "research/03-dependency-security.md",
+          "git_blob": "c1600894b27de109e3c4bbd90583ac9642d2fee7"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P0-03a",
+      "brief_anchor": "p0-03a",
+      "allowed_files": [
+        "crates/contracts/tests/source_registry_schema.rs",
+        "registries/rights/fixture.json",
+        "registries/sources/bls.json",
+        "registries/sources/evds.json",
+        "registries/sources/fixture.json",
+        "registries/sources/kap.json",
+        "registries/sources/sdmx.json",
+        "registries/sources/sec_edgar.json",
+        "registries/sources/tefas.json"
+      ],
+      "fixture_roots": [
+        "fixtures/P0-03a/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-contracts --test source_registry_schema"
+      ],
+      "accept": "All candidate definitions valid; synthetic allowed ops pass, unknown/revoked/expired deny; FRED/ALFRED restricted default; root/dataset identity distinct.",
+      "stop": "No permission inference from public accessibility. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/13-P1-provider-request-contract.md",
+          "git_blob": "fac7aa9f99915835013c7b67efd6788690f0b339"
+        },
+        {
+          "path": "specifications/15-P1-source-registry-and-export.md",
+          "git_blob": "84b4e141402aa0423fdacaec40487ea6fa1563f5"
+        },
+        {
+          "path": "contracts/v1/p1.schema.json",
+          "git_blob": "c4762655689071ddb0776539cf99b90abf9663cc"
+        },
+        {
+          "path": "contracts/v1/provider-parameters.schema.json",
+          "git_blob": "b2c34659650ff964f0b495b98de5c30436e54901"
+        },
+        {
+          "path": "research/04-bls-source-profile.md",
+          "git_blob": "7cf03953daa7ac49604bb49bcf94efb0f9e693d9"
+        },
+        {
+          "path": "research/05-sec-edgar-profile.md",
+          "git_blob": "854fb8516e16c50c83c501bd652df418f9d3b548"
+        },
+        {
+          "path": "research/07-source-project-roadmap.md",
+          "git_blob": "7322770779422d57b6a7fcc885f51a8cb1c50854"
+        },
+        {
+          "path": "research/source-operation-screening.json",
+          "git_blob": "f9d69c5e420f59ab24e8b09333e20bed82cec9f0"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P0-04a",
+      "brief_anchor": "p0-04a",
+      "allowed_files": [
+        "crates/storage/src/local_paths.rs",
+        "crates/storage/tests/fault_harness.rs",
+        "ops/README.md",
+        "ops/systemd/investmentos.service"
+      ],
+      "fixture_roots": [
+        "fixtures/P0-04a/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-storage --test fault_harness"
+      ],
+      "accept": "Reach named hook before kill; 10s barrier/60s case; symlink and ownership reject; original fixture unchanged.",
+      "stop": "Unsafe test target or unknown filesystem/ownership. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/00-engineering-and-security.md",
+          "git_blob": "6de1db3418481e22f3280349a8cfaee4ad95fa4b"
+        },
+        {
+          "path": "specifications/24-P1-fault-injection-and-reconciliation.md",
+          "git_blob": "1215be6e11d0090e084dbe0f4a72d078648aa497"
+        },
+        {
+          "path": "specifications/26-P1-recovery-and-capacity.md",
+          "git_blob": "7a59a98a8b9aa3fee5860a896c1e885e0d7fb6bd"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P0-04b",
+      "brief_anchor": "p0-04b",
+      "allowed_files": [
+        "crates/storage/src/backup_harness.rs",
+        "crates/storage/tests/backup_harness.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P0-04b/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-storage --test backup_harness"
+      ],
+      "accept": "Exact 10 rows and expected digest restored to isolated staging; incomplete/corrupt/extra/unauthorized rejected; original unchanged.",
+      "stop": "Missing encryption for private fixture or digest mismatch. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/00-engineering-and-security.md",
+          "git_blob": "6de1db3418481e22f3280349a8cfaee4ad95fa4b"
+        },
+        {
+          "path": "specifications/26-P1-recovery-and-capacity.md",
+          "git_blob": "7a59a98a8b9aa3fee5860a896c1e885e0d7fb6bd"
+        },
+        {
+          "path": "specifications/12-P0-privilege-and-hierarchy.md",
+          "git_blob": "611a304fa0ff844ccd7db4850a6fe97e5baafe24"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P0-05",
+      "brief_anchor": "p0-05",
+      "allowed_files": [
+        "crates/sourceops/src/early_archive.rs",
+        "crates/sourceops/tests/early_archive.rs",
+        "registries/collection-plans/fixture.json"
+      ],
+      "fixture_roots": [
+        "fixtures/P0-05/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-sourceops --test early_archive"
+      ],
+      "accept": "Synthetic authorized window exactly once; missing/revoked rights zero dispatch; missed window gap; no invented history.",
+      "stop": "Absent current source-specific permission/profile/reviewer; remains parked.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/13-P1-provider-request-contract.md",
+          "git_blob": "fac7aa9f99915835013c7b67efd6788690f0b339"
+        },
+        {
+          "path": "specifications/15-P1-source-registry-and-export.md",
+          "git_blob": "84b4e141402aa0423fdacaec40487ea6fa1563f5"
+        },
+        {
+          "path": "specifications/25-P1-quality-and-source-repair.md",
+          "git_blob": "877d1e58211f57421d54438a1be4a112c092d475"
+        },
+        {
+          "path": "research/07-source-project-roadmap.md",
+          "git_blob": "7322770779422d57b6a7fcc885f51a8cb1c50854"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-01a",
+      "brief_anchor": "p1-01a",
+      "allowed_files": [
+        "contracts/v1/config-registry.json",
+        "contracts/v1/config.schema.json",
+        "contracts/v1/p0.schema.json",
+        "contracts/v1/p1.schema.json",
+        "contracts/v1/provider-parameters.schema.json",
+        "crates/contracts/src/collector.rs",
+        "crates/contracts/src/decimal.rs",
+        "crates/contracts/src/ids.rs",
+        "crates/contracts/src/observation.rs",
+        "crates/contracts/src/query.rs",
+        "crates/contracts/src/rights.rs",
+        "crates/contracts/src/source.rs",
+        "crates/contracts/src/time.rs",
+        "crates/contracts/tests/wire_contract.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-01a/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-contracts --test wire_contract"
+      ],
+      "accept": "All pinned wire fixtures and full standard schema validator; RFC8785 vectors, strict duplicate/unknown fields; missing≠zero; no network ref resolution.",
+      "stop": "Native canonicalization/decimal/time mismatch or unapproved library. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/10-P1-metadata-and-ports.md",
+          "git_blob": "e15b842cc7262e4cbe34b0b3e448e714f34368c3"
+        },
+        {
+          "path": "specifications/13-P1-provider-request-contract.md",
+          "git_blob": "fac7aa9f99915835013c7b67efd6788690f0b339"
+        },
+        {
+          "path": "specifications/15-P1-source-registry-and-export.md",
+          "git_blob": "84b4e141402aa0423fdacaec40487ea6fa1563f5"
+        },
+        {
+          "path": "specifications/27-P1-effective-configuration.md",
+          "git_blob": "8707231dc1e66d986c2c060b5e69c2173ac24b4f"
+        },
+        {
+          "path": "contracts/v1/p0.schema.json",
+          "git_blob": "0b84533409c50c7c36600a8794370b708ddf03f7"
+        },
+        {
+          "path": "contracts/v1/p1.schema.json",
+          "git_blob": "c4762655689071ddb0776539cf99b90abf9663cc"
+        },
+        {
+          "path": "contracts/v1/provider-parameters.schema.json",
+          "git_blob": "b2c34659650ff964f0b495b98de5c30436e54901"
+        },
+        {
+          "path": "contracts/v1/config.schema.json",
+          "git_blob": "b46c5b82904b28172cc9dd6a05dcef6b13e3a703"
+        },
+        {
+          "path": "contracts/v1/config-registry.json",
+          "git_blob": "dd6ade767c83a564b6268e9e4991030cf4cbb106"
+        },
+        {
+          "path": "fixtures/design/p1-pit.json",
+          "git_blob": "f102ad095be48249cdd6a4bbcda5b0204e88c886"
+        },
+        {
+          "path": "fixtures/design/p1-result-types.json",
+          "git_blob": "a86b0d91eeda40a6463495313f3eebc2bdbeca43"
+        },
+        {
+          "path": "fixtures/design/provider-parameters.json",
+          "git_blob": "e7c8275e0199127504330f5b03d319f3a363d92b"
+        },
+        {
+          "path": "fixtures/design/p1-collector-export.json",
+          "git_blob": "99e89ded114c0f33242518fa77c54e560dde8151"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-01b",
+      "brief_anchor": "p1-01b",
+      "allowed_files": [
+        "crates/storage/migrations/0001_metadata.sql",
+        "crates/storage/migrations/0002_budget.sql",
+        "crates/storage/migrations/0003_publication.sql",
+        "crates/storage/migrations/0004_receipt_seals.sql",
+        "crates/storage/migrations/0005_physical_catalog.sql",
+        "crates/storage/migrations/0006_maintenance.sql",
+        "crates/storage/migrations/0007_configuration.sql",
+        "crates/storage/src/metadata.rs",
+        "crates/storage/src/migrate.rs",
+        "crates/storage/tests/migrations.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-01b/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-storage --test migrations"
+      ],
+      "accept": "55 user tables; all seven approved-engine prefixes, fresh/upgrade/no-op/rollback/history/drift/checksum/FK/integrity; old engine rejects.",
+      "stop": "Never learn expected fingerprint from live DB; stop on incompatible history or backup failure. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/16-P1-metadata-migration.md",
+          "git_blob": "d37c3fd49f8bb846213775e2be56c840ba4bcf60"
+        },
+        {
+          "path": "specifications/17-P1-migration-runner-and-publication.md",
+          "git_blob": "a3f4d60feb08cd83f6a65ec7fd418467501d3143"
+        },
+        {
+          "path": "specifications/17-P1-transactional-migration-and-publication.md",
+          "git_blob": "cbf582fe8d430396ead558b4ccb88351c5bd912d"
+        },
+        {
+          "path": "specifications/19-P1-budget-operation-guards.md",
+          "git_blob": "9db56b682864bc563103bd20a41199ef55548558"
+        },
+        {
+          "path": "specifications/20-P1-budget-cross-row-integrity.md",
+          "git_blob": "807879b655656127d394e733408a57a02274a0f3"
+        },
+        {
+          "path": "specifications/21-P1-budget-exceptional-accounting.md",
+          "git_blob": "35b5d9d5c063f3e7356ed759ccc5ac5a50362116"
+        },
+        {
+          "path": "specifications/22-P1-publication-and-coverage.md",
+          "git_blob": "9f4dd20312f7a5cbd8e98fede5403da7fb12185c"
+        },
+        {
+          "path": "specifications/23-P1-physical-layout-and-snapshots.md",
+          "git_blob": "316c80dcfca404c6ae67bc3691c88bfe857e03ab"
+        },
+        {
+          "path": "specifications/26-P1-recovery-and-capacity.md",
+          "git_blob": "7a59a98a8b9aa3fee5860a896c1e885e0d7fb6bd"
+        },
+        {
+          "path": "specifications/27-P1-effective-configuration.md",
+          "git_blob": "8707231dc1e66d986c2c060b5e69c2173ac24b4f"
+        },
+        {
+          "path": "specifications/sql/migration-reference-manifest.json",
+          "git_blob": "7005b4b1a17ee673f6bcee48c609fd0b3e24964d"
+        },
+        {
+          "path": "fixtures/design/metadata-sql-cases.json",
+          "git_blob": "8cdea93bdfbf8e33a430f6777f51f2f2a950282d"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-01c",
+      "brief_anchor": "p1-01c",
+      "allowed_files": [
+        "crates/contracts/src/corporate_action.rs",
+        "crates/contracts/src/instrument.rs",
+        "crates/contracts/src/unit.rs",
+        "crates/storage/src/instrument.rs",
+        "crates/storage/src/revision.rs",
+        "crates/storage/src/unit.rs",
+        "crates/storage/tests/identity.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-01c/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-storage --test identity"
+      ],
+      "accept": "Ticker reuse resolves correct as-of identity; identical duplicates collapse, divergent revision conflicts; F04 10x100→20x50, value1000, raw unchanged; unknown unit/time rejected.",
+      "stop": "Ambiguous identity/action or overflow => explicit gap. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/10-P1-metadata-and-ports.md",
+          "git_blob": "e15b842cc7262e4cbe34b0b3e448e714f34368c3"
+        },
+        {
+          "path": "specifications/15-P1-source-registry-and-export.md",
+          "git_blob": "84b4e141402aa0423fdacaec40487ea6fa1563f5"
+        },
+        {
+          "path": "contracts/v1/p1.schema.json",
+          "git_blob": "c4762655689071ddb0776539cf99b90abf9663cc"
+        },
+        {
+          "path": "fixtures/design/p1-result-types.json",
+          "git_blob": "a86b0d91eeda40a6463495313f3eebc2bdbeca43"
+        },
+        {
+          "path": "fixtures/design/p1-pit.json",
+          "git_blob": "f102ad095be48249cdd6a4bbcda5b0204e88c886"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-02a",
+      "brief_anchor": "p1-02a",
+      "allowed_files": [
+        "crates/storage/src/blob.rs",
+        "crates/storage/src/physical_file.rs",
+        "crates/storage/src/stage.rs",
+        "crates/storage/tests/blob_stage.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-02a/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-storage --test blob_stage"
+      ],
+      "accept": "Reuse only verified/current rights; denied raw yields zero raw/stage/backup bytes; short write/fsync/truncation fail; active stage protected; FI-01–09,24,33–37 relevant subsets.",
+      "stop": "Bad hash/path/ownership/fence, disk or rights failure; no publish. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/23-P1-physical-layout-and-snapshots.md",
+          "git_blob": "316c80dcfca404c6ae67bc3691c88bfe857e03ab"
+        },
+        {
+          "path": "specifications/24-P1-fault-injection-and-reconciliation.md",
+          "git_blob": "1215be6e11d0090e084dbe0f4a72d078648aa497"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-02b",
+      "brief_anchor": "p1-02b",
+      "allowed_files": [
+        "crates/storage/src/coverage.rs",
+        "crates/storage/src/ingest.rs",
+        "crates/storage/src/manifest.rs",
+        "crates/storage/src/outbox.rs",
+        "crates/storage/src/parquet_writer.rs",
+        "crates/storage/tests/publication.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-02b/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-storage --test publication"
+      ],
+      "accept": "Native Arrow/Parquet lossless roundtrip, logical digest/counts; complete/partial/empty/quarantine; no watermark across gap; replay no refetch; stale CAS rollback.",
+      "stop": "Missing proof/rights, digest/codec mismatch; no fake manifest. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/22-P1-publication-and-coverage.md",
+          "git_blob": "9f4dd20312f7a5cbd8e98fede5403da7fb12185c"
+        },
+        {
+          "path": "specifications/23-P1-physical-layout-and-snapshots.md",
+          "git_blob": "316c80dcfca404c6ae67bc3691c88bfe857e03ab"
+        },
+        {
+          "path": "contracts/v1/observation-physical-layout.json",
+          "git_blob": "fa7da6974f7f2c79054a2f0901c7a72efbf67d57"
+        },
+        {
+          "path": "contracts/v1/p1.schema.json",
+          "git_blob": "c4762655689071ddb0776539cf99b90abf9663cc"
+        },
+        {
+          "path": "fixtures/design/coverage-proof-semantics.json",
+          "git_blob": "86f51222a325c349cd98548fe2ca2418425bda84"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-02c",
+      "brief_anchor": "p1-02c",
+      "allowed_files": [
+        "crates/storage/src/group_publication.rs",
+        "crates/storage/tests/group_publication.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-02c/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-storage --test group_publication"
+      ],
+      "accept": "Stale second CAS and injected failure leave complete old vector; valid group complete new; one revoked/corrupt member denies all; FI-10–21,26–28,32.",
+      "stop": "Missing seal/evidence/authority or uncertain commit => reconcile, no subset. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/22-P1-publication-and-coverage.md",
+          "git_blob": "9f4dd20312f7a5cbd8e98fede5403da7fb12185c"
+        },
+        {
+          "path": "specifications/24-P1-fault-injection-and-reconciliation.md",
+          "git_blob": "1215be6e11d0090e084dbe0f4a72d078648aa497"
+        },
+        {
+          "path": "fixtures/design/coverage-proof-semantics.json",
+          "git_blob": "86f51222a325c349cd98548fe2ca2418425bda84"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-03a",
+      "brief_anchor": "p1-03a",
+      "allowed_files": [
+        "crates/storage/src/parquet_reader.rs",
+        "crates/storage/src/pit.rs",
+        "crates/storage/tests/pit.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-03a/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-storage --test pit"
+      ],
+      "accept": "F01 LOCAL Feb2=100, Mar1=100, Mar2=103; PUBLIC Feb1=100, Mar1=103; unknown excluded; F03 A100/B103 visible; stable page<=1000; F04 raw unchanged.",
+      "stop": "Unknown availability/order or unsupported adjustment => explicit gap/error. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/01-data-and-storage.md",
+          "git_blob": "e18f10602de069a9896899ebbd7ceed2161c7f30"
+        },
+        {
+          "path": "specifications/10-P1-metadata-and-ports.md",
+          "git_blob": "e15b842cc7262e4cbe34b0b3e448e714f34368c3"
+        },
+        {
+          "path": "specifications/23-P1-physical-layout-and-snapshots.md",
+          "git_blob": "316c80dcfca404c6ae67bc3691c88bfe857e03ab"
+        },
+        {
+          "path": "contracts/v1/p1.schema.json",
+          "git_blob": "c4762655689071ddb0776539cf99b90abf9663cc"
+        },
+        {
+          "path": "fixtures/design/p1-pit.json",
+          "git_blob": "f102ad095be48249cdd6a4bbcda5b0204e88c886"
+        },
+        {
+          "path": "fixtures/design/p1-result-types.json",
+          "git_blob": "a86b0d91eeda40a6463495313f3eebc2bdbeca43"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-03b",
+      "brief_anchor": "p1-03b",
+      "allowed_files": [
+        "crates/storage/src/cursor.rs",
+        "crates/storage/src/lease.rs",
+        "crates/storage/src/snapshot.rs",
+        "crates/storage/tests/snapshot_cursor.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-03b/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-storage --test snapshot_cursor"
+      ],
+      "accept": "Old/new vector only; wrong owner/scope/key/expiry denies; no latest substitute; pin and guard prevent GC/retirement; exact cursor vectors.",
+      "stop": "Missing key/corrupt snapshot/stale lease; fail closed. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/23-P1-physical-layout-and-snapshots.md",
+          "git_blob": "316c80dcfca404c6ae67bc3691c88bfe857e03ab"
+        },
+        {
+          "path": "specifications/26-P1-recovery-and-capacity.md",
+          "git_blob": "7a59a98a8b9aa3fee5860a896c1e885e0d7fb6bd"
+        },
+        {
+          "path": "contracts/v1/p1.schema.json",
+          "git_blob": "c4762655689071ddb0776539cf99b90abf9663cc"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-03c",
+      "brief_anchor": "p1-03c",
+      "allowed_files": [
+        "crates/storage/src/conformance.rs",
+        "crates/storage/src/output_fence.rs",
+        "crates/storage/tests/query_authority.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-03c/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-storage --test query_authority"
+      ],
+      "accept": "Revoker first zero later output; reader first only enqueued bounded page; expired pin stops output, guard drains; F09 cache/export denial; no raw path.",
+      "stop": "Authority or incident persistence unavailable => suspend output. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/23-P1-physical-layout-and-snapshots.md",
+          "git_blob": "316c80dcfca404c6ae67bc3691c88bfe857e03ab"
+        },
+        {
+          "path": "specifications/24-P1-fault-injection-and-reconciliation.md",
+          "git_blob": "1215be6e11d0090e084dbe0f4a72d078648aa497"
+        },
+        {
+          "path": "specifications/27-P1-effective-configuration.md",
+          "git_blob": "8707231dc1e66d986c2c060b5e69c2173ac24b4f"
+        },
+        {
+          "path": "specifications/18-storage-abstraction-and-conformance.md",
+          "git_blob": "383dbe7c2bbed24d33054e70dc93df5a3502cd1a"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-04a",
+      "brief_anchor": "p1-04a",
+      "allowed_files": [
+        "crates/edge/src/bin/econdata.rs",
+        "crates/edge/src/cli.rs",
+        "crates/edge/src/report.rs",
+        "crates/edge/tests/evidence_cli.rs",
+        "docs/cli.md"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-04a/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-edge --test evidence_cli"
+      ],
+      "accept": "F01 early report100 not103; explicit cutoff/mode/snapshot/grade/gaps; missing required evidence exit5, denial exit3; canonical results same across interfaces.",
+      "stop": "No recommendation/trade/private export or direct SQL/latest substitution. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/10-P1-metadata-and-ports.md",
+          "git_blob": "e15b842cc7262e4cbe34b0b3e448e714f34368c3"
+        },
+        {
+          "path": "specifications/23-P1-physical-layout-and-snapshots.md",
+          "git_blob": "316c80dcfca404c6ae67bc3691c88bfe857e03ab"
+        },
+        {
+          "path": "specifications/25-P1-quality-and-source-repair.md",
+          "git_blob": "877d1e58211f57421d54438a1be4a112c092d475"
+        },
+        {
+          "path": "specifications/27-P1-effective-configuration.md",
+          "git_blob": "8707231dc1e66d986c2c060b5e69c2173ac24b4f"
+        },
+        {
+          "path": "fixtures/design/p1-pit.json",
+          "git_blob": "f102ad095be48249cdd6a4bbcda5b0204e88c886"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-05a",
+      "brief_anchor": "p1-05a",
+      "allowed_files": [
+        "crates/policy/src/budget.rs",
+        "crates/policy/src/rights.rs",
+        "crates/policy/tests/rights.rs",
+        "crates/storage/src/budget.rs",
+        "crates/storage/tests/budget.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-05a/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-storage --test budget",
+        "cargo test --locked -p investmentos-policy --test rights"
+      ],
+      "accept": "All pinned budget/late/exception vectors; real concurrent reserves, duplicate/fence/expiry/ancestor/overrun rollback; no double charge/effect; deny before I/O.",
+      "stop": "Unknown authority, descriptor mismatch, clock regression/overflow => suspend/reconcile; preserve usage. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/11-P0-budget-reservation.md",
+          "git_blob": "2cb6a04f7743bb89110417b01ead04cca25c339b"
+        },
+        {
+          "path": "specifications/11-P0-capability-budget-auth.md",
+          "git_blob": "30114434a8bf31c507f757e23b0762973dca75d7"
+        },
+        {
+          "path": "specifications/12-P0-privilege-and-hierarchy.md",
+          "git_blob": "611a304fa0ff844ccd7db4850a6fe97e5baafe24"
+        },
+        {
+          "path": "specifications/19-P1-budget-operation-guards.md",
+          "git_blob": "9db56b682864bc563103bd20a41199ef55548558"
+        },
+        {
+          "path": "specifications/20-P1-budget-cross-row-integrity.md",
+          "git_blob": "807879b655656127d394e733408a57a02274a0f3"
+        },
+        {
+          "path": "specifications/21-P1-budget-exceptional-accounting.md",
+          "git_blob": "35b5d9d5c063f3e7356ed759ccc5ac5a50362116"
+        },
+        {
+          "path": "specifications/27-P1-effective-configuration.md",
+          "git_blob": "8707231dc1e66d986c2c060b5e69c2173ac24b4f"
+        },
+        {
+          "path": "fixtures/design/budget-reservation-v1.json",
+          "git_blob": "015106b26aafa481463f0b2270e86aeb86348b63"
+        },
+        {
+          "path": "fixtures/design/budget-exceptional-accounting.json",
+          "git_blob": "16c2f232d1dfbf12a6c3995c71934d9af27a3b65"
+        },
+        {
+          "path": "fixtures/design/p0-late-fence-expiry.json",
+          "git_blob": "28345106c8d5adc16e0f5ad0009bfc83f2cd0f72"
+        },
+        {
+          "path": "fixtures/design/p0-self-review.json",
+          "git_blob": "de81e06d0e6453e3d1a6c69a26ebb728b95d5964"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-05b",
+      "brief_anchor": "p1-05b",
+      "allowed_files": [
+        "crates/contracts/src/config.rs",
+        "crates/policy/src/config.rs",
+        "crates/policy/src/policy_binding.rs",
+        "crates/policy/tests/config.rs",
+        "crates/storage/src/config_store.rs",
+        "crates/storage/tests/config_activation.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-05b/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-policy --test config",
+        "cargo test --locked -p investmentos-storage --test config_activation"
+      ],
+      "accept": "28+34 final reference cases represented; stale root/policy denies; same-scope empty task distinct; no-op no epoch/event; ConfigForge optional.",
+      "stop": "Missing approved root/registry/authority, unexplained hash; no silent reload. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/27-P1-effective-configuration.md",
+          "git_blob": "8707231dc1e66d986c2c060b5e69c2173ac24b4f"
+        },
+        {
+          "path": "specifications/12-P0-privilege-and-hierarchy.md",
+          "git_blob": "611a304fa0ff844ccd7db4850a6fe97e5baafe24"
+        },
+        {
+          "path": "specifications/23-P1-physical-layout-and-snapshots.md",
+          "git_blob": "316c80dcfca404c6ae67bc3691c88bfe857e03ab"
+        },
+        {
+          "path": "contracts/v1/config.schema.json",
+          "git_blob": "b46c5b82904b28172cc9dd6a05dcef6b13e3a703"
+        },
+        {
+          "path": "contracts/v1/config-registry.json",
+          "git_blob": "dd6ade767c83a564b6268e9e4991030cf4cbb106"
+        },
+        {
+          "path": "specifications/sql/p1-config-snapshots.sql",
+          "git_blob": "537e3430699aa489e764d87a80dfdf5ea1066d2f"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-06a",
+      "brief_anchor": "p1-06a",
+      "allowed_files": [
+        "crates/sourceops/src/adapter.rs",
+        "crates/sourceops/src/adapters/bls.rs",
+        "crates/sourceops/src/transport.rs",
+        "crates/sourceops/tests/bls.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-06a/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-sourceops --test bls"
+      ],
+      "accept": "Synthetic CPI rows, M13 excluded, bad series/window/cursor reject; 429 max3 and Retry-After; zero live calls.",
+      "stop": "Live permission absent => offline only, no inferred PIT. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/13-P1-provider-request-contract.md",
+          "git_blob": "fac7aa9f99915835013c7b67efd6788690f0b339"
+        },
+        {
+          "path": "specifications/15-P1-source-registry-and-export.md",
+          "git_blob": "84b4e141402aa0423fdacaec40487ea6fa1563f5"
+        },
+        {
+          "path": "research/04-bls-source-profile.md",
+          "git_blob": "7cf03953daa7ac49604bb49bcf94efb0f9e693d9"
+        },
+        {
+          "path": "contracts/v1/provider-parameters.schema.json",
+          "git_blob": "b2c34659650ff964f0b495b98de5c30436e54901"
+        },
+        {
+          "path": "fixtures/design/provider-parameters.json",
+          "git_blob": "e7c8275e0199127504330f5b03d319f3a363d92b"
+        },
+        {
+          "path": "fixtures/design/provider-semantics.json",
+          "git_blob": "1a193c65089cb0e52684d76de6552a9be81f05ef"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-06b",
+      "brief_anchor": "p1-06b",
+      "allowed_files": [
+        "crates/sourceops/src/adapters/sec_edgar.rs",
+        "crates/sourceops/tests/sec_edgar.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-06b/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-sourceops --test sec_edgar"
+      ],
+      "accept": "10 pinned SEC cases; amendment new revision; unknown availability null; units/context separate; zero live calls.",
+      "stop": "Unsupported endpoint/context/missing evidence => gap. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/13-P1-provider-request-contract.md",
+          "git_blob": "fac7aa9f99915835013c7b67efd6788690f0b339"
+        },
+        {
+          "path": "specifications/15-P1-source-registry-and-export.md",
+          "git_blob": "84b4e141402aa0423fdacaec40487ea6fa1563f5"
+        },
+        {
+          "path": "research/05-sec-edgar-profile.md",
+          "git_blob": "854fb8516e16c50c83c501bd652df418f9d3b548"
+        },
+        {
+          "path": "fixtures/design/sec-edgar-design.json",
+          "git_blob": "7a22734ad704dfdc1ae886c7d21c786bf4f89240"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-06c",
+      "brief_anchor": "p1-06c",
+      "allowed_files": [
+        "crates/sourceops/src/import.rs",
+        "crates/sourceops/src/registry.rs",
+        "crates/sourceops/tests/collector_import.rs",
+        "crates/storage/src/source_registry.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-06c/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-sourceops --test collector_import"
+      ],
+      "accept": "All pinned provider/collector/byte-integrity fixtures; wrong root/profile/rights/version/bytes deny; collector cannot set accepted_at/grade; offline fixture works.",
+      "stop": "Unknown format/rights/parity => candidate disabled. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/13-P1-provider-request-contract.md",
+          "git_blob": "fac7aa9f99915835013c7b67efd6788690f0b339"
+        },
+        {
+          "path": "specifications/15-P1-source-registry-and-export.md",
+          "git_blob": "84b4e141402aa0423fdacaec40487ea6fa1563f5"
+        },
+        {
+          "path": "research/07-source-project-roadmap.md",
+          "git_blob": "7322770779422d57b6a7fcc885f51a8cb1c50854"
+        },
+        {
+          "path": "fixtures/design/p1-collector-export.json",
+          "git_blob": "99e89ded114c0f33242518fa77c54e560dde8151"
+        },
+        {
+          "path": "fixtures/design/collector-integrity.json",
+          "git_blob": "c6f8b9b3cc6ee401eb4dcd57fce7f05aa1b5bf7f"
+        },
+        {
+          "path": "fixtures/design/provider-semantics.json",
+          "git_blob": "1a193c65089cb0e52684d76de6552a9be81f05ef"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-06d",
+      "brief_anchor": "p1-06d",
+      "allowed_files": [
+        "crates/sourceops/src/health.rs",
+        "crates/sourceops/src/provenance.rs",
+        "crates/sourceops/src/quality.rs",
+        "crates/sourceops/tests/quality.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-06d/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-sourceops --test quality"
+      ],
+      "accept": "27 reference cases plus calendar/DST, required/optional source, transitive origin, unit/context/stale bound; unmet required grade => gap/abstain; V0 context only.",
+      "stop": "No approved policy/calendar/independence => no V1/V2; never average conflict. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/25-P1-quality-and-source-repair.md",
+          "git_blob": "877d1e58211f57421d54438a1be4a112c092d475"
+        },
+        {
+          "path": "specifications/22-P1-publication-and-coverage.md",
+          "git_blob": "9f4dd20312f7a5cbd8e98fede5403da7fb12185c"
+        },
+        {
+          "path": "fixtures/design/data-layer-invariants.json",
+          "git_blob": "50f18666c2700b070d8973d41847a0cba185033a"
+        },
+        {
+          "path": "fixtures/design/coverage-proof-semantics.json",
+          "git_blob": "86f51222a325c349cd98548fe2ca2418425bda84"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-07a",
+      "brief_anchor": "p1-07a",
+      "allowed_files": [
+        "crates/storage/src/compaction.rs",
+        "crates/storage/src/maintenance.rs",
+        "crates/storage/src/scrub.rs",
+        "crates/storage/tests/maintenance.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-07a/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-storage --test maintenance"
+      ],
+      "accept": "39 reference cases represented; source/coverage/receipt invariant; old pin readable; corruption unavailable; stale CAS abort; measured scrub target.",
+      "stop": "Mismatch/missing hold/rights => abort, no overwrite/rebase or fabricated coverage. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/23-P1-physical-layout-and-snapshots.md",
+          "git_blob": "316c80dcfca404c6ae67bc3691c88bfe857e03ab"
+        },
+        {
+          "path": "specifications/26-P1-recovery-and-capacity.md",
+          "git_blob": "7a59a98a8b9aa3fee5860a896c1e885e0d7fb6bd"
+        },
+        {
+          "path": "specifications/sql/p1-maintenance-publication.sql",
+          "git_blob": "2ae3dda33c04659d5cc35e809097ce28cb5bad75"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-07b",
+      "brief_anchor": "p1-07b",
+      "allowed_files": [
+        "crates/storage/src/backup.rs",
+        "crates/storage/src/reconcile.rs",
+        "crates/storage/src/restore.rs",
+        "crates/storage/tests/backup_restore.rs",
+        "crates/storage/tests/fault_matrix.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-07b/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-storage --test backup_restore",
+        "cargo test --locked -p investmentos-storage --test fault_matrix"
+      ],
+      "accept": "All FI-01–46 native outcomes; full inventory/digests/authority staged restore, observed RPO/RTO, zero skipped mandatory faults.",
+      "stop": "No safe approved fault harness/key/host => block release; no ordinary disk destructive test. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/24-P1-fault-injection-and-reconciliation.md",
+          "git_blob": "1215be6e11d0090e084dbe0f4a72d078648aa497"
+        },
+        {
+          "path": "specifications/26-P1-recovery-and-capacity.md",
+          "git_blob": "7a59a98a8b9aa3fee5860a896c1e885e0d7fb6bd"
+        },
+        {
+          "path": "specifications/sql/migration-reference-manifest.json",
+          "git_blob": "7005b4b1a17ee673f6bcee48c609fd0b3e24964d"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-07c",
+      "brief_anchor": "p1-07c",
+      "allowed_files": [
+        "Cargo.lock",
+        "Cargo.toml",
+        "benchmarks/storage/Cargo.toml",
+        "benchmarks/storage/README.md",
+        "benchmarks/storage/src/main.rs",
+        "crates/storage/tests/capacity.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-07c/"
+      ],
+      "shared_file_claims": [
+        "Cargo.toml",
+        "Cargo.lock"
+      ],
+      "commands": [
+        "cargo test --locked -p investmentos-storage --test capacity",
+        "cargo run --locked --release -p investmentos-storage-bench -- --profile reference-100m --seed 20261210"
+      ],
+      "accept": "4 cores/8GiB SSD, p95 lookup<=2s, aggregate<=10s, metadata<=100ms, combined RSS<=6GiB; correctness and actual error/resource/restore report.",
+      "stop": "Insufficient authorized disk/compute or three misses after tuning => profile/scale review. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/26-P1-recovery-and-capacity.md",
+          "git_blob": "7a59a98a8b9aa3fee5860a896c1e885e0d7fb6bd"
+        },
+        {
+          "path": "planning/01-storage.md",
+          "git_blob": "76f7994aa396f81de1d1dca41870bc7419cb2ba3"
+        },
+        {
+          "path": "specifications/18-storage-abstraction-and-conformance.md",
+          "git_blob": "383dbe7c2bbed24d33054e70dc93df5a3502cd1a"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-08a",
+      "brief_anchor": "p1-08a",
+      "allowed_files": [
+        "crates/sourceops/src/drift.rs",
+        "crates/sourceops/src/repair.rs",
+        "crates/sourceops/tests/repair.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-08a/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-sourceops --test repair"
+      ],
+      "accept": "Seeded field rename/domain drift contains; isolated candidate exact golden results; failed candidate cannot publish; missing fallback gap.",
+      "stop": "No lawful capture/known mapping/permission or third failure => escalate. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/25-P1-quality-and-source-repair.md",
+          "git_blob": "877d1e58211f57421d54438a1be4a112c092d475"
+        },
+        {
+          "path": "specifications/15-P1-source-registry-and-export.md",
+          "git_blob": "84b4e141402aa0423fdacaec40487ea6fa1563f5"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    },
+    {
+      "id": "P1-08b",
+      "brief_anchor": "p1-08b",
+      "allowed_files": [
+        "crates/sourceops/src/promotion.rs",
+        "crates/sourceops/src/shadow.rs",
+        "crates/sourceops/tests/promotion.rs"
+      ],
+      "fixture_roots": [
+        "fixtures/P1-08b/"
+      ],
+      "shared_file_claims": [],
+      "commands": [
+        "cargo test --locked -p investmentos-sourceops --test promotion"
+      ],
+      "accept": "19 or71h cannot promote; 20+72h and all gates/actual reviewer permit; copied origin not independent; epoch change; rollback lawful champion or disable; no real network.",
+      "stop": "Absent reviewer/rights or contradictory output => stays shadow/disabled. Shared rollback, docs and reviewer/evidence requirements apply.",
+      "contract_and_fixture_refs": [
+        {
+          "path": "planning/00-baseline.md",
+          "git_blob": "37543a073965543ad2b477b9f994bc57c1377d84"
+        },
+        {
+          "path": "planning/03-contract-book.md",
+          "git_blob": "8f758b37d0504ee59602794d765c382b153bb541"
+        },
+        {
+          "path": "specifications/09-P0-P1-implementation-handoff.md",
+          "git_blob": "78eb4929418fda45badab3232c4fb08bf44215a3"
+        },
+        {
+          "path": "specifications/14-P1-data-layer-reliability.md",
+          "git_blob": "436f230346bfadf24b02d7713645659ce4818458"
+        },
+        {
+          "path": "research/02-source-rights.md",
+          "git_blob": "dfd4233e7f98455cc8a0020b305de52d5d43e7b3"
+        },
+        {
+          "path": "research/06-free-first-source-activation.md",
+          "git_blob": "9b60612fb1bec239f787eb9a25bc93e62317b846"
+        },
+        {
+          "path": "specifications/25-P1-quality-and-source-repair.md",
+          "git_blob": "877d1e58211f57421d54438a1be4a112c092d475"
+        },
+        {
+          "path": "specifications/15-P1-source-registry-and-export.md",
+          "git_blob": "84b4e141402aa0423fdacaec40487ea6fa1563f5"
+        },
+        {
+          "path": "specifications/27-P1-effective-configuration.md",
+          "git_blob": "8707231dc1e66d986c2c060b5e69c2173ac24b4f"
+        }
+      ],
+      "expected_native_output_refs": [],
+      "native_lock_ref": null,
+      "independent_review_ref": null
+    }
+  ]
+}
