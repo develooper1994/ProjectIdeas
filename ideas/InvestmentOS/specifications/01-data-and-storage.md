@@ -26,7 +26,7 @@ SourceAdapter.describe() -> SourceDescriptor; fetch(request, capability) -> type
 1. Validate scope, current rights, mode, valid range and as_of, pin manifest. Request cutoff is an instant, economic valid range half-open.
 2. Filter rows whose valid interval intersects query, matches series/metric and permission. LOCAL_KNOWN requires received_at <= cutoff AND accepted_at <= cutoff. PUBLIC_RECONSTRUCTED requires independently documented latest availability <= cutoff, with uncertainty bound; missing bound excludes. Do not compare ingestion time for reconstructed mode; label reconstruction.
 3. Group by source, series, metric, economic key. Select latest eligible source revision only when ordering proven; divergent ambiguous revisions retain all with conflict. Cross-source results remain separate unless evidence resolution policy records decision. No arbitrary UUID ordering to select a value.
-4. Return stable sort by series, valid_from, source_id, revision_id; cursor base64url authenticated token binds query hash, manifest id, last sort key, policy version, expiry. Page 1..1000. Invalid cursor/snapshot/policy mismatch explicit error.
+4. Return stable sort by series, valid_from, source_id, revision_id; cursor binds authenticated principal and scope, exact SnapshotSet ID/hash, owner pin, query hash, last sort key, policy and rights epoch, expiry and local signing key under specification 23. Page 1..1000. Invalid cursor/snapshot/policy mismatch explicit error.
 5. Return rows, cutoff/mode, manifest digest, gaps, staleness/quality, origins and rights. Never fallback to latest. Rights revocation applies to old query and derived artifacts. Unpin after job or TTL if not intentionally persisted.
 
 ## Source implementation pilots
@@ -34,3 +34,8 @@ Original publisher macro adapter selected after current source-specific terms an
 
 ## Acceptance vectors
 F01 and F02–F04,F09,F10 in Contract Book. Additional: two instruments share ticker ABC but disjoint valid intervals, query resolves only eligible mapping; two roots sharing bytes still independently permission-scoped; missing release precision excludes strict historical result; raw retention denied causes zero object/staging write; permission to normalize but not raw, if approved, only normalized artifact; revoked source cannot be exported via cache; compaction retains logical digest and pinned snapshot, disk-full leaves old manifest. Run cargo test --locked -p investmentos-storage and -p investmentos-sourceops (crate names fixed at P0-D), fixture paths fixtures/P1-xx. Actual schema files, migration scripts and exact dependency versions must be frozen/reviewed before READY.
+
+
+## Contract precedence — P1 author review (2026-12-10)
+
+The earlier abbreviated sketches are explanatory only. Exact wire definitions and typed operation semantics are governed by the canonical contracts/v1 files and the refined specifications 09–26, including six verified reference migration prefixes in specifications/sql/migration-reference-manifest.json. STOR-001 prohibits exposing raw write transactions/driver types outside adapter internals. Current authorization, exact scope, canonical integrity, PIT, immutable receipts and output-fence requirements apply even when a short sketch omits them. No source activation, native engine, implementation READY or independent review is implied.
