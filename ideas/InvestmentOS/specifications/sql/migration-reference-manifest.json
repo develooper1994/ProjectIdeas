@@ -12,7 +12,8 @@
     "p1-publication-seals.sql": "0975ef9fb97b3fb5ef990793205db909ad7ee975",
     "p1-physical-catalog.sql": "7140ab79868bd474d7810c385fa8069293673f27",
     "p1-physical-holds.sql": "0562ea37b4bd59670b2765ca852d0dce4de1fe07",
-    "p1-maintenance-publication.sql": "2ae3dda33c04659d5cc35e809097ce28cb5bad75"
+    "p1-maintenance-publication.sql": "2ae3dda33c04659d5cc35e809097ce28cb5bad75",
+    "p1-config-snapshots.sql": "537e3430699aa489e764d87a80dfdf5ea1066d2f"
   },
   "migrations": [
     {
@@ -70,6 +71,15 @@
       ],
       "sha256": "0606fb5d66a3db8e84d60b72abe41c28e8325cac14a57df67c61d79e4c351ad8",
       "schema_fingerprint": "2f85868751eb7fa9162cd535e42c4d51ae0b2d27a1c6fa9151c7dcb4393a914e"
+    },
+    {
+      "version": 7,
+      "files": [
+        "p1-config-snapshots.sql"
+      ],
+      "sha256": "6c79d4b31ed8df81f76368bed68fc7d501012388e6bd3ee8a60d59f5fa1d9384",
+      "schema_fingerprint": "61eeb986619ac714f1472402a485fdc604b17288cb31749f67bf5600656604c2",
+      "precondition": "no config activation or authority grants fabricated during migration; reconcile existing grants and activate verified owner root before readiness"
     }
   ],
   "fingerprint_algorithm": "SHA-256 over compact UTF-8 JSON array of [type,name,tbl_name,sql] rows from main.sqlite_schema ordered by type/name/tbl_name COLLATE BINARY, excluding only sqlite_stat1/sqlite_stat4; preserve SQL text and null autoindex DDL, omit rootpage",
@@ -103,9 +113,15 @@
       "git_blob": "f89d70af2167547926958c179ebfad005af8c500",
       "passed": 39,
       "total": 39
+    },
+    {
+      "script": "config_integration_reference.py",
+      "git_blob": "86e1672d0d1981e8860fc61678a7bea3ee5a2732",
+      "passed": 34,
+      "total": 34
     }
   ],
-  "tables": 53,
+  "tables": 55,
   "limitations": [
     "Below production minimum SQLite 3.53.4",
     "Synthetic identities, time, stage and operation authorization",
