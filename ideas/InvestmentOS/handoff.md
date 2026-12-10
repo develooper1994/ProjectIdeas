@@ -4,7 +4,7 @@
 
 ## Read first
 
-[AGENTS.md](AGENTS.md), [live design ledger](planning/09-design-closure-ledger.md), [author review](planning/10-P1-author-self-review.md), [decision index](planning/13-P0-P1-decision-index.md), [development plan](DevelopmentPlan.md), [canonical card register](planning/card-register.json), [leaf briefs](planning/11-P0-P1-leaf-briefs.md), [pinned manifest](planning/p0-p1-brief-manifest.json) and [planning-tool contract](planning/12-planning-tool-contract.md). Always inspect latest main; ledger is authoritative. Current ledger commit 4750371e37838ca5e31d2b3a1a5811a35ae1fae7, blob 52e100c6e4f3a24207e175bf79836f0acb59b18e.
+[AGENTS.md](AGENTS.md), [live design ledger](planning/09-design-closure-ledger.md), [author review](planning/10-P1-author-self-review.md), [decision index](planning/13-P0-P1-decision-index.md), [development plan](DevelopmentPlan.md), [canonical card register](planning/card-register.json), [leaf briefs](planning/11-P0-P1-leaf-briefs.md), [pinned manifest](planning/p0-p1-brief-manifest.json) and [planning-tool contract](planning/12-planning-tool-contract.md). Always inspect latest main; ledger is authoritative. Current ledger commit 3c432f52a88c3dc0b8c14988ac7cf93b39710a4f, blob f49e40657f1d35ee9ffd3f69913ffa80584ac41c.
 
 Owner intent: modular robust Rust-first Data Layer; SQLite reference control plane behind typed storage ports, not universal ORM; immutable CAS/Arrow/Parquet/DuckDB bulk evidence; free-first lawful sources; optional ConfigForge and other integrations. One layer at a time. Do not repeat closed work without concrete defects. Do not invent tests, permissions, native versions or reviewers. Commit coherent increments to main, no force.
 
@@ -48,3 +48,7 @@ Current session environment verified Python 3.13.5/SQLite 3.46.1, no cargo/rustc
 3. Record actual P0-D/P1-D acceptance only after required evidence. If either gate remains blocked, stay at P1. After documented P1 exit, next active layer is P2; global P0-D–P7-D design gates still prohibit app coding until all pass. Future native production fault/recovery, authority concurrency, encrypted backup, full benchmark and lawful source tests are separate implementation/release gates.
 
 Do not reopen P1 merely to keep busy. Do not implement app, deploy, trade, buy data or enable automation. Continue only when concrete blocker evidence becomes available; update handoff on material changes.
+
+## Latest native-pilot preflight checkpoint (2026-12-10)
+
+[Native execution handoff](research/08-native-pilot-execution.md) adds the finite NP01–08 acceptance protocol and exact preflight evidence for D0-A; it does not introduce new design tasks. Run `python ideas/InvestmentOS/specifications/checks/native_preflight.py` on the authorized provisioned host. Actual current-session exit 2, Rust toolchain unavailable, failed DNS for package/GitHub endpoints, Python SQLite 3.46.1 only. Exact executed script Git blob dc00b9a84efc11ff728fe1ce4a2fa903ba53b84b, commit 54c1bfa42ffe3483b0a8fcdb513745ee1cd5a7d2. No native pilot or independent reviewer was available. Existing 28 briefs and seven migration prefixes unchanged. Do not rerun this preflight in the unchanged blocked environment. Next material work requires a provisioned isolated Rust host and genuine independent review; no automatic task, no P2 entry and no application code.
