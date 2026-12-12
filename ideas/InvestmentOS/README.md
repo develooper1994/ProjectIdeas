@@ -26,6 +26,7 @@ Start with [DevelopmentPlan.md](DevelopmentPlan.md) — 62 development cards, ph
 | [Deep fixed-income source research](research/12-fixed-income-deep-source-research.md) | Bills, credit, funding, repo, rate derivatives, securitisation and developed-market issuer/market discovery |
 | [Cross-asset and economic source priorities](research/13-cross-asset-and-economic-source-priorities.md) | 24 ranked research families and expanded multi-asset source catalog, US/Türkiye/developed markets first |
 | [Category source depth and ranking](research/14-category-source-depth-and-ranking.md) | Expanded all 24 families, ranked source lists and distinct machine-readable category ranks |
+| [Source access, cost and automation filters](research/15-source-access-cost-auth-automation.md) | Scoped access profiles, cost/auth/registration and automation-first discovery, evidence-backed metadata and unknown handling |
 | [Fetch-only connector boundaries (SRC-004)](research/10-fetch-only-connector-boundaries.md) | Owner-directed separation of source access, orchestration, canonical data and storage; independent lightweight connector packages |
 | [Agent workflow](AGENTS.md) | Incremental commit/push and coordination |
 
