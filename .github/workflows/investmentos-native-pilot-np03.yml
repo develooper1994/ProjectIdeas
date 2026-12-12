@@ -1,4 +1,4 @@
-name: InvestmentOS isolated NP06 Linux security compatibility
+name: InvestmentOS isolated portable contract matrix
 on:
   push:
     branches: ['investmentos/native-pilot-np03-20261212']
@@ -9,28 +9,156 @@ concurrency:
   group: investmentos-isolated-np03
   cancel-in-progress: false
 jobs:
-  np06:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
+  portable:
+    name: portable / ${{ matrix.id }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - id: linux-x64
+            runner: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            host: x86_64-unknown-linux-gnu
+            mode: native
+            setup: none
+          - id: linux-arm64
+            runner: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            host: aarch64-unknown-linux-gnu
+            mode: native
+            setup: none
+          - id: windows-x64
+            runner: windows-2025
+            target: x86_64-pc-windows-msvc
+            host: x86_64-pc-windows-msvc
+            mode: native
+            setup: none
+          - id: windows-arm64
+            runner: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            host: aarch64-pc-windows-msvc
+            mode: native
+            setup: none
+          - id: macos-intel
+            runner: macos-15-intel
+            target: x86_64-apple-darwin
+            host: x86_64-apple-darwin
+            mode: native
+            setup: none
+          - id: macos-arm64
+            runner: macos-15
+            target: aarch64-apple-darwin
+            host: aarch64-apple-darwin
+            mode: native
+            setup: none
+          - id: linux-x86
+            runner: ubuntu-24.04
+            target: i686-unknown-linux-gnu
+            host: x86_64-unknown-linux-gnu
+            mode: 32bit-on-x64
+            setup: multilib
+          - id: linux-armv7
+            runner: ubuntu-24.04
+            target: armv7-unknown-linux-gnueabihf
+            host: x86_64-unknown-linux-gnu
+            mode: qemu-user
+            setup: armv7
+          - id: windows-x86
+            runner: windows-2025
+            target: i686-pc-windows-msvc
+            host: x86_64-pc-windows-msvc
+            mode: wow64
+            setup: none
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_INCREMENTAL: '0'
+      PROBE_COMMIT: '4894270255ef00ae8cc9531ce11d6aa0a9d58263'
+      REVIEW_COMMIT: '87c4bc1cc9a8f1a0566bd19a7416f24c1797f95f'
+      TARGET: ${{ matrix.target }}
+      RUST_HOST: ${{ matrix.host }}
+      EXEC_MODE: ${{ matrix.mode }}
+      SETUP: ${{ matrix.setup }}
     steps:
-      - name: Verify exact synthetic probe
+      - name: Provision Linux cross tools only when necessary
+        if: runner.os == 'Linux' && matrix.setup != 'none'
         shell: bash
         run: |
           set -euo pipefail
-          git init "$RUNNER_TEMP/np06-source"
-          cd "$RUNNER_TEMP/np06-source"
-          git fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git 1b876d44339c9189f3f95448eb781b90c7035b9a
-          git checkout --detach FETCH_HEAD
-          test "$(git rev-parse HEAD)" = "1b876d44339c9189f3f95448eb781b90c7035b9a"
-          test "$(git hash-object .pilot/np06/run.sh)" = e76d6017f4c3e22986f0a770a753a9afb25ad56f
-          bash -n .pilot/np06/run.sh
-          if ! command -v cryptsetup >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install --no-install-recommends -y cryptsetup-bin
+          sudo apt-get update
+          if [ "$SETUP" = multilib ]; then
+            sudo apt-get install --no-install-recommends -y gcc-multilib libc6-dev-i386
+            gcc --version | head -n 1
+          elif [ "$SETUP" = armv7 ]; then
+            sudo apt-get install --no-install-recommends -y gcc-arm-linux-gnueabihf libc6-dev-armhf-cross qemu-user
+            arm-linux-gnueabihf-gcc --version | head -n 1
+            qemu-arm --version | head -n 1
+          else
+            exit 1
           fi
-      - name: Test OS host credentials encrypted volume and local peer identity
+      - name: Exact source lock target build and run
         shell: bash
         run: |
           set -euo pipefail
-          cd "$RUNNER_TEMP/np06-source"
-          sudo env GITHUB_ACTIONS=true NP06_DISPOSABLE_RUNNER=yes bash .pilot/np06/run.sh "$(id -un)"
+          if [ "$RUNNER_OS" = Windows ]; then PY=python; else PY=python3; fi
+          "$PY" - <<'PY'
+          import hashlib,json,os,pathlib,platform,subprocess,time,uuid
+          env=os.environ.copy()
+          target,host,mode=[env[k] for k in ('TARGET','RUST_HOST','EXEC_MODE')]
+          root=pathlib.Path(env['RUNNER_TEMP'])/'investmentos-portable'
+          root.mkdir()
+          git=root/'git'
+          probe=root/'probe'
+          git.mkdir();probe.mkdir()
+          def run(args,cwd=None,env_override=None):
+              print('COMMAND',args,flush=True)
+              subprocess.run(args,cwd=cwd,env=env_override or env,check=True)
+          def output(args,cwd=None):
+              return subprocess.check_output(args,cwd=cwd,env=env)
+          run(['git','init'],git)
+          for ref in [env['PROBE_COMMIT'],env['REVIEW_COMMIT']]:
+              run(['git','fetch','--depth=1','https://github.com/develooper1994/ProjectIdeas.git',ref],git)
+              assert output(['git','rev-parse','FETCH_HEAD'],git).decode().strip()==ref
+          def copy(ref,path,expected,dest):
+              b=output(['git','show',ref+':'+path],git)
+              assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==expected,path
+              dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
+          copy(env['PROBE_COMMIT'],'.pilot/np05/Cargo.toml','e0272a0bab56e510afbc0510cc9352621310f9b0',probe/'Cargo.toml')
+          copy(env['PROBE_COMMIT'],'.pilot/np05/Cargo.lock','9eb6b34a0efd92e2902444f15b9055e1c6a36a5b',probe/'Cargo.lock')
+          copy(env['PROBE_COMMIT'],'.pilot/np05/src/main.rs','bb0aec0265235d4f347d9d19511f9f6cc6c0e4c9',probe/'src/main.rs')
+          copy(env['REVIEW_COMMIT'],'ideas/InvestmentOS/contracts/v1/p1.schema.json','c4762655689071ddb0776539cf99b90abf9663cc',probe/'p1.schema.json')
+          copy(env['REVIEW_COMMIT'],'ideas/InvestmentOS/contracts/v1/provider-parameters.schema.json','b2c34659650ff964f0b495b98de5c30436e54901',probe/'provider-parameters.schema.json')
+          copy(env['REVIEW_COMMIT'],'ideas/InvestmentOS/fixtures/design/p1-result-types.json','a86b0d91eeda40a6463495313f3eebc2bdbeca43',probe/'p1-result-types.json')
+          copy(env['REVIEW_COMMIT'],'ideas/InvestmentOS/fixtures/design/p1-collector-export.json','99e89ded114c0f33242518fa77c54e560dde8151',probe/'p1-collector-export.json')
+          copy(env['REVIEW_COMMIT'],'ideas/InvestmentOS/fixtures/design/provider-parameters.json','e7c8275e0199127504330f5b03d319f3a363d92b',probe/'provider-parameters.json')
+          copy(env['REVIEW_COMMIT'],'ideas/InvestmentOS/fixtures/design/p1-pit.json','f102ad095be48249cdd6a4bbcda5b0204e88c886',probe/'p1-pit.json')
+          lock=probe/'Cargo.lock'
+          expected_lock='324ea3f9e6f550919ccf45d5dc1253569c9074843cac050a2fbe0083aaf7e8d1'
+          assert hashlib.sha256(lock.read_bytes()).hexdigest()==expected_lock
+          v=uuid.uuid5(uuid.UUID('9afce3f2-7322-5ef1-8509-7d4d5933af70'),json.dumps(['instrument','fixture','ABC'],separators=(',',':')))
+          (probe/'uuid-expected.txt').write_text(str(v)+'\n',encoding='utf-8')
+          toolchain='1.100.1-'+host
+          run(['rustup','toolchain','install',toolchain,'--profile','minimal'])
+          run(['rustup','target','add','--toolchain',toolchain,target])
+          env['RUSTUP_TOOLCHAIN']=toolchain
+          if env['SETUP']=='armv7':
+              env['CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_LINKER']='arm-linux-gnueabihf-gcc'
+          if env['SETUP']=='multilib':
+              env['CARGO_TARGET_I686_UNKNOWN_LINUX_GNU_LINKER']='gcc'
+          print('PLATFORM_PROBE_HOST',platform.system(),platform.machine(),host,'TARGET',target,'MODE',mode,flush=True)
+          run(['rustc','-Vv']);run(['cargo','-V'])
+          run(['cargo','fetch','--locked','--target',target],probe)
+          t=time.monotonic()
+          run(['cargo','build','--locked','--offline','--target',target],probe)
+          assert hashlib.sha256(lock.read_bytes()).hexdigest()==expected_lock
+          binary=probe/'target'/target/'debug'/('investmentos-np05-probe.exe' if 'windows' in target else 'investmentos-np05-probe')
+          print('PLATFORM_BUILD_PASS',target,'seconds',round(time.monotonic()-t,2),'sha256',hashlib.sha256(binary.read_bytes()).hexdigest(),flush=True)
+          # No live provider traffic. Probe uses the local-only JSON Schema registry.
+          args=[str(binary)]
+          if mode=='qemu-user':
+              args=['qemu-arm','-L','/usr/arm-linux-gnueabihf',str(binary)]
+          run(args,probe)
+          print('PLATFORM_CONTRACT_RUN_PASS',target,mode,flush=True)
+          PY
