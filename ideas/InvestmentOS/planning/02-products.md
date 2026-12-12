@@ -29,3 +29,7 @@ External dependencies: ConfigForge (optional configuration adapter), OEIN (optio
 ## Storage abstraction extraction candidate
 
 [STOR-001](../specifications/18-storage-abstraction-and-conformance.md): storage-contracts, storage-conformance and storage-sqlite are proposed reusable package boundaries inside EconData Core. Extraction/alternative backend implementation conditional on second consumer, measured need, stable contracts and real conformance; not an additional mandatory product or service.
+
+## Fetch-only acquisition boundary (SRC-004, 2026-12-12)
+
+The owner requires small independently usable source connectors with no mandatory database or persistent cache. Follow [SRC-004](../research/10-fetch-only-connector-boundaries.md) for the exact ownership and minimal fetch port: connectors acquire and losslessly decode provider data; SourceOps owns registry, policy, scheduling and durable checkpoints; EconData Core owns canonical mapping, quality, history and publication; storage owns persistence and physical query/recovery. Existing kap-cli/tefas-cli are reused without forced migration. SRC-004 supersedes conflicting acquisition-scope suggestions in the older ACQ roadmap; existing registry/export, rights and design gates remain binding. One logical workspace for new connectors is proposed, not a mandatory repository or service.
