@@ -15,7 +15,7 @@ jobs:
     env:
       CARGO_BUILD_JOBS: '2'
       CARGO_INCREMENTAL: '0'
-      PROBE_COMMIT: '6733a737aceae172d54ffe491cc06afd5cc91a00'
+      PROBE_COMMIT: '4894270255ef00ae8cc9531ce11d6aa0a9d58263'
       REVIEW_COMMIT: 'ab792c68924f2b90e3f6ff0d992e963d0638b66a'
     steps:
       - name: Fetch exact probe and fixture inputs without credentials
@@ -28,7 +28,8 @@ jobs:
           git checkout --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$PROBE_COMMIT"
           test "$(git hash-object .pilot/np05/Cargo.toml)" = e0272a0bab56e510afbc0510cc9352621310f9b0
-          test "$(git hash-object .pilot/np05/src/main.rs)" = 2d5b88837939dea3704f4089a215007541e4f468
+          test "$(git hash-object .pilot/np05/src/main.rs)" = bb0aec0265235d4f347d9d19511f9f6cc6c0e4c9
+          test "$(git hash-object .pilot/np05/Cargo.lock)" = 9eb6b34a0efd92e2902444f15b9055e1c6a36a5b
           mkdir "$RUNNER_TEMP/np05"
           cp -r .pilot/np05/. "$RUNNER_TEMP/np05/"
           git fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git "$REVIEW_COMMIT"
@@ -62,7 +63,7 @@ jobs:
           rustc -Vv
           cargo -V
           cd "$RUNNER_TEMP/np05"
-          cargo generate-lockfile
+          echo '324ea3f9e6f550919ccf45d5dc1253569c9074843cac050a2fbe0083aaf7e8d1  Cargo.lock' | sha256sum -c -
           cargo fetch --locked
           sha256sum Cargo.lock
           echo CARGO_LOCK_BEGIN
