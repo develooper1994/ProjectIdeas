@@ -1,0 +1,114 @@
+{
+  "libduckdb-sys@1.20001.0": {
+    "files": 1,
+    "sha256": "68489744415bc7a9dc00539891148b84161398e7bd641f661c5c6b35f1c38df1"
+  },
+  "libduckdb-sys@1.20001.0/brotli": {
+    "files": 77,
+    "sha256": "7dd96a9b792b76bfaaab14afdbd9f28cb0a33aa63266430a97ff6f403399c2a6"
+  },
+  "libduckdb-sys@1.20001.0/concurrentqueue": {
+    "files": 3,
+    "sha256": "9bbd9c97766891f8a051690cd237b27107298c06a32631a5bd3c45af95d38428"
+  },
+  "libduckdb-sys@1.20001.0/fast_float": {
+    "files": 1,
+    "sha256": "40492a1604f8d6f36e9c000a97919ed13df7477ad2b2956d2e8412c28fa7f674"
+  },
+  "libduckdb-sys@1.20001.0/fastpforlib": {
+    "files": 3,
+    "sha256": "24b7815092e10777429796165dd39077e675d85905fa4d8bf54cb6980ef67578"
+  },
+  "libduckdb-sys@1.20001.0/fmt": {
+    "files": 6,
+    "sha256": "bebe7f6d86a68d3b3a1b2948f5009e69915641c7da03e0910ace81bc29d9cb49"
+  },
+  "libduckdb-sys@1.20001.0/fsst": {
+    "files": 3,
+    "sha256": "582a605a59930ed962003c014e4c406a7423e45668ca223b4ee0280c9147ffbb"
+  },
+  "libduckdb-sys@1.20001.0/httplib": {
+    "files": 1,
+    "sha256": "760e272eebdf1cc99745ffd4005ddf9613c3ba506bf7d144ce0c54a60d4eda4e"
+  },
+  "libduckdb-sys@1.20001.0/hyperloglog": {
+    "files": 4,
+    "sha256": "d77bf088c9aca7bcbdc4fd65945f4f868ec4b61bdf47ef0b0d98b451540f35ab"
+  },
+  "libduckdb-sys@1.20001.0/jaro_winkler": {
+    "files": 4,
+    "sha256": "2b5668e1d8030172f9dc0370d1211eff7a99ca492fa0ecf6b449df6a93e86c7f"
+  },
+  "libduckdb-sys@1.20001.0/lz4": {
+    "files": 2,
+    "sha256": "cf66620649b3293235eec64893df3d904dc10deed7ca4cd9d0a1dc28b1fffe2e"
+  },
+  "libduckdb-sys@1.20001.0/mbedtls": {
+    "files": 94,
+    "sha256": "bc21b63f7a440ad3aa72dfe01c500b63a72ac2b4f7f854727c0b6566c49fad44"
+  },
+  "libduckdb-sys@1.20001.0/miniz": {
+    "files": 3,
+    "sha256": "3947859a9e7dbf70b5a88cfde0c898dad2f8cf77f50dba9917621108e01e9279"
+  },
+  "libduckdb-sys@1.20001.0/parquet": {
+    "files": 3,
+    "sha256": "eb6042a678402ac39e2fc7bf453627e783248e4b9c6f8b7785982530f7e4cf25"
+  },
+  "libduckdb-sys@1.20001.0/pcg": {
+    "files": 3,
+    "sha256": "e1f5d94e51fc7a8ed22919708665c70ec25246e8dfb7ddc65798b5e66b2b1822"
+  },
+  "libduckdb-sys@1.20001.0/pdqsort": {
+    "files": 1,
+    "sha256": "6e0c68a3adf90189f97b220d1c13cf21834275aed0dd274e99d98dae4e6d1387"
+  },
+  "libduckdb-sys@1.20001.0/re2": {
+    "files": 44,
+    "sha256": "bc82b21b101d862c23e52d5638cd7d014e06b8ce8a7cc6cf1f530b20d1931f5d"
+  },
+  "libduckdb-sys@1.20001.0/ska_sort": {
+    "files": 1,
+    "sha256": "bb30000733258b26d97bb0e252d4eb359f45224f866cb210ed3aacd1c2eef11d"
+  },
+  "libduckdb-sys@1.20001.0/skiplist": {
+    "files": 7,
+    "sha256": "17634405d05e85a0850a174cd129521091d9043a91f9a8996bc4659b39665959"
+  },
+  "libduckdb-sys@1.20001.0/snappy": {
+    "files": 8,
+    "sha256": "960c99178f4d24b1330dbacb38672465306795659876c94f9cbe3cfc1e9a5d7d"
+  },
+  "libduckdb-sys@1.20001.0/tdigest": {
+    "files": 1,
+    "sha256": "1cb95a34293d60794a5d20d1e5db9f006336ddcbf4f371d47f00f8cb293d13f7"
+  },
+  "libduckdb-sys@1.20001.0/thrift": {
+    "files": 23,
+    "sha256": "eb71ef47342f07b7e9f8779cbd512203a983769f6d7ab477ea065b6a97cd0a14"
+  },
+  "libduckdb-sys@1.20001.0/utf8proc": {
+    "files": 5,
+    "sha256": "ea008a99cb267ea16469e80459d6179ba8a0bec03a1febeb8d5c249a020ee2c0"
+  },
+  "libduckdb-sys@1.20001.0/vergesort": {
+    "files": 7,
+    "sha256": "6edf1582ef6d50af6df2500d6a72fb2951d9c8ce64c2dda54489bff94483cf63"
+  },
+  "libduckdb-sys@1.20001.0/yyjson": {
+    "files": 3,
+    "sha256": "3bcde8dc4415ad6d39bfcc2b575a078a6e17ebf10a29344d4c3c4481803d842b"
+  },
+  "libduckdb-sys@1.20001.0/zstd": {
+    "files": 73,
+    "sha256": "10b0d4f2e20f3d229a98fd7119812241133583bc818bcd4bfb347a6a00fbf480"
+  },
+  "libsqlite3-sys@0.40.0": {
+    "files": 6,
+    "sha256": "1fd4052a5932f13bf4797dbdb0c32a001fce1dace05a23901d4be70023ed2349"
+  },
+  "zstd-sys@2.2.0+zstd.1.6.0": {
+    "files": 110,
+    "sha256": "f77b208c6f718a86c967ad0df81c9326c8939611f155a820609dd0b1f473631b"
+  }
+}

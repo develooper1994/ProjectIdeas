@@ -30,3 +30,18 @@ Verified the [cargo-audit 0.23.0 release](https://github.com/rustsec/rustsec/rel
 ## Logical run
 
 After cargo fetch --locked, cargo build --locked --offline passed with the corrected source. Initial invocation lacked descriptor-expected.txt. Restored that input from the [original descriptor reference](20-native-parquet-logical-verification.md), alongside contracts/v1/observation-physical-layout.json and fixtures/design/p1-pit.json. The [successful output](evidence/np07-candidate/logical.txt) preserves the original digest across 31 fields and three rows. Both physical hashes changed. Never repoint an old manifest to rewritten bytes. Keep old objects pinned and publish a new generation after validation. This test did not use OS network isolation or measure resource peaks. NP08 remains open.
+
+## Scoped SBOM and native source identity
+
+The [generator](evidence/np07-candidate/sbom.py) writes four CycloneDX 1.6 JSON documents. Pass a local copy of the [pinned schema](https://raw.githubusercontent.com/CycloneDX/specification/1.6/schema/bom-1.6.schema.json). Python jsonschema 4.26.0 Draft 7 with format checks validated all four. Each graph is reachable from its pilot root. Counts exclude the root and lock-only packages.
+
+| Cargo graph | Registry components |
+|---|---:|
+| [SQLite](evidence/np07-candidate/np03-stress.cdx.json) | 11 |
+| [Physical storage](evidence/np07-candidate/np04.cdx.json) | 110 |
+| [Logical storage](evidence/np07-candidate/np04-logical.cdx.json) | 90 |
+| [Contracts](evidence/np07-candidate/np05.cdx.json) | 99 |
+
+The [native scanner](evidence/np07-candidate/native_sources.py) takes the crates.io package cache directory containing .crate files and verifies outer archive checksums before reading members in memory. [Tree hashes](evidence/np07-candidate/native-trees.json) cover SQLite 3.54.1, Zstd 1.6.0, the DuckDB source archive and its 25 bundled third-party directories. Each group hashes sorted compact ASCII JSON mapping member names to file SHA-256 digests. SQLite sqlite3.c SHA-256 is 0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52. Native inputs identify supplied source files, not the exact linked subset.
+
+The four graphs cover Linux Cargo resolution, including build dependencies. They do not establish binary composition on other targets. Cargo license expressions are publisher declarations with legacy slash alternatives rendered as OR. Distribution review must verify actual notices, dual-license choices and cumulative obligations, including Unicode data. Do not infer an upstream version, vulnerability clearance or a license for embedded third-party code from its wrapper. Keep approval pending verified upstream mappings and disposition.
