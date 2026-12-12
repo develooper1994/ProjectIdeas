@@ -1,10 +1,15 @@
-name: InvestmentOS isolated NP03 pilot
+name: InvestmentOS isolated NP03 and COL-001 verification
 on:
   push:
     branches: ['investmentos/native-pilot-np03-20261212']
     paths: ['.github/workflows/investmentos-native-pilot-np03.yml']
 permissions:
   contents: read
+concurrency:
+  group: investmentos-isolated-np03
+  cancel-in-progress: false
+env:
+  REVIEW_COMMIT: '86e3d7392dbc5bfd7211b1827cd7bab94c98f6aa'
 jobs:
   np03:
     runs-on: ubuntu-24.04
@@ -13,15 +18,19 @@ jobs:
       CARGO_BUILD_JOBS: '2'
       CARGO_INCREMENTAL: '0'
     steps:
-      - name: Fetch exact public test commit without credentials
+      - name: Fetch exact public review input without credentials
         shell: bash
         run: |
           set -euo pipefail
           git init "$RUNNER_TEMP/np03-source"
-          git -C "$RUNNER_TEMP/np03-source" fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git "$GITHUB_SHA"
+          git -C "$RUNNER_TEMP/np03-source" fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git "$REVIEW_COMMIT"
           git -C "$RUNNER_TEMP/np03-source" checkout --detach FETCH_HEAD
-          test "$(git -C "$RUNNER_TEMP/np03-source" rev-parse HEAD)" = "$GITHUB_SHA"
-      - name: Resolve only approved candidate Rust toolchain and run disposable probe
+          test "$(git -C "$RUNNER_TEMP/np03-source" rev-parse HEAD)" = "$REVIEW_COMMIT"
+          cd "$RUNNER_TEMP/np03-source"
+          test "$(git hash-object ideas/InvestmentOS/specifications/checks/native_sqlite_pilot.py)" = 56067956a586ccbe5f5da1073be88cbd9b8873d3
+          test "$(git hash-object ideas/InvestmentOS/specifications/sql/migration-reference-manifest.json)" = 7005b4b1a17ee673f6bcee48c609fd0b3e24964d
+          python3 ideas/InvestmentOS/specifications/checks/native_sqlite_pilot.py --assemble-only
+      - name: Run disposable native probe
         shell: bash
         run: |
           set -euo pipefail
@@ -29,3 +38,51 @@ jobs:
           export RUSTUP_TOOLCHAIN=1.100.1
           cd "$RUNNER_TEMP/np03-source"
           python3 ideas/InvestmentOS/specifications/checks/native_sqlite_pilot.py
+  collection-diagrams:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Fetch exact public diagram input
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/diagram-source"
+          git -C "$RUNNER_TEMP/diagram-source" fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git "$REVIEW_COMMIT"
+          git -C "$RUNNER_TEMP/diagram-source" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/diagram-source" rev-parse HEAD)" = "$REVIEW_COMMIT"
+          cd "$RUNNER_TEMP/diagram-source"
+          test "$(git hash-object ideas/InvestmentOS/specifications/28a-P1-collection-diagrams.md)" = f4ce3fa3c231ecd4c4663441225cd780244c5535
+          mkdir "$RUNNER_TEMP/diagram-test"
+          python3 - <<'PY'
+          import hashlib, os, pathlib, re
+          source=pathlib.Path("ideas/InvestmentOS/specifications/28a-P1-collection-diagrams.md").read_text()
+          blocks=re.findall(r"^```mermaid\n(.*?)^```$",source,re.M|re.S)
+          assert len(blocks)==7
+          out=pathlib.Path(os.environ["RUNNER_TEMP"])/"diagram-test"
+          for i,block in enumerate(blocks,1):
+              data=block.encode("utf-8")
+              (out/f"{i}.mmd").write_bytes(data)
+              print(f"DIAGRAM_SOURCE {i} {hashlib.sha256(data).hexdigest()}")
+          PY
+          chmod a+rwx "$RUNNER_TEMP/diagram-test"
+      - name: Render all seven diagrams with pinned official Mermaid CLI image
+        shell: bash
+        env:
+          MERMAID_IMAGE: 'ghcr.io/mermaid-js/mermaid-cli/mermaid-cli@sha256:30a3ca1a8af8632e9aee021e6a39738ff876239c5307f03734e89c5364ff5f38'
+        run: |
+          set -euo pipefail
+          docker pull "$MERMAID_IMAGE"
+          docker image inspect --format '{{.Id}} {{json .RepoDigests}}' "$MERMAID_IMAGE"
+          for i in 1 2 3 4 5 6 7; do
+            docker run --rm --network none -v "$RUNNER_TEMP/diagram-test:/data" "$MERMAID_IMAGE" -i "/data/$i.mmd" -o "/data/$i.svg"
+          done
+          python3 - <<'PY'
+          import hashlib, os, pathlib, xml.etree.ElementTree as ET
+          out=pathlib.Path(os.environ["RUNNER_TEMP"])/"diagram-test"
+          for i in range(1,8):
+              data=(out/f"{i}.svg").read_bytes()
+              root=ET.fromstring(data)
+              assert root.tag=="{http://www.w3.org/2000/svg}svg" and root.get("viewBox"),i
+              print(f"DIAGRAM_RENDER_PASS {i} {len(data)} {hashlib.sha256(data).hexdigest()} {root.get('viewBox')}")
+          print("MERMAID_RENDER_PASS 7/7")
+          PY
