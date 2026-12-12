@@ -34,6 +34,9 @@ Start with [DevelopmentPlan.md](DevelopmentPlan.md) — 62 development cards, ph
 | [Native Arrow/Parquet/DuckDB verification](research/17-native-arrow-parquet-verification.md) | Actual NP02 family and NP04 physical partial pass; exact verified probe lock |
 | [Native canonical/schema verification](research/18-native-canonical-schema-verification.md) | Actual NP05 partial pass, 71 structural cases and exact locked retry evidence |
 | [Native SQLite stress verification](research/19-native-sqlite-stress-verification.md) | Actual NP03 concurrency, checkpoint, process-death and backup evidence |
+| [Native Parquet logical verification](research/20-native-parquet-logical-verification.md) | Actual NP04 logical integrity and negative cases |
+| [Native Linux security verification](research/21-native-linux-security-verification.md) | Actual NP06 host credential, LUKS2 and kernel UID tests |
+| [Rust-first platform portability](planning/17-rust-first-platform-portability.md) | Nine design targets, full/portable-light profiles, OS adapter and CI qualification policy |
 | [Fetch-only connector boundaries (SRC-004)](research/10-fetch-only-connector-boundaries.md) | Owner-directed separation of source access, orchestration, canonical data and storage; independent lightweight connector packages |
 | [Agent workflow](AGENTS.md) | Incremental commit/push and coordination |
 
