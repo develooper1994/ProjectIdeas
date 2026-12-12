@@ -7,7 +7,7 @@
   },
   "brief_ref": {
     "path": "planning/11-P0-P1-leaf-briefs.md",
-    "git_blob": "e9746601dcbf6d96418aa2a8dc51a1bf34e14a48"
+    "git_blob": "dfe9ff24df65b3f84435f5e887b982ee053e3df3"
   },
   "semantics": "Exact author candidate allowlist and Git blob input pins; canonical register owns dependency/status. Future evidence must also record verified SHA-256, actual native expected outputs and reviewer. Empty native evidence blocks READY. Fixture roots permit only test data and expected outputs; no arbitrary code. Shared root writes need exclusive claim.",
   "leaves": [
@@ -342,7 +342,7 @@
         },
         {
           "path": "specifications/13-P1-provider-request-contract.md",
-          "git_blob": "fac7aa9f99915835013c7b67efd6788690f0b339"
+          "git_blob": "16da92fdd15bf222c59d45cafbdb00109c574cc7"
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
@@ -539,7 +539,7 @@
         },
         {
           "path": "specifications/13-P1-provider-request-contract.md",
-          "git_blob": "fac7aa9f99915835013c7b67efd6788690f0b339"
+          "git_blob": "16da92fdd15bf222c59d45cafbdb00109c574cc7"
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
@@ -547,7 +547,7 @@
         },
         {
           "path": "specifications/25-P1-quality-and-source-repair.md",
-          "git_blob": "877d1e58211f57421d54438a1be4a112c092d475"
+          "git_blob": "cfda523a5d34a898a884e7f81a5fb74f48a649d7"
         },
         {
           "path": "research/07-source-project-roadmap.md",
@@ -617,7 +617,7 @@
         },
         {
           "path": "specifications/13-P1-provider-request-contract.md",
-          "git_blob": "fac7aa9f99915835013c7b67efd6788690f0b339"
+          "git_blob": "16da92fdd15bf222c59d45cafbdb00109c574cc7"
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
@@ -961,6 +961,10 @@
         {
           "path": "fixtures/design/coverage-proof-semantics.json",
           "git_blob": "86f51222a325c349cd98548fe2ca2418425bda84"
+        },
+        {
+          "path": "specifications/28-P1-collection-orchestration.md",
+          "git_blob": "584df4e498cf986a0c2dea6590aa2e2cc1b98298"
         }
       ],
       "expected_native_output_refs": [],
@@ -1273,7 +1277,7 @@
         },
         {
           "path": "specifications/25-P1-quality-and-source-repair.md",
-          "git_blob": "877d1e58211f57421d54438a1be4a112c092d475"
+          "git_blob": "cfda523a5d34a898a884e7f81a5fb74f48a649d7"
         },
         {
           "path": "specifications/27-P1-effective-configuration.md",
@@ -1502,7 +1506,7 @@
         },
         {
           "path": "specifications/13-P1-provider-request-contract.md",
-          "git_blob": "fac7aa9f99915835013c7b67efd6788690f0b339"
+          "git_blob": "16da92fdd15bf222c59d45cafbdb00109c574cc7"
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
@@ -1572,7 +1576,7 @@
         },
         {
           "path": "specifications/13-P1-provider-request-contract.md",
-          "git_blob": "fac7aa9f99915835013c7b67efd6788690f0b339"
+          "git_blob": "16da92fdd15bf222c59d45cafbdb00109c574cc7"
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
@@ -1636,7 +1640,7 @@
         },
         {
           "path": "specifications/13-P1-provider-request-contract.md",
-          "git_blob": "fac7aa9f99915835013c7b67efd6788690f0b339"
+          "git_blob": "16da92fdd15bf222c59d45cafbdb00109c574cc7"
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
@@ -1657,6 +1661,10 @@
         {
           "path": "fixtures/design/provider-semantics.json",
           "git_blob": "1a193c65089cb0e52684d76de6552a9be81f05ef"
+        },
+        {
+          "path": "specifications/28-P1-collection-orchestration.md",
+          "git_blob": "584df4e498cf986a0c2dea6590aa2e2cc1b98298"
         }
       ],
       "expected_native_output_refs": [],
@@ -1668,18 +1676,26 @@
       "brief_anchor": "p1-06d",
       "allowed_files": [
         "crates/sourceops/src/health.rs",
-        "crates/sourceops/src/provenance.rs",
-        "crates/sourceops/src/quality.rs",
-        "crates/sourceops/tests/quality.rs"
+        "crates/sourceops/src/lib.rs",
+        "crates/sourceops/tests/health.rs",
+        "crates/storage/src/evidence/mod.rs",
+        "crates/storage/src/evidence/provenance.rs",
+        "crates/storage/src/evidence/quality.rs",
+        "crates/storage/src/lib.rs",
+        "crates/storage/tests/quality.rs"
       ],
       "fixture_roots": [
         "fixtures/P1-06d/"
       ],
-      "shared_file_claims": [],
-      "commands": [
-        "cargo test --locked -p investmentos-sourceops --test quality"
+      "shared_file_claims": [
+        "crates/sourceops/src/lib.rs",
+        "crates/storage/src/lib.rs"
       ],
-      "accept": "27 reference cases plus calendar/DST, required/optional source, transitive origin, unit/context/stale bound; unmet required grade => gap/abstain; V0 context only.",
+      "commands": [
+        "cargo test --locked -p investmentos-storage --test quality",
+        "cargo test --locked -p investmentos-sourceops --test health"
+      ],
+      "accept": "27 reference cases plus calendar/DST, required/optional source, transitive origin, unit/context/stale bound; unmet required grade => gap/abstain; V0 context only. Core assessment is the sole grade authority; SourceOps health counts and repair triggers consume typed outcomes, never duplicate or override grade; verify no storage-to-SourceOps dependency and no publication dependency on P1-06d.",
       "stop": "No approved policy/calendar/independence => no V1/V2; never average conflict. Shared rollback, docs and reviewer/evidence requirements apply.",
       "contract_and_fixture_refs": [
         {
@@ -1708,7 +1724,7 @@
         },
         {
           "path": "specifications/25-P1-quality-and-source-repair.md",
-          "git_blob": "877d1e58211f57421d54438a1be4a112c092d475"
+          "git_blob": "cfda523a5d34a898a884e7f81a5fb74f48a649d7"
         },
         {
           "path": "specifications/22-P1-publication-and-coverage.md",
@@ -1721,6 +1737,10 @@
         {
           "path": "fixtures/design/coverage-proof-semantics.json",
           "git_blob": "86f51222a325c349cd98548fe2ca2418425bda84"
+        },
+        {
+          "path": "specifications/28-P1-collection-orchestration.md",
+          "git_blob": "584df4e498cf986a0c2dea6590aa2e2cc1b98298"
         }
       ],
       "expected_native_output_refs": [],
@@ -1959,7 +1979,7 @@
         },
         {
           "path": "specifications/25-P1-quality-and-source-repair.md",
-          "git_blob": "877d1e58211f57421d54438a1be4a112c092d475"
+          "git_blob": "cfda523a5d34a898a884e7f81a5fb74f48a649d7"
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
@@ -2014,7 +2034,7 @@
         },
         {
           "path": "specifications/25-P1-quality-and-source-repair.md",
-          "git_blob": "877d1e58211f57421d54438a1be4a112c092d475"
+          "git_blob": "cfda523a5d34a898a884e7f81a5fb74f48a649d7"
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
