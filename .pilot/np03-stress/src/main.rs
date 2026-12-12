@@ -84,7 +84,7 @@ fn main(){
      }
     }
     assert!(admitted,"bounded admission exhausted");insert(&conn,&id);
-    if j%8==0{insert(&conn,&format!("rollback-{w}-{j}"));conn.execute_batch("ROLLBACK").unwrap();conn.execute_batch("BEGIN IMMEDIATE").unwrap();insert(&conn,&id);}
+    if j%8==0{conn.execute_batch("SAVEPOINT speculative").unwrap();insert(&conn,&format!("rollback-{w}-{j}"));conn.execute_batch("ROLLBACK TO speculative; RELEASE speculative").unwrap();}
     conn.execute_batch("COMMIT").unwrap();
    }
   }));
