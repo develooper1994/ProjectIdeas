@@ -31,7 +31,7 @@ class Journey(unittest.TestCase):
 
     def capture(self, key, rows, *, year=2025, permit=True, fence=True,
                 partial=False, lose_ack=False, full_scope=True, quota=True,
-                publish_permit=True, notes=None):
+                publish_permit=True, notes=None, decoder=None):
         # One scope, profile, epoch and calendar. Year represents request digest
         # differences here. Response bytes never participate in request identity.
         if not permit or not full_scope:
@@ -49,6 +49,11 @@ class Journey(unittest.TestCase):
             return "denied"
         if not fence:
             return "stale"
+        if decoder is not None:
+            try:
+                rows, notes = decoder()
+            except (ValueError, RecursionError):
+                return "invalid"
         if not rows:
             return "unreconciled"
         if rows.keys() - set(MONTHS) - {"M13"}:

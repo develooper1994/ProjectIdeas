@@ -69,3 +69,18 @@ The [SEC boundary checks](../fixtures/design/checks/sec_boundaries.py) exercise 
 Run both scripts with Python from the InvestmentOS directory. Production acceptance still needs actual bounded transport, format parsing, parallel quota contention, durable recovery and revocation tests.
 
 A second review at b928654 found three invalid fixture states. A negative index silently selected the latest snapshot, a caller-owned list could mutate published footnotes and negative chunk sizes could mask excess bytes. Regression checks require a known positive integer pin, immutable string markers and nonnegative integer lengths. No pin fallback is permitted.
+
+## Raw BLS envelope through pinned read · D-COL-04
+
+The earlier month map cannot represent duplicate dates or JSON members. The [wire fixture](../fixtures/design/checks/cpi_wire.py) decodes synthetic UTF-8 bytes at the dispatch point of the existing journey after current authorization and receipt lookup. This makes a lost-ack replay testable with an intentionally unreadable second payload. The receipt must be returned without invoking the decoder or charging another attempt.
+
+For this one-series, one-year fixture accept exactly one group in either documented Results shape. Check the requested series and year before mapping dates. Reject duplicate JSON members and repeated periods, including equal duplicates, before a dictionary can silently choose a winner. Ignore the annual M13 value. Require an empty message list for this success path. Treat unclassified messages as unresolved diagnostics, with no coverage or publication. The fixture's invalid outcome describes a failed check, not a new receipt status. No raw response or footnote text belongs in diagnostics.
+
+Preserve code and text changes in the synthetic revision identity, ignoring empty placeholder objects and JSON member order. Unknown codes never confer preliminary or final status. The fixture exercises identity only. Live interpretation, rights-controlled retention, bounded streaming, parser depth limits, actual HTTP and durable publication remain implementation acceptance items under P1-06a and P1-02b/c.
+
+Run from InvestmentOS with Python 3.
+
+```sh
+python -B -m unittest discover -s fixtures/design/checks -p 'cpi_*.py'
+python -B fixtures/design/checks/sec_boundaries.py
+```
