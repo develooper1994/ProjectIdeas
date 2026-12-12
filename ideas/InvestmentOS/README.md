@@ -13,6 +13,7 @@ Start with [DevelopmentPlan.md](DevelopmentPlan.md) — 62 development cards, ph
 | [Storage architecture](planning/01-storage.md) | Local SQLite control plane, Parquet analytical data, migration gates |
 | [Product boundaries](planning/02-products.md) | Independent packages and optional products |
 | [Responsibility architecture](planning/14-responsibility-architecture.md) | 18 logical responsibility groups, accountable products, interfaces, forbidden coupling and existing-card traceability |
+| [Autonomous design execution](planning/15-autonomous-design-execution.md) | Sequential P0–P7 work groups, evidence gates, resume rules and current native/review queue |
 | [Contract book](planning/03-contract-book.md) | Shared data/API/fixture design |
 | [Review and closure](planning/04-review-and-closure.md) | Findings, blockers, expert roles and mandatory readiness |
 | [Development traceability](planning/05-development-traceability.md) | Requirements → cards → tests |
