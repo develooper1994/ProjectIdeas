@@ -111,7 +111,7 @@ Owner instruction 2026-12-08: finish one layer at a time. Active scope is P1, it
 | D-RD | RD-D | D-BASE-01 | PARKED | Nonblocking extension; predesign and activation condition retained. |
 | D-EXT | EXT-D | D-BASE-01 | PARKED | Nonblocking extension; legal/security approval and demand required. |
 
-Current next task: complete NP05 native primitive/canonicalization/schema probe and NP04 logical digest/descriptor acceptance; remaining NP01/03/06/07/08, then actual owner-delegated P0/P1 review under ADR-REV-002. Do not rerun passed physical checks. P2 only after P1 exit; no application code.
+Current next task: NP04 logical digest and descriptor rejection, remaining NP05 schemas/semantics, NP06 key/encryption/identity, NP03 stress, NP01/07/08 integrated evidence. Actual owner-delegated P0/P1 review after technical closure. No P2 or application code.
 
 **Owner automation amendment (2026-12-12):** Resume autonomous execution hourly through all mandatory P0-D–P7-D design gates. This supersedes earlier disabled-task instructions, not the single-layer rule, native or independent evidence requirements, or the global prohibition on application code. A pending external job is a watch check, not verified progress. Reconcile actual run results, fix defects, commit and verify each coherent artifact, update handoff, and advance only on documented layer acceptance. No repetitive status or cosmetic commits. Escalate only genuine indispensable external blockers; pause after actual coding-readiness acceptance.
 
@@ -122,3 +122,6 @@ Current next task: complete NP05 native primitive/canonicalization/schema probe 
 
 
 **NP04 actual execution result:** Actual NP02/NP04 physical partial pass: [run 48988495007](https://github.com/develooper1994/ProjectIdeas/actions/runs/48988495007), job 150677392877 SUCCESS. Exact Arrow/Parquet 56.2.1, bundled/linked DuckDB 1.4.5; 31 fields x 3 rows, ZSTD and reversed uncompressed, Arrow and DuckDB roundtrip, corrupt footer rejection, byte digest difference; offline build exit 0. [Evidence](../research/17-native-arrow-parquet-verification.md). Lock verified; full NP04 and D0-A still blocked.
+
+
+**NP05 observed execution:** NP05 native partial pass: first run 48991550424 failed E0277 (digest LowerHex), fixed byte hex conversion; exact original lock verified, actual retry [48991705131](https://github.com/develooper1994/ProjectIdeas/actions/runs/48991705131) SUCCESS, 71/71 Draft 2020-12 cases, JCS/duplicate key/safe integers, decimal, UTC/UUID, three PIT row hashes, offline native build and network-isolated execution. No full NP05 or D0-A approval. [Evidence](../research/18-native-canonical-schema-verification.md).
