@@ -67,3 +67,5 @@ The [SEC boundary checks](../fixtures/design/checks/sec_boundaries.py) exercise 
 * [Provider contract 13](13-P1-provider-request-contract.md) limits v1 to registered submissions and companyfacts. The [profile](../research/05-sec-edgar-profile.md) mentions optional history files. These and companyconcept remain outside v1 even if the provider advertises them. Follow the P1-06b file ownership in the leaf brief over the older profile path.
 
 Run both scripts with Python from the InvestmentOS directory. Production acceptance still needs actual bounded transport, format parsing, parallel quota contention, durable recovery and revocation tests.
+
+A second review at b928654 found three invalid fixture states. A negative index silently selected the latest snapshot, a caller-owned list could mutate published footnotes and negative chunk sizes could mask excess bytes. Regression checks require a known positive integer pin, immutable string markers and nonnegative integer lengths. No pin fallback is permitted.

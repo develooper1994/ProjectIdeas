@@ -56,6 +56,10 @@ class Journey(unittest.TestCase):
         missing = tuple(m for m in MONTHS if m not in rows)
         if len(missing) == 12 or (missing and not partial):
             return "gap"
+        if notes is not None and (not isinstance(notes, dict) or
+                                  notes.keys() - rows.keys() or
+                                  any(type(code) is not str for code in notes.values())):
+            return "invalid"
         view = self.views[-1].copy()
         for month in MONTHS:
             if month in rows:
@@ -80,6 +84,8 @@ class Journey(unittest.TestCase):
         # Ordinal commit times, all public availability bounds unknown.
         if not permit:
             raise PermissionError
+        if type(pin) is not int or not 1 <= pin < len(self.views):
+            raise ValueError("unknown snapshot")
         for accepted, value, _ in reversed(self.views[pin].get("M01", ())):
             if accepted <= cutoff and not public:
                 return value
@@ -146,6 +152,16 @@ class Journey(unittest.TestCase):
         self.capture("M", dict(YEAR, M01="100.000"), notes={"M01":"P"})
         self.capture("N", YEAR)
         self.assertEqual(self.views[3]["M01"], ((1, 100, "P"), (3, 100, None)))
+
+    def test_immutable_pin(self):
+        self.assertEqual(self.capture("O", YEAR, notes={"M01": ["P"]}), "invalid")
+        notes = {"M01": "P"}
+        self.capture("P", YEAR, notes=notes)
+        notes.clear()
+        self.assertEqual(self.views[1]["M01"], ((1, 100, "P"),))
+        for pin in (-1, 0, 2, True):
+            with self.assertRaises(ValueError):
+                self.january(pin, 1)
 
     def test_replay_fences(self):
         self.capture("F", YEAR)

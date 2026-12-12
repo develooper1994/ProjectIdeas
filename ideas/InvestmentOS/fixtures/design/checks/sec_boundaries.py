@@ -21,6 +21,8 @@ def boundary(*, rights=True, endpoint="companyfacts", recent=None, chunks=(),
         return "recheck policy before retry", 1
     total = 0
     for length in chunks:
+        if type(length) is not int or length < 0:
+            return "SCHEMA_MISMATCH", 1
         if length > CAP - total:
             return "PARTIAL", 1
         total += length
@@ -51,6 +53,9 @@ class SecBoundaries(unittest.TestCase):
                 self.assertEqual(boundary(**args), (expected[key], attempts))
 
     def test_early_stop(self):
+        for invalid in (-1, True, 0.5):
+            self.assertEqual(boundary(chunks=[invalid, CAP + 1]), ("SCHEMA_MISMATCH", 1))
+
         def chunks():
             yield CAP
             yield 1
