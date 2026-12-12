@@ -169,10 +169,10 @@ fn main(){
   let q=&c["query"];assert!(qval.is_valid(q));let cutoff=q["as_of"].as_str().unwrap();let mut latest=std::collections::BTreeMap::<String,&Value>::new();
   for r in f["rows"].as_array().unwrap(){
    assert!(oval.is_valid(r));assert_eq!(r["content_hash"].as_str().unwrap(),row_hash(r));
-   if r["scope"]!=q["scope"]||!q["ids"].as_array().unwrap().contains(&r["id"])||r["valid_from"].as_str().unwrap()>=q["valid_to"].as_str().unwrap()||r["valid_to"].as_str().unwrap()<=q["valid_from"].as_str().unwrap(){continue}
+   if r["scope"]!=q["scope"]||!q["ids"].as_array().unwrap().contains(&r["series_id"])||r["valid_from"].as_str().unwrap()>=q["valid_to"].as_str().unwrap()||r["valid_to"].as_str().unwrap()<=q["valid_from"].as_str().unwrap(){continue}
    let time=if q["knowledge_mode"]=="LOCAL_KNOWN"{r["accepted_at"].as_str()}else{r["available"]["latest"].as_str()};
    if !time.is_some_and(|t|t<=cutoff){continue}
-   let k=r["source_id"].as_str().unwrap().to_owned();
+   let k=format!("{}|{}",r["source_id"].as_str().unwrap(),r["id"].as_str().unwrap());
    if latest.get(&k).is_none_or(|old|old["source_revision_order"].as_u64()<r["source_revision_order"].as_u64()){latest.insert(k,r);}
   }
   let values=Value::Array(latest.values().map(|r|r["decimal_value"].clone()).collect());assert_eq!(values,c["expected_values"],"{}",c["id"]);n+=1;println!("PIT_CASE {} {}",c["id"],values);
