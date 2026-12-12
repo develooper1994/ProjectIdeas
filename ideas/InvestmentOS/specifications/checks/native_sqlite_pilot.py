@@ -105,8 +105,8 @@ def assemble(sql_dir, target):
         parts = [files[name] for name in migration['files']]
         if i == 2:
             p = b'PRAGMA foreign_keys = ON;\nBEGIN IMMEDIATE;\n'
-            assert parts[0].startswith(p) and parts[0].endswith(b'COMMIT;\n')
-            parts[0] = parts[0][len(p):-8]
+            assert parts[0].count(p) == 1 and parts[0].endswith(b'COMMIT;\n')
+            parts[0] = parts[0].replace(p, b'', 1)[:-8]
         data = b''.join(parts)
         assert sha(data) == migration['sha256'], i
         (target/f'{i}.sql').write_bytes(data)
