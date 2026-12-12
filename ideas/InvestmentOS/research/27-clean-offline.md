@@ -31,3 +31,9 @@ The [driver](evidence/np08/build.sh) consolidates the separately executed comman
 ## Reproducibility finding
 
 [Ten Parquet artifacts](evidence/np08/parquet.json), including intentionally invalid cases, matched the earlier candidate run by SHA-256. The logical executable matched too. The physical executable changed from 88dc52db… to 41c36f1a… under a different target root. The compiled executable contains absolute DuckDB C++ source paths. This observation alone does not prove those paths explain every byte difference. Do not claim path-independent binaries.
+
+## Controlled physical repeat · after 4a6b0a7
+
+[Measurements](evidence/np08/repeat.json) confirm a clean rebuild at the earlier candidate target location reproduced the full [original physical binary digest](25-candidate-audit.md). The source, lock, Cargo home, toolchain, two-job profile, socket filter and offline flags were retained. Only NP04 physical was rebuilt, using the same build command with the earlier empty target path. Build exit 0, 898.278 seconds, maximum child RSS 1978824 KiB. Execution in a new output directory exited 0 in 0.703 seconds at 70768 KiB. Arrow and DuckDB 2.0.1 round trips and corrupt footer rejection passed. All three physical Parquet hashes matched the relocated build.
+
+Both binaries contain 21 references to their respective absolute DuckDB source roots. Their sizes differ by 128 bytes. Record a fixed absolute source and target layout as part of the Linux pilot reproduction profile. The result establishes same-layout reproducibility for this physical pilot, not bit-identical builds under arbitrary paths. Never treat matching Parquet output as a binary signature. Test compiler path remapping separately before requiring relocatable artifacts. Keep NP08 review open for the full integrated profile and remaining pilot scope. The bounded chrono experiment ended with this repeat. No continuing exception.

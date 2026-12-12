@@ -1,0 +1,29 @@
+{
+  "build": {
+    "exit": 0,
+    "elapsed_s": 898.278,
+    "maxrss_kib": 1978824
+  },
+  "execution": {
+    "exit": 0,
+    "elapsed_s": 0.703,
+    "maxrss_kib": 70768
+  },
+  "parquet": {
+    "np04-uncompressed.parquet": "c940ef501a0705e3c0706744c428144fbc6f3c2f07dcf39b6c3543386b7d9afe",
+    "np04-zstd.parquet": "1066069ecf35b8db72d24e33b4b593ccdda813eb0baba8b3c436c160f0a86188",
+    "np04-corrupt.parquet": "a2acc1319f45e3335cedcd43897fa516019888269c7b07063bf3e3e264f5bd0e"
+  },
+  "binaries": {
+    "relocated": {
+      "sha256": "41c36f1a15c4b873271c21b87f24654be06b1c02aa75b29d1d7a7a9a31420cc7",
+      "bytes": 206639656,
+      "duckdb_source_root_references": 21
+    },
+    "original_layout": {
+      "sha256": "88dc52db8b760a07898c4aee1dcb9984b97a382481b0e82b9bcd73d7e026d4e7",
+      "bytes": 206639528,
+      "duckdb_source_root_references": 21
+    }
+  }
+}

@@ -148,3 +148,7 @@ D-COL-04 at 85b03cf added seven synthetic raw response checks. All 20 CPI and th
 ## Clean Linux pilot execution · 2026-12-12
 
 [NP08 results](research/27-clean-offline.md) include all four harnesses and actual pilot executions. All ten Parquet files matched. A changed physical executable digest under a relocated target needs a controlled same-path comparison. Do not repeat all four pilots. See [NP07 notice review](research/26-native-notice-review.md) for the limited warning disposition.
+
+## NP08 repeat · same-layout result
+
+The clean repeat following 4a6b0a7 reproduced the original physical probe executable and three physical Parquet files. [Scope and evidence](research/27-clean-offline.md). The warning disposition expired with this experiment. No additional unreviewed chrono builds. Check D0-A integrated dependencies and affected advisory/license requirements before D-REV-P0. No design gate advanced.
