@@ -12,6 +12,7 @@ Start with [DevelopmentPlan.md](DevelopmentPlan.md) — 62 development cards, ph
 | [Engineering baseline](planning/00-baseline.md) | Explicit reconciliation of older and newer ADRs; takes precedence for new cards |
 | [Storage architecture](planning/01-storage.md) | Local SQLite control plane, Parquet analytical data, migration gates |
 | [Product boundaries](planning/02-products.md) | Independent packages and optional products |
+| [Responsibility architecture](planning/14-responsibility-architecture.md) | 18 logical responsibility groups, accountable products, interfaces, forbidden coupling and existing-card traceability |
 | [Contract book](planning/03-contract-book.md) | Shared data/API/fixture design |
 | [Review and closure](planning/04-review-and-closure.md) | Findings, blockers, expert roles and mandatory readiness |
 | [Development traceability](planning/05-development-traceability.md) | Requirements → cards → tests |
