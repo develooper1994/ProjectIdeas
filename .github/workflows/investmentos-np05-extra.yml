@@ -28,10 +28,10 @@ jobs:
           git show 4894270255ef00ae8cc9531ce11d6aa0a9d58263:.pilot/np05/Cargo.toml > "$RUNNER_TEMP/extra/Cargo.toml"
           git show 4894270255ef00ae8cc9531ce11d6aa0a9d58263:.pilot/np05/Cargo.lock > "$RUNNER_TEMP/extra/Cargo.lock"
           test "$(git hash-object "$RUNNER_TEMP/extra/Cargo.toml")" = e0272a0bab56e510afbc0510cc9352621310f9b0
-          git fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git cc5efb6cb82c366481ce4f34dc7dec2da49ae7e8
-          test "$(git rev-parse FETCH_HEAD)" = cc5efb6cb82c366481ce4f34dc7dec2da49ae7e8
-          git show cc5efb6cb82c366481ce4f34dc7dec2da49ae7e8:.pilot/np05-extra/main.rs > "$RUNNER_TEMP/extra/src/main.rs"
-          test "$(git hash-object "$RUNNER_TEMP/extra/src/main.rs")" = ad112bcb128ce523542749f9531febc02d0c076f
+          git fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git 8499fcfba087197715a76dfa187f694c37783c04
+          test "$(git rev-parse FETCH_HEAD)" = 8499fcfba087197715a76dfa187f694c37783c04
+          git show 8499fcfba087197715a76dfa187f694c37783c04:.pilot/np05-extra/main.rs > "$RUNNER_TEMP/extra/src/main.rs"
+          test "$(git hash-object "$RUNNER_TEMP/extra/src/main.rs")" = a2c5fb87eeed43ef38c8ca2085b3e3d370010dbe
           git fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git 98dcc030f55c1be8dcab42a615934b9178577542
           test "$(git rev-parse FETCH_HEAD)" = 98dcc030f55c1be8dcab42a615934b9178577542
           git show 98dcc030f55c1be8dcab42a615934b9178577542:ideas/InvestmentOS/contracts/v1/p0.schema.json > "$RUNNER_TEMP/extra/p0.schema.json"
