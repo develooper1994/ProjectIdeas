@@ -43,3 +43,16 @@ python specifications/sql/group_publication_reference.py
 ```
 
 The [journey oracle](../fixtures/design/checks/cpi_journey.py) starts with decoded month maps and models authorized calls, immutable histories and reads. The separate SQLite checks exercise transactions and rollback. These are complementary design checks. The future Rust test must drive the same transcript through fake HTTP, strict wire validation, real staging, crash/reopen after commit and authorized CLI readback. Verify exactly three fetches, three events and thirteen retained revisions. On failure keep live activation disabled and preserve prior authorized pins. Live use also requires current operation approval, quota enforcement and controlled source parity.
+
+## Collection review · 2026-12-12
+
+Separate agent reproduction on bb14d90 and author corrections. These are design fixture findings, not production incident reports or gate approval.
+
+| Finding | Severity | Contract and regression |
+|---|---|---|
+| CPI-01 | High | P1-06a. A fresh 2024 request incorrectly populated the 2025 stream. Reject mismatched year, February-only authority and missing quota before dispatch. Recheck rights after dispatch and retain the charged attempt on denial. |
+| CPI-02 | High | P1-02b. NaN advanced the watermark and N/A escaped as an exception. Validate ASCII decimal form, [H02](09-P0-P1-implementation-handoff.md) precision and scale before publication. Reject invalid final row without leaking earlier rows. The 64-character input bound is local to this fixture. |
+| CPI-03 | High | P1-02c. Changing partial publication policy returned an old receipt. Bind that policy and year in this fixed-scope model. A permitted replay uses no new fetch quota. Use distinct keys for unrelated failures. |
+| CPI-04 | Medium | P1-06a/d. Include the decoded preliminary marker in revision comparison. Removing P changes the revision even at the same value. Insignificant decimal zeros alone do not. |
+
+The model still assumes decoded unique month keys and one fixed source, policy context and epoch. Full request hashing, duplicate wire keys, raw footnotes, real quota settlement and provider transport remain separate integration checks.
