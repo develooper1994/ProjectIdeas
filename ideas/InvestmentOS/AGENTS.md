@@ -1,5 +1,9 @@
 # InvestmentOS — Agent Workflow
 
+## Latest owner instruction — design review and acceptance (2026-12-12)
+
+[ADR-REV-002](planning/16-owner-delegated-design-acceptance.md) governs all eight design gates: the owner delegates actual design control and acceptance to the AI organiser. Same-author review is explicitly owner-delegated, not independent. Previous references to mandatory independent external *design* reviewer identity are superseded only in this scope. Keep every technical gate, negative check, frozen evidence, explicit rejection and single-active-layer rule. No gate promotion from this authority alone. Independent implementation/release acceptance and runtime risk/security separation remain intact. No routine human sign-off required for design. Do not wait for an external design reviewer if the delegated review can actually be completed.
+
 ## Durable checkpoints
 
 - Inspect the current branch, working tree, relevant specifications and existing task records before making changes. Preserve other contributors' work.
