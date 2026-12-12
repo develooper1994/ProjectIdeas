@@ -1,0 +1,45 @@
+# First evidence path · Can I reproduce January’s CPI after a correction?
+
+P1 Evidence Core 0.1.0 · Data owner · synthetic acceptance scenario for the [existing leaf briefs](../planning/11-P0-P1-leaf-briefs.md). No new wire types, provider activation or change to coding gates. This joins [collection](28-P1-collection-orchestration.md), [publication](22-P1-publication-and-coverage.md) and [snapshot reads](23-P1-physical-layout-and-snapshots.md) across multiple requests.
+
+## One bounded request, three different clocks
+
+Use the [BLS profile](../research/04-bls-source-profile.md) with fake transport, CUUR0000SA0, NSA index points, January through December 2025. The caller authorizes this full closed year. The provider takes inclusive years, while the canonical window is [2025-01-01, 2026-01-01). A February hole does not authorize a wider fetch. If only February is allowed and no permitted local copy exists, report a gap before transport. A new full-year reconciliation requires its own explicit full-year scope and budget. Never invent a month endpoint or use a pagination cursor.
+
+The economic month identifies the fact. Local acceptance determines when this installation knew it. Public availability requires separate evidence for that exact revision. All public bounds are unknown here. A valid local result can therefore coexist with a public reconstruction gap.
+
+## Handoffs and failure boundaries
+
+| Step | Responsible component | Observable acceptance |
+|---|---|---|
+| Resolve | SourceOps P1-06c and policy | Match one binding, source generation, terms and purpose. Deny before transport if normalized storage is unavailable. Raw retention is checked separately. |
+| Decode | SourceOps P1-06a | Only registered series and M01–M12. M13 is an annual statistic. Preserve lossless decimals, period and footnotes. No database write by connector. |
+| Verify | EconData P1-02a and P1-06d | Verify permitted staging and hashes, independently compare expected months, flag missing February. Receipt diagnostics omit payloads. |
+| Publish | EconData P1-02b/c | Recheck current rights, epoch and fence. Atomically commit pointer, proof, receipt and event. Lost acknowledgement triggers authorized lookup by original key. |
+| Read | P1-03b/a/c and offline P1-04 | Pin one snapshot set and apply cutoff inside that pin. Recheck rights at output. Include period, unit, provenance, gaps and knowledge mode in evidence. |
+
+## Known answers
+
+One stream and epoch, one whole-year proof policy, no independent monthly proofs. The synthetic binding explicitly permits partial publication. Default atomic mode must reject A without publishing. A, B and C are distinct authorized acquisitions. Ordinal times t1–t3 represent strictly ordered local acceptances.
+
+| Event | Durable view | First unproven boundary | What the caller sees |
+|---|---|---|---|
+| A at t1, February missing, acknowledgement lost | G1, 11 months | Jan 2025 | Unknown until reconciliation. December exists but cannot establish continuity. |
+| Replay A | G1 unchanged | Jan 2025 | Original partial receipt, February gap, no extra attempt or event. |
+| B at t2, complete year | G2, 12 months | Jan 2026 | February added. Eleven unchanged observations keep their revisions. |
+| C at t3, January changes from 100 to 104 | G3, 12 months, 13 revisions | Jan 2026 | Same keys and valid proof. Only January changes. Preserve G2. |
+| Replay A after C | G3 remains current | Jan 2026 | A still reports its historical G1 checkpoint. No regression of current coverage. |
+
+For January, LOCAL_KNOWN at t3 on G2 yields 100. On G3 at t2 it also yields 100. Only G3 at t3 yields 104 among those reads. PUBLIC_RECONSTRUCTED on G3 at t3 yields no value. A revoked reader receives neither value nor historical receipt. A change invalidating proof requires an epoch reset under contract 22.
+
+## Verification and release boundary
+
+Run from the InvestmentOS directory.
+
+```sh
+python fixtures/design/checks/cpi_journey.py -v
+python fixtures/design/checks/p1_publication_reference.py
+python specifications/sql/group_publication_reference.py
+```
+
+The [journey oracle](../fixtures/design/checks/cpi_journey.py) starts with decoded month maps and models authorized calls, immutable histories and reads. The separate SQLite checks exercise transactions and rollback. These are complementary design checks. The future Rust test must drive the same transcript through fake HTTP, strict wire validation, real staging, crash/reopen after commit and authorized CLI readback. Verify exactly three fetches, three events and thirteen retained revisions. On failure keep live activation disabled and preserve prior authorized pins. Live use also requires current operation approval, quota enforcement and controlled source parity.

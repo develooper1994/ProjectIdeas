@@ -2,6 +2,8 @@
 
 Personal, autonomous, evidence-first economic and financial research and decision support. Independently reusable products; optional integrations; no mandatory paid provider or live execution.
 
+**Data layer** · [First collection and replay scenario](specifications/29-P1-cpi-journey.md) · [Current design status](planning/09-design-closure-ledger.md) · [Storage compatibility candidate](research/24-storage-candidate.md)
+
 ## Current development baseline (proposed)
 
 Start with [DevelopmentPlan.md](DevelopmentPlan.md) — 62 development cards, phase specifications, dependency graph and design gates. **Design only; application coding is blocked until the eight core design gates are closed.** No runtime acceptance tests have been executed.
