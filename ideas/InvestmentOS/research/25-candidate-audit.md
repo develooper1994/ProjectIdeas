@@ -58,3 +58,18 @@ The environment denied unshare -n. For an additional execution check, the [Linux
 | Logical | d3b909e28154dd8209afd84ce895809c0c045e8b7f20b84265d3d05ed049c49e | 0 | 0.051 s | 15060 KiB |
 
 NP08 requires a separate clean offline build with controlled cache, all required pilot assertions and build measurements. Do not infer that gate from Cargo offline mode, a warm target cache or the process metrics above.
+
+## Third-party file correspondence and maintenance review · 2026-12-12
+
+D0-A, Data/Security author review following f5b8cff. The bundled pragma_version.cpp source ID 8d78114e90 matches the prefix of [DuckDB v2.0.1 commit 8d78114e90a53823803660bf821f6073ac87da8c](https://github.com/duckdb/duckdb/commit/8d78114e90a53823803660bf821f6073ac87da8c). Download the [upstream release archive](https://codeload.github.com/duckdb/duckdb/tar.gz/refs/tags/v2.0.1) separately. From InvestmentOS run the [comparison](evidence/np07-candidate/compare_duckdb.py) with Python 3.11+ and the verified libduckdb-sys 1.20001.0 source archive.
+
+```sh
+python research/evidence/np07-candidate/compare_duckdb.py /path/to/duckdb.tar.gz /path/to/upstream.tar.gz > comparison.json
+diff -u research/evidence/np07-candidate/duckdb-upstream.json comparison.json
+```
+
+Both archive checksums are pinned. The [observed map](evidence/np07-candidate/duckdb-upstream.json) matches all 380 supplied third_party regular files in 25 groups by relative path and SHA-256. None changed or missing. Synthetic equal, changed, missing and unrelated-notice cases were checked separately. Comparison is directional. It excludes files present only upstream, core engine sources and generated build outputs. It cannot identify the exact linked subset or each library's own upstream release.
+
+The matching upstream groups contain 25 LICENSE files and one tdigest/NOTICES file. Their paths and hashes are evidence for a later notice bundle. Do not rely on the Rust wrapper's MIT license to satisfy those notices. Include the nested thrift/thrift/LICENSE path, review Mbed TLS licensing alternatives, Unicode data terms and component-specific notices. Recheck the map if the archive or features change. No distribution clearance follows from the comparison.
+
+**Maintenance decision.** Keep the candidate for isolated verification only. [RUSTSEC-2026-0543](https://github.com/RustSec/advisory-db/blob/9af89d8dc6de67777f9d58b78106c8add835ea2b/crates/chrono/RUSTSEC-2026-0543.md) lists no patched version. Both [arrow-array](https://docs.rs/crate/arrow-array/60.2.0/source/Cargo.toml) and [parquet](https://docs.rs/crate/parquet/60.2.0/source/Cargo.toml) require chrono 0.4.40-compatible versions with clock and no default features. Switching the application's own time library or disabling default features cannot clear the warning. Preserve the audit signal. Re-evaluate on a compatible upstream dependency change or a documented security disposition with owner, expiry and withdrawal criteria. No advisory ignore, fork or exception was applied.

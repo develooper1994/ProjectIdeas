@@ -111,7 +111,7 @@ Owner instruction 2026-12-08: finish one layer at a time. Active scope is P1, it
 | D-RD | RD-D | D-BASE-01 | PARKED | Nonblocking extension; predesign and activation condition retained. |
 | D-EXT | EXT-D | D-BASE-01 | PARKED | Nonblocking extension; legal/security approval and demand required. |
 
-Current next task: review the [four candidate audits](../research/25-candidate-audit.md), including chrono and native source licenses; integrated dependency and NP08 offline reproducibility evidence, then owner-delegated P0/P1 review. Nine portable contract targets and extended NP05 passed; no redundant rerun.
+Current next task: complete native notice obligations and chrono disposition using the [verified source map](../research/25-candidate-audit.md). Run clean NP08 offline checks with approved cache and measurements, then owner-delegated P0/P1 review after prerequisite closure. Nine portable contract targets and extended NP05 passed; no redundant rerun.
 
 **Owner automation amendment (2026-12-12):** Resume autonomous execution hourly through all mandatory P0-D–P7-D design gates. This supersedes earlier disabled-task instructions, not the single-layer rule, native or independent evidence requirements, or the global prohibition on application code. A pending external job is a watch check, not verified progress. Reconcile actual run results, fix defects, commit and verify each coherent artifact, update handoff, and advance only on documented layer acceptance. No repetitive status or cosmetic commits. Escalate only genuine indispensable external blockers; pause after actual coding-readiness acceptance.
 

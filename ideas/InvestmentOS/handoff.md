@@ -140,3 +140,7 @@ After collection corrections at f6228c2 and retry/SEC checks at 1d2700a, the [ne
 ## Subsequent checkpoint · physical candidate executed
 
 [Candidate report](research/25-candidate-audit.md) now includes a constrained physical and logical repeat, four validated Cargo SBOMs and 28 native input groups. The physical executable reported NP04_PHYSICAL_PARTIAL_PASS with DuckDB v2.0.1. Resolve remaining collection findings first if any, then review chrono, third-party source mappings, licensing and integrated dependency evidence and perform clean NP08. No redundant pilot rerun without a changed input or missing acceptance criterion. Collection tests now total 16 after second review at 423f209.
+
+## Collection wire and native source review · 2026-12-12
+
+D-COL-04 at 85b03cf added seven synthetic raw response checks. All 20 CPI and three SEC tests passed. [Native review](research/25-candidate-audit.md) traced 380 bundled third-party files to DuckDB v2.0.1 and identified 26 license/notice inputs. No license or maintenance waiver. Next resolve notice scope and maintenance disposition, and obtain clean NP08 evidence. No live collection or gate transition.

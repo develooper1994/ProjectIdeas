@@ -1,0 +1,203 @@
+{
+  "brotli": {
+    "changed": [],
+    "equal": 77,
+    "missing": [],
+    "notice_candidates": {
+      "brotli/LICENSE": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94"
+    }
+  },
+  "concurrentqueue": {
+    "changed": [],
+    "equal": 3,
+    "missing": [],
+    "notice_candidates": {
+      "concurrentqueue/LICENSE": "eaf0df40f77e929cd83cd4485de2bdf806c7908db84a52007a700588f6566331"
+    }
+  },
+  "fast_float": {
+    "changed": [],
+    "equal": 1,
+    "missing": [],
+    "notice_candidates": {
+      "fast_float/LICENSE": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    }
+  },
+  "fastpforlib": {
+    "changed": [],
+    "equal": 3,
+    "missing": [],
+    "notice_candidates": {
+      "fastpforlib/LICENSE": "9ff562631a04b8cb1030c53fdf461bd749c9af0655d86e4f17eb270e935a7fe2"
+    }
+  },
+  "fmt": {
+    "changed": [],
+    "equal": 6,
+    "missing": [],
+    "notice_candidates": {
+      "fmt/LICENSE": "825c9324e70f8c839c8ba910543dd4a7daee243b86ef960594c11381a19980b8"
+    }
+  },
+  "fsst": {
+    "changed": [],
+    "equal": 3,
+    "missing": [],
+    "notice_candidates": {
+      "fsst/LICENSE": "20e9c14ff437a73a6e2b105f1b5aaf9ef24a84d962741c0ab01d04b4910294ab"
+    }
+  },
+  "httplib": {
+    "changed": [],
+    "equal": 1,
+    "missing": [],
+    "notice_candidates": {
+      "httplib/LICENSE": "4b45cbe16d7b71b89ae6127e26e0d90a029198ca5e958ad8e3d0b8bbed364d8b"
+    }
+  },
+  "hyperloglog": {
+    "changed": [],
+    "equal": 4,
+    "missing": [],
+    "notice_candidates": {
+      "hyperloglog/LICENSE": "3a3fcdbaecbeb1e7dea97843961100c637766e59de4674fed809760283b716e1"
+    }
+  },
+  "jaro_winkler": {
+    "changed": [],
+    "equal": 4,
+    "missing": [],
+    "notice_candidates": {
+      "jaro_winkler/LICENSE": "077815ffd10f0677d060e9d5c0059592d28c41d1e9985c848435e0ea17ea06c3"
+    }
+  },
+  "lz4": {
+    "changed": [],
+    "equal": 2,
+    "missing": [],
+    "notice_candidates": {
+      "lz4/LICENSE": "99b8d2d8011d1ce548c5aaf3270c6bee014507fa821c4f9a7e300a9e11015db7"
+    }
+  },
+  "mbedtls": {
+    "changed": [],
+    "equal": 94,
+    "missing": [],
+    "notice_candidates": {
+      "mbedtls/LICENSE": "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b"
+    }
+  },
+  "miniz": {
+    "changed": [],
+    "equal": 3,
+    "missing": [],
+    "notice_candidates": {
+      "miniz/LICENSE": "0115478d567121238cf6cc1c0c361926cf07a49d9e4c9e66da97fac6a01646b3"
+    }
+  },
+  "parquet": {
+    "changed": [],
+    "equal": 3,
+    "missing": [],
+    "notice_candidates": {
+      "parquet/LICENSE": "70b6a7d630fae9f49643f9b16bee42a2feda68301f9c14470e7fb5ad0599bb9f"
+    }
+  },
+  "pcg": {
+    "changed": [],
+    "equal": 3,
+    "missing": [],
+    "notice_candidates": {
+      "pcg/LICENSE": "3febf788fd814bf1f350db169bdc51b28ff7e7596ff1f09cc0181e4fde42b480"
+    }
+  },
+  "pdqsort": {
+    "changed": [],
+    "equal": 1,
+    "missing": [],
+    "notice_candidates": {
+      "pdqsort/LICENSE": "323fc18e35fcf058d69d684022ef844f206cb8fefb2bac1298fa1767e0b9ae38"
+    }
+  },
+  "re2": {
+    "changed": [],
+    "equal": 44,
+    "missing": [],
+    "notice_candidates": {
+      "re2/LICENSE": "6040cda75d90b1738292a631d89934c411ef7ffd543c4d6a1b7edfc8edf29449"
+    }
+  },
+  "ska_sort": {
+    "changed": [],
+    "equal": 1,
+    "missing": [],
+    "notice_candidates": {
+      "ska_sort/LICENSE": "3c3a838f6ac2201bb8255b374fad34e3e1de07940c3acdc09e661e118fb75078"
+    }
+  },
+  "skiplist": {
+    "changed": [],
+    "equal": 7,
+    "missing": [],
+    "notice_candidates": {
+      "skiplist/LICENSE": "3b9cac57dbb2d7ec76298cb0d33afe12f891e1d0dbb38ff17993a14f3480ee7c"
+    }
+  },
+  "snappy": {
+    "changed": [],
+    "equal": 8,
+    "missing": [],
+    "notice_candidates": {
+      "snappy/LICENSE": "55172044f7e241207117448a4d9d6ba1d0925c8ad66b5d4c08c70adfa9cc3de6"
+    }
+  },
+  "tdigest": {
+    "changed": [],
+    "equal": 1,
+    "missing": [],
+    "notice_candidates": {
+      "tdigest/LICENSE": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+      "tdigest/NOTICES": "5ded9726da6c5360c0b0ba0725455f57b367dc9b4954bed7ca8f235d26cee33b"
+    }
+  },
+  "thrift": {
+    "changed": [],
+    "equal": 23,
+    "missing": [],
+    "notice_candidates": {
+      "thrift/thrift/LICENSE": "23df881cec3192d1f4474633c14eb2ec30a45b84f8daeb82b9de5d2bd3ac8218"
+    }
+  },
+  "utf8proc": {
+    "changed": [],
+    "equal": 5,
+    "missing": [],
+    "notice_candidates": {
+      "utf8proc/LICENSE": "fbc720fcc90fb44396985646f67e4d19be03e0c0539f7138ed9dc6efba49dc49"
+    }
+  },
+  "vergesort": {
+    "changed": [],
+    "equal": 7,
+    "missing": [],
+    "notice_candidates": {
+      "vergesort/LICENSE": "12dd392860ea2a3633bce5f33d7eebd4308a7e3386b4372260e5e72be7a64033"
+    }
+  },
+  "yyjson": {
+    "changed": [],
+    "equal": 3,
+    "missing": [],
+    "notice_candidates": {
+      "yyjson/LICENSE": "734d7fb3eb56f0a04e6b7ab0c5d3634624a8bfaa2acc87a2c03a029b20868cf8"
+    }
+  },
+  "zstd": {
+    "changed": [],
+    "equal": 73,
+    "missing": [],
+    "notice_candidates": {
+      "zstd/LICENSE": "8b7bc50ec3ecee27224e17d4d316a939fa2ddda9c88e0ddc2f059ce432edbfb9"
+    }
+  }
+}
