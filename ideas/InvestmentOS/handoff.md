@@ -144,3 +144,7 @@ After collection corrections at f6228c2 and retry/SEC checks at 1d2700a, the [ne
 ## Collection wire and native source review · 2026-12-12
 
 D-COL-04 at 85b03cf added seven synthetic raw response checks. All 20 CPI and three SEC tests passed. [Native review](research/25-candidate-audit.md) traced 380 bundled third-party files to DuckDB v2.0.1 and identified 26 license/notice inputs. No license or maintenance waiver. Next resolve notice scope and maintenance disposition, and obtain clean NP08 evidence. No live collection or gate transition.
+
+## Clean Linux pilot execution · 2026-12-12
+
+[NP08 results](research/27-clean-offline.md) include all four harnesses and actual pilot executions. All ten Parquet files matched. A changed physical executable digest under a relocated target needs a controlled same-path comparison. Do not repeat all four pilots. See [NP07 notice review](research/26-native-notice-review.md) for the limited warning disposition.

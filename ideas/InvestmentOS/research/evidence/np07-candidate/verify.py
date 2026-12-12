@@ -1,4 +1,4 @@
-"""Verify saved NP07 inputs from an isolated pilot archive. No downloads or writes."""
+"""Verify saved NP07 inputs from an isolated pilot archive. Optionally stage verified files in a new directory."""
 import hashlib
 import json
 from pathlib import Path
@@ -11,6 +11,7 @@ root = Path(sys.argv[1])
 if set(data["pilots"]) != {"np03-stress", "np04", "np04-logical", "np05"}:
     raise ValueError("pilot list mismatch")
 
+verified = {}
 for name, record in data["pilots"].items():
     source = root / ".pilot" / name
     lock = (HERE / (name + "-Cargo.lock") if name.startswith("np04")
@@ -28,6 +29,7 @@ for name, record in data["pilots"].items():
     inputs = {"Cargo.toml": manifest, "src/main.rs": main, "Cargo.lock": lock}
     if {k: hashlib.sha256(v).hexdigest() for k,v in inputs.items()} != record["sha256"]:
         raise ValueError(name + " input mismatch")
+    verified[name] = inputs
     packages = tomllib.loads(lock.decode())["package"]
     inv = record["inventory"]
     expected = {p["name"] + "@" + p["version"]: p.get("checksum") for p in packages}
@@ -42,3 +44,13 @@ for name, record in data["pilots"].items():
             audit["lockfile"]["dependency-count"] != len(inv)):
         raise ValueError(name + " inspect audit")
     print(name, len(inv), "verified", sorted(audit["warnings"]))
+
+if len(sys.argv) == 3:
+    destination = Path(sys.argv[2])
+    destination.mkdir()
+    for name, inputs in verified.items():
+        for relative, raw in inputs.items():
+            path = destination / ".pilot" / name / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("xb") as output:
+                output.write(raw)

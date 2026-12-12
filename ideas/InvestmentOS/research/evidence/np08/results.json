@@ -1,0 +1,188 @@
+{
+  "np04": {
+    "binary_sha256": "41c36f1a15c4b873271c21b87f24654be06b1c02aa75b29d1d7a7a9a31420cc7",
+    "build": {
+      "exit": 0,
+      "elapsed_s": 910.571,
+      "maxrss_kib": 1978744
+    },
+    "test": {
+      "exit": 0,
+      "elapsed_s": 1.231,
+      "maxrss_kib": 1374304
+    },
+    "harness": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "execution": {
+      "exit": 0,
+      "elapsed_s": 0.611,
+      "maxrss_kib": 70876
+    },
+    "stdout": [
+      "ARROW_ROUNDTRIP_PASS rows=3 fields=31",
+      "LINKED_DUCKDB v2.0.1",
+      "DUCKDB_ROUNDTRIP_PASS rows=3 fields=31 files=2",
+      "CORRUPT_FOOTER_REJECT_PASS",
+      "NP04_PHYSICAL_PARTIAL_PASS"
+    ]
+  },
+  "np04-logical": {
+    "binary_sha256": "d3b909e28154dd8209afd84ce895809c0c045e8b7f20b84265d3d05ed049c49e",
+    "build": {
+      "exit": 0,
+      "elapsed_s": 26.022,
+      "maxrss_kib": 765460
+    },
+    "test": {
+      "exit": 0,
+      "elapsed_s": 0.312,
+      "maxrss_kib": 238804
+    },
+    "harness": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "execution": {
+      "exit": 0,
+      "elapsed_s": 0.043,
+      "maxrss_kib": 14868
+    },
+    "stdout": [
+      "NP04_LOGICAL_FIXTURE_PASS rows=3 fields=31 digest=c6f44839d94a751ff28b2cb2ae714722b1ebd91646724f8281f68d56e5543330",
+      "NP04_PHYSICAL_DIGESTS 8a177a0586911f4704e970e336c6252f61078926aa58f4b02c1275731443ab39 ca31edeeb5a09b298db70f4991e0e6be24ca46db63d215f40436b3fd061f22f7",
+      "NP04_NESTED_LIST_AND_MICROS_PASS",
+      "NP04_ROW_HASH_AND_DUPLICATE_REJECTION_PASS",
+      "NP04_DESCRIPTOR_EMPTY_CORRUPTION_REJECTION_PASS",
+      "NP04_LOGICAL_NATIVE_PASS"
+    ]
+  },
+  "np03-stress": {
+    "binary_sha256": "095edc5724ca7d0c6e715d7a03f274790c26b85b2d80833fbf022b616b2eb4a1",
+    "build": {
+      "exit": 0,
+      "elapsed_s": 8.54,
+      "maxrss_kib": 335688
+    },
+    "test": {
+      "exit": 0,
+      "elapsed_s": 0.166,
+      "maxrss_kib": 135932
+    },
+    "harness": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "execution": {
+      "exit": 0,
+      "elapsed_s": 0.402,
+      "maxrss_kib": 9396
+    },
+    "stdout": [
+      "NP03_STRESS_LINKED 3.54.1 2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76",
+      "NP03_BUSY_TIMEOUT_PASS elapsed_ms=151",
+      "NP03_CONCURRENT_WAL_PASS committed=256 rollback_absent=32 checkpoint_attempts=62 busy_retries=0 pinned_wal_frames=520",
+      "NP03_PROCESS_DEATH_PASS precommit_absent postcommit_present",
+      "NP03_STRESS_BACKUP_PASS rows=258",
+      "NP03_NATIVE_STRESS_PASS"
+    ]
+  },
+  "np05": {
+    "binary_sha256": "14d3187decd69489cd05790d261ce215597b39d918b05071540f235577746bad",
+    "build": {
+      "exit": 0,
+      "elapsed_s": 22.628,
+      "maxrss_kib": 668212
+    },
+    "test": {
+      "exit": 0,
+      "elapsed_s": 0.226,
+      "maxrss_kib": 194048
+    },
+    "harness": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "execution": {
+      "exit": 0,
+      "elapsed_s": 0.142,
+      "maxrss_kib": 11264
+    },
+    "stdout": [
+      "NP05_JCS_AND_STRICT_JSON_PASS",
+      "NP05_DECIMAL_PASS",
+      "NP05_TIME_UUID_PASS",
+      "SCHEMA_CASE p1-result-types.json \"VALID-UnitDefinition\" expected=true actual=true",
+      "SCHEMA_CASE p1-result-types.json \"VALID-Instrument\" expected=true actual=true",
+      "SCHEMA_CASE p1-result-types.json \"VALID-CorporateAction\" expected=true actual=true",
+      "SCHEMA_CASE p1-result-types.json \"VALID-QueryPage\" expected=true actual=true",
+      "SCHEMA_CASE p1-result-types.json \"VALID-IngestReceipt\" expected=true actual=true",
+      "SCHEMA_CASE p1-result-types.json \"NEG-UNIT-SCALE\" expected=false actual=false",
+      "SCHEMA_CASE p1-result-types.json \"NEG-INSTRUMENT-CLASS\" expected=false actual=false",
+      "SCHEMA_CASE p1-result-types.json \"NEG-SPLIT-MISSING\" expected=false actual=false",
+      "SCHEMA_CASE p1-result-types.json \"NEG-SPLIT-CASH\" expected=false actual=false",
+      "SCHEMA_CASE p1-result-types.json \"NEG-CONFIRMED-DATE\" expected=false actual=false",
+      "SCHEMA_CASE p1-result-types.json \"VALID-DIVIDEND\" expected=true actual=true",
+      "SCHEMA_CASE p1-result-types.json \"NEG-DIVIDEND-CURRENCY\" expected=false actual=false",
+      "SCHEMA_CASE p1-result-types.json \"NEG-PAGE-ABSTAIN\" expected=false actual=false",
+      "SCHEMA_CASE p1-result-types.json \"VALID-PAGE-ABSTAIN\" expected=true actual=true",
+      "SCHEMA_CASE p1-result-types.json \"NEG-RECEIPT-MANIFEST\" expected=false actual=false",
+      "SCHEMA_CASE p1-result-types.json \"NEG-QUARANTINE-COUNT\" expected=false actual=false",
+      "SCHEMA_CASE p1-result-types.json \"VALID-QUARANTINE\" expected=true actual=true",
+      "SCHEMA_CASE p1-result-types.json \"NEG-EXTRA-FIELD\" expected=false actual=false",
+      "SCHEMA_CASE p1-result-types.json \"VALID-EMPTY\" expected=true actual=true",
+      "SCHEMA_CASE p1-result-types.json \"NEG-EMPTY-MANIFEST\" expected=false actual=false",
+      "SCHEMA_CASE p1-result-types.json \"NEG-EMPTY-REJECTED\" expected=false actual=false",
+      "SCHEMA_CASE p1-result-types.json \"NEG-EMPTY-NO-DIAGNOSTIC\" expected=false actual=false",
+      "SCHEMA_CASE p1-result-types.json \"NEG-COMMITTED-ZERO\" expected=false actual=false",
+      "SCHEMA_CASE p1-result-types.json \"NEG-COMMITTED-REJECTED\" expected=false actual=false",
+      "SCHEMA_CASE p1-result-types.json \"VALID-PARTIAL-GAP\" expected=true actual=true",
+      "SCHEMA_CASE p1-result-types.json \"NEG-PARTIAL-NO-DIAGNOSTIC\" expected=false actual=false",
+      "SCHEMA_CASE p1-collector-export.json \"OK-DatasetBinding\" expected=true actual=true",
+      "SCHEMA_CASE p1-collector-export.json \"OK-CollectorExportManifest\" expected=true actual=true",
+      "SCHEMA_CASE p1-collector-export.json \"OK-CollectorObservation\" expected=true actual=true",
+      "SCHEMA_CASE p1-collector-export.json \"OK-CollectorInstrument\" expected=true actual=true",
+      "SCHEMA_CASE p1-collector-export.json \"OK-CollectorAction\" expected=true actual=true",
+      "SCHEMA_CASE p1-collector-export.json \"OK-CollectorFiling\" expected=true actual=true",
+      "SCHEMA_CASE p1-collector-export.json \"OK-CollectorRecord\" expected=true actual=true",
+      "SCHEMA_CASE p1-collector-export.json \"OK-record-filing\" expected=true actual=true",
+      "SCHEMA_CASE p1-collector-export.json \"OK-record-action\" expected=true actual=true",
+      "SCHEMA_CASE p1-collector-export.json \"BAD-01\" expected=false actual=false",
+      "SCHEMA_CASE p1-collector-export.json \"BAD-02\" expected=false actual=false",
+      "SCHEMA_CASE p1-collector-export.json \"BAD-03\" expected=false actual=false",
+      "SCHEMA_CASE p1-collector-export.json \"BAD-04\" expected=false actual=false",
+      "SCHEMA_CASE p1-collector-export.json \"BAD-05\" expected=false actual=false",
+      "SCHEMA_CASE p1-collector-export.json \"BAD-06\" expected=false actual=false",
+      "SCHEMA_CASE p1-collector-export.json \"OK-missing\" expected=true actual=true",
+      "SCHEMA_CASE p1-collector-export.json \"BAD-07\" expected=false actual=false",
+      "SCHEMA_CASE p1-collector-export.json \"BAD-08\" expected=false actual=false",
+      "SCHEMA_CASE p1-collector-export.json \"BAD-09\" expected=false actual=false",
+      "SCHEMA_CASE p1-collector-export.json \"BAD-10\" expected=false actual=false",
+      "SCHEMA_CASE p1-collector-export.json \"BAD-11\" expected=false actual=false",
+      "SCHEMA_CASE p1-collector-export.json \"BAD-12\" expected=false actual=false",
+      "SCHEMA_CASE p1-collector-export.json \"BAD-13\" expected=false actual=false",
+      "SCHEMA_CASE p1-collector-export.json \"BAD-14\" expected=false actual=false",
+      "SCHEMA_CASE p1-collector-export.json \"BAD-15\" expected=false actual=false",
+      "SCHEMA_CASE provider-parameters.json \"OK-bls\" expected=true actual=true",
+      "SCHEMA_CASE provider-parameters.json \"OK-sec\" expected=true actual=true",
+      "SCHEMA_CASE provider-parameters.json \"OK-kap\" expected=true actual=true",
+      "SCHEMA_CASE provider-parameters.json \"OK-tefas\" expected=true actual=true",
+      "SCHEMA_CASE provider-parameters.json \"OK-sdmx\" expected=true actual=true",
+      "SCHEMA_CASE provider-parameters.json \"OK-evds\" expected=true actual=true",
+      "SCHEMA_CASE provider-parameters.json \"OK-fixture\" expected=true actual=true",
+      "SCHEMA_CASE provider-parameters.json \"BAD-01\" expected=false actual=false",
+      "SCHEMA_CASE provider-parameters.json \"BAD-02\" expected=false actual=false",
+      "SCHEMA_CASE provider-parameters.json \"BAD-03\" expected=false actual=false",
+      "SCHEMA_CASE provider-parameters.json \"BAD-04\" expected=false actual=false",
+      "SCHEMA_CASE provider-parameters.json \"BAD-05\" expected=false actual=false",
+      "SCHEMA_CASE provider-parameters.json \"BAD-06\" expected=false actual=false",
+      "SCHEMA_CASE provider-parameters.json \"BAD-07\" expected=false actual=false",
+      "SCHEMA_CASE provider-parameters.json \"BAD-08\" expected=false actual=false",
+      "SCHEMA_CASE provider-parameters.json \"BAD-09\" expected=false actual=false",
+      "SCHEMA_CASE provider-parameters.json \"BAD-10\" expected=false actual=false",
+      "SCHEMA_CASE provider-parameters.json \"BAD-11\" expected=false actual=false",
+      "SCHEMA_CASE provider-parameters.json \"BAD-12\" expected=false actual=false",
+      "SCHEMA_CASE provider-parameters.json \"BAD-13\" expected=false actual=false",
+      "NP05_PIT_CONTENT_HASH_PASS",
+      "NP05_SCHEMA_CASES_PASS 71",
+      "NP05_PARTIAL_PASS"
+    ]
+  }
+}

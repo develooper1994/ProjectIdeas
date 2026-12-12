@@ -1,0 +1,12 @@
+{
+  "actual-reverse.parquet": "ca31edeeb5a09b298db70f4991e0e6be24ca46db63d215f40436b3fd061f22f7",
+  "actual-zstd.parquet": "8a177a0586911f4704e970e336c6252f61078926aa58f4b02c1275731443ab39",
+  "corrupt.parquet": "3a22d5d92d3718284fa33af750672b9e60f71f729ad384fc8451df3850534154",
+  "empty.parquet": "127478be6bc231d74b09e05b67ac57bd103128db9b8d512b7c56f46b6e90142d",
+  "invalid-hash.parquet": "2a8f0a93d5c4f0cff0bb590efcf7cb48fce6125693bcb621fe306790ab8de0f7",
+  "np04-corrupt.parquet": "a2acc1319f45e3335cedcd43897fa516019888269c7b07063bf3e3e264f5bd0e",
+  "np04-uncompressed.parquet": "c940ef501a0705e3c0706744c428144fbc6f3c2f07dcf39b6c3543386b7d9afe",
+  "np04-zstd.parquet": "1066069ecf35b8db72d24e33b4b593ccdda813eb0baba8b3c436c160f0a86188",
+  "supplement.parquet": "8fcb50f771f70a7265a1ba58121c27ec60a82905cf88c0b1be1bd48b99785ce2",
+  "wrong-schema.parquet": "d52aee950f08d4e3270743d7f0cbf8fe256219e0f03261cb57e38dc1ae7aa339"
+}
