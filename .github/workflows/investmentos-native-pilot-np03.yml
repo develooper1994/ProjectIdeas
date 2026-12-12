@@ -1,4 +1,4 @@
-name: InvestmentOS isolated NP04 logical integrity
+name: InvestmentOS isolated NP06 Linux security compatibility
 on:
   push:
     branches: ['investmentos/native-pilot-np03-20261212']
@@ -9,66 +9,28 @@ concurrency:
   group: investmentos-isolated-np03
   cancel-in-progress: false
 jobs:
-  np04-logical:
+  np06:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    env:
-      CARGO_BUILD_JOBS: '2'
-      CARGO_INCREMENTAL: '0'
-      PROBE_COMMIT: 'ae7ad4ae6331ace7d63a341dad46807cd9fac409'
-      REVIEW_COMMIT: '375e9a9867303578d41009474b20c2ab3fde926b'
+    timeout-minutes: 10
     steps:
-      - name: Verify exact probe and reference inputs
+      - name: Verify exact synthetic probe
         shell: bash
         run: |
           set -euo pipefail
-          git init "$RUNNER_TEMP/logical-source"
-          cd "$RUNNER_TEMP/logical-source"
-          git fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git "$PROBE_COMMIT"
+          git init "$RUNNER_TEMP/np06-source"
+          cd "$RUNNER_TEMP/np06-source"
+          git fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git 1b876d44339c9189f3f95448eb781b90c7035b9a
           git checkout --detach FETCH_HEAD
-          test "$(git rev-parse HEAD)" = "$PROBE_COMMIT"
-          test "$(git hash-object .pilot/np04-logical/Cargo.toml)" = f0772d0a3041754f75cd38a1f03a193aa70c3ec9
-          test "$(git hash-object .pilot/np04-logical/src/main.rs)" = 02db678e815494c821b71e3883c95f749cb18ba7
-          mkdir "$RUNNER_TEMP/logical"
-          cp -r .pilot/np04-logical/. "$RUNNER_TEMP/logical/"
-          git fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git "$REVIEW_COMMIT"
-          git checkout --detach FETCH_HEAD
-          test "$(git rev-parse HEAD)" = "$REVIEW_COMMIT"
-          test "$(git hash-object ideas/InvestmentOS/contracts/v1/observation-physical-layout.json)" = fa7da6974f7f2c79054a2f0901c7a72efbf67d57
-          cp ideas/InvestmentOS/contracts/v1/observation-physical-layout.json "$RUNNER_TEMP/logical/"
-          test "$(git hash-object ideas/InvestmentOS/fixtures/design/p1-pit.json)" = f102ad095be48249cdd6a4bbcda5b0204e88c886
-          cp ideas/InvestmentOS/fixtures/design/p1-pit.json "$RUNNER_TEMP/logical/"
-          cd "$RUNNER_TEMP/logical"
-          python3 - <<'PY'
-          import hashlib,json,pathlib
-          d=json.loads(pathlib.Path("observation-physical-layout.json").read_bytes())
-          d.pop("notes")
-          # Descriptor is restricted to ASCII names and string/bool/safe integer fields.
-          canonical=json.dumps(d,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
-          assert canonical.isascii()
-          pathlib.Path("descriptor-expected.txt").write_text(hashlib.sha256(canonical).hexdigest()+"\n")
-          print("NP04_DESCRIPTOR_REFERENCE",hashlib.sha256(canonical).hexdigest())
-          PY
-      - name: Resolve and retain candidate probe lock
+          test "$(git rev-parse HEAD)" = "1b876d44339c9189f3f95448eb781b90c7035b9a"
+          test "$(git hash-object .pilot/np06/run.sh)" = e76d6017f4c3e22986f0a770a753a9afb25ad56f
+          bash -n .pilot/np06/run.sh
+          if ! command -v cryptsetup >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install --no-install-recommends -y cryptsetup-bin
+          fi
+      - name: Test OS host credentials encrypted volume and local peer identity
         shell: bash
         run: |
           set -euo pipefail
-          rustup toolchain install 1.100.1 --profile minimal
-          export RUSTUP_TOOLCHAIN=1.100.1
-          rustc -Vv
-          cargo -V
-          cd "$RUNNER_TEMP/logical"
-          cargo generate-lockfile
-          cargo fetch --locked
-          sha256sum Cargo.lock
-          echo CARGO_LOCK_BEGIN
-          cat Cargo.lock
-          echo CARGO_LOCK_END
-      - name: Execute actual native logical roundtrip and negative cases
-        shell: bash
-        run: |
-          set -euo pipefail
-          export RUSTUP_TOOLCHAIN=1.100.1
-          cd "$RUNNER_TEMP/logical"
-          /usr/bin/time -v cargo build --locked --offline
-          sudo unshare --net -- ./target/debug/investmentos-np04-logical-probe
+          cd "$RUNNER_TEMP/np06-source"
+          sudo env GITHUB_ACTIONS=true NP06_DISPOSABLE_RUNNER=yes bash .pilot/np06/run.sh "$(id -un)"
