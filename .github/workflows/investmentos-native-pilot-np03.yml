@@ -1,4 +1,4 @@
-name: InvestmentOS isolated NP03 native stress
+name: InvestmentOS isolated NP04 logical integrity
 on:
   push:
     branches: ['investmentos/native-pilot-np03-20261212']
@@ -9,57 +9,66 @@ concurrency:
   group: investmentos-isolated-np03
   cancel-in-progress: false
 jobs:
-  np03-stress:
+  np04-logical:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       CARGO_BUILD_JOBS: '2'
       CARGO_INCREMENTAL: '0'
-      PROBE_COMMIT: 'a8ec0006f57b2b0f24a8a487ef102ccfe400c376'
-      REVIEW_COMMIT: '94c2e4e0650d65c709bb688fa57ef84ad4d69a07'
+      PROBE_COMMIT: 'ae7ad4ae6331ace7d63a341dad46807cd9fac409'
+      REVIEW_COMMIT: '375e9a9867303578d41009474b20c2ab3fde926b'
     steps:
-      - name: Verify exact locked probe and assemble frozen migrations
+      - name: Verify exact probe and reference inputs
         shell: bash
         run: |
           set -euo pipefail
-          git init "$RUNNER_TEMP/stress-source"
-          cd "$RUNNER_TEMP/stress-source"
+          git init "$RUNNER_TEMP/logical-source"
+          cd "$RUNNER_TEMP/logical-source"
           git fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git "$PROBE_COMMIT"
           git checkout --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$PROBE_COMMIT"
-          test "$(git hash-object .pilot/np03-stress/Cargo.toml)" = 2bf1c6cf7c76f2c4e58ed2bb262d827599de0524
-          test "$(git hash-object .pilot/np03-stress/Cargo.lock)" = 4ace5f12b78572bd76937748e17af7e1fa50c675
-          test "$(git hash-object .pilot/np03-stress/src/main.rs)" = ce02052315ca3af738e396cc4cc2770905409660
-          mkdir "$RUNNER_TEMP/stress" "$RUNNER_TEMP/stress-db"
-          cp -r .pilot/np03-stress/. "$RUNNER_TEMP/stress/"
+          test "$(git hash-object .pilot/np04-logical/Cargo.toml)" = f0772d0a3041754f75cd38a1f03a193aa70c3ec9
+          test "$(git hash-object .pilot/np04-logical/src/main.rs)" = 02db678e815494c821b71e3883c95f749cb18ba7
+          mkdir "$RUNNER_TEMP/logical"
+          cp -r .pilot/np04-logical/. "$RUNNER_TEMP/logical/"
           git fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git "$REVIEW_COMMIT"
           git checkout --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$REVIEW_COMMIT"
-          test "$(git hash-object ideas/InvestmentOS/specifications/checks/native_sqlite_pilot.py)" = 56067956a586ccbe5f5da1073be88cbd9b8873d3
-          test "$(git hash-object ideas/InvestmentOS/specifications/sql/migration-reference-manifest.json)" = 7005b4b1a17ee673f6bcee48c609fd0b3e24964d
+          test "$(git hash-object ideas/InvestmentOS/contracts/v1/observation-physical-layout.json)" = fa7da6974f7f2c79054a2f0901c7a72efbf67d57
+          cp ideas/InvestmentOS/contracts/v1/observation-physical-layout.json "$RUNNER_TEMP/logical/"
+          test "$(git hash-object ideas/InvestmentOS/fixtures/design/p1-pit.json)" = f102ad095be48249cdd6a4bbcda5b0204e88c886
+          cp ideas/InvestmentOS/fixtures/design/p1-pit.json "$RUNNER_TEMP/logical/"
+          cd "$RUNNER_TEMP/logical"
           python3 - <<'PY'
-          import os,pathlib,sys
-          sys.path.insert(0,"ideas/InvestmentOS/specifications/checks")
-          from native_sqlite_pilot import assemble
-          assemble(pathlib.Path("ideas/InvestmentOS/specifications/sql"),pathlib.Path(os.environ["RUNNER_TEMP"])/"stress-db")
-          print("NP03_STRESS_INPUT_VERIFIED 11 blobs 7 migrations")
+          import hashlib,json,pathlib
+          d=json.loads(pathlib.Path("observation-physical-layout.json").read_bytes())
+          d.pop("notes")
+          # Descriptor is restricted to ASCII names and string/bool/safe integer fields.
+          canonical=json.dumps(d,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
+          assert canonical.isascii()
+          pathlib.Path("descriptor-expected.txt").write_text(hashlib.sha256(canonical).hexdigest()+"\n")
+          print("NP04_DESCRIPTOR_REFERENCE",hashlib.sha256(canonical).hexdigest())
           PY
-      - name: Fetch the already resolved lock
+      - name: Resolve and retain candidate probe lock
         shell: bash
         run: |
           set -euo pipefail
           rustup toolchain install 1.100.1 --profile minimal
           export RUSTUP_TOOLCHAIN=1.100.1
-          cd "$RUNNER_TEMP/stress"
-          echo '6598dc95d246a911796242f8c5f263cf1c0f10e82e30b514f87a66da5a0f72d5  Cargo.lock' | sha256sum -c -
           rustc -Vv
           cargo -V
+          cd "$RUNNER_TEMP/logical"
+          cargo generate-lockfile
           cargo fetch --locked
-      - name: Build offline and execute network-isolated concurrency and crash assertions
+          sha256sum Cargo.lock
+          echo CARGO_LOCK_BEGIN
+          cat Cargo.lock
+          echo CARGO_LOCK_END
+      - name: Execute actual native logical roundtrip and negative cases
         shell: bash
         run: |
           set -euo pipefail
           export RUSTUP_TOOLCHAIN=1.100.1
-          cd "$RUNNER_TEMP/stress"
+          cd "$RUNNER_TEMP/logical"
           /usr/bin/time -v cargo build --locked --offline
-          sudo unshare --net -- timeout 120s ./target/debug/investmentos-native-sqlite-pilot "$RUNNER_TEMP/stress-db"
+          sudo unshare --net -- ./target/debug/investmentos-np04-logical-probe
