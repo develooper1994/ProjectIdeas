@@ -132,3 +132,7 @@ Actual NP07 [run 48995641508](https://github.com/develooper1994/ProjectIdeas/act
 ## 2026-12-12 · Collection first
 
 Owner order is collection, remaining data layer, then subsequent layers after required acceptance. The [CPI journey](specifications/29-P1-cpi-journey.md) at bb14d90 received a separate agent defect review. Four findings corrected, eight synthetic tests passed. No live calls or gate promotion. See [live ledger](planning/09-design-closure-ledger.md) for remaining native evidence. Use ADR-REV-002 for a distinct delegated review only after prerequisites pass.
+
+## 2026-12-12 · Candidate recheck
+
+After collection corrections at f6228c2 and retry/SEC checks at 1d2700a, the [new four-lock inventory](research/25-candidate-audit.md) records all four audit exits 0, a remaining chrono warning on both storage probes and a matching logical digest. The historical rejected locks are unchanged. Physical verification, security disposition, native inventory, license/SBOM and NP08 remain required before review.
