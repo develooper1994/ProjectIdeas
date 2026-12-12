@@ -20,6 +20,10 @@ Status: bounded author decision index, 2026-12-10. Scope: active Data Layer and 
 | Effective configuration | Closed 24-key registry, root/task identity and operator ceiling, current authority intersections; root activation+epoch+outbox atomic; optional ConfigForge bridge | [config](../specifications/27-P1-effective-configuration.md), [schema](../contracts/v1/config.schema.json) | P1-05b, all authorized dispatch/outputs |
 | Planning and release | All eight global design gates before app code, canonical parent/child DAG, exact leaf scope, independent approval and immutable evidence; no self-certified READY | [planning model](08-configforge-planning-model.md), [tool contract](12-planning-tool-contract.md), [register](card-register.json) | P0-01b, all P0/P1 leaves |
 
+## COL-001 ownership reconciliation (author candidate, 2026-12-12)
+
+P1-02b/c: EconData owns canonical intake/publication, storage physical transaction. P1-06c: SourceOps bridge requests publication, consumes exact receipts, no canonical writes. P1-06d: EconData-owned backend-independent evidence quality/provenance modules in existing storage crate; SourceOps health and delivery coordination only, with typed core outcome consumption. Shared root module registration requires exclusive claims. No cycle from publication to later snapshot quality. Updated provider/quality prose and exact affected leaf manifest pins in one change set; no changed wire semantics, fixture, register, migration, status or gate. Independent acceptance remains pending. [COL-001](../specifications/28-P1-collection-orchestration.md).
+
 ## Deliberately unresolved external gates
 
 - D0-A: exact native versions/features, actual linked-engine and Arrow/Parquet/canonicalization compatibility, approved dependency/license/SBOM/advisory evidence. Current reference SQLite 3.46.1 is not native approval.
