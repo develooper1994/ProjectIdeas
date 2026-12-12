@@ -78,6 +78,10 @@
         {
           "path": "research/03-dependency-security.md",
           "git_blob": "c1600894b27de109e3c4bbd90583ac9642d2fee7"
+        },
+        {
+          "path": "planning/17-rust-first-platform-portability.md",
+          "git_blob": "93559de800dba838b9f9127a54ff9d19c736a779"
         }
       ],
       "expected_native_output_refs": [],
@@ -294,6 +298,10 @@
         {
           "path": "research/03-dependency-security.md",
           "git_blob": "c1600894b27de109e3c4bbd90583ac9642d2fee7"
+        },
+        {
+          "path": "planning/17-rust-first-platform-portability.md",
+          "git_blob": "93559de800dba838b9f9127a54ff9d19c736a779"
         }
       ],
       "expected_native_output_refs": [],
@@ -439,6 +447,10 @@
         {
           "path": "specifications/26-P1-recovery-and-capacity.md",
           "git_blob": "7a59a98a8b9aa3fee5860a896c1e885e0d7fb6bd"
+        },
+        {
+          "path": "planning/17-rust-first-platform-portability.md",
+          "git_blob": "93559de800dba838b9f9127a54ff9d19c736a779"
         }
       ],
       "expected_native_output_refs": [],
@@ -497,6 +509,10 @@
         {
           "path": "specifications/12-P0-privilege-and-hierarchy.md",
           "git_blob": "611a304fa0ff844ccd7db4850a6fe97e5baafe24"
+        },
+        {
+          "path": "planning/17-rust-first-platform-portability.md",
+          "git_blob": "93559de800dba838b9f9127a54ff9d19c736a779"
         }
       ],
       "expected_native_output_refs": [],
@@ -1871,6 +1887,10 @@
         {
           "path": "specifications/sql/migration-reference-manifest.json",
           "git_blob": "7005b4b1a17ee673f6bcee48c609fd0b3e24964d"
+        },
+        {
+          "path": "planning/17-rust-first-platform-portability.md",
+          "git_blob": "93559de800dba838b9f9127a54ff9d19c736a779"
         }
       ],
       "expected_native_output_refs": [],
