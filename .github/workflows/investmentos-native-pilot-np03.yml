@@ -1,4 +1,4 @@
-name: InvestmentOS isolated NP03 and COL-001 verification
+name: InvestmentOS isolated NP04 native compatibility
 on:
   push:
     branches: ['investmentos/native-pilot-np03-20261212']
@@ -8,81 +8,65 @@ permissions:
 concurrency:
   group: investmentos-isolated-np03
   cancel-in-progress: false
-env:
-  REVIEW_COMMIT: '86e3d7392dbc5bfd7211b1827cd7bab94c98f6aa'
 jobs:
-  np03:
+  np04:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 45
     env:
       CARGO_BUILD_JOBS: '2'
       CARGO_INCREMENTAL: '0'
+      CXXFLAGS: '-g0'
+      REVIEW_COMMIT: '4750494768b7960e8d358d29e01b7fffed998a0c'
     steps:
-      - name: Fetch exact public review input without credentials
+      - name: Fetch immutable public probe input without credentials
         shell: bash
         run: |
           set -euo pipefail
-          git init "$RUNNER_TEMP/np03-source"
-          git -C "$RUNNER_TEMP/np03-source" fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git "$REVIEW_COMMIT"
-          git -C "$RUNNER_TEMP/np03-source" checkout --detach FETCH_HEAD
-          test "$(git -C "$RUNNER_TEMP/np03-source" rev-parse HEAD)" = "$REVIEW_COMMIT"
-          cd "$RUNNER_TEMP/np03-source"
-          test "$(git hash-object ideas/InvestmentOS/specifications/checks/native_sqlite_pilot.py)" = 56067956a586ccbe5f5da1073be88cbd9b8873d3
-          test "$(git hash-object ideas/InvestmentOS/specifications/sql/migration-reference-manifest.json)" = 7005b4b1a17ee673f6bcee48c609fd0b3e24964d
-          python3 ideas/InvestmentOS/specifications/checks/native_sqlite_pilot.py --assemble-only
-      - name: Run disposable native probe
+          git init "$RUNNER_TEMP/np04-source"
+          git -C "$RUNNER_TEMP/np04-source" fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git "$REVIEW_COMMIT"
+          git -C "$RUNNER_TEMP/np04-source" checkout --detach FETCH_HEAD
+          cd "$RUNNER_TEMP/np04-source"
+          test "$(git rev-parse HEAD)" = "$REVIEW_COMMIT"
+          test "$(git hash-object .pilot/np04/Cargo.toml)" = 27782c50aaa6957264f2b7ecfef24201b01ddbeb
+          test "$(git hash-object .pilot/np04/src/main.rs)" = 1a5e4c30e6f180771998ce681b19f759848be4c3
+          mkdir "$RUNNER_TEMP/np04"
+          cp -r .pilot/np04/. "$RUNNER_TEMP/np04/"
+          echo 'NP04_INPUT_VERIFIED'
+      - name: Resolve exact candidate dependency graph
         shell: bash
         run: |
           set -euo pipefail
           rustup toolchain install 1.100.1 --profile minimal
           export RUSTUP_TOOLCHAIN=1.100.1
-          cd "$RUNNER_TEMP/np03-source"
-          python3 ideas/InvestmentOS/specifications/checks/native_sqlite_pilot.py
-  collection-diagrams:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - name: Fetch exact public diagram input
+          rustc -Vv
+          cargo -V
+          cd "$RUNNER_TEMP/np04"
+          cargo generate-lockfile
+          cargo fetch --locked
+          sha256sum Cargo.lock
+          echo CARGO_LOCK_BEGIN
+          cat Cargo.lock
+          echo CARGO_LOCK_END
+          cargo tree --locked --offline -e features > feature-tree.txt
+          cargo metadata --locked --offline --format-version 1 > metadata.json
+          python3 - <<'PY'
+          import json
+          p=json.load(open("metadata.json"))["packages"]
+          for name in ["arrow","arrow-array","arrow-schema","arrow-buffer","parquet","duckdb","libduckdb-sys"]:
+              versions={x["version"] for x in p if x["name"]==name}
+              print("RESOLVED",name,sorted(versions))
+              assert versions==({"1.4.5"} if name in ["duckdb","libduckdb-sys"] else {"56.2.1"})
+          print("NP02_ARROW_FAMILY_PASS")
+          PY
+          sha256sum feature-tree.txt metadata.json
+      - name: Compile offline and execute network-isolated physical probe
         shell: bash
         run: |
           set -euo pipefail
-          git init "$RUNNER_TEMP/diagram-source"
-          git -C "$RUNNER_TEMP/diagram-source" fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git "$REVIEW_COMMIT"
-          git -C "$RUNNER_TEMP/diagram-source" checkout --detach FETCH_HEAD
-          test "$(git -C "$RUNNER_TEMP/diagram-source" rev-parse HEAD)" = "$REVIEW_COMMIT"
-          cd "$RUNNER_TEMP/diagram-source"
-          test "$(git hash-object ideas/InvestmentOS/specifications/28a-P1-collection-diagrams.md)" = f4ce3fa3c231ecd4c4663441225cd780244c5535
-          mkdir "$RUNNER_TEMP/diagram-test"
-          python3 - <<'PY'
-          import hashlib, os, pathlib, re
-          source=pathlib.Path("ideas/InvestmentOS/specifications/28a-P1-collection-diagrams.md").read_text()
-          blocks=re.findall(r"^```mermaid\n(.*?)^```$",source,re.M|re.S)
-          assert len(blocks)==7
-          out=pathlib.Path(os.environ["RUNNER_TEMP"])/"diagram-test"
-          for i,block in enumerate(blocks,1):
-              data=block.encode("utf-8")
-              (out/f"{i}.mmd").write_bytes(data)
-              print(f"DIAGRAM_SOURCE {i} {hashlib.sha256(data).hexdigest()}")
-          PY
-          chmod a+rwx "$RUNNER_TEMP/diagram-test"
-      - name: Render all seven diagrams with pinned official Mermaid CLI image
-        shell: bash
-        env:
-          MERMAID_IMAGE: 'ghcr.io/mermaid-js/mermaid-cli/mermaid-cli@sha256:30a3ca1a8af8632e9aee021e6a39738ff876239c5307f03734e89c5364ff5f38'
-        run: |
-          set -euo pipefail
-          docker pull "$MERMAID_IMAGE"
-          docker image inspect --format '{{.Id}} {{json .RepoDigests}}' "$MERMAID_IMAGE"
-          for i in 1 2 3 4 5 6 7; do
-            docker run --rm --network none -v "$RUNNER_TEMP/diagram-test:/data" "$MERMAID_IMAGE" -i "/data/$i.mmd" -o "/data/$i.svg"
-          done
-          python3 - <<'PY'
-          import hashlib, os, pathlib, xml.etree.ElementTree as ET
-          out=pathlib.Path(os.environ["RUNNER_TEMP"])/"diagram-test"
-          for i in range(1,8):
-              data=(out/f"{i}.svg").read_bytes()
-              root=ET.fromstring(data)
-              assert root.tag=="{http://www.w3.org/2000/svg}svg" and root.get("viewBox"),i
-              print(f"DIAGRAM_RENDER_PASS {i} {len(data)} {hashlib.sha256(data).hexdigest()} {root.get('viewBox')}")
-          print("MERMAID_RENDER_PASS 7/7")
-          PY
+          export RUSTUP_TOOLCHAIN=1.100.1
+          cd "$RUNNER_TEMP/np04"
+          /usr/bin/time -v cargo build --locked --offline
+          sudo unshare --net -- ./target/debug/investmentos-np04-probe
+          sha256sum np04-zstd.parquet np04-uncompressed.parquet np04-corrupt.parquet
+          test "$(sha256sum np04-zstd.parquet | cut -d' ' -f1)" != "$(sha256sum np04-corrupt.parquet | cut -d' ' -f1)"
+          echo NP04_BYTE_DIGEST_DIFFERENCE_PASS
