@@ -23,6 +23,7 @@ Start with [DevelopmentPlan.md](DevelopmentPlan.md) — 62 development cards, ph
 | [Source and acquisition roadmap](research/07-source-project-roadmap.md) | 15 independent connector candidates, source references, reuse and conditional release targets |
 | [Additional source catalog](research/09-source-catalog-expansion.md) | Candidate sources and tooling gaps, AI access and conditional discovery backlog; no live activation |
 | [Fixed income and developed-market sources](research/11-fixed-income-and-market-source-expansion.md) | Sovereign and corporate bonds, transaction/issue data, credit ratings, yield curves and developed-market coverage |
+| [Deep fixed-income source research](research/12-fixed-income-deep-source-research.md) | Bills, credit, funding, repo, rate derivatives, securitisation and developed-market issuer/market discovery |
 | [Fetch-only connector boundaries (SRC-004)](research/10-fetch-only-connector-boundaries.md) | Owner-directed separation of source access, orchestration, canonical data and storage; independent lightweight connector packages |
 | [Agent workflow](AGENTS.md) | Incremental commit/push and coordination |
 
