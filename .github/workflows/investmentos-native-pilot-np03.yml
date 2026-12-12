@@ -1,0 +1,31 @@
+name: InvestmentOS isolated NP03 pilot
+on:
+  push:
+    branches: ['investmentos/native-pilot-np03-20261212']
+    paths: ['.github/workflows/investmentos-native-pilot-np03.yml']
+permissions:
+  contents: read
+jobs:
+  np03:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - name: Fetch exact public test commit without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/np03-source"
+          git -C "$RUNNER_TEMP/np03-source" fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git "$GITHUB_SHA"
+          git -C "$RUNNER_TEMP/np03-source" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/np03-source" rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Resolve only approved candidate Rust toolchain and run disposable probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.100.1 --profile minimal
+          export RUSTUP_TOOLCHAIN=1.100.1
+          cd "$RUNNER_TEMP/np03-source"
+          python3 ideas/InvestmentOS/specifications/checks/native_sqlite_pilot.py
