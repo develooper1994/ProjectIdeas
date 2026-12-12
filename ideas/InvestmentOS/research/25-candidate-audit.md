@@ -45,3 +45,16 @@ The [generator](evidence/np07-candidate/sbom.py) writes four CycloneDX 1.6 JSON 
 The [native scanner](evidence/np07-candidate/native_sources.py) takes the crates.io package cache directory containing .crate files and verifies outer archive checksums before reading members in memory. [Tree hashes](evidence/np07-candidate/native-trees.json) cover SQLite 3.54.1, Zstd 1.6.0, the DuckDB source archive and its 25 bundled third-party directories. Each group hashes sorted compact ASCII JSON mapping member names to file SHA-256 digests. SQLite sqlite3.c SHA-256 is 0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52. Native inputs identify supplied source files, not the exact linked subset.
 
 The four graphs cover Linux Cargo resolution, including build dependencies. They do not establish binary composition on other targets. Cargo license expressions are publisher declarations with legacy slash alternatives rendered as OR. Distribution review must verify actual notices, dual-license choices and cumulative obligations, including Unicode data. Do not infer an upstream version, vulnerability clearance or a license for embedded third-party code from its wrapper. Keep approval pending verified upstream mappings and disposition.
+
+## Physical execution and isolated readback · subsequent checkpoint
+
+The physical pilot compiled with cargo build --locked --offline -j2 in 14m39s. Linked DuckDB reported v2.0.1. [Physical output](evidence/np07-candidate/physical.txt) confirms three rows and 31 fields in Arrow and DuckDB across two files plus corrupt-footer rejection. Preserve the pilot's PARTIAL designation. This does not qualify all logical types, filesystems, platforms or faults.
+
+The environment denied unshare -n. For an additional execution check, the [Linux test launcher](evidence/np07-candidate/run_isolated.py) installs a child-only libseccomp filter denying socket, connect and io_uring_setup, verifies EPERM for IPv4, IPv6 and Unix socket creation before exec and closes extra descriptors. Run with Python and the executable path from a disposable directory containing each probe's inputs. This is a constrained executable check, not an isolated clean build. The final lines in both output files record child exit, elapsed seconds and Linux maximum RSS in KiB. The [logical rerun](evidence/np07-candidate/logical.txt) matched the original successful candidate stdout. SHA-256 of executables from the shared target directory follows.
+
+| Pilot | SHA-256 | Exit | Elapsed | Maximum RSS |
+|---|---|---:|---:|---:|
+| Physical | 88dc52db8b760a07898c4aee1dcb9984b97a382481b0e82b9bcd73d7e026d4e7 | 0 | 0.582 s | 72304 KiB |
+| Logical | d3b909e28154dd8209afd84ce895809c0c045e8b7f20b84265d3d05ed049c49e | 0 | 0.051 s | 15060 KiB |
+
+NP08 requires a separate clean offline build with controlled cache, all required pilot assertions and build measurements. Do not infer that gate from Cargo offline mode, a warm target cache or the process metrics above.

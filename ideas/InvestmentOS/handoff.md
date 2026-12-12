@@ -136,3 +136,7 @@ Owner order is collection, remaining data layer, then subsequent layers after re
 ## 2026-12-12 · Candidate recheck
 
 After collection corrections at f6228c2 and retry/SEC checks at 1d2700a, the [new four-lock inventory](research/25-candidate-audit.md) records all four audit exits 0, a remaining chrono warning on both storage probes and a matching logical digest. The historical rejected locks are unchanged. Physical verification, security disposition, native inventory, license/SBOM and NP08 remain required before review.
+
+## Subsequent checkpoint · physical candidate executed
+
+[Candidate report](research/25-candidate-audit.md) now includes a constrained physical and logical repeat, four validated Cargo SBOMs and 28 native input groups. The physical executable reported NP04_PHYSICAL_PARTIAL_PASS with DuckDB v2.0.1. Resolve remaining collection findings first if any, then review chrono, third-party source mappings, licensing and integrated dependency evidence and perform clean NP08. No redundant pilot rerun without a changed input or missing acceptance criterion. Collection tests now total 16 after second review at 423f209.
