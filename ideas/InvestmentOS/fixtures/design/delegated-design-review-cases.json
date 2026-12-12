@@ -1,0 +1,260 @@
+{
+  "schema_version": "1.0.0",
+  "policy": "planning/16-owner-delegated-design-acceptance.md",
+  "policy_git_blob": "ef2719156d99784ac7deaa680232833202bdea00",
+  "limitations": "Abstract author-run policy oracle; no actual gate approval, identity or authorization verification.",
+  "cases": [
+    {
+      "id": "RDA01",
+      "description": "Delegated design review with complete evidence",
+      "input": {
+        "scope": "design",
+        "mode": "owner_delegated",
+        "same": true,
+        "owner": true,
+        "identity": true,
+        "baseline": true,
+        "evidence": true,
+        "findings": true,
+        "prerequisites": true,
+        "approve": true
+      },
+      "expected": "APPROVE",
+      "actual": "APPROVE"
+    },
+    {
+      "id": "RDA02",
+      "description": "Independent distinct reviewer",
+      "input": {
+        "scope": "design",
+        "mode": "independent",
+        "same": false,
+        "owner": false,
+        "identity": true,
+        "baseline": true,
+        "evidence": true,
+        "findings": true,
+        "prerequisites": true,
+        "approve": true
+      },
+      "expected": "APPROVE",
+      "actual": "APPROVE"
+    },
+    {
+      "id": "RDA03",
+      "description": "Same identity falsely independent",
+      "input": {
+        "scope": "design",
+        "mode": "independent",
+        "same": true,
+        "owner": true,
+        "identity": true,
+        "baseline": true,
+        "evidence": true,
+        "findings": true,
+        "prerequisites": true,
+        "approve": true
+      },
+      "expected": "REJECT",
+      "actual": "REJECT"
+    },
+    {
+      "id": "RDA04",
+      "description": "No verified owner delegation",
+      "input": {
+        "scope": "design",
+        "mode": "owner_delegated",
+        "same": true,
+        "owner": false,
+        "identity": true,
+        "baseline": true,
+        "evidence": true,
+        "findings": true,
+        "prerequisites": true,
+        "approve": true
+      },
+      "expected": "REJECT",
+      "actual": "REJECT"
+    },
+    {
+      "id": "RDA05",
+      "description": "Release scope not delegated",
+      "input": {
+        "scope": "release",
+        "mode": "owner_delegated",
+        "same": true,
+        "owner": true,
+        "identity": true,
+        "baseline": true,
+        "evidence": true,
+        "findings": true,
+        "prerequisites": true,
+        "approve": true
+      },
+      "expected": "REJECT",
+      "actual": "REJECT"
+    },
+    {
+      "id": "RDA06",
+      "description": "Implementation scope not delegated",
+      "input": {
+        "scope": "implementation",
+        "mode": "owner_delegated",
+        "same": true,
+        "owner": true,
+        "identity": true,
+        "baseline": true,
+        "evidence": true,
+        "findings": true,
+        "prerequisites": true,
+        "approve": true
+      },
+      "expected": "REJECT",
+      "actual": "REJECT"
+    },
+    {
+      "id": "RDA07",
+      "description": "Runtime promotion not delegated",
+      "input": {
+        "scope": "runtime_promotion",
+        "mode": "owner_delegated",
+        "same": true,
+        "owner": true,
+        "identity": true,
+        "baseline": true,
+        "evidence": true,
+        "findings": true,
+        "prerequisites": true,
+        "approve": true
+      },
+      "expected": "REJECT",
+      "actual": "REJECT"
+    },
+    {
+      "id": "RDA08",
+      "description": "Stale baseline",
+      "input": {
+        "scope": "design",
+        "mode": "owner_delegated",
+        "same": true,
+        "owner": true,
+        "identity": true,
+        "baseline": false,
+        "evidence": true,
+        "findings": true,
+        "prerequisites": true,
+        "approve": true
+      },
+      "expected": "REJECT",
+      "actual": "REJECT"
+    },
+    {
+      "id": "RDA09",
+      "description": "Missing native or technical evidence",
+      "input": {
+        "scope": "design",
+        "mode": "owner_delegated",
+        "same": true,
+        "owner": true,
+        "identity": true,
+        "baseline": true,
+        "evidence": false,
+        "findings": true,
+        "prerequisites": true,
+        "approve": true
+      },
+      "expected": "REJECT",
+      "actual": "REJECT"
+    },
+    {
+      "id": "RDA10",
+      "description": "Open mandatory findings",
+      "input": {
+        "scope": "design",
+        "mode": "owner_delegated",
+        "same": true,
+        "owner": true,
+        "identity": true,
+        "baseline": true,
+        "evidence": true,
+        "findings": false,
+        "prerequisites": true,
+        "approve": true
+      },
+      "expected": "REJECT",
+      "actual": "REJECT"
+    },
+    {
+      "id": "RDA11",
+      "description": "Previous layer not accepted",
+      "input": {
+        "scope": "design",
+        "mode": "owner_delegated",
+        "same": true,
+        "owner": true,
+        "identity": true,
+        "baseline": true,
+        "evidence": true,
+        "findings": true,
+        "prerequisites": false,
+        "approve": true
+      },
+      "expected": "REJECT",
+      "actual": "REJECT"
+    },
+    {
+      "id": "RDA12",
+      "description": "Unknown reviewer identity",
+      "input": {
+        "scope": "design",
+        "mode": "owner_delegated",
+        "same": true,
+        "owner": true,
+        "identity": false,
+        "baseline": true,
+        "evidence": true,
+        "findings": true,
+        "prerequisites": true,
+        "approve": true
+      },
+      "expected": "REJECT",
+      "actual": "REJECT"
+    },
+    {
+      "id": "RDA13",
+      "description": "Reviewer actually rejects",
+      "input": {
+        "scope": "design",
+        "mode": "owner_delegated",
+        "same": true,
+        "owner": true,
+        "identity": true,
+        "baseline": true,
+        "evidence": true,
+        "findings": true,
+        "prerequisites": true,
+        "approve": false
+      },
+      "expected": "REJECT",
+      "actual": "REJECT"
+    },
+    {
+      "id": "RDA14",
+      "description": "Unknown mode",
+      "input": {
+        "scope": "design",
+        "mode": "unknown",
+        "same": true,
+        "owner": true,
+        "identity": true,
+        "baseline": true,
+        "evidence": true,
+        "findings": true,
+        "prerequisites": true,
+        "approve": true
+      },
+      "expected": "REJECT",
+      "actual": "REJECT"
+    }
+  ]
+}
