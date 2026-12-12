@@ -42,6 +42,10 @@ Follow [SRC-002](research/06-free-first-source-activation.md): reuse existing in
 
 Follow SRC-003 in [source project roadmap](research/07-source-project-roadmap.md). Prefer Rust for new acquisition libraries/CLIs, reuse suitable native tools, and use mature non-Rust clients as optional references or differential test oracles. A Rust rewrite is acceptable when justified by deployment, correctness, performance, memory, packaging or maintenance evidence; respect software licenses and source rights. No mandatory Python runtime for acquisition, no speculative wholesale rewrite, and no new repository prerequisite for InvestmentOS. Scientific workers remain optional. Do not implement application code until the global design gate.
 
+## Cross-layer responsibility ownership
+
+Use the [responsibility architecture](planning/14-responsibility-architecture.md) as the owner-requested cross-layer index: one accountable product per responsibility and authoritative artifact, explicit handoffs, no duplicate domain/storage/authorization logic. Logical layers are not release phases or separate mandatory projects. Existing exact contracts, canonical card owners/statuses, independent reviews and single-active-layer gates remain binding. Reconcile concrete conflicts only in the affected active-layer review; do not treat this overview as coding authorization.
+
 ## Fetch-only source connectors
 
 Follow [SRC-004](research/10-fetch-only-connector-boundaries.md), owner clarification 2026-12-12. New independent acquisition tools only fetch and losslessly decode source data; no mandatory database, cache, archive, persistent checkpoint, scheduler, local query or analytics. SourceOps owns orchestration/registry and checkpoint control; EconData Core owns canonical validation/history/publication; storage owns physical persistence. Reuse existing tools through bounded ports, without rewriting legacy features. This supersedes conflicting future connector scope in SRC-003/ACQ roadmap, not the approved interchange/rights or design gates. Include the clarification in existing P1 review and subsequent connector planning; no new implementation work or gate promotion authorized.
