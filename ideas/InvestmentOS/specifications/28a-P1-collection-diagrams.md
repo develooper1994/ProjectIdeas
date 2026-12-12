@@ -14,7 +14,7 @@ flowchart TB
       Bridge["Collector bridge<br/>Manifest + CollectorRecord"]
       Catalog -->|"Discovery hints only"| Coord
       Registry -->|"Exact version and profile"| Coord
-      Coord -->|"Bounded connector invocation"| Bridge
+      Coord -.->|"Bind approved profile"| Bridge
     end
     subgraph ACQ["Independent acquisition"]
       Connector["Fetch-only connector"]
@@ -128,7 +128,8 @@ flowchart TD
     G -->|"Auth or rights failure"| J["Stop affected binding"]
     G -->|"Drift or integrity failure"| K["Contain; quarantine only if permitted"]
     G -->|Response| L{"Current authority, fence<br/>and semantic checks pass?"}
-    L -->|No| K
+    L -->|"Authority or fence fails"| J
+    L -->|"Semantic or integrity failure"| K
     L -->|Yes| M["Atomic publication"]
     M --> N{"Durable commit confirmed?"}
     N -->|Yes| O["Receipt + coverage + outbox<br/>Acknowledge after commit"]
