@@ -1,0 +1,64 @@
+name: InvestmentOS isolated extended NP05
+on:
+  push:
+    branches: ['investmentos/native-pilot-np03-20261212']
+    paths: ['.github/workflows/investmentos-np05-extra.yml']
+permissions:
+  contents: read
+concurrency:
+  group: investmentos-np05-extra
+  cancel-in-progress: false
+jobs:
+  np05-extra:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - name: Verify exact original lock and extended inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/extra-source"
+          cd "$RUNNER_TEMP/extra-source"
+          git fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git 4894270255ef00ae8cc9531ce11d6aa0a9d58263
+          test "$(git rev-parse FETCH_HEAD)" = 4894270255ef00ae8cc9531ce11d6aa0a9d58263
+          mkdir -p "$RUNNER_TEMP/extra/src"
+          git show 4894270255ef00ae8cc9531ce11d6aa0a9d58263:.pilot/np05/Cargo.toml > "$RUNNER_TEMP/extra/Cargo.toml"
+          git show 4894270255ef00ae8cc9531ce11d6aa0a9d58263:.pilot/np05/Cargo.lock > "$RUNNER_TEMP/extra/Cargo.lock"
+          test "$(git hash-object "$RUNNER_TEMP/extra/Cargo.toml")" = e0272a0bab56e510afbc0510cc9352621310f9b0
+          git fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git cc5efb6cb82c366481ce4f34dc7dec2da49ae7e8
+          test "$(git rev-parse FETCH_HEAD)" = cc5efb6cb82c366481ce4f34dc7dec2da49ae7e8
+          git show cc5efb6cb82c366481ce4f34dc7dec2da49ae7e8:.pilot/np05-extra/main.rs > "$RUNNER_TEMP/extra/src/main.rs"
+          test "$(git hash-object "$RUNNER_TEMP/extra/src/main.rs")" = ad112bcb128ce523542749f9531febc02d0c076f
+          git fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git 98dcc030f55c1be8dcab42a615934b9178577542
+          test "$(git rev-parse FETCH_HEAD)" = 98dcc030f55c1be8dcab42a615934b9178577542
+          git show 98dcc030f55c1be8dcab42a615934b9178577542:ideas/InvestmentOS/contracts/v1/p0.schema.json > "$RUNNER_TEMP/extra/p0.schema.json"
+          test "$(git hash-object "$RUNNER_TEMP/extra/p0.schema.json")" = 0b84533409c50c7c36600a8794370b708ddf03f7
+          git show 98dcc030f55c1be8dcab42a615934b9178577542:ideas/InvestmentOS/contracts/v1/p1.schema.json > "$RUNNER_TEMP/extra/p1.schema.json"
+          test "$(git hash-object "$RUNNER_TEMP/extra/p1.schema.json")" = c4762655689071ddb0776539cf99b90abf9663cc
+          git show 98dcc030f55c1be8dcab42a615934b9178577542:ideas/InvestmentOS/contracts/v1/provider-parameters.schema.json > "$RUNNER_TEMP/extra/provider-parameters.schema.json"
+          test "$(git hash-object "$RUNNER_TEMP/extra/provider-parameters.schema.json")" = b2c34659650ff964f0b495b98de5c30436e54901
+          git show 98dcc030f55c1be8dcab42a615934b9178577542:ideas/InvestmentOS/contracts/v1/config.schema.json > "$RUNNER_TEMP/extra/config.schema.json"
+          test "$(git hash-object "$RUNNER_TEMP/extra/config.schema.json")" = b46c5b82904b28172cc9dd6a05dcef6b13e3a703
+          git show 98dcc030f55c1be8dcab42a615934b9178577542:ideas/InvestmentOS/contracts/v1/config-registry.json > "$RUNNER_TEMP/extra/config-registry.json"
+          test "$(git hash-object "$RUNNER_TEMP/extra/config-registry.json")" = dd6ade767c83a564b6268e9e4991030cf4cbb106
+          git show 98dcc030f55c1be8dcab42a615934b9178577542:ideas/InvestmentOS/fixtures/design/p0-capability.json > "$RUNNER_TEMP/extra/p0-capability.json"
+          test "$(git hash-object "$RUNNER_TEMP/extra/p0-capability.json")" = a06d76382616cb7f747ca0b8d0aa9c63da22efa6
+          git show 98dcc030f55c1be8dcab42a615934b9178577542:ideas/InvestmentOS/fixtures/design/collector-integrity.json > "$RUNNER_TEMP/extra/collector-integrity.json"
+          test "$(git hash-object "$RUNNER_TEMP/extra/collector-integrity.json")" = c6f8b9b3cc6ee401eb4dcd57fce7f05aa1b5bf7f
+          git show 98dcc030f55c1be8dcab42a615934b9178577542:ideas/InvestmentOS/fixtures/design/p1-pit.json > "$RUNNER_TEMP/extra/p1-pit.json"
+          test "$(git hash-object "$RUNNER_TEMP/extra/p1-pit.json")" = f102ad095be48249cdd6a4bbcda5b0204e88c886
+          cd "$RUNNER_TEMP/extra"
+          echo '324ea3f9e6f550919ccf45d5dc1253569c9074843cac050a2fbe0083aaf7e8d1  Cargo.lock' | sha256sum -c -
+      - name: Build locked and run reference assertions without network
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.100.1 --profile minimal
+          export RUSTUP_TOOLCHAIN=1.100.1
+          cd "$RUNNER_TEMP/extra"
+          cargo fetch --locked
+          /usr/bin/time -v cargo build --locked --offline
+          sudo unshare --net -- ./target/debug/investmentos-np05-probe
