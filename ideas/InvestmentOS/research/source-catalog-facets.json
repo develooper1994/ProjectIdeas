@@ -5,7 +5,8 @@
   "source_documents": [
     "07-source-project-roadmap.md",
     "09-source-catalog-expansion.md",
-    "11-fixed-income-and-market-source-expansion.md"
+    "11-fixed-income-and-market-source-expansion.md",
+    "12-fixed-income-deep-source-research.md"
   ],
   "filter_semantics": {
     "within_facet": "OR by default; explicit all for AND",
@@ -18,24 +19,32 @@
   },
   "facet_vocabulary": {
     "coverage": [
+      "AT",
       "AU",
+      "BE",
       "CA",
       "CH",
       "DE",
       "DK",
+      "ES",
       "EU",
       "EUROPE",
       "EURO_AREA",
       "FI",
+      "FR",
       "GB",
       "GLOBAL",
       "HK",
+      "IE",
+      "IT",
       "JP",
       "KR",
       "LU",
       "MULTI_COUNTRY",
+      "NL",
       "NO",
       "NZ",
+      "PT",
       "SE",
       "SG",
       "TR",
@@ -78,23 +87,32 @@
       "trade"
     ],
     "topic": [
+      "agency_bonds",
       "agriculture_statistics",
       "banking",
       "bond_auctions",
+      "bond_buybacks",
       "bond_cashflows",
+      "bond_indices",
       "bond_issuance",
       "bond_market_activity",
       "bond_prices",
+      "bond_reference",
       "bond_trades",
       "budget",
       "capital_flows",
       "climate_observation",
       "clinical_trials",
+      "collateral",
+      "commercial_paper",
       "consumption",
       "corporate_bonds",
       "corporate_events",
+      "covered_bonds",
       "credit",
+      "credit_default_swaps",
       "credit_ratings",
+      "credit_risk",
       "credit_spreads",
       "debt_securities",
       "defaults",
@@ -119,6 +137,8 @@
       "fund_nav",
       "fund_ratings",
       "fundamentals",
+      "funding_liquidity",
+      "green_bonds",
       "growth",
       "guidance",
       "housing",
@@ -126,6 +146,8 @@
       "inflation",
       "innovation",
       "instrument_identity",
+      "interest_rate_risk",
+      "interest_rate_swaps",
       "inventory",
       "investor_statistics",
       "leading_indicators",
@@ -135,8 +157,11 @@
       "margin_debt",
       "market_activity",
       "market_authorization",
+      "mbs_disclosures",
       "minerals",
       "monetary_policy",
+      "money_market_funds",
+      "mortgage_performance",
       "municipal_bonds",
       "news_events",
       "official_statements",
@@ -146,10 +171,12 @@
       "policy_events",
       "port_activity",
       "positioning",
+      "prepayments",
       "prices",
       "production",
       "provider_discovery",
       "public_debt",
+      "rate_futures",
       "recovery_rates",
       "reference_rates",
       "regulation",
@@ -159,11 +186,16 @@
       "reserves",
       "sanctions",
       "search_interest",
+      "securities_lending",
+      "securitization",
       "settlement",
+      "settlement_fails",
       "shipping",
       "short_interest",
       "software_activity",
       "sovereign_bonds",
+      "supranational_bonds",
+      "sustainability_bonds",
       "tariffs",
       "trade_flows",
       "trade_policy",
@@ -178,6 +210,7 @@
       "abs",
       "bills",
       "bonds",
+      "clo",
       "commodity",
       "crypto",
       "equity",
@@ -191,6 +224,7 @@
       "options",
       "rates",
       "sukuk",
+      "swaps",
       "unknown"
     ],
     "data_kind": [
@@ -227,12 +261,16 @@
         ],
         "topic": [
           "banking",
+          "bond_issuance",
+          "commercial_paper",
           "corporate_bonds",
           "credit_spreads",
+          "funding_liquidity",
           "liquidity",
           "monetary_policy"
         ],
         "asset_class": [
+          "bills",
           "bonds",
           "rates"
         ],
@@ -255,7 +293,7 @@
       "status": "research_candidate",
       "classification_status": "provisional",
       "operation_permission": "not_asserted",
-      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Fixed-income discovery extension: Aggregate spreads/premia; some third-party vendor inputs and distinct rights; no FRED workaround. See 11-fixed-income-and-market-source-expansion.md."
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Fixed-income discovery extension: Aggregate spreads/premia; some third-party vendor inputs and distinct rights; no FRED workaround. See 11-fixed-income-and-market-source-expansion.md. Further research: Commercial paper rates and outstanding (DTCC-derived), Fed data catalog corporate MTN/new issues/dealer financing; estimated rate not individual trade. See 12-fixed-income-deep-source-research.md."
     },
     {
       "id": "ny-fed",
@@ -271,13 +309,21 @@
           "finance"
         ],
         "topic": [
+          "collateral",
+          "funding_liquidity",
           "liquidity",
+          "mbs_disclosures",
+          "positioning",
+          "reference_rates",
           "repo",
-          "reference_rates"
+          "securities_lending",
+          "settlement_fails"
         ],
         "asset_class": [
-          "rates",
-          "bonds"
+          "bills",
+          "bonds",
+          "mbs",
+          "rates"
         ],
         "data_kind": [
           "time_series"
@@ -296,7 +342,7 @@
       "status": "research_candidate",
       "classification_status": "provisional",
       "operation_permission": "not_asserted",
-      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Further research: SOFR/TGCR/BGCR, primary dealer positions/trades/fails, securities lending, SOMA and MBS operations, tri-party repo. Distinguish underlying shared OFR/DTCC origins. See 12-fixed-income-deep-source-research.md."
     },
     {
       "id": "treasury-tic",
@@ -352,12 +398,14 @@
           "finance"
         ],
         "topic": [
+          "agency_bonds",
           "bond_market_activity",
           "bond_prices",
           "bond_trades",
           "corporate_bonds",
           "margin_debt",
           "positioning",
+          "securitization",
           "short_interest"
         ],
         "asset_class": [
@@ -383,7 +431,7 @@
       "status": "research_candidate",
       "classification_status": "provisional",
       "operation_permission": "not_asserted",
-      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Fixed-income discovery extension: Reported OTC corporate/agency/structured bond transactions. Public display and enhanced historical data rights differ; verify fee/contract. See 11-fixed-income-and-market-source-expansion.md."
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Fixed-income discovery extension: Reported OTC corporate/agency/structured bond transactions. Public display and enhanced historical data rights differ; verify fee/contract. See 11-fixed-income-and-market-source-expansion.md. Further research: TRACE agency, Treasury, corporate and securitized product families; distinguish aggregate/public display from licensed detailed feeds. See 12-fixed-income-deep-source-research.md."
     },
     {
       "id": "ici",
@@ -1024,12 +1072,17 @@
           "finance"
         ],
         "topic": [
+          "bond_indices",
           "bond_prices",
           "bond_trades",
+          "collateral",
+          "commercial_paper",
           "corporate_bonds",
+          "green_bonds",
           "instrument_identity",
           "market_activity",
           "prices",
+          "reference_rates",
           "repo",
           "sovereign_bonds"
         ],
@@ -1039,6 +1092,7 @@
           "bonds",
           "equity",
           "index",
+          "rates",
           "sukuk"
         ],
         "data_kind": [
@@ -1059,7 +1113,7 @@
       "status": "research_candidate",
       "classification_status": "provisional",
       "operation_permission": "not_asserted",
-      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Fixed-income discovery extension: Official market data and valuation reports; public files not equivalent to licensed feeds. Products: https://www.borsaistanbul.com/en/markets/debt-securities-market/products See 11-fixed-income-and-market-source-expansion.md."
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Fixed-income discovery extension: Official market data and valuation reports; public files not equivalent to licensed feeds. Products: https://www.borsaistanbul.com/en/markets/debt-securities-market/products See 11-fixed-income-and-market-source-expansion.md. Further research: BIST-KYD bond indices, TLREF/TLREFK benchmarks, repo and international bond markets; rights to feed/index history separate. See 12-fixed-income-deep-source-research.md."
     },
     {
       "id": "mkk-vap",
@@ -1115,11 +1169,14 @@
           "policy"
         ],
         "topic": [
-          "regulation",
-          "market_authorization"
+          "bond_issuance",
+          "corporate_bonds",
+          "market_authorization",
+          "regulation"
         ],
         "asset_class": [
-          "unknown"
+          "bills",
+          "bonds"
         ],
         "data_kind": [
           "documents",
@@ -1140,7 +1197,7 @@
       "status": "research_candidate",
       "classification_status": "provisional",
       "operation_permission": "not_asserted",
-      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Further research: Primary market securities issuance monthly statistics; official prospectus/qualified investor rules separate. See 12-fixed-income-deep-source-research.md."
     },
     {
       "id": "takasbank",
@@ -2114,8 +2171,11 @@
         "topic": [
           "bond_cashflows",
           "bond_issuance",
+          "commercial_paper",
           "corporate_bonds",
           "corporate_events",
+          "credit_ratings",
+          "defaults",
           "filings",
           "fundamentals"
         ],
@@ -2123,7 +2183,8 @@
           "bills",
           "bonds",
           "equity",
-          "fund"
+          "fund",
+          "sukuk"
         ],
         "data_kind": [
           "documents",
@@ -2144,7 +2205,7 @@
       "status": "research_candidate",
       "classification_status": "provisional",
       "operation_permission": "not_asserted",
-      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Fixed-income discovery extension: Example official corporate issue notice with ISIN, coupon, tenor and amount; separate coupon/redemption notices; not a live trade feed. See 11-fixed-income-and-market-source-expansion.md."
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Fixed-income discovery extension: Example official corporate issue notice with ISIN, coupon, tenor and amount; separate coupon/redemption notices; not a live trade feed. See 11-fixed-income-and-market-source-expansion.md. Further research: Debt offering, financing bills, coupon/redemption, credit rating and restructuring disclosures; precise notice types pending. See 12-fixed-income-deep-source-research.md."
     },
     {
       "id": "tefas",
@@ -2326,13 +2387,17 @@
           "finance"
         ],
         "topic": [
+          "bond_auctions",
+          "bond_issuance",
           "budget",
           "fiscal_policy",
           "public_debt",
           "sovereign_bonds"
         ],
         "asset_class": [
-          "bonds"
+          "bills",
+          "bonds",
+          "sukuk"
         ],
         "data_kind": [
           "time_series",
@@ -2352,7 +2417,7 @@
       "status": "research_candidate",
       "classification_status": "provisional",
       "operation_permission": "not_asserted",
-      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Fixed-income discovery extension: Existing sovereign debt candidate; no claim of newly verified granular data. See 11-fixed-income-and-market-source-expansion.md."
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Fixed-income discovery extension: Existing sovereign debt candidate; no claim of newly verified granular data. See 11-fixed-income-and-market-source-expansion.md. Further research: Discover domestic borrowing auction schedule/results, debt stock and external issue details, gold and sukuk issues; exact tables pending. See 12-fixed-income-deep-source-research.md."
     },
     {
       "id": "sbb",
@@ -2487,6 +2552,7 @@
         ],
         "topic": [
           "bond_auctions",
+          "bond_buybacks",
           "bond_issuance",
           "budget",
           "fiscal_policy",
@@ -2516,7 +2582,7 @@
       "status": "research_candidate",
       "classification_status": "provisional",
       "operation_permission": "not_asserted",
-      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Fixed-income discovery extension: Government auction results and instrument terms; JSON API; not secondary trades. See 11-fixed-income-and-market-source-expansion.md."
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Fixed-income discovery extension: Government auction results and instrument terms; JSON API; not secondary trades. See 11-fixed-income-and-market-source-expansion.md. Further research: Buyback announcements/results for coupon debt and TIPS; supplement auction and outstanding debt research. See 12-fixed-income-deep-source-research.md."
     },
     {
       "id": "census",
@@ -2571,10 +2637,15 @@
           "finance"
         ],
         "topic": [
-          "positioning"
+          "credit_default_swaps",
+          "interest_rate_swaps",
+          "positioning",
+          "rate_futures"
         ],
         "asset_class": [
-          "futures"
+          "futures",
+          "rates",
+          "swaps"
         ],
         "data_kind": [
           "time_series"
@@ -2593,7 +2664,7 @@
       "status": "research_candidate",
       "classification_status": "provisional",
       "operation_permission": "not_asserted",
-      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Further research: Weekly swap report interest rate/credit market positions and volume; Treasury/rate futures COT separate. See 12-fixed-income-deep-source-research.md."
     },
     {
       "id": "usda",
@@ -2648,11 +2719,18 @@
           "finance"
         ],
         "topic": [
+          "bond_issuance",
+          "collateral",
+          "commercial_paper",
           "corporate_bonds",
           "credit",
           "debt_securities",
+          "funding_liquidity",
+          "green_bonds",
+          "interest_rate_swaps",
           "liquidity",
           "monetary_policy",
+          "repo",
           "sovereign_bonds",
           "yield_curves"
         ],
@@ -2660,13 +2738,15 @@
           "bills",
           "bonds",
           "fx",
-          "rates"
+          "rates",
+          "swaps"
         ],
         "data_kind": [
           "time_series"
         ],
         "access_hint": [
-          "api"
+          "api",
+          "bulk"
         ]
       },
       "name": "ECB",
@@ -2679,7 +2759,7 @@
       "status": "research_candidate",
       "classification_status": "provisional",
       "operation_permission": "not_asserted",
-      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Fixed-income discovery extension: Estimated government curves; separately debt securities issuance/holdings aggregates: https://data.ecb.europa.eu/key-figures/financial-markets-and-securities See 11-fixed-income-and-market-source-expansion.md."
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Fixed-income discovery extension: Estimated government curves; separately debt securities issuance/holdings aggregates: https://data.ecb.europa.eu/key-figures/financial-markets-and-securities See 11-fixed-income-and-market-source-expansion.md. Further research: EMMS money market repo/short-term issuance/FX swap/OIS; CSEC issue stocks/flows, SHSS holdings; eligible assets daily list https://www.ecb.europa.eu/paym/html/midEA.en.html; collateral eligibility is not guarantee. See 12-fixed-income-deep-source-research.md."
     },
     {
       "id": "bis",
@@ -2699,8 +2779,11 @@
           "bond_issuance",
           "corporate_bonds",
           "credit",
+          "credit_default_swaps",
+          "credit_risk",
           "debt_securities",
           "exchange_rates",
+          "interest_rate_swaps",
           "liquidity",
           "sovereign_bonds"
         ],
@@ -2708,7 +2791,8 @@
           "bills",
           "bonds",
           "fx",
-          "rates"
+          "rates",
+          "swaps"
         ],
         "data_kind": [
           "time_series"
@@ -2728,7 +2812,7 @@
       "status": "research_candidate",
       "classification_status": "provisional",
       "operation_permission": "not_asserted",
-      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Fixed-income discovery extension: Domestic/international debt securities aggregates by issuer sector and currency; bulk https://data.bis.org/bulkdownload; no individual trades. See 11-fixed-income-and-market-source-expansion.md."
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Fixed-income discovery extension: Domestic/international debt securities aggregates by issuer sector and currency; bulk https://data.bis.org/bulkdownload; no individual trades. See 11-fixed-income-and-market-source-expansion.md. Further research: OTC rate/credit swaps including CDS aggregates by rating/maturity/counterparty; distinguish notional from exposure. See 12-fixed-income-deep-source-research.md."
     },
     {
       "id": "imf",
@@ -2866,11 +2950,14 @@
           "macro"
         ],
         "topic": [
-          "growth",
+          "debt_securities",
           "demographics",
-          "development"
+          "development",
+          "growth",
+          "public_debt"
         ],
         "asset_class": [
+          "bonds",
           "not_applicable"
         ],
         "data_kind": [
@@ -2890,7 +2977,7 @@
       "status": "research_candidate",
       "classification_status": "provisional",
       "operation_permission": "not_asserted",
-      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Further research: Debt statistics aggregate and separate World Bank Treasury issuer securities discovery; issuer origin distinct from aggregates. See 12-fixed-income-deep-source-research.md."
     },
     {
       "id": "sec-edgar",
@@ -2906,19 +2993,26 @@
         ],
         "topic": [
           "bond_issuance",
+          "commercial_paper",
           "corporate_bonds",
           "corporate_events",
           "credit_ratings",
+          "credit_risk",
           "filings",
           "fund_holdings",
           "fundamentals",
-          "ownership"
+          "money_market_funds",
+          "ownership",
+          "securitization"
         ],
         "asset_class": [
+          "abs",
+          "bills",
           "bonds",
           "equity",
           "etf",
-          "fund"
+          "fund",
+          "mbs"
         ],
         "data_kind": [
           "documents",
@@ -2927,7 +3021,8 @@
           "events"
         ],
         "access_hint": [
-          "api"
+          "api",
+          "bulk"
         ]
       },
       "name": "SEC EDGAR",
@@ -2941,7 +3036,7 @@
       "status": "research_candidate",
       "classification_status": "provisional",
       "operation_permission": "not_asserted",
-      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Fixed-income discovery extension: EDGAR issuer filings plus distinct NRSRO publisher-disclosed XBRL rating history pathway; actual rating data originates at agencies, not SEC EDGAR. See 11-fixed-income-and-market-source-expansion.md."
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification. Fixed-income discovery extension: EDGAR issuer filings plus distinct NRSRO publisher-disclosed XBRL rating history pathway; actual rating data originates at agencies, not SEC EDGAR. See 11-fixed-income-and-market-source-expansion.md. Further research: N-MFP holdings downloadable; research N-PORT, ABS-EE and BDC data separately; source disclosures not evaluated prices. See 12-fixed-income-deep-source-research.md."
     },
     {
       "id": "alpaca",
@@ -3736,7 +3831,7 @@
       "status": "research_candidate",
       "classification_status": "provisional",
       "operation_permission": "not_asserted",
-      "scope_note": "FIRDS full/delta reference files; ERP rating history is a different dataset, not trade data. https://www.esma.europa.eu/document/firds-instructions-access-and-download-full-and-delta-reference-data-files",
+      "scope_note": "FIRDS full/delta reference files; ERP rating history is a different dataset, not trade data. https://www.esma.europa.eu/document/firds-instructions-access-and-download-full-and-delta-reference-data-files Further research: Securitisation repository registry and regulatory scope; eligible access restricted by law; not unrestricted data. See 12-fixed-income-deep-source-research.md.",
       "facets": {
         "coverage": [
           "EU"
@@ -3748,13 +3843,18 @@
           "finance"
         ],
         "topic": [
-          "instrument_identity",
           "corporate_bonds",
-          "sovereign_bonds",
-          "credit_ratings"
+          "credit_ratings",
+          "credit_risk",
+          "instrument_identity",
+          "securitization",
+          "sovereign_bonds"
         ],
         "asset_class": [
-          "bonds"
+          "abs",
+          "bonds",
+          "clo",
+          "mbs"
         ],
         "data_kind": [
           "reference_data",
@@ -3987,7 +4087,7 @@
       "status": "research_candidate",
       "classification_status": "provisional",
       "operation_permission": "not_asserted",
-      "scope_note": "Fitted nominal/real UK curves, distinct from transaction data.",
+      "scope_note": "Fitted nominal/real UK curves, distinct from transaction data. Further research: SONIA historical benchmark and sterling wholesale funding context, not a bond price. See 12-fixed-income-deep-source-research.md.",
       "facets": {
         "coverage": [
           "GB"
@@ -3999,9 +4099,10 @@
           "finance"
         ],
         "topic": [
+          "funding_liquidity",
+          "reference_rates",
           "sovereign_bonds",
-          "yield_curves",
-          "reference_rates"
+          "yield_curves"
         ],
         "asset_class": [
           "bonds",
@@ -4109,7 +4210,7 @@
       "status": "research_candidate",
       "classification_status": "provisional",
       "operation_permission": "not_asserted",
-      "scope_note": "Daily government zero-coupon curve files; benchmark yields separate.",
+      "scope_note": "Daily government zero-coupon curve files; benchmark yields separate. Further research: Discover Government of Canada auction results, CORRA and benchmark rates in addition to curves; exact endpoint pending. See 12-fixed-income-deep-source-research.md.",
       "facets": {
         "coverage": [
           "CA"
@@ -4121,13 +4222,15 @@
           "finance"
         ],
         "topic": [
+          "bond_auctions",
+          "funding_liquidity",
+          "reference_rates",
           "sovereign_bonds",
-          "yield_curves",
-          "reference_rates"
+          "yield_curves"
         ],
         "asset_class": [
-          "bonds",
           "bills",
+          "bonds",
           "rates"
         ],
         "data_kind": [
@@ -4232,7 +4335,7 @@
       "status": "research_candidate",
       "classification_status": "provisional",
       "operation_permission": "not_asserted",
-      "scope_note": "F3 corporate yield aggregates and constituent information; government yields F2; separate vendor input rights.",
+      "scope_note": "F3 corporate yield aggregates and constituent information; government yields F2; separate vendor input rights. Further research: Corporate spread and government yield series, money-market/reference rates; verify underlying licensed inputs. See 12-fixed-income-deep-source-research.md.",
       "facets": {
         "coverage": [
           "AU"
@@ -4245,8 +4348,10 @@
         ],
         "topic": [
           "corporate_bonds",
-          "sovereign_bonds",
           "credit_spreads",
+          "funding_liquidity",
+          "reference_rates",
+          "sovereign_bonds",
           "yield_curves"
         ],
         "asset_class": [
@@ -4719,6 +4824,2055 @@
         ],
         "access_hint": [
           "unknown"
+        ]
+      }
+    },
+    {
+      "id": "ofr",
+      "name": "Office of Financial Research",
+      "url": "https://www.financialresearch.gov/short-term-funding-monitor/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Repo markets, MMF holdings and short-term funding; overlap with SEC N-MFP and NY Fed; no independent double counting. Evidence status: D.",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "repo",
+          "money_market_funds",
+          "funding_liquidity",
+          "collateral"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills",
+          "rates"
+        ],
+        "data_kind": [
+          "time_series",
+          "holdings"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "sifma",
+      "name": "SIFMA fixed income statistics",
+      "url": "https://www.sifma.org/research/statistics/us-fixed-income-securities-statistics",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Issuance, outstanding and trading by sector; upstream source and aggregation definitions differ. Evidence status: D.",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "industry_association"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "bond_issuance",
+          "bond_trades",
+          "debt_securities",
+          "commercial_paper",
+          "securitization"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills",
+          "mbs",
+          "abs"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "openfigi",
+      "name": "OpenFIGI",
+      "url": "https://www.openfigi.com/api/documentation",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "FIGI mapping including ISIN and TRACE identifiers; mapping is not a price or ownership feed; review identifier rights. Evidence status: D.",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "connector_catalog"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "instrument_identity",
+          "bond_reference"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills",
+          "mbs",
+          "abs"
+        ],
+        "data_kind": [
+          "reference_data"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      }
+    },
+    {
+      "id": "fhfa",
+      "name": "Federal Housing Finance Agency",
+      "url": "https://www.fhfa.gov/data/comprehensive-data-inventory",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05",
+        "ACQ-07"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "UMBS/MBS disclosure and mortgage performance inventory; agency-origin overlaps. Evidence status: D.",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "regulator"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "mortgage_performance",
+          "securitization",
+          "credit_risk"
+        ],
+        "asset_class": [
+          "mbs"
+        ],
+        "data_kind": [
+          "reference_data",
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "fannie-mae",
+      "name": "Fannie Mae capital markets",
+      "url": "https://capitalmarkets.fanniemae.com/mortgage-backed-securities",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "PoolTalk issuance/monthly pool disclosures; separate loan-performance datasets and privacy/terms. Evidence status: D.",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "issuer"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "mbs_disclosures",
+          "mortgage_performance",
+          "prepayments",
+          "credit_risk"
+        ],
+        "asset_class": [
+          "mbs"
+        ],
+        "data_kind": [
+          "reference_data",
+          "time_series",
+          "documents"
+        ],
+        "access_hint": [
+          "bulk"
+        ]
+      }
+    },
+    {
+      "id": "freddie-mac",
+      "name": "Freddie Mac capital markets",
+      "url": "https://capitalmarkets.freddiemac.com/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discover official securities disclosure and loan performance files; FHFA inventory corroborates publication family, exact endpoints pending. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "issuer"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "mbs_disclosures",
+          "mortgage_performance",
+          "prepayments",
+          "credit_risk"
+        ],
+        "asset_class": [
+          "mbs"
+        ],
+        "data_kind": [
+          "reference_data",
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "ginnie-mae",
+      "name": "Ginnie Mae",
+      "url": "https://bulk.ginniemae.gov/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Daily, weekly, factor and monthly pool/loan disclosures; large files, bounded extraction and privacy. Evidence status: D.",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "mbs_disclosures",
+          "mortgage_performance",
+          "prepayments"
+        ],
+        "asset_class": [
+          "mbs"
+        ],
+        "data_kind": [
+          "reference_data",
+          "time_series"
+        ],
+        "access_hint": [
+          "bulk"
+        ]
+      }
+    },
+    {
+      "id": "eiopa",
+      "name": "EIOPA",
+      "url": "https://www.eiopa.europa.eu/tools-and-data/risk-free-interest-rate-term-structures_en",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-04",
+        "ACQ-05"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Regulatory risk-free term structures and methodologies; not executable yields. Evidence status: D.",
+      "facets": {
+        "coverage": [
+          "EU"
+        ],
+        "source_role": [
+          "regulator"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "yield_curves",
+          "reference_rates",
+          "interest_rate_risk"
+        ],
+        "asset_class": [
+          "rates",
+          "bonds"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "bulk"
+        ]
+      }
+    },
+    {
+      "id": "icma",
+      "name": "ICMA market data",
+      "url": "https://www.icmagroup.org/market-practice-and-regulatory-policy/repo-and-collateral-markets/market-data/icma-european-repo-market-survey/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "European repo survey and secondary bond market studies; sample/period and upstream lineage. Evidence status: D.",
+      "facets": {
+        "coverage": [
+          "EUROPE"
+        ],
+        "source_role": [
+          "industry_association"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "repo",
+          "collateral",
+          "bond_market_activity",
+          "liquidity"
+        ],
+        "asset_class": [
+          "bonds",
+          "rates"
+        ],
+        "data_kind": [
+          "time_series",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "afme",
+      "name": "AFME securitisation research",
+      "url": "https://www.afme.eu/publications/data-research/securitisation-data-snapshot-q3-2026/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "European securitisation issuance/market aggregates; third-party contributions. Evidence status: D.",
+      "facets": {
+        "coverage": [
+          "EUROPE"
+        ],
+        "source_role": [
+          "industry_association"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "securitization",
+          "bond_issuance",
+          "debt_securities"
+        ],
+        "asset_class": [
+          "mbs",
+          "abs",
+          "clo"
+        ],
+        "data_kind": [
+          "time_series",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "aofm",
+      "name": "Australian Office of Financial Management",
+      "url": "https://www.aofm.gov.au/data-hub",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Treasury and indexed bond issuance, buybacks and securities lending; RMBS auction history separately. Evidence status: D.",
+      "facets": {
+        "coverage": [
+          "AU"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "sovereign_bonds",
+          "bond_auctions",
+          "bond_issuance",
+          "bond_buybacks",
+          "securities_lending"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills"
+        ],
+        "data_kind": [
+          "time_series",
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "aft",
+      "name": "Agence France Trésor",
+      "url": "https://www.aft.gouv.fr/en/dernieres-adjudications",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "OAT auction history XLS, BTF short-term bills and inflation-linked/green instrument terms. Evidence status: D.",
+      "facets": {
+        "coverage": [
+          "FR"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "sovereign_bonds",
+          "bond_auctions",
+          "bond_issuance",
+          "bond_reference"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills"
+        ],
+        "data_kind": [
+          "time_series",
+          "reference_data"
+        ],
+        "access_hint": [
+          "bulk"
+        ]
+      }
+    },
+    {
+      "id": "german-finance-agency",
+      "name": "Deutsche Finanzagentur",
+      "url": "https://www.deutsche-finanzagentur.de/en/federal-securities/trading/tradeable-securities",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Bund/Bobl/Schatz/Bubill instrument lists and auctions; Bundesbank prices remain distinct. Evidence status: D.",
+      "facets": {
+        "coverage": [
+          "DE"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "sovereign_bonds",
+          "bond_issuance",
+          "bond_auctions",
+          "bond_reference"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills"
+        ],
+        "data_kind": [
+          "reference_data",
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "spain-tesoro",
+      "name": "Tesoro Público",
+      "url": "https://www.tesoro.es/es/deuda-publica/subastas/resultados-subastas-anteriores",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Historical auctions of Letras, Bonos, Obligaciones and indexed bonds. Evidence status: D.",
+      "facets": {
+        "coverage": [
+          "ES"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "sovereign_bonds",
+          "bond_auctions",
+          "bond_issuance"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills"
+        ],
+        "data_kind": [
+          "time_series",
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "dsta",
+      "name": "Dutch State Treasury Agency",
+      "url": "https://english.dsta.nl/latest/statistical-information/issuance-results",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Auction spreadsheets for Dutch State Loans and Treasury Certificates. Evidence status: D.",
+      "facets": {
+        "coverage": [
+          "NL"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "sovereign_bonds",
+          "bond_auctions",
+          "bond_issuance"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills"
+        ],
+        "data_kind": [
+          "time_series",
+          "reference_data"
+        ],
+        "access_hint": [
+          "bulk"
+        ]
+      }
+    },
+    {
+      "id": "belgian-debt-agency",
+      "name": "Belgian Debt Agency",
+      "url": "https://www.debtagency.be/en/productctstatistics",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Treasury certificate auctions and outstanding XML; OLO bond data separately. Evidence status: D.",
+      "facets": {
+        "coverage": [
+          "BE"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "sovereign_bonds",
+          "bond_auctions",
+          "bond_issuance"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills"
+        ],
+        "data_kind": [
+          "time_series",
+          "reference_data"
+        ],
+        "access_hint": [
+          "bulk"
+        ]
+      }
+    },
+    {
+      "id": "oebfa",
+      "name": "Austrian Treasury OeBFA",
+      "url": "https://www.oebfa.at/en/presse/presseuebersicht/2026.html",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Official government bond and treasury bill auction announcements/results. Evidence status: D.",
+      "facets": {
+        "coverage": [
+          "AT"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "sovereign_bonds",
+          "bond_auctions",
+          "bond_issuance"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills"
+        ],
+        "data_kind": [
+          "time_series",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "igcp",
+      "name": "Portugal IGCP",
+      "url": "https://www.igcp.pt/en/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Government bonds and Treasury bills auction notices/results; verified individual 2026 notices. Evidence status: D.",
+      "facets": {
+        "coverage": [
+          "PT"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "sovereign_bonds",
+          "bond_auctions",
+          "bond_issuance"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills"
+        ],
+        "data_kind": [
+          "time_series",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "riksgalden",
+      "name": "Swedish National Debt Office",
+      "url": "https://en.riksgalden.se/en/statistics/statistics-regarding-government-securities/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Auction history, switches/buybacks and outstanding securities. Evidence status: D.",
+      "facets": {
+        "coverage": [
+          "SE"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "sovereign_bonds",
+          "bond_auctions",
+          "bond_issuance",
+          "bond_buybacks"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills"
+        ],
+        "data_kind": [
+          "time_series",
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "norges-bank",
+      "name": "Norges Bank",
+      "url": "https://www.norges-bank.no/en/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Government debt management and published auction-calendar family; exact interface pending. Evidence status: D.",
+      "facets": {
+        "coverage": [
+          "NO"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "sovereign_bonds",
+          "bond_auctions",
+          "bond_issuance",
+          "reference_rates"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills",
+          "rates"
+        ],
+        "data_kind": [
+          "time_series",
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "italy-treasury",
+      "name": "Italian Treasury public debt",
+      "url": "https://www.dt.mef.gov.it/en/debito_pubblico/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "BOT/BTP/CCT and inflation-linked issuance; confirm current official data endpoints. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "IT"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "sovereign_bonds",
+          "bond_auctions",
+          "bond_issuance"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills"
+        ],
+        "data_kind": [
+          "time_series",
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "ntma",
+      "name": "Ireland NTMA",
+      "url": "https://www.ntma.ie/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Government debt issuance and auction discovery; exact dataset pending. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "IE"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "sovereign_bonds",
+          "bond_auctions",
+          "bond_issuance"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills"
+        ],
+        "data_kind": [
+          "time_series",
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "finland-treasury",
+      "name": "Finland State Treasury",
+      "url": "https://www.treasuryfinland.fi/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Government borrowing and benchmark issues; exact dataset pending. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "FI"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "sovereign_bonds",
+          "bond_auctions",
+          "bond_issuance"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills"
+        ],
+        "data_kind": [
+          "time_series",
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "danmarks-nationalbank",
+      "name": "Danmarks Nationalbank",
+      "url": "https://www.nationalbanken.dk/en",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Government debt, Danish mortgage bond and rates statistical families; exact series pending. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "DK"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "sovereign_bonds",
+          "bond_auctions",
+          "covered_bonds",
+          "reference_rates"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills",
+          "rates"
+        ],
+        "data_kind": [
+          "time_series",
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "snb",
+      "name": "Swiss National Bank",
+      "url": "https://data.snb.ch/en",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discover government curve/interest rate series and money-market statistics. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "CH"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "sovereign_bonds",
+          "yield_curves",
+          "reference_rates"
+        ],
+        "asset_class": [
+          "bonds",
+          "rates"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "swiss-ffa",
+      "name": "Swiss Federal Finance Administration",
+      "url": "https://www.efv.admin.ch/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Federal bond and money-market debt register/auction discovery. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "CH"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "sovereign_bonds",
+          "bond_auctions",
+          "bond_issuance"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills"
+        ],
+        "data_kind": [
+          "reference_data",
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "nz-debt-management",
+      "name": "New Zealand Debt Management",
+      "url": "https://debtmanagement.treasury.govt.nz/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "NZ government bonds and Treasury bills, tender and issuance discovery. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "NZ"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "sovereign_bonds",
+          "bond_auctions",
+          "bond_issuance"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills"
+        ],
+        "data_kind": [
+          "reference_data",
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "canada-finance",
+      "name": "Canada Department of Finance",
+      "url": "https://www.canada.ca/en/department-finance.html",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Federal debt management strategy and reports; BoC auction data separate. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "CA"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "sovereign_bonds",
+          "bond_issuance",
+          "public_debt"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills"
+        ],
+        "data_kind": [
+          "documents",
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "boj",
+      "name": "Bank of Japan",
+      "url": "https://www.stat-search.boj.or.jp/index_en.html",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Time-series catalog; discover CP, corporate bond and JGB operations and rates separately. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "JP"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "commercial_paper",
+          "corporate_bonds",
+          "sovereign_bonds",
+          "reference_rates",
+          "repo"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills",
+          "rates"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "eu-funding",
+      "name": "European Commission EU borrowing",
+      "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/eu-borrower-investor-relations_en",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-05",
+        "ACQ-06"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "EU-Bonds/EU-Bills issuance and allocation; distinct issuer from ECB. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "EU"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "supranational_bonds",
+          "bond_issuance",
+          "bond_auctions"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills"
+        ],
+        "data_kind": [
+          "reference_data",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "esm",
+      "name": "European Stability Mechanism",
+      "url": "https://www.esm.europa.eu/investors",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-06"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "ESM/EFSF debt issuance and investor information. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "EUROPE"
+        ],
+        "source_role": [
+          "issuer"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "supranational_bonds",
+          "bond_issuance",
+          "bond_reference"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills"
+        ],
+        "data_kind": [
+          "reference_data",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "eib",
+      "name": "European Investment Bank",
+      "url": "https://www.eib.org/en/investor-relations/index.htm",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-06"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Multilateral issuer instruments and sustainability issuance. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "issuer"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "supranational_bonds",
+          "bond_issuance",
+          "green_bonds"
+        ],
+        "asset_class": [
+          "bonds"
+        ],
+        "data_kind": [
+          "reference_data",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "cme",
+      "name": "CME Group interest rates",
+      "url": "https://www.cmegroup.com/markets/interest-rates.html",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Treasury and SOFR futures/options, settlements/open interest and contract specifications; licensing. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "exchange"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "rate_futures",
+          "options",
+          "interest_rate_risk",
+          "positioning"
+        ],
+        "asset_class": [
+          "futures",
+          "options",
+          "rates"
+        ],
+        "data_kind": [
+          "time_series",
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "eurex",
+      "name": "Eurex fixed income derivatives",
+      "url": "https://www.eurex.com/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Bund/Bobl/Schatz and other rate derivatives; exact product/settlement feed and licensing. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "EUROPE"
+        ],
+        "source_role": [
+          "exchange"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "rate_futures",
+          "options",
+          "interest_rate_risk",
+          "positioning"
+        ],
+        "asset_class": [
+          "futures",
+          "options",
+          "rates"
+        ],
+        "data_kind": [
+          "time_series",
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "dtcc",
+      "name": "DTCC public data and reference services",
+      "url": "https://www.dtcc.com/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discover public SDR dissemination and clearing metrics; distinguish FICC, SDR, GTR and commercial files; no assumed unrestricted data. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "market_infrastructure"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "repo",
+          "credit_default_swaps",
+          "interest_rate_swaps",
+          "commercial_paper",
+          "settlement"
+        ],
+        "asset_class": [
+          "swaps",
+          "bonds",
+          "bills",
+          "rates"
+        ],
+        "data_kind": [
+          "time_series",
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "european-datawarehouse",
+      "name": "European DataWarehouse",
+      "url": "https://eurodw.eu/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Securitisation repository and loan-level access eligibility/fees; no default access. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "EUROPE"
+        ],
+        "source_role": [
+          "vendor"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "securitization",
+          "mortgage_performance",
+          "credit_risk"
+        ],
+        "asset_class": [
+          "mbs",
+          "abs",
+          "clo"
+        ],
+        "data_kind": [
+          "reference_data",
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "ecbc",
+      "name": "European Covered Bond Council",
+      "url": "https://hypo.org/ecbc/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Covered bond market statistics and transparency resources; dataset and rights pending. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "EUROPE"
+        ],
+        "source_role": [
+          "industry_association"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "covered_bonds",
+          "bond_issuance",
+          "debt_securities"
+        ],
+        "asset_class": [
+          "bonds"
+        ],
+        "data_kind": [
+          "time_series",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "icma-green",
+      "name": "ICMA sustainable finance reference",
+      "url": "https://www.icmagroup.org/sustainable-finance/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-06"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Standards and reference discovery; not a complete live bond universe. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "industry_association"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "green_bonds",
+          "sustainability_bonds",
+          "bond_reference"
+        ],
+        "asset_class": [
+          "bonds"
+        ],
+        "data_kind": [
+          "documents",
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "climate-bonds",
+      "name": "Climate Bonds Initiative",
+      "url": "https://www.climatebonds.net/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-06",
+        "ACQ-07"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Green bond market classifications and reports; dataset entitlement pending. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "nonprofit"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "green_bonds",
+          "sustainability_bonds",
+          "bond_issuance"
+        ],
+        "asset_class": [
+          "bonds"
+        ],
+        "data_kind": [
+          "reference_data",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "moodys",
+      "name": "Moody's Ratings",
+      "url": "https://ratings.moodys.com/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-06",
+        "ACQ-07"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Ratings and default/recovery research; commercial history and issuer publication rights separate. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "vendor"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "credit_ratings",
+          "defaults",
+          "recovery_rates",
+          "credit_risk"
+        ],
+        "asset_class": [
+          "bonds"
+        ],
+        "data_kind": [
+          "reference_data",
+          "events",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "sp-ratings",
+      "name": "S&P Global Ratings",
+      "url": "https://www.spglobal.com/ratings/en/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-06",
+        "ACQ-07"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Rating histories, default studies and credit risk; verify NRSRO disclosure separately. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "vendor"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "credit_ratings",
+          "defaults",
+          "recovery_rates",
+          "credit_risk"
+        ],
+        "asset_class": [
+          "bonds"
+        ],
+        "data_kind": [
+          "reference_data",
+          "events",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "fitch",
+      "name": "Fitch Ratings",
+      "url": "https://www.fitchratings.com/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-06",
+        "ACQ-07"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Issuer/security ratings and recovery studies; no inferred free bulk API. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "vendor"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "credit_ratings",
+          "defaults",
+          "recovery_rates",
+          "credit_risk"
+        ],
+        "asset_class": [
+          "bonds"
+        ],
+        "data_kind": [
+          "reference_data",
+          "events",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "jcr-er",
+      "name": "JCR Eurasia Rating",
+      "url": "https://www.jcrer.com.tr/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-06"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Turkish issuer/instrument rating reports; verify access and history. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "TR"
+        ],
+        "source_role": [
+          "vendor"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "credit_ratings",
+          "credit_risk",
+          "corporate_bonds"
+        ],
+        "asset_class": [
+          "bonds"
+        ],
+        "data_kind": [
+          "documents",
+          "events"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "cbonds",
+      "name": "Cbonds",
+      "url": "https://cbonds.com/api/bonds/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Vendor bond terms, market/history API; paid entitlement, exact coverage and origin. Evidence status: V.",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "vendor"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "bond_reference",
+          "bond_prices",
+          "bond_cashflows",
+          "credit_ratings",
+          "yield_curves",
+          "corporate_bonds"
+        ],
+        "asset_class": [
+          "bonds",
+          "bills"
+        ],
+        "data_kind": [
+          "reference_data",
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      }
+    },
+    {
+      "id": "bondfish",
+      "name": "Bondfish",
+      "url": "https://bondfish.com/en/api",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Vendor reference, EOD yield/price and broker availability metadata; not proof of personal trade access. Evidence status: V.",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "vendor"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "bond_reference",
+          "bond_prices",
+          "credit_spreads",
+          "corporate_bonds",
+          "liquidity"
+        ],
+        "asset_class": [
+          "bonds"
+        ],
+        "data_kind": [
+          "reference_data",
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      }
+    },
+    {
+      "id": "lseg-fixed-income",
+      "name": "LSEG fixed income",
+      "url": "https://www.lseg.com/en/data-catalogue/fixed-income",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Commercial pricing, reference, index and analytics; evaluated price versus reported trade. Evidence status: V.",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "vendor"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "bond_reference",
+          "bond_prices",
+          "bond_indices",
+          "credit_spreads",
+          "yield_curves"
+        ],
+        "asset_class": [
+          "bonds",
+          "index"
+        ],
+        "data_kind": [
+          "reference_data",
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "ice-fixed-income",
+      "name": "ICE fixed income data",
+      "url": "https://www.ice.com/fixed-income-data-services",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Evaluated prices, indices and curves; specific commercial dataset discovery. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "vendor"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "bond_prices",
+          "bond_indices",
+          "credit_spreads",
+          "yield_curves"
+        ],
+        "asset_class": [
+          "bonds",
+          "index"
+        ],
+        "data_kind": [
+          "time_series",
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "bloomberg-fixed-income",
+      "name": "Bloomberg fixed income data",
+      "url": "https://www.bloomberg.com/professional/",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Commercial BVAL, indices and reference discovery; no terminal access assumed. Evidence status: H.",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "vendor"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "bond_reference",
+          "bond_prices",
+          "bond_indices",
+          "credit_spreads",
+          "yield_curves"
+        ],
+        "asset_class": [
+          "bonds",
+          "index"
+        ],
+        "data_kind": [
+          "time_series",
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "atlantis-data",
+      "name": "Atlantis Data Solutions",
+      "url": "https://www.atlantisdatasolutions.com/api",
+      "source_record": "12-fixed-income-deep-source-research.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Vendor advertised API coverage only; independently verify data provenance and terms. Evidence status: V.",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "vendor"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "bond_prices",
+          "bond_reference",
+          "credit_spreads",
+          "credit_ratings",
+          "bond_cashflows",
+          "yield_curves"
+        ],
+        "asset_class": [
+          "bonds"
+        ],
+        "data_kind": [
+          "time_series",
+          "reference_data"
+        ],
+        "access_hint": [
+          "api"
         ]
       }
     }
