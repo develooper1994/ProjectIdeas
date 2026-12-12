@@ -137,7 +137,7 @@
         },
         {
           "path": "planning/12-planning-tool-contract.md",
-          "git_blob": "833f2390583508a14404da0812e5f73d99497aa7"
+          "git_blob": "a908eb4c9f95180c17ee7ce26b985fe24bd54876"
         },
         {
           "path": "fixtures/design/planning-tool-cases.json",
@@ -146,6 +146,14 @@
         {
           "path": "specifications/18-storage-abstraction-and-conformance.md",
           "git_blob": "383dbe7c2bbed24d33054e70dc93df5a3502cd1a"
+        },
+        {
+          "path": "planning/16-owner-delegated-design-acceptance.md",
+          "git_blob": "ef2719156d99784ac7deaa680232833202bdea00"
+        },
+        {
+          "path": "fixtures/design/delegated-design-review-cases.json",
+          "git_blob": "bff9a481803214b43837bc9eed48a6f70bfabda7"
         }
       ],
       "expected_native_output_refs": [],
