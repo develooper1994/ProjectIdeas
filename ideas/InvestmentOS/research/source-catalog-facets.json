@@ -1,0 +1,3558 @@
+{
+  "schema_version": "0.1.0-proposed",
+  "purpose": "Non-authoritative research discovery index. Not a runtime registry, permission grant, dataset binding, live adapter or release requirement.",
+  "as_of": "2026-12-12",
+  "source_documents": [
+    "07-source-project-roadmap.md",
+    "09-source-catalog-expansion.md"
+  ],
+  "filter_semantics": {
+    "within_facet": "OR by default; explicit all for AND",
+    "across_facets": "AND",
+    "exclusion": "Explicit none of; apply after inclusion",
+    "unknown": "Matches only explicit unknown; missing/unknown does not match a concrete value",
+    "coverage": "Candidate data coverage, not provider domicile. GLOBAL is a broad scope label, not proof of every country; no implicit geographic expansion.",
+    "access_hint": "Documentary discovery method only; does not establish access, cost, rights or current functionality.",
+    "dataset_rule": "Source-level tags are discovery hints; do not infer that every dataset has all tags. Multi-facet eligibility must match the same dataset binding. Dataset metadata and authorization are authoritative."
+  },
+  "facet_vocabulary": {
+    "coverage": [
+      "EU",
+      "EUROPE",
+      "EURO_AREA",
+      "GLOBAL",
+      "MULTI_COUNTRY",
+      "TR",
+      "US",
+      "unknown"
+    ],
+    "source_role": [
+      "aggregator",
+      "connector_catalog",
+      "exchange",
+      "industry_association",
+      "international_organization",
+      "issuer",
+      "issuer_group",
+      "market_infrastructure",
+      "news_media",
+      "nonprofit",
+      "platform",
+      "public_authority",
+      "public_program",
+      "regulator",
+      "research_project",
+      "self_regulatory",
+      "vendor"
+    ],
+    "domain": [
+      "agriculture",
+      "climate",
+      "commodities",
+      "energy",
+      "finance",
+      "health",
+      "macro",
+      "news",
+      "physical_economy",
+      "policy",
+      "science",
+      "sentiment",
+      "technology",
+      "trade"
+    ],
+    "topic": [
+      "agriculture_statistics",
+      "banking",
+      "budget",
+      "capital_flows",
+      "climate_observation",
+      "clinical_trials",
+      "consumption",
+      "corporate_events",
+      "credit",
+      "demand",
+      "demographics",
+      "development",
+      "drug_development",
+      "drug_safety",
+      "earnings",
+      "employment",
+      "energy_markets",
+      "entity_identity",
+      "exchange_rates",
+      "filings",
+      "fiscal_policy",
+      "foreign_holdings",
+      "fund_assets",
+      "fund_classification",
+      "fund_flows",
+      "fund_holdings",
+      "fund_metadata",
+      "fund_nav",
+      "fund_ratings",
+      "fundamentals",
+      "growth",
+      "guidance",
+      "housing",
+      "income",
+      "inflation",
+      "innovation",
+      "instrument_identity",
+      "inventory",
+      "investor_statistics",
+      "leading_indicators",
+      "legislation",
+      "liquidity",
+      "macro_indicators",
+      "margin_debt",
+      "market_activity",
+      "market_authorization",
+      "minerals",
+      "monetary_policy",
+      "news_events",
+      "official_statements",
+      "options",
+      "ownership",
+      "patents",
+      "policy_events",
+      "port_activity",
+      "positioning",
+      "prices",
+      "production",
+      "provider_discovery",
+      "public_debt",
+      "reference_rates",
+      "regulation",
+      "remote_sensing",
+      "repo",
+      "research_publications",
+      "reserves",
+      "sanctions",
+      "search_interest",
+      "settlement",
+      "shipping",
+      "short_interest",
+      "software_activity",
+      "tariffs",
+      "trade_flows",
+      "trade_policy",
+      "valuation",
+      "vintages",
+      "volatility",
+      "wages",
+      "weather"
+    ],
+    "asset_class": [
+      "bonds",
+      "commodity",
+      "crypto",
+      "equity",
+      "etf",
+      "fund",
+      "futures",
+      "fx",
+      "index",
+      "not_applicable",
+      "options",
+      "rates",
+      "unknown"
+    ],
+    "data_kind": [
+      "documents",
+      "events",
+      "financial_statements",
+      "geospatial",
+      "holdings",
+      "reference_data",
+      "relationships",
+      "time_series"
+    ],
+    "access_hint": [
+      "api",
+      "bulk",
+      "local_import",
+      "unknown"
+    ]
+  },
+  "entries": [
+    {
+      "id": "fed-board",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "macro",
+          "finance",
+          "policy"
+        ],
+        "topic": [
+          "monetary_policy",
+          "liquidity",
+          "banking"
+        ],
+        "asset_class": [
+          "rates",
+          "bonds"
+        ],
+        "data_kind": [
+          "time_series",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Federal Reserve Board",
+      "url": "https://www.federalreserve.gov/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-05",
+        "ACQ-13"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "ny-fed",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "macro",
+          "finance"
+        ],
+        "topic": [
+          "liquidity",
+          "repo",
+          "reference_rates"
+        ],
+        "asset_class": [
+          "rates",
+          "bonds"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "New York Fed",
+      "url": "https://markets.newyorkfed.org/static/docs/markets-api.html",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "treasury-tic",
+      "facets": {
+        "coverage": [
+          "US",
+          "GLOBAL"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "macro",
+          "finance"
+        ],
+        "topic": [
+          "capital_flows",
+          "foreign_holdings"
+        ],
+        "asset_class": [
+          "bonds",
+          "equity"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Treasury TIC",
+      "url": "https://home.treasury.gov/data/treasury-international-capital-tic-system",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "finra",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "self_regulatory"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "positioning",
+          "short_interest",
+          "margin_debt"
+        ],
+        "asset_class": [
+          "equity"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "FINRA",
+      "url": "https://developer.finra.org/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "ici",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "industry_association"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "fund_flows",
+          "fund_assets"
+        ],
+        "asset_class": [
+          "fund",
+          "etf"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "ICI",
+      "url": "https://www.ici.org/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-11"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "nasdaq-trader",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "exchange"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "instrument_identity",
+          "market_activity"
+        ],
+        "asset_class": [
+          "equity",
+          "etf"
+        ],
+        "data_kind": [
+          "reference_data",
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Nasdaq Trader",
+      "url": "https://www.nasdaqtrader.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "cboe",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "exchange"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "volatility",
+          "options",
+          "market_activity"
+        ],
+        "asset_class": [
+          "options",
+          "index"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Cboe",
+      "url": "https://www.cboe.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "alpha-vantage",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "vendor"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "prices",
+          "fundamentals"
+        ],
+        "asset_class": [
+          "equity"
+        ],
+        "data_kind": [
+          "time_series",
+          "financial_statements"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Alpha Vantage",
+      "url": "https://www.alphavantage.co/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "fmp",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "vendor"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "prices",
+          "fundamentals",
+          "valuation"
+        ],
+        "asset_class": [
+          "equity"
+        ],
+        "data_kind": [
+          "time_series",
+          "financial_statements"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Financial Modeling Prep",
+      "url": "https://financialmodelingprep.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "tradingview",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "aggregator"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "prices",
+          "market_activity"
+        ],
+        "asset_class": [
+          "unknown"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "TradingView",
+      "url": "https://www.tradingview.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "etf-com",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "aggregator"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "fund_classification",
+          "fund_metadata"
+        ],
+        "asset_class": [
+          "etf"
+        ],
+        "data_kind": [
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "ETF.com",
+      "url": "https://www.etf.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-11"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "etfdb",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "aggregator"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "fund_classification",
+          "fund_metadata"
+        ],
+        "asset_class": [
+          "etf"
+        ],
+        "data_kind": [
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "ETF Database",
+      "url": "https://etfdb.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-11"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "morningstar",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "vendor"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "fund_metadata",
+          "fund_ratings"
+        ],
+        "asset_class": [
+          "fund",
+          "etf"
+        ],
+        "data_kind": [
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Morningstar",
+      "url": "https://www.morningstar.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-11"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "justetf",
+      "facets": {
+        "coverage": [
+          "EUROPE"
+        ],
+        "source_role": [
+          "aggregator"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "fund_classification",
+          "fund_metadata"
+        ],
+        "asset_class": [
+          "etf"
+        ],
+        "data_kind": [
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "JustETF",
+      "url": "https://www.justetf.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-11"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "vanguard",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "issuer"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "fund_holdings",
+          "fund_metadata"
+        ],
+        "asset_class": [
+          "fund",
+          "etf"
+        ],
+        "data_kind": [
+          "holdings",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Vanguard",
+      "url": "https://investor.vanguard.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-11"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "ishares",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "issuer"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "fund_holdings",
+          "fund_metadata"
+        ],
+        "asset_class": [
+          "etf"
+        ],
+        "data_kind": [
+          "holdings",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "iShares",
+      "url": "https://www.ishares.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-11"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "state-street",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "issuer"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "fund_holdings",
+          "fund_metadata"
+        ],
+        "asset_class": [
+          "etf"
+        ],
+        "data_kind": [
+          "holdings",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "State Street",
+      "url": "https://www.ssga.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-11"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "invesco",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "issuer"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "fund_holdings",
+          "fund_metadata"
+        ],
+        "asset_class": [
+          "fund",
+          "etf"
+        ],
+        "data_kind": [
+          "holdings",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Invesco",
+      "url": "https://www.invesco.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-11"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "victory-capital",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "issuer"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "fund_holdings",
+          "fund_metadata"
+        ],
+        "asset_class": [
+          "fund",
+          "etf"
+        ],
+        "data_kind": [
+          "holdings",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Victory Capital",
+      "url": "https://www.vcm.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-11"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "tidal",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "issuer_group"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "fund_holdings",
+          "fund_metadata"
+        ],
+        "asset_class": [
+          "etf"
+        ],
+        "data_kind": [
+          "holdings",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Tidal Financial Group",
+      "url": "https://www.tidalfinancialgroup.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-11"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "bist",
+      "facets": {
+        "coverage": [
+          "TR"
+        ],
+        "source_role": [
+          "exchange"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "instrument_identity",
+          "prices",
+          "market_activity"
+        ],
+        "asset_class": [
+          "equity",
+          "index"
+        ],
+        "data_kind": [
+          "reference_data",
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Borsa Istanbul",
+      "url": "https://www.borsaistanbul.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "mkk-vap",
+      "facets": {
+        "coverage": [
+          "TR"
+        ],
+        "source_role": [
+          "market_infrastructure"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "investor_statistics",
+          "market_activity"
+        ],
+        "asset_class": [
+          "equity",
+          "fund"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "MKK VAP",
+      "url": "https://www.vap.org.tr/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-07",
+        "ACQ-11"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "spk",
+      "facets": {
+        "coverage": [
+          "TR"
+        ],
+        "source_role": [
+          "regulator"
+        ],
+        "domain": [
+          "finance",
+          "policy"
+        ],
+        "topic": [
+          "regulation",
+          "market_authorization"
+        ],
+        "asset_class": [
+          "unknown"
+        ],
+        "data_kind": [
+          "documents",
+          "events",
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "SPK",
+      "url": "https://spk.gov.tr/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-13"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "takasbank",
+      "facets": {
+        "coverage": [
+          "TR"
+        ],
+        "source_role": [
+          "market_infrastructure"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "settlement",
+          "fund_metadata",
+          "market_activity"
+        ],
+        "asset_class": [
+          "fund"
+        ],
+        "data_kind": [
+          "time_series",
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Takasbank",
+      "url": "https://www.takasbank.com.tr/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-07",
+        "ACQ-11"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "epdk",
+      "facets": {
+        "coverage": [
+          "TR"
+        ],
+        "source_role": [
+          "regulator"
+        ],
+        "domain": [
+          "energy",
+          "policy"
+        ],
+        "topic": [
+          "energy_markets",
+          "regulation"
+        ],
+        "asset_class": [
+          "commodity"
+        ],
+        "data_kind": [
+          "time_series",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "EPDK",
+      "url": "https://www.epdk.gov.tr/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-09"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "resmi-gazete",
+      "facets": {
+        "coverage": [
+          "TR"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "policy"
+        ],
+        "topic": [
+          "legislation",
+          "regulation"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "documents",
+          "events"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Resmi Gazete",
+      "url": "https://www.resmigazete.gov.tr/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-13"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "reuters",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "news_media"
+        ],
+        "domain": [
+          "news",
+          "macro",
+          "finance",
+          "policy"
+        ],
+        "topic": [
+          "news_events"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "documents",
+          "events"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Reuters",
+      "url": "https://www.reuters.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-14"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "ap",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "news_media"
+        ],
+        "domain": [
+          "news",
+          "policy"
+        ],
+        "topic": [
+          "news_events"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "documents",
+          "events"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Associated Press",
+      "url": "https://apnews.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-14"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "white-house",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "policy"
+        ],
+        "topic": [
+          "policy_events",
+          "official_statements"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "documents",
+          "events"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "White House",
+      "url": "https://www.whitehouse.gov/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-13"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "congress",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "policy"
+        ],
+        "topic": [
+          "legislation",
+          "policy_events"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "documents",
+          "events"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Congress.gov",
+      "url": "https://www.congress.gov/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-13"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "federal-register",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "policy"
+        ],
+        "topic": [
+          "legislation",
+          "regulation"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "documents",
+          "events"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Federal Register",
+      "url": "https://www.federalregister.gov/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-13"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "eur-lex",
+      "facets": {
+        "coverage": [
+          "EU"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "policy"
+        ],
+        "topic": [
+          "legislation",
+          "regulation"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "documents",
+          "events"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-13"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "ofac",
+      "facets": {
+        "coverage": [
+          "US",
+          "GLOBAL"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "policy",
+          "finance"
+        ],
+        "topic": [
+          "sanctions",
+          "entity_identity"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "reference_data",
+          "events"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "OFAC",
+      "url": "https://ofac.treasury.gov/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-13"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "wto",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "international_organization"
+        ],
+        "domain": [
+          "trade",
+          "policy"
+        ],
+        "topic": [
+          "tariffs",
+          "trade_policy"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "documents",
+          "events",
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "WTO",
+      "url": "https://www.wto.org/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-10",
+        "ACQ-13"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "un",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "international_organization"
+        ],
+        "domain": [
+          "policy",
+          "macro"
+        ],
+        "topic": [
+          "official_statements",
+          "policy_events"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "documents",
+          "events"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "United Nations",
+      "url": "https://www.un.org/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-13"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "company-ir",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "issuer"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "earnings",
+          "guidance",
+          "fundamentals"
+        ],
+        "asset_class": [
+          "equity"
+        ],
+        "data_kind": [
+          "documents",
+          "events",
+          "financial_statements"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Company investor relations",
+      "url": null,
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-06",
+        "ACQ-13"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "usgs",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "commodities",
+          "physical_economy"
+        ],
+        "topic": [
+          "minerals",
+          "production",
+          "reserves"
+        ],
+        "asset_class": [
+          "commodity"
+        ],
+        "data_kind": [
+          "time_series",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "USGS",
+      "url": "https://www.usgs.gov/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-12"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "iea",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "international_organization"
+        ],
+        "domain": [
+          "energy"
+        ],
+        "topic": [
+          "energy_markets",
+          "production",
+          "demand"
+        ],
+        "asset_class": [
+          "commodity"
+        ],
+        "data_kind": [
+          "time_series",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "IEA",
+      "url": "https://www.iea.org/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-09"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "noaa",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "climate",
+          "physical_economy"
+        ],
+        "topic": [
+          "weather",
+          "climate_observation"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "time_series",
+          "geospatial"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "NOAA",
+      "url": "https://www.noaa.gov/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-12"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "google-trends",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "vendor"
+        ],
+        "domain": [
+          "sentiment"
+        ],
+        "topic": [
+          "search_interest"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Google Trends",
+      "url": "https://trends.google.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-14"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "github-public",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "platform"
+        ],
+        "domain": [
+          "technology"
+        ],
+        "topic": [
+          "software_activity",
+          "innovation"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "events",
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "GitHub",
+      "url": "https://github.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-15"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "clinicaltrials",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "health",
+          "science"
+        ],
+        "topic": [
+          "clinical_trials",
+          "drug_development"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "reference_data",
+          "events"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "ClinicalTrials.gov",
+      "url": "https://clinicaltrials.gov/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-15"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "openfda",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "regulator"
+        ],
+        "domain": [
+          "health",
+          "science"
+        ],
+        "topic": [
+          "drug_safety",
+          "regulation"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "reference_data",
+          "events"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "openFDA",
+      "url": "https://open.fda.gov/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-15"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "uspto",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "technology",
+          "science"
+        ],
+        "topic": [
+          "patents",
+          "innovation"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "reference_data",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "USPTO",
+      "url": "https://www.uspto.gov/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-15"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "wipo",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "international_organization"
+        ],
+        "domain": [
+          "technology",
+          "science"
+        ],
+        "topic": [
+          "patents",
+          "innovation"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "reference_data",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "WIPO",
+      "url": "https://www.wipo.int/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-15"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "gleif",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "nonprofit"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "entity_identity",
+          "ownership"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "reference_data",
+          "relationships"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "GLEIF",
+      "url": "https://www.gleif.org/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-06",
+        "ACQ-07"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "opencorporates",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "aggregator"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "entity_identity",
+          "ownership"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "reference_data",
+          "relationships"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "OpenCorporates",
+      "url": "https://opencorporates.com/",
+      "source_record": "09-source-catalog-expansion.md",
+      "acquisition_projects": [
+        "ACQ-06"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "kap",
+      "facets": {
+        "coverage": [
+          "TR"
+        ],
+        "source_role": [
+          "market_infrastructure"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "filings",
+          "fundamentals",
+          "corporate_events"
+        ],
+        "asset_class": [
+          "equity",
+          "fund"
+        ],
+        "data_kind": [
+          "documents",
+          "financial_statements",
+          "events"
+        ],
+        "access_hint": [
+          "local_import"
+        ]
+      },
+      "name": "KAP",
+      "url": "https://www.kap.org.tr/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-01"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "tefas",
+      "facets": {
+        "coverage": [
+          "TR"
+        ],
+        "source_role": [
+          "market_infrastructure"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "fund_nav",
+          "fund_metadata"
+        ],
+        "asset_class": [
+          "fund"
+        ],
+        "data_kind": [
+          "time_series",
+          "reference_data"
+        ],
+        "access_hint": [
+          "local_import"
+        ]
+      },
+      "name": "TEFAS",
+      "url": "https://www.tefas.gov.tr/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-02"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "evds",
+      "facets": {
+        "coverage": [
+          "TR"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "macro",
+          "finance"
+        ],
+        "topic": [
+          "monetary_policy",
+          "liquidity",
+          "reserves",
+          "exchange_rates"
+        ],
+        "asset_class": [
+          "fx",
+          "rates"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "TCMB EVDS",
+      "url": "https://evds3.tcmb.gov.tr/hakkinda",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-03"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "tuik",
+      "facets": {
+        "coverage": [
+          "TR"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "macro"
+        ],
+        "topic": [
+          "inflation",
+          "employment",
+          "growth",
+          "production"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "TÜİK",
+      "url": "https://veriportali.tuik.gov.tr/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-08"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "bddk",
+      "facets": {
+        "coverage": [
+          "TR"
+        ],
+        "source_role": [
+          "regulator"
+        ],
+        "domain": [
+          "macro",
+          "finance"
+        ],
+        "topic": [
+          "banking",
+          "credit"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "time_series",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "BDDK",
+      "url": "https://www.bddk.org.tr/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-03"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "hmb",
+      "facets": {
+        "coverage": [
+          "TR"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "macro",
+          "finance"
+        ],
+        "topic": [
+          "fiscal_policy",
+          "public_debt",
+          "budget"
+        ],
+        "asset_class": [
+          "bonds"
+        ],
+        "data_kind": [
+          "time_series",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Turkey Ministry of Treasury and Finance",
+      "url": "https://www.hmb.gov.tr/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-03"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "sbb",
+      "facets": {
+        "coverage": [
+          "TR"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "macro",
+          "policy"
+        ],
+        "topic": [
+          "budget",
+          "fiscal_policy"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "time_series",
+          "documents"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Turkey Strategy and Budget Presidency",
+      "url": "https://www.sbb.gov.tr/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-03"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "bls",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "macro"
+        ],
+        "topic": [
+          "inflation",
+          "employment",
+          "wages"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "BLS",
+      "url": "https://www.bls.gov/developers/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "bea",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "macro"
+        ],
+        "topic": [
+          "growth",
+          "income",
+          "consumption"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "BEA",
+      "url": "https://www.bea.gov/open-data",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "treasury-fiscal",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "macro",
+          "finance"
+        ],
+        "topic": [
+          "public_debt",
+          "budget",
+          "fiscal_policy",
+          "liquidity"
+        ],
+        "asset_class": [
+          "bonds"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "Treasury Fiscal Data",
+      "url": "https://fiscaldata.treasury.gov/api-documentation/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "census",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "macro",
+          "trade"
+        ],
+        "topic": [
+          "demographics",
+          "housing",
+          "trade_flows"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "US Census",
+      "url": "https://www.census.gov/data/developers.html",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "cftc",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "regulator"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "positioning"
+        ],
+        "asset_class": [
+          "futures"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "CFTC COT",
+      "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "usda",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "agriculture",
+          "physical_economy"
+        ],
+        "topic": [
+          "production",
+          "agriculture_statistics"
+        ],
+        "asset_class": [
+          "commodity"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "USDA Quick Stats",
+      "url": "https://quickstats.nass.usda.gov/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-12"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "ecb",
+      "facets": {
+        "coverage": [
+          "EURO_AREA"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "macro",
+          "finance"
+        ],
+        "topic": [
+          "monetary_policy",
+          "credit",
+          "liquidity"
+        ],
+        "asset_class": [
+          "rates",
+          "fx"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "ECB",
+      "url": "https://data.ecb.europa.eu/help/getting-data-web-services-sdmx-0",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-04"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "bis",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "international_organization"
+        ],
+        "domain": [
+          "macro",
+          "finance"
+        ],
+        "topic": [
+          "credit",
+          "banking",
+          "liquidity",
+          "exchange_rates"
+        ],
+        "asset_class": [
+          "fx",
+          "rates"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "BIS",
+      "url": "https://data.bis.org/help/tools",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-04"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "imf",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "international_organization"
+        ],
+        "domain": [
+          "macro",
+          "finance"
+        ],
+        "topic": [
+          "growth",
+          "public_debt",
+          "reserves",
+          "capital_flows"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "IMF",
+      "url": "https://data.imf.org/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-04"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "oecd",
+      "facets": {
+        "coverage": [
+          "MULTI_COUNTRY"
+        ],
+        "source_role": [
+          "international_organization"
+        ],
+        "domain": [
+          "macro",
+          "trade"
+        ],
+        "topic": [
+          "growth",
+          "leading_indicators",
+          "trade_flows"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "OECD",
+      "url": "https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-04"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "eurostat",
+      "facets": {
+        "coverage": [
+          "EU"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "macro",
+          "trade"
+        ],
+        "topic": [
+          "inflation",
+          "growth",
+          "employment",
+          "demographics",
+          "trade_flows"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-04"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "world-bank",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "international_organization"
+        ],
+        "domain": [
+          "macro"
+        ],
+        "topic": [
+          "growth",
+          "demographics",
+          "development"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "World Bank",
+      "url": "https://data.worldbank.org/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-04"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "sec-edgar",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "regulator"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "filings",
+          "fundamentals",
+          "fund_holdings",
+          "ownership",
+          "corporate_events"
+        ],
+        "asset_class": [
+          "equity",
+          "fund",
+          "etf"
+        ],
+        "data_kind": [
+          "documents",
+          "financial_statements",
+          "holdings",
+          "events"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "SEC EDGAR",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-06",
+        "ACQ-11"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "alpaca",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "vendor"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "prices",
+          "market_activity"
+        ],
+        "asset_class": [
+          "equity",
+          "etf"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "Alpaca Market Data",
+      "url": "https://alpaca.markets/data",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "binance-archives",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "exchange"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "prices",
+          "market_activity"
+        ],
+        "asset_class": [
+          "crypto"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "bulk"
+        ]
+      },
+      "name": "Binance public archives",
+      "url": "https://github.com/binance/binance-public-data",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "yahoo-finance",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "aggregator"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "prices",
+          "fundamentals"
+        ],
+        "asset_class": [
+          "equity",
+          "etf"
+        ],
+        "data_kind": [
+          "time_series",
+          "financial_statements"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "stooq",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "vendor"
+        ],
+        "domain": [
+          "finance"
+        ],
+        "topic": [
+          "prices"
+        ],
+        "asset_class": [
+          "unknown"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Stooq",
+      "url": "https://stooq.com/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "eia",
+      "facets": {
+        "coverage": [
+          "US"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "energy",
+          "physical_economy"
+        ],
+        "topic": [
+          "energy_markets",
+          "production",
+          "inventory"
+        ],
+        "asset_class": [
+          "commodity"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "EIA",
+      "url": "https://www.eia.gov/opendata/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-09"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "epias",
+      "facets": {
+        "coverage": [
+          "TR"
+        ],
+        "source_role": [
+          "market_infrastructure"
+        ],
+        "domain": [
+          "energy"
+        ],
+        "topic": [
+          "energy_markets",
+          "production",
+          "demand"
+        ],
+        "asset_class": [
+          "commodity"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "EPİAŞ",
+      "url": "https://seffaflik.epias.com.tr/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-09"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "entso-e",
+      "facets": {
+        "coverage": [
+          "EUROPE"
+        ],
+        "source_role": [
+          "market_infrastructure"
+        ],
+        "domain": [
+          "energy"
+        ],
+        "topic": [
+          "energy_markets",
+          "production",
+          "demand"
+        ],
+        "asset_class": [
+          "commodity"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "ENTSO-E",
+      "url": "https://transparency.entsoe.eu/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-09"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "un-comtrade",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "international_organization"
+        ],
+        "domain": [
+          "trade",
+          "physical_economy"
+        ],
+        "topic": [
+          "trade_flows"
+        ],
+        "asset_class": [
+          "commodity"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "UN Comtrade",
+      "url": "https://comtrade.un.org/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-10"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "eurostat-comext",
+      "facets": {
+        "coverage": [
+          "EU"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "trade"
+        ],
+        "topic": [
+          "trade_flows"
+        ],
+        "asset_class": [
+          "commodity"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Eurostat Comext",
+      "url": "https://ec.europa.eu/eurostat",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-10"
+      ],
+      "priority": "B",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "portwatch",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "international_organization"
+        ],
+        "domain": [
+          "trade",
+          "physical_economy"
+        ],
+        "topic": [
+          "shipping",
+          "port_activity"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "time_series",
+          "geospatial"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "IMF PortWatch",
+      "url": "https://portwatch.imf.org/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-12"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "copernicus",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "public_program"
+        ],
+        "domain": [
+          "climate",
+          "physical_economy"
+        ],
+        "topic": [
+          "remote_sensing",
+          "climate_observation"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "geospatial"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "Copernicus",
+      "url": "https://dataspace.copernicus.eu/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-12"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "nasa-earthdata",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "climate",
+          "physical_economy"
+        ],
+        "topic": [
+          "remote_sensing",
+          "climate_observation"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "geospatial"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "NASA Earthdata",
+      "url": "https://www.earthdata.nasa.gov/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-12"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "gdelt",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "research_project"
+        ],
+        "domain": [
+          "news",
+          "sentiment"
+        ],
+        "topic": [
+          "news_events"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "events",
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "GDELT",
+      "url": "https://gdeltproject.org/data.html",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-14"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "openalex",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "research_project"
+        ],
+        "domain": [
+          "science",
+          "technology"
+        ],
+        "topic": [
+          "research_publications",
+          "innovation"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "reference_data",
+          "relationships"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "OpenAlex",
+      "url": "https://help.openalex.org/api/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-15"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "crossref",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "nonprofit"
+        ],
+        "domain": [
+          "science"
+        ],
+        "topic": [
+          "research_publications"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "reference_data",
+          "relationships"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "Crossref",
+      "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-15"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "pubmed",
+      "facets": {
+        "coverage": [
+          "GLOBAL"
+        ],
+        "source_role": [
+          "public_authority"
+        ],
+        "domain": [
+          "science",
+          "health"
+        ],
+        "topic": [
+          "research_publications"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-15"
+      ],
+      "priority": "C",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "fred",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "aggregator"
+        ],
+        "domain": [
+          "macro",
+          "finance"
+        ],
+        "topic": [
+          "macro_indicators",
+          "vintages"
+        ],
+        "asset_class": [
+          "unknown"
+        ],
+        "data_kind": [
+          "time_series"
+        ],
+        "access_hint": [
+          "api"
+        ]
+      },
+      "name": "FRED/ALFRED",
+      "url": "https://fred.stlouisfed.org/legal/terms/",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-05"
+      ],
+      "priority": "C",
+      "status": "restricted_reference",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    },
+    {
+      "id": "openbb",
+      "facets": {
+        "coverage": [
+          "unknown"
+        ],
+        "source_role": [
+          "connector_catalog"
+        ],
+        "domain": [
+          "finance",
+          "macro"
+        ],
+        "topic": [
+          "provider_discovery"
+        ],
+        "asset_class": [
+          "not_applicable"
+        ],
+        "data_kind": [
+          "reference_data"
+        ],
+        "access_hint": [
+          "unknown"
+        ]
+      },
+      "name": "OpenBB provider catalog",
+      "url": "https://docs.openbb.co/odp/python/extensions/providers",
+      "source_record": "07-source-project-roadmap.md",
+      "acquisition_projects": [
+        "ACQ-07"
+      ],
+      "priority": "A",
+      "status": "research_candidate",
+      "classification_status": "provisional",
+      "operation_permission": "not_asserted",
+      "scope_note": "Discovery scope only; actual dataset coverage and capability require verification."
+    }
+  ]
+}
