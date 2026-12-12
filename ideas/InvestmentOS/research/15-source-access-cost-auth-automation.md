@@ -1,0 +1,94 @@
+# Source access, cost, authentication and automation filters
+
+Date: 2026-12-12. Owner clarification: filter source candidates by price, authentication and automated access; prefer unattended data collection where suitable. This is a research catalog extension, not a runtime registry, activation, new implementation task or data-access permission. Existing [faceted catalog](source-catalog-facets.json), [category ranks](14-category-source-depth-and-ranking.md), [SRC-004](10-fetch-only-connector-boundaries.md) and [registry contract](../specifications/15-P1-source-registry-and-export.md) remain binding.
+
+## Dimensions and semantics
+
+| Facet | Controlled vocabulary | Meaning |
+|---|---|---|
+| cost_model | free, free_tier, paid, unknown, usage_based | Fee model for the named path, not all datasets or rights. |
+| auth_method | account_login, api_key, api_key_secret, client_credentials, none, unknown | Credential type for this path; none only where documented public path. |
+| registration | approval_required, none, self_service, unknown | Initial provisioning; self_service may still require human setup. |
+| access_method | api_unspecified, bulk, local_import, rest, sdmx, unknown, websocket | Documented or candidate transport; api_unspecified is not confirmed REST. |
+| automation_level | credentialed, direct, local_only, unknown | Direct or credentialed machine path; unattended operation not runtime-tested; local_only means local import only, not upstream. |
+| rate_limit | documented, unknown | Documented policy or unknown, not unlimited. |
+| access_scope | institutional, personal, public, unknown | Provider audience for this path, not user's entitlement. |
+| verification_status | candidate, documented, unknown | Documented specific publisher path/conditions; candidate inherited research; unknown unresolved. |
+
+Profiles preserve cost, authentication and automation as a joint tuple for a named dataset/plan/path. Source-wide facet unions support discovery and display, not a conjunctive operational filter. Example: EIA has a free anonymous bulk-download facility and a free key-authenticated REST API; a query for free anonymous REST must not return EIA on that evidence. Some providers have multiple plans, separate public and institutional paths or different authentication for data and order submission. Never infer a free API from a free web page. No authentication is not no limits. Unknown does not match a concrete requirement. Fee-free does not imply data license, model input, training, storage or redistribution rights; access rights and activation remain independently evaluated.
+
+## Automation preference
+
+Prefer a documented direct free interface, then limited free and credentialed free paths, then paid machine interfaces when justified, then documented paths with cost unknown, then interactive/unknown candidates. All within actual task scope and lawful rights. Explicit profile priority values in the JSON enable sorting; lower is earlier. Existing family/category ranks and A/B/C acquisition priorities unchanged. A user may sort category-first or automation-first. For automation-first use the **best matching profile** (not the source-wide best profile), then category rank, then stable ID. Do not silently choose another plan, pay, register, submit credentials or bypass interactive controls. A keyed API can be automated after authorized initial setup; renewal, expiry, quotas, MFA and credential revocation require exact verification. No browser evasion or unattended login where interactive controls are required.
+
+Future filters in existing SourceOps registry/Edge: cost, auth, registration, access method, automation, rate-limit documentation, access audience and verification, together with previous topic/region/asset/family filters. Example: `family=fixed_income_credit AND cost_model IN (free,free_tier) AND automation_level IN (direct,credentialed) AND verification_status=documented`. Exact dataset binding, current access rights and budgets must be checked before actual collection. Additional operational typed metadata (currency/amount, plan, renewal, quota/window, format, incremental support, publication cadence, last checked) may be populated when verified, no inferred values. Secret values are never committed to catalog; store only credential types and secret references via authorized configuration/secret provider. SourceOps can periodically propose metadata updates from official docs, preserve evidence/date/diff, mark stale or conflicting details unknown, require reviewed changes for rights and activation. No new scheduled task is created by this documentation change; reuse existing orchestration when eligible.
+
+## Publisher-documented access paths
+
+| Source | Profile | Cost | Auth | Registration | Method | Automation | Evidence / caveat |
+|---|---|---|---|---|---|---|---|
+| SEC EDGAR | public-data | free | none | none | rest | direct | [doc 1](https://www.sec.gov/search-filings/edgar-application-programming-interfaces), [doc 2](https://www.sec.gov/about/webmaster-frequently-asked-questions), [doc 3](https://www.sec.gov/about/developer-resources) — Public read API, not filing API. SEC fair access maximum 10 requests/sec per user and declared User-Agent. |
+| JPX J-Quants | v2-free | free_tier | api_key | self_service | rest | credentialed | [doc 1](https://jpx-jquants.com/en/spec/quickstart), [doc 2](https://jpx-jquants.com/en/spec/rate-limits), [doc 3](https://jpx-jquants.com/en/help/plan) — Free plan restricted data/delay, documented 5 requests/min. Retail terms only. |
+| JPX J-Quants | v2-paid | paid | api_key | self_service | rest | credentialed | [doc 1](https://jpx-jquants.com/en/spec/quickstart), [doc 2](https://jpx-jquants.com/en/help/plan) — Tier-specific data, cost and quotas; separate Pro entitlement. |
+| Korea FSS OpenDART | public-disclosure | unknown | api_key | self_service | rest | credentialed | [doc 1](https://engopendart.fss.or.kr/index.do) — Publisher describes authentication key request. Cost, quotas and exact rights to verify. |
+| UK Companies House | public-read | unknown | api_key | self_service | rest | credentialed | [doc 1](https://developer.company-information.service.gov.uk/get-started), [doc 2](https://developer-specs.company-information.service.gov.uk/guides/authorisation) — Key for read-only public resources, no OAuth needed for this profile; fee evidence pending. |
+| TCMB EVDS | evds3-api | unknown | api_key | self_service | rest | credentialed | [doc 1](https://evds3.tcmb.gov.tr/hakkinda), [doc 2](https://evds3.tcmb.gov.tr/igmevdsms-dis/documents/showDocument?docId=4) — Current EVDS3 guide describes per-user key; fee evidence for current service pending. |
+| Alpaca Market Data | basic | free_tier | api_key_secret | self_service | rest | credentialed | [doc 1](https://docs.alpaca.markets/us/docs/about-market-data-api) — Free plan with limited feed, historical scope and request limits; IEX not full SIP. |
+| Alpaca Market Data | basic-stream | free_tier | api_key_secret | self_service | websocket | credentialed | [doc 1](https://docs.alpaca.markets/us/docs/about-market-data-api), [doc 2](https://docs.alpaca.markets/us/docs/streaming-market-data) — Entitlement and stream limits; no brokerage order access. |
+| Alpaca Market Data | plus | paid | api_key_secret | self_service | rest | credentialed | [doc 1](https://docs.alpaca.markets/us/docs/about-market-data-api) — Paid plan; current plan table lists USD 99/month, recheck before purchase; no purchase authorized. |
+| OpenFIGI | anonymous-mapping | free | none | none | rest | direct | [doc 1](https://www.openfigi.com/api/documentation), [doc 2](https://www.openfigi.com/api/overview) — Lower request and job limits; mapping only, not prices. |
+| OpenFIGI | keyed-mapping | free | api_key | self_service | rest | credentialed | [doc 1](https://www.openfigi.com/api/documentation), [doc 2](https://www.openfigi.com/about/features) — Higher documented limits with free key. |
+| Treasury Fiscal Data | fiscal-data | free | none | none | rest | direct | [doc 1](https://fiscaldata.treasury.gov/api-documentation/) — Publisher offers data without charge; public GET examples require no credentials. Endpoint/version-specific pagination. |
+| FINRA | public-credential | free_tier | client_credentials | self_service | rest | credentialed | [doc 1](https://developer.finra.org/support?field_faq_category=471), [doc 2](https://developer.finra.org/docs), [doc 3](https://developer.finra.org/node/1146) — Public credential no fee and 10 GB/month per FAQ; not all TRACE datasets. |
+| FINRA | organization | paid | client_credentials | approval_required | rest | credentialed | [doc 1](https://developer.finra.org/fees), [doc 2](https://developer.finra.org/support), [doc 3](https://developer.finra.org/terms-and-conditions) — Firm and organizational access and fee arrangements vary. Separate actual data subscription and entitlements; not proof of TRACE historical access. |
+| ECB | public-sdmx | unknown | none | none | sdmx | direct | [doc 1](https://data.ecb.europa.eu/help/getting-data-web-services-sdmx-0), [doc 2](https://data.ecb.europa.eu/help/api/useful-tips) — Public wget example without credentials; not all supervisory or other datasets. Fee evidence not separately checked. |
+| BIS | public-sdmx | unknown | none | none | sdmx | direct | [doc 1](https://data.bis.org/help/tools), [doc 2](https://stats.bis.org/api-doc/v2/) — Public statistical API documentation; cost and upstream data restrictions to review. |
+| Sveriges Riksbank rates API | anonymous | free | none | none | rest | direct | [doc 1](https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/retrieving-interest-rates-and-exchange-rates-via-api/faq--the-api-for-interest-rates-and-exchange-rates/) — 5 calls/min and 1000/day per IP per current FAQ; indicative rates only. |
+| Sveriges Riksbank rates API | registered | free | api_key | self_service | rest | credentialed | [doc 1](https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/retrieving-interest-rates-and-exchange-rates-via-api/faq--the-api-for-interest-rates-and-exchange-rates/) — 200/min, 30000/week, endpoint exceptions; separate test and production keys. |
+| New York Fed | markets-public | unknown | none | none | rest | direct | [doc 1](https://markets.newyorkfed.org/static/docs/markets-api.html), [doc 2](https://www.newyorkfed.org/privacy/termsofuse) — Public markets API examples, not permissioned services; fee evidence pending. |
+| Bank of Canada bond yields | valet | free | none | none | rest | direct | [doc 1](https://www.bankofcanada.ca/valet-api-how-to/) — No fee, account or key; follow request-limit guidance, numerical quota not asserted. |
+| BLS | v1-public | free | none | none | rest | direct | [doc 1](https://www.bls.gov/developers/home.htm), [doc 2](https://www.bls.gov/bls/api_features.htm) — Limited v1 access; lower quotas and no v2-only features. |
+| BLS | v2-registered | free | api_key | self_service | rest | credentialed | [doc 1](https://www.bls.gov/developers/api_faqs.htm), [doc 2](https://www.bls.gov/bls/api_features.htm) — Registration and key required for v2 features; recheck quotas/key renewal. |
+| BEA | published-statistics | free | api_key | self_service | rest | credentialed | [doc 1](https://apps.bea.gov/API/swagger/index.htm), [doc 2](https://www.bea.gov/open-data), [doc 3](https://apps.bea.gov/API/signup/) — Free registration and unique user ID; exact limits and terms to confirm. |
+| Eurostat | statistics-api | free | none | none | rest | direct | [doc 1](https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-introduction), [doc 2](https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started/api) — Public REST examples without credentials; latest release not historical vintage. |
+| Eurostat | sdmx-api | free | none | none | sdmx | direct | [doc 1](https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-introduction) — Separate formats and asynchronous requests; no historical-vintage assumption. |
+| OECD | public-sdmx | free | none | none | sdmx | direct | [doc 1](https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html), [doc 2](https://sdmx.oecd.org/public) — Free subject to terms; use request limits. |
+| Statistics Canada WDS | wds | unknown | none | none | rest | direct | [doc 1](https://www.statcan.gc.ca/en/developers/wds/user-guide) — Public WDS request examples; cost evidence separately pending, not microdata. |
+| Australian Bureau of Statistics | sdmx-public | free | none | none | sdmx | direct | [doc 1](https://www.abs.gov.au/statistics/application-programming-interfaces-apis/data-api-user-guide) — Free without key; exact limits and beta conditions. |
+| World Bank | indicators-v2 | unknown | none | none | rest | direct | [doc 1](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation) — No authentication; dataset fee/reuse terms to be confirmed separately; not procurement. |
+| FDIC BankFind | bankfind-api | unknown | none | none | rest | direct | [doc 1](https://api.fdic.gov/banks/docs/), [doc 2](https://banks.data.fdic.gov/bankfind-suite/bulkdata) — Current docs say key not required yet; future key requirement announced; verify prior to use. Cost not independently checked. |
+| EIA | open-api | free | api_key | self_service | rest | credentialed | [doc 1](https://www.eia.gov/opendata/), [doc 2](https://www.eia.gov/opendata/v1/register.php) — Free key and API terms; exact quotas verify before scheduling. |
+| EIA | bulk-download | free | none | none | bulk | direct | [doc 1](https://www.eia.gov/opendata/), [doc 2](https://www.eia.gov/opendata/v1/register.php) — No key needed for bulk facility; not all API datasets guaranteed. |
+| EPİAŞ | transparency-services | free | account_login | self_service | rest | credentialed | [doc 1](https://www.epias.com.tr/faq/epias-seffaflik-platformunu-nasil-kullanabilirim-platformu-kullanmak-ucretli-midir/), [doc 2](https://www.epias.com.tr/genel/seffaflik-platformu-ve-web-servislere-erisim-yonetimi-degisikligi-hakkinda/), [doc 3](https://seffaflik-prp.epias.com.tr/reporting-service/technical/tr/index.html) — Free services, login required; documented service authentication path, token lifecycle and unattended session behavior require test; no bypass. |
+| openFDA | keyed | free | api_key | self_service | rest | credentialed | [doc 1](https://open.fda.gov/apis/authentication/) — Free key; documented 240/min, 120000/day per key. Page contradicts itself on keyless access; do not label keyless confirmed. |
+| USAspending | public-v2 | unknown | none | none | rest | direct | [doc 1](https://api.usaspending.gov/docs/endpoints) — Docs explicitly say authorization not needed; fee evidence separately pending. |
+| UN Comtrade | preview | free_tier | none | none | rest | direct | [doc 1](https://comtrade.un.org/en/api-docs), [doc 2](https://comtrade.un.org/en/subscriptions) — Preview limited; no complete history/bulk guarantee. |
+| UN Comtrade | free-key | free_tier | api_key | self_service | rest | credentialed | [doc 1](https://comtrade.un.org/en/api-docs), [doc 2](https://comtrade.un.org/en/subscriptions) — Free account subscription key and record/call quotas. |
+| UN Comtrade | premium | paid | api_key | self_service | rest | credentialed | [doc 1](https://comtrade.un.org/en/subscriptions) — Paid higher quotas and bulk products; license and plan-specific. |
+| Eurostat Comext | comext | free | none | none | rest | direct | [doc 1](https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-introduction) — Dedicated endpoint; dataset and size restrictions. |
+| OpenAlex | anonymous | free_tier | none | none | rest | direct | [doc 1](https://help.openalex.org/api/authentication/), [doc 2](https://help.openalex.org/access/pricing/) — Limited anonymous daily usage; pricing rules changed recently. |
+| OpenAlex | free-key | free_tier | api_key | self_service | rest | credentialed | [doc 1](https://help.openalex.org/api/authentication/), [doc 2](https://help.openalex.org/access/pricing/) — Free account/key gives USD 1 daily usage budget; subject to policy and rate limits. |
+| OpenAlex | usage | usage_based | api_key | self_service | rest | credentialed | [doc 1](https://help.openalex.org/access/pricing/), [doc 2](https://help.openalex.org/access/buying-and-renewing/) — Paid usage/budget and annual plans; no billing enrollment authorized. |
+| Crossref | public | free | none | none | rest | direct | [doc 1](https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication), [doc 2](https://www.crossref.org/fees) — Public pool without signup; polite identification is not authentication; metadata, not full article text. |
+| ClinicalTrials.gov | public-v2 | unknown | none | none | rest | direct | [doc 1](https://clinicaltrials.gov/data-about-studies/api-migration) — Public retrieval examples without keys; precise fee and quota policy not separately verified. |
+
+## Research coverage and verification
+
+349 catalog records, 367 scoped access profiles, 31 sources with 44 publisher-documented paths. 12 sources have at least one documented no-fee keyless direct path; 20 have at least one documented free/free-tier direct or credentialed path. 318 sources still lack a publisher-documented access profile in this pass. Existing API/bulk/import hints inherited without assuming price/auth; explicitly described commercial candidate products tagged paid only at candidate evidence level. Unknown values remain searchable and excluded by strict concrete filters. Source-level union can contain unknown even when one profile is documented. No exact price asserted unless in the cited plan; no subscription or live call.
+
+Author checks (13/13 passed in catalog generation):
+- PASS: EIA free anonymous bulk
+- PASS: EIA no false free anonymous REST
+- PASS: Alpaca free tier requires credential
+- PASS: Alpaca no false free/no-auth match
+- PASS: OpenFIGI both paths
+- PASS: BLS keyless v1 and keyed v2
+- PASS: Restricted FRED excluded
+- PASS: Unknown not free
+- PASS: All rows have profiles
+- PASS: No permissions changed
+- PASS: Unique IDs
+- PASS: Facet unions match profiles
+- PASS: No rank changes
+
+No runtime endpoint, actual credentials, payment, rights approval, independent review or scheduler implementation verified. Existing schema/gates and runtime permission state unchanged. FRED/ALFRED restricted. Current source priority sorting remains unchanged unless automation-first is requested. Future work: verify remaining profiles incrementally by family/category priority; do not require all sources to be integrated or all metadata to be known before core release.
