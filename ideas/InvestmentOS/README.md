@@ -33,6 +33,7 @@ Start with [DevelopmentPlan.md](DevelopmentPlan.md) — 62 development cards, ph
 | [Native and diagram verification](research/16-native-and-diagram-verification.md) | Actual native SQLite partial pass, preserved probe lock and seven successful Mermaid renders |
 | [Native Arrow/Parquet/DuckDB verification](research/17-native-arrow-parquet-verification.md) | Actual NP02 family and NP04 physical partial pass; exact verified probe lock |
 | [Native canonical/schema verification](research/18-native-canonical-schema-verification.md) | Actual NP05 partial pass, 71 structural cases and exact locked retry evidence |
+| [Native SQLite stress verification](research/19-native-sqlite-stress-verification.md) | Actual NP03 concurrency, checkpoint, process-death and backup evidence |
 | [Fetch-only connector boundaries (SRC-004)](research/10-fetch-only-connector-boundaries.md) | Owner-directed separation of source access, orchestration, canonical data and storage; independent lightweight connector packages |
 | [Agent workflow](AGENTS.md) | Incremental commit/push and coordination |
 
