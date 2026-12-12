@@ -989,6 +989,14 @@
         {
           "path": "specifications/28-P1-collection-orchestration.md",
           "git_blob": "584df4e498cf986a0c2dea6590aa2e2cc1b98298"
+        },
+        {
+          "path": "specifications/29-P1-cpi-journey.md",
+          "git_blob": "1425ddcd255c4cd87bcf3e765c169d03415dd6e5"
+        },
+        {
+          "path": "fixtures/design/checks/cpi_journey.py",
+          "git_blob": "93535b25cca41509c414a10daa91667761a015da"
         }
       ],
       "expected_native_output_refs": [],
@@ -1047,6 +1055,14 @@
         {
           "path": "fixtures/design/coverage-proof-semantics.json",
           "git_blob": "86f51222a325c349cd98548fe2ca2418425bda84"
+        },
+        {
+          "path": "specifications/29-P1-cpi-journey.md",
+          "git_blob": "1425ddcd255c4cd87bcf3e765c169d03415dd6e5"
+        },
+        {
+          "path": "fixtures/design/checks/cpi_journey.py",
+          "git_blob": "93535b25cca41509c414a10daa91667761a015da"
         }
       ],
       "expected_native_output_refs": [],
@@ -1118,6 +1134,14 @@
         {
           "path": "fixtures/design/p1-result-types.json",
           "git_blob": "a86b0d91eeda40a6463495313f3eebc2bdbeca43"
+        },
+        {
+          "path": "specifications/29-P1-cpi-journey.md",
+          "git_blob": "1425ddcd255c4cd87bcf3e765c169d03415dd6e5"
+        },
+        {
+          "path": "fixtures/design/checks/cpi_journey.py",
+          "git_blob": "93535b25cca41509c414a10daa91667761a015da"
         }
       ],
       "expected_native_output_refs": [],
@@ -1551,6 +1575,22 @@
         {
           "path": "fixtures/design/provider-semantics.json",
           "git_blob": "1a193c65089cb0e52684d76de6552a9be81f05ef"
+        },
+        {
+          "path": "specifications/29-P1-cpi-journey.md",
+          "git_blob": "1425ddcd255c4cd87bcf3e765c169d03415dd6e5"
+        },
+        {
+          "path": "fixtures/design/checks/cpi_journey.py",
+          "git_blob": "93535b25cca41509c414a10daa91667761a015da"
+        },
+        {
+          "path": "fixtures/design/checks/cpi_wire.py",
+          "git_blob": "fde3589fb56f78f681356cdc510cd1c6f045f096"
+        },
+        {
+          "path": "fixtures/design/checks/cpi_attempts.py",
+          "git_blob": "9a86dc0a576d12b825612a9323e933d2dbaf233f"
         }
       ],
       "expected_native_output_refs": [],
@@ -1613,6 +1653,14 @@
         {
           "path": "fixtures/design/sec-edgar-design.json",
           "git_blob": "7a22734ad704dfdc1ae886c7d21c786bf4f89240"
+        },
+        {
+          "path": "specifications/29-P1-cpi-journey.md",
+          "git_blob": "1425ddcd255c4cd87bcf3e765c169d03415dd6e5"
+        },
+        {
+          "path": "fixtures/design/checks/sec_boundaries.py",
+          "git_blob": "bf4a6be3867062bac22e57659a8671271cbf731d"
         }
       ],
       "expected_native_output_refs": [],
