@@ -1,5 +1,7 @@
 # Current design task ledger
 
+**Current review authority:** [ADR-REV-002](16-owner-delegated-design-acceptance.md), 2026-12-12, supersedes independent external *design* reviewer identity requirement only. D-REV-P0–P7 require actual owner-delegated or genuinely independent design acceptance, frozen evidence, findings and prerequisite closure. Do not fabricate independence; no technical gate or release/implementation review waived. Existing statuses remain unchanged.
+
 As of 2026-12-08. This is the live design-work queue, not a second implementation card register. Parent P0-D through P7-D and all implementation readiness statuses remain governed by card-register.json. A DONE below means the named finite design subtask met its own acceptance, not that an independent reviewer, runtime, release or enclosing gate passed. No application code is authorized.
 
 ## Work discipline
@@ -109,7 +111,7 @@ Owner instruction 2026-12-08: finish one layer at a time. Active scope is P1, it
 | D-RD | RD-D | D-BASE-01 | PARKED | Nonblocking extension; predesign and activation condition retained. |
 | D-EXT | EXT-D | D-BASE-01 | PARKED | Nonblocking extension; legal/security approval and demand required. |
 
-Current next task: NP05 native canonicalization/primitive/schema validation and NP04 remaining logical digest/descriptor compatibility, then remaining eligible NP01/03/06/07/08 and independent reviews. Physical NP04 and Arrow family NP02 subchecks complete; do not repeat without defect. No P2/app code.
+Current next task: complete NP05 native primitive/canonicalization/schema probe and NP04 logical digest/descriptor acceptance; remaining NP01/03/06/07/08, then actual owner-delegated P0/P1 review under ADR-REV-002. Do not rerun passed physical checks. P2 only after P1 exit; no application code.
 
 **Owner automation amendment (2026-12-12):** Resume autonomous execution hourly through all mandatory P0-D–P7-D design gates. This supersedes earlier disabled-task instructions, not the single-layer rule, native or independent evidence requirements, or the global prohibition on application code. A pending external job is a watch check, not verified progress. Reconcile actual run results, fix defects, commit and verify each coherent artifact, update handoff, and advance only on documented layer acceptance. No repetitive status or cosmetic commits. Escalate only genuine indispensable external blockers; pause after actual coding-readiness acceptance.
 
