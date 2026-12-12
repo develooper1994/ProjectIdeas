@@ -249,7 +249,7 @@ Every leaf has one owner, goal, prerequisites, exact allowed file set and future
 
 **Parent:** P1-02 · **Owner:** Data · **Product:** econ-data-core · **Version:** 0.1.0 / product 0.1.0 · **Status:** PLANNED · **Size:** medium
 
-**Goal / why:** Canonical batch publication and coverage; deliver the observable acceptance below within the parent product boundary.
+**Goal / why:** EconData Core owns canonical batch validation, publication and coverage, with physical writes via storage ports. The later snapshot assessment P1-06d is not a prerequisite for publishing valid evidence.
 
 **Needs:** P1-01, P0-04, P1-05, P1-02a plus global design gate and approved lock.
 
@@ -379,7 +379,7 @@ Every leaf has one owner, goal, prerequisites, exact allowed file set and future
 
 **Needs:** P1-02, P1-03, P1-06a, P1-06b plus global design gate and approved lock.
 
-**Decided:** 13,15,SRC-003; immutable JSONL/backup, exact bytes/count/root/profile; canonical identity owned by core; KAP/TEFAS live parity conditional.
+**Decided:** 13,15,SRC-003,SRC-004,COL-001; immutable JSONL/backup, exact bytes/count/root/profile; SourceOps binds and imports untrusted collector records via the EconData publication port, consumes authoritative receipts, and never assigns accepted_at/grade or writes canonical facts directly; Risk & Policy owns rights/budget authority; KAP/TEFAS live parity conditional.
 
 **Allowed files:** crates/sourceops/src/{registry,import}.rs; crates/storage/src/source_registry.rs; crates/sourceops/tests/collector_import.rs; fixtures/P1-06c/.
 
@@ -393,17 +393,17 @@ Every leaf has one owner, goal, prerequisites, exact allowed file set and future
 
 **Parent:** P1-06 · **Owner:** Data · **Product:** sourceops · **Version:** 0.1.0 / product 0.1.0 · **Status:** PLANNED · **Size:** medium
 
-**Goal / why:** Metric quality and source independence; deliver the observable acceptance below within the parent product boundary.
+**Goal / why:** One canonical metric-quality and provenance engine owned by EconData Core, plus SourceOps operational health. SourceOps remains the delivery coordinator; core owns the semantic modules and grade. Existing storage crate is packaging only: evidence modules are backend-independent, storage adapters own physical persistence. No new crate/service or duplicate evaluator.
 
 **Needs:** P1-02, P1-03, P1-06c plus global design gate and approved lock.
 
-**Decided:** 25,22,DL-I06; exact all-pairs rational tolerance, conservative freshness bound, reviewed independent clusters.
+**Decided:** 25,22,DL-I06,COL-001; exact all-pairs rational tolerance, conservative freshness bound, reviewed independent clusters. Core-owned typed assessment over published snapshots; SourceOps invokes read port and owns health, source-native origin declarations and repair coordination. No dependency cycle: P1-02b publishes structurally and semantically valid evidence, P1-06d evaluates eligibility later.
 
-**Allowed files:** crates/sourceops/src/{quality,provenance,health}.rs; crates/sourceops/tests/quality.rs; fixtures/P1-06d/.
+**Allowed files:** crates/storage/src/evidence/{mod,quality,provenance}.rs; crates/storage/tests/quality.rs; crates/sourceops/src/health.rs; crates/sourceops/tests/health.rs; crates/storage/src/lib.rs and crates/sourceops/src/lib.rs (exclusive shared-file claims, module registration only); fixtures/P1-06d/.
 
-**Test-first command(s):** `cargo test --locked -p investmentos-sourceops --test quality` (future acceptance; shared steps apply).
+**Test-first command(s):** `cargo test --locked -p investmentos-storage --test quality; cargo test --locked -p investmentos-sourceops --test health` (future acceptance; shared steps apply).
 
-**Accept:** 27 reference cases plus calendar/DST, required/optional source, transitive origin, unit/context/stale bound; unmet required grade => gap/abstain; V0 context only.
+**Accept:** 27 reference cases plus calendar/DST, required/optional source, transitive origin, unit/context/stale bound; unmet required grade => gap/abstain; V0 context only. Core assessment is the sole grade authority; SourceOps health counts and repair triggers consume typed outcomes, never duplicate or override grade; verify no storage-to-SourceOps dependency and no publication dependency on P1-06d.
 
 **Stop if:** No approved policy/calendar/independence => no V1/V2; never average conflict. Shared rollback, docs and reviewer/evidence requirements apply.
 
