@@ -28,6 +28,7 @@ Start with [DevelopmentPlan.md](DevelopmentPlan.md) — 62 development cards, ph
 | [Category source depth and ranking](research/14-category-source-depth-and-ranking.md) | Expanded all 24 families, ranked source lists and distinct machine-readable category ranks |
 | [Source access, cost and automation filters](research/15-source-access-cost-auth-automation.md) | Scoped access profiles, cost/auth/registration and automation-first discovery, evidence-backed metadata and unknown handling |
 | [COL-001: Data collection orchestration](specifications/28-P1-collection-orchestration.md) | End-to-end acquisition, eligibility, fetch-only boundaries, publication, recovery and automation design; P1 review input |
+| [COL-001: Collection diagrams](specifications/28a-P1-collection-diagrams.md) | Seven editable Mermaid diagrams covering ownership, activation, sequence, recovery, coverage, automation and repair |
 | [Fetch-only connector boundaries (SRC-004)](research/10-fetch-only-connector-boundaries.md) | Owner-directed separation of source access, orchestration, canonical data and storage; independent lightweight connector packages |
 | [Agent workflow](AGENTS.md) | Incremental commit/push and coordination |
 
