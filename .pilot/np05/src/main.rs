@@ -31,7 +31,7 @@ impl<'de> Deserialize<'de> for Strict {
 fn strict(s:&str)->Result<Value,serde_json::Error>{serde_json::from_str::<Strict>(s).map(|x|x.0)}
 fn read(s:&str)->Value{strict(&fs::read_to_string(s).unwrap()).unwrap()}
 fn canonical(v:&Value)->Vec<u8>{serde_json_canonicalizer::to_vec(v).unwrap()}
-fn digest(b:&[u8])->String{format!("{:x}",Sha256::digest(b))}
+fn digest(b:&[u8])->String{Sha256::digest(b).iter().map(|byte|format!("{byte:02x}")).collect::<Vec<_>>().join("")}
 fn decimal(s:&str)->Option<Decimal>{
  let u=s.strip_prefix('-').unwrap_or(s);
  let (a,b)=u.split_once('.').unwrap_or((u,""));
