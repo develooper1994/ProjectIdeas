@@ -56,3 +56,14 @@ Separate agent reproduction on bb14d90 and author corrections. These are design 
 | CPI-04 | Medium | P1-06a/d. Include the decoded preliminary marker in revision comparison. Removing P changes the revision even at the same value. Insignificant decimal zeros alone do not. |
 
 The model still assumes decoded unique month keys and one fixed source, policy context and epoch. Full request hashing, duplicate wire keys, raw footnotes, real quota settlement and provider transport remain separate integration checks.
+
+## Cross-provider collection checks · SourceOps 0.1.0
+
+The [attempt timeline](../fixtures/design/checks/cpi_attempts.py) tests the BLS profile and H08 with a synthetic monotonic clock. Reserve before each attempt, charge even a failed attempt and recheck authority after waiting. Under the fixture policy the earliest retry is the later of the shared quota opening and response completion plus max(backoff, Retry-After) plus recorded jitter. Deadline equality leaves no time to dispatch. A successful HTTP response only enters decoding. One serial worker with settled usage cannot establish cross-process atomicity.
+
+The [SEC boundary checks](../fixtures/design/checks/sec_boundaries.py) exercise SEC-09 through SEC-12 from the [pinned historical fixture](../fixtures/design/sec-edgar-design.json). The original unexecuted list describes that earlier checkpoint. This supplement models preflight, array shape, decoded byte counts and deadline decisions, without performing HTTP. Apply two distinctions when implementing P1-06b.
+
+* SEC-11 PARTIAL describes incomplete acquisition. Stop reading at the cap breach. Never publish a truncated JSON object or issue a partial receipt with zero accepted rows. Return a gap and no coverage proof. A separately approved extension would need its own new request.
+* [Provider contract 13](13-P1-provider-request-contract.md) limits v1 to registered submissions and companyfacts. The [profile](../research/05-sec-edgar-profile.md) mentions optional history files. These and companyconcept remain outside v1 even if the provider advertises them. Follow the P1-06b file ownership in the leaf brief over the older profile path.
+
+Run both scripts with Python from the InvestmentOS directory. Production acceptance still needs actual bounded transport, format parsing, parallel quota contention, durable recovery and revocation tests.
