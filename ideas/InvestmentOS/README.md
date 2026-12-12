@@ -21,6 +21,7 @@ Start with [DevelopmentPlan.md](DevelopmentPlan.md) — 62 development cards, ph
 | [Machine-readable card register](planning/card-register.json) | 62 parent cards + 7 subcards, product and release ownership, verified dependency structure |
 | [Source and acquisition roadmap](research/07-source-project-roadmap.md) | 15 independent connector candidates, source references, reuse and conditional release targets |
 | [Additional source catalog](research/09-source-catalog-expansion.md) | Candidate sources and tooling gaps, AI access and conditional discovery backlog; no live activation |
+| [Fetch-only connector boundaries (SRC-004)](research/10-fetch-only-connector-boundaries.md) | Owner-directed separation of source access, orchestration, canonical data and storage; independent lightweight connector packages |
 | [Agent workflow](AGENTS.md) | Incremental commit/push and coordination |
 
 Phase-specific cards and technical specifications are linked in the development plan. The documents below remain useful detailed historical design references; conflicts are resolved in the engineering baseline and source-rights decisions rather than silently overwritten.
