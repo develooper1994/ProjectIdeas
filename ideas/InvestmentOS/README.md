@@ -29,6 +29,7 @@ Start with [DevelopmentPlan.md](DevelopmentPlan.md) — 62 development cards, ph
 | [Source access, cost and automation filters](research/15-source-access-cost-auth-automation.md) | Scoped access profiles, cost/auth/registration and automation-first discovery, evidence-backed metadata and unknown handling |
 | [COL-001: Data collection orchestration](specifications/28-P1-collection-orchestration.md) | End-to-end acquisition, eligibility, fetch-only boundaries, publication, recovery and automation design; P1 review input |
 | [COL-001: Collection diagrams](specifications/28a-P1-collection-diagrams.md) | Seven editable Mermaid diagrams covering ownership, activation, sequence, recovery, coverage, automation and repair |
+| [Native and diagram verification](research/16-native-and-diagram-verification.md) | Actual native SQLite partial pass, preserved probe lock and seven successful Mermaid renders |
 | [Fetch-only connector boundaries (SRC-004)](research/10-fetch-only-connector-boundaries.md) | Owner-directed separation of source access, orchestration, canonical data and storage; independent lightweight connector packages |
 | [Agent workflow](AGENTS.md) | Incremental commit/push and coordination |
 
