@@ -37,6 +37,8 @@ Start with [DevelopmentPlan.md](DevelopmentPlan.md) — 62 development cards, ph
 | [Native Parquet logical verification](research/20-native-parquet-logical-verification.md) | Actual NP04 logical integrity and negative cases |
 | [Native Linux security verification](research/21-native-linux-security-verification.md) | Actual NP06 host credential, LUKS2 and kernel UID tests |
 | [Rust-first platform portability](planning/17-rust-first-platform-portability.md) | Nine design targets, full/portable-light profiles, OS adapter and CI qualification policy |
+| [Portable contract verification](research/22-portable-contract-verification.md) | Nine target build/run results, exact binary digests and ARMv7 retry |
+| [Extended native contract verification](research/23-extended-native-contract-verification.md) | Actual P0 capability, collector, config and PIT checks |
 | [Fetch-only connector boundaries (SRC-004)](research/10-fetch-only-connector-boundaries.md) | Owner-directed separation of source access, orchestration, canonical data and storage; independent lightweight connector packages |
 | [Agent workflow](AGENTS.md) | Incremental commit/push and coordination |
 
