@@ -1,0 +1,28 @@
+
+running 2 tests
+test preserve_provider_precision ... FAILED
+test reject_duplicate_value ... FAILED
+
+failures:
+
+---- preserve_provider_precision stdout ----
+
+thread 'preserve_provider_precision' (7740) panicked at tests/baseline.rs:5:5:
+assertion `left == right` failed
+  left: "1234567890.1234567"
+ right: "1234567890.123456789012345678"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- reject_duplicate_value stdout ----
+
+thread 'reject_duplicate_value' (7741) panicked at tests/baseline.rs:9:5:
+assertion failed: serde_json::from_str::<serde_json::Value>(r#"{"val":100,"val":103}"#).is_err()
+
+
+failures:
+    preserve_provider_precision
+    reject_duplicate_value
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+{"exit": 101, "elapsed_s": 1.954, "maxrss_kib": 127644}

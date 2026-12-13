@@ -1594,7 +1594,7 @@
         },
         {
           "path": "specifications/30-P1-collection-handoff.md",
-          "git_blob": "3864d86aaa3b202d309f2d2b91afa03ecdb2df04"
+          "git_blob": "621297ddc1057e0c9686cfdc8709d96c207ac2d5"
         },
         {
           "path": "research/29-collection-transport.md",
@@ -1611,6 +1611,30 @@
         {
           "path": "research/evidence/collection/Cargo.lock",
           "git_blob": "68c0116e14c2d05797eafdd4b0f154076ce24a6c"
+        },
+        {
+          "path": "research/30-collection-decode.md",
+          "git_blob": "d34180697f05f86b4704ab8757336aad77153308"
+        },
+        {
+          "path": "research/evidence/collection-decode/baseline.rs.txt",
+          "git_blob": "d31603e1f8ca4f96709124fb04f869ff6920df4a"
+        },
+        {
+          "path": "research/evidence/collection-decode/decode.rs.txt",
+          "git_blob": "d895c8eb9baa06372a5230d7d434e7943b6d1601"
+        },
+        {
+          "path": "research/evidence/collection-decode/Cargo.toml.txt",
+          "git_blob": "bb63c7d491db61e60db86185c6e65080babfb536"
+        },
+        {
+          "path": "research/evidence/collection-decode/Cargo.lock",
+          "git_blob": "f1b9c96f668b58a88ab155cf15eff3b2cf7bfa08"
+        },
+        {
+          "path": "research/evidence/collection-decode/results.txt",
+          "git_blob": "a875d7da38e9a1f547a34373fe13a298a4c622b9"
         }
       ],
       "expected_native_output_refs": [],
@@ -1684,7 +1708,7 @@
         },
         {
           "path": "specifications/30-P1-collection-handoff.md",
-          "git_blob": "3864d86aaa3b202d309f2d2b91afa03ecdb2df04"
+          "git_blob": "621297ddc1057e0c9686cfdc8709d96c207ac2d5"
         },
         {
           "path": "research/29-collection-transport.md",
@@ -1713,6 +1737,30 @@
         {
           "path": "contracts/v1/provider-parameters.schema.json",
           "git_blob": "b2c34659650ff964f0b495b98de5c30436e54901"
+        },
+        {
+          "path": "research/30-collection-decode.md",
+          "git_blob": "d34180697f05f86b4704ab8757336aad77153308"
+        },
+        {
+          "path": "research/evidence/collection-decode/baseline.rs.txt",
+          "git_blob": "d31603e1f8ca4f96709124fb04f869ff6920df4a"
+        },
+        {
+          "path": "research/evidence/collection-decode/decode.rs.txt",
+          "git_blob": "d895c8eb9baa06372a5230d7d434e7943b6d1601"
+        },
+        {
+          "path": "research/evidence/collection-decode/Cargo.toml.txt",
+          "git_blob": "bb63c7d491db61e60db86185c6e65080babfb536"
+        },
+        {
+          "path": "research/evidence/collection-decode/Cargo.lock",
+          "git_blob": "f1b9c96f668b58a88ab155cf15eff3b2cf7bfa08"
+        },
+        {
+          "path": "research/evidence/collection-decode/results.txt",
+          "git_blob": "a875d7da38e9a1f547a34373fe13a298a4c622b9"
         }
       ],
       "expected_native_output_refs": [],
@@ -1792,11 +1840,11 @@
         },
         {
           "path": "specifications/30-P1-collection-handoff.md",
-          "git_blob": "3864d86aaa3b202d309f2d2b91afa03ecdb2df04"
+          "git_blob": "621297ddc1057e0c9686cfdc8709d96c207ac2d5"
         },
         {
           "path": "fixtures/design/checks/collection_boundary.py",
-          "git_blob": "264a4d2c5f7a3a8d05365410186af37ea17c66df"
+          "git_blob": "92767545ae855a15ee16d8ff091f64a9f520f31c"
         },
         {
           "path": "fixtures/design/checks/cpi_attempts.py",
@@ -1813,6 +1861,10 @@
         {
           "path": "specifications/checks/quality_reference.py",
           "git_blob": "f44d1a35aa3239060cd9c61600f7cae364cae4be"
+        },
+        {
+          "path": "research/30-collection-decode.md",
+          "git_blob": "d34180697f05f86b4704ab8757336aad77153308"
         }
       ],
       "expected_native_output_refs": [],
@@ -1892,11 +1944,11 @@
         },
         {
           "path": "specifications/30-P1-collection-handoff.md",
-          "git_blob": "3864d86aaa3b202d309f2d2b91afa03ecdb2df04"
+          "git_blob": "621297ddc1057e0c9686cfdc8709d96c207ac2d5"
         },
         {
           "path": "fixtures/design/checks/collection_boundary.py",
-          "git_blob": "264a4d2c5f7a3a8d05365410186af37ea17c66df"
+          "git_blob": "92767545ae855a15ee16d8ff091f64a9f520f31c"
         },
         {
           "path": "fixtures/design/checks/cpi_attempts.py",
@@ -1917,6 +1969,10 @@
         {
           "path": "specifications/checks/quality_reference.py",
           "git_blob": "f44d1a35aa3239060cd9c61600f7cae364cae4be"
+        },
+        {
+          "path": "research/30-collection-decode.md",
+          "git_blob": "d34180697f05f86b4704ab8757336aad77153308"
         }
       ],
       "expected_native_output_refs": [],

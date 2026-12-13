@@ -160,3 +160,7 @@ The clean repeat following 4a6b0a7 reproduced the original physical probe execut
 ## 2026-12-13 · Bounded offline collection v1
 
 Start with [collection handoff](specifications/30-P1-collection-handoff.md). D-COL-05 closes the author-side collection design pass only. SEC-01–12 and PER-01/02 are now explicit. Eligibility assessment follows publication. The test transport is offline and the five-member lock is resolution evidence only. All provider activation, application readiness and delegated gate decisions remain separate. Do not widen the provider list to delay closure.
+
+## 2026-12-13 · Collection design and pilots only
+
+Owner explicitly retained the global design-only rule. [D-COL-06](research/30-collection-decode.md) supplements the [v1 handoff](specifications/30-P1-collection-handoff.md). The bounded synthetic author pass is complete, including the failed generic-decoder controls and corrected pilot results. Distinguish the seven final Rust tests from the earlier three transport tests. The manifest now pins 86 distinct inputs. No source activation or coding authorization. Continue outstanding D0-A work in the ledger without rerunning closed cases absent a new defect.

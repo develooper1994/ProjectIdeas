@@ -1,0 +1,26 @@
+# D-COL-06 · Offline collection validation
+
+2026-12-13 · Data · P1-06a–d · Review baseline cf8fb1a9a8d8a9cd026efd5947d72867717de722. Scope is author-side design and isolated verification only. No production adapter, application code, scheduler, live API request or provider activation. The [transport-only experiment](29-collection-transport.md) did not exercise native decoding. This experiment addresses that gap with reduced synthetic structures.
+
+## Findings and decisions
+
+| Finding | Observed behavior | Disposition and evidence |
+|---|---|---|
+| COL-R5 · high · numerical integrity | Generic serde_json::Value converts 1234567890.123456789012345678 to 1234567890.1234567. It also accepts two val members. | Keep the exact numeric token with RawValue, validate ordinary decimal form and H02 limits before any conversion. Typed fixed fields reject duplicate keys including escaped spellings. [Negative controls](evidence/collection-decode/negative.txt) and [corrected results](evidence/collection-decode/results.txt). |
+| COL-R6 · high · filing identity | Selecting the first matching accession without checking cardinality can silently pair a fact with conflicting metadata. | Require equal lengths and unambiguous accession identity first. Test out-of-order amendments and an unmatched accession. Preserve both values and the missing join. Production may coalesce proven identical entries before this step. |
+| COL-R7 · high · authority | Separate agent review and author reproduction showed resealed metadata with forged accepted_at, grade, boolean count, invalid capture time or coverage could pass the old reference check. | Restrict this single synthetic manifest to its exact fields, compare immutable values using canonical bytes and enforce integer counts. A valid hash never grants authority. Seven altered metadata variants rejected in the [bridge check](../fixtures/design/checks/collection_boundary.py). |
+| COL-R8 · medium · malformed input | A numeric 1e999 could overflow during Python decoding before canonical comparison. An initial deep-input test reached RECORD_HASH instead of RECORD_PARSE on this interpreter. | Reject floating tokens in the integer-only byte fixture before canonicalization. Explicitly limit that fixture to depth 32 before parsing. Verify 32/33, quoted brackets, NaN, 1e999 and 2,000 nested arrays. This is a fixture bound, not an extension of the provider wire contract. |
+
+The native specimen accepts a fixed Results group and legacy one-element array, excludes M13, and checks wrong identifiers, bad periods, duplicate values and lexical precision. The synthetic SEC specimen uses one concept, one unit and three recent filing fields. It exercises pairing, not the full SEC document shape. The decoded rows, dates and public availability decisions have separate [Python vectors](../fixtures/design/checks/sec_facts.py). Do not apply the small fixed structs as a full upstream schema. Unknown dynamic map entries need a strict duplicate-key check before conversion in the future adapter. Preserve unknown claimed availability as unknown.
+
+## Reproduction and provenance
+
+Linux x86_64, Rust 1.100.1, Cargo resolver 3, two jobs, warm dependency cache, no network sockets in test children. Work in a fresh disposable directory with the approved package cache. Use the [Linux launcher](evidence/np07-candidate/run_isolated.py). No Rust application target required.
+
+1. For the negative control copy the [previous test manifest](evidence/collection/Cargo.toml.txt) as Cargo.toml and its [lock](evidence/collection/Cargo.lock) as Cargo.lock. Copy [baseline](evidence/collection-decode/baseline.rs.txt) as tests/baseline.rs. Run the launcher with cargo test --locked --offline --test baseline. Both expectations failed as recorded, exit 101.
+2. In a separate directory use the [updated test manifest](evidence/collection-decode/Cargo.toml.txt) and [lock](evidence/collection-decode/Cargo.lock), named Cargo.toml and Cargo.lock. Copy [decode](evidence/collection-decode/decode.rs.txt) and [transport](evidence/collection/transport.rs.txt) as tests/decode.rs and tests/transport.rs. Run the launcher with cargo test --locked --offline --tests -j2. Four decoding tests and three transport tests passed. The three transport checks are repeats, not three additional distinct scenarios.
+3. Direct serde 1.0.230 derive and serde_json 1.0.157 raw_value introduce no new package versions. [Isolated audit](evidence/collection-decode/audit.json) covered 156 lock entries, no reported findings. Applied the same manifest substitution to the prior joint resolution. [Combined lock](evidence/collection-decode/joint-Cargo.lock) still has 315 records. [Combined audit](evidence/collection-decode/joint-audit.json) retains chrono maintenance warning. Cargo-audit 0.23.0, offline RustSec database 9af89d8dc6de67777f9d58b78106c8add835ea2b, no ignores. No combined build or new exception.
+
+## Decision boundary
+
+These findings close the bounded synthetic decode and bridge review only. No D-REV-P0 or D-REV-P1 approval. The terms and access documentation refresh for BLS and SEC was unavailable in this environment (proxy CONNECT 403). No live rights were inferred. Keep the [collection handoff](../specifications/30-P1-collection-handoff.md) release boundary and all global gates.

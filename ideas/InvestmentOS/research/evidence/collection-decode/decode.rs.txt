@@ -1,0 +1,162 @@
+// Synthetic compatibility tests only. Fixed 2025 CPI and one synthetic SEC concept.
+// The narrow structures intentionally describe the specimens, not full upstream schemas.
+use serde::Deserialize;
+use serde_json::{from_str, value::RawValue};
+use std::collections::BTreeSet;
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Fact {
+    accn: String,
+    val: Box<RawValue>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Unit {
+    #[serde(rename = "USD")]
+    usd: Vec<Fact>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Recent {
+    #[serde(rename = "accessionNumber")]
+    accessions: Vec<String>,
+    #[serde(rename = "acceptanceDateTime")]
+    accepted: Vec<String>,
+    form: Vec<String>,
+}
+
+fn valid_recent(r: &Recent) -> bool {
+    r.accessions.len() == r.accepted.len()
+        && r.accessions.len() == r.form.len()
+        && r.accessions.iter().collect::<BTreeSet<_>>().len() == r.accessions.len()
+}
+
+fn decimal(s: &str) -> bool {
+    if s.is_empty() || s.len() > 64 { return false; }
+    let unsigned = s.strip_prefix('-').unwrap_or(s);
+    let (whole, fraction) = match unsigned.split_once('.') {
+        Some((_, "")) => return false,
+        Some(parts) => parts,
+        None => (unsigned, ""),
+    };
+    let fraction = fraction.trim_end_matches('0');
+    !whole.is_empty() && !(whole.len() > 1 && whole.starts_with('0'))
+        && whole.bytes().chain(fraction.bytes()).all(|x| x.is_ascii_digit())
+        && fraction.len() <= 18
+        && format!("{whole}{fraction}").trim_start_matches('0').len() <= 28
+}
+
+#[test]
+fn exact_number_and_rejections() {
+    let raw = "1234567890.123456789012345678";
+    let input = format!(r#"{{"accn":"0000000001-26-000001","val":{raw}}}"#);
+    let f: Fact = from_str(&input).unwrap();
+    assert_eq!(f.val.get(), raw);
+    assert!(decimal(f.val.get()));
+    for token in ["1e3", "null", "true", "0.0000000000000000001",
+                  "10000000000000000000000000000", r#""100""#] {
+        let f: Fact = from_str(&input.replace(raw, token)).unwrap();
+        assert!(!decimal(f.val.get()));
+    }
+    for key in ["val", r#"v\u0061l"#] {
+        let ambiguous = input.replace(raw, &format!(r#"100,"{key}":103"#));
+        let err = from_str::<Fact>(&ambiguous).err().unwrap().to_string();
+        assert!(err.contains("duplicate field"));
+    }
+    assert!(from_str::<Unit>(r#"{"USD":[],"USD":[]}"#).is_err());
+}
+
+#[test]
+fn accession_join_preserves_amendment_and_unknown_availability() {
+    let facts: Unit = from_str(r#"{"USD":[
+      {"accn":"0000000001-26-000001","val":100.00},
+      {"accn":"0000000001-26-000002","val":103},
+      {"accn":"0000000001-26-000003","val":99}
+    ]}"#).unwrap();
+    let recent: Recent = from_str(r#"{
+      "accessionNumber":["0000000001-26-000002","0000000001-26-000001"],
+      "acceptanceDateTime":["2026-02-03T10:00:00Z","2026-02-02T10:00:00Z"],
+      "form":["10-K/A","10-K"]
+    }"#).unwrap();
+    assert!(valid_recent(&recent));
+    let joined: Vec<_> = facts.usd.iter().map(|fact| {
+        let i = recent.accessions.iter().position(|a| a == &fact.accn);
+        (fact.val.get(), i.map(|j| recent.form[j].as_str()))
+    }).collect();
+    assert_eq!(joined, [("100.00", Some("10-K")), ("103", Some("10-K/A")), ("99", None)]);
+    // The test never treats acceptanceDateTime as a public timestamp.
+    assert!(from_str::<Fact>(r#"{"val":1,"accn":"a","available":"forged"}"#).is_err());
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Month {
+    year: String,
+    period: String,
+    value: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Series {
+    #[serde(rename = "seriesID")]
+    id: String,
+    data: Vec<Month>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Group { series: Vec<Series> }
+
+#[test]
+fn reject_ambiguous_join_before_pairing() {
+    for sample in [
+        r#"{"accessionNumber":["a","a"],"form":["10-K","10-K/A"],"acceptanceDateTime":["t1","t2"]}"#,
+        r#"{"accessionNumber":["a"],"form":[],"acceptanceDateTime":["t"]}"#,
+        r#"{"accessionNumber":["a"],"form":["10-K"],"acceptanceDateTime":[]}"#,
+    ] {
+        let recent: Recent = from_str(sample).unwrap();
+        assert!(!valid_recent(&recent));
+    }
+}
+
+fn months(raw: &str) -> Option<Vec<String>> {
+    let group: Group = if raw.trim_start().starts_with('[') {
+        let [only]: [Group; 1] = from_str(raw).ok()?;
+        only
+    } else { from_str(raw).ok()? };
+    let [s]: [Series; 1] = group.series.try_into().ok()?;
+    if s.id != "CUUR0000SA0" || s.data.len() > 13 { return None; }
+    let mut seen = BTreeSet::new();
+    let mut values = vec![];
+    for item in s.data {
+        if item.year != "2025" || !seen.insert(item.period.clone()) { return None; }
+        if item.period == "M13" { continue; }
+        if !("M01"..="M12").contains(&item.period.as_str())
+            || item.period.len() != 3 || !item.period[1..].bytes().all(|x| x.is_ascii_digit())
+            || !decimal(&item.value) { return None; }
+        values.push(item.value);
+    }
+    Some(values)
+}
+
+#[test]
+fn bls_results_and_legacy_group() {
+    let group = r#"{"series":[{"seriesID":"CUUR0000SA0","data":[
+        {"year":"2025","period":"M01","value":"100.000"},
+        {"year":"2025","period":"M02","value":"103.00"},
+        {"year":"2025","period":"M13","value":"101.5"}
+    ]}]}"#;
+    for sample in [group.to_string(),format!(" \n[{group}]")] {
+        assert_eq!(months(&sample).unwrap(), ["100.000","103.00"]);
+        for (a,b) in [("M02","M01"),("M02","M14"),("2025","2024"),
+                      ("100.000","NaN"),("CUUR0000SA0","OTHER"),
+                      (r#""100.000""#,r#""100.000","value":"99""#)] {
+            assert!(months(&sample.replace(a,b)).is_none());
+        }
+    }
+    assert!(months(&format!("[{group},{group}]")).is_none());
+}

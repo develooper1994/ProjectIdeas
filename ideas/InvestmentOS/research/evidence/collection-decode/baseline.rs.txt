@@ -1,0 +1,10 @@
+#[test]
+fn preserve_provider_precision() {
+    let raw = "1234567890.123456789012345678";
+    let parsed: serde_json::Value = serde_json::from_str(raw).unwrap();
+    assert_eq!(parsed.to_string(), raw);
+}
+#[test]
+fn reject_duplicate_value() {
+    assert!(serde_json::from_str::<serde_json::Value>(r#"{"val":100,"val":103}"#).is_err());
+}

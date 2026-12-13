@@ -41,11 +41,37 @@ def rebound(body, **patch):
     return m
 
 
+def depth_ok(line):
+    # Bound this single-record test before deserialization, ignoring quoted brackets.
+    depth = 0
+    quoted = escaped = False
+    for byte in line:
+        if escaped:
+            escaped = False
+        elif quoted and byte == 92:
+            escaped = True
+        elif byte == 34:
+            quoted = not quoted
+        elif not quoted:
+            depth += int(byte in b"[{") - int(byte in b"]}")
+            if not 0 <= depth <= 32:
+                return False
+    return depth == 0 and not quoted
+
+
 def intake(m, data, *, grant=True, fence=True):
     if not grant or any(canonical(m.get(k)) != canonical(MANIFEST[k]) for k in BINDING):
         return "DENIED"
     if seal(m) != m.get("content_hash"):
         return "MANIFEST_HASH"
+    # This byte oracle permits only the pinned synthetic manifest and byte mutations.
+    # Compare canonical bytes to distinguish JSON booleans from integer counters.
+    mutable = {"byte_count", "record_count", "content_hash", "records_hash"}
+    if m.keys() != MANIFEST.keys() or any(
+            canonical(m[k]) != canonical(MANIFEST[k]) for k in MANIFEST.keys() - mutable):
+        return "MANIFEST_SHAPE"
+    if any(type(m[k]) is not int or m[k] < 0 for k in ("byte_count", "record_count")):
+        return "MANIFEST_SHAPE"
     if len(data) != m["byte_count"]:
         return "BYTE_COUNT"
     if digest(data) != m["records_hash"]:
@@ -56,9 +82,12 @@ def intake(m, data, *, grant=True, fence=True):
     if len(lines) != m["record_count"]:
         return "ROW_COUNT"
     for line in lines:
+        if not depth_ok(line):
+            return "RECORD_PARSE"
         try:
-            r = json.loads(line.decode(), object_pairs_hook=unique, parse_constant=reject_constant)
-        except ValueError:
+            r = json.loads(line.decode(), object_pairs_hook=unique, parse_constant=reject_constant,
+                           parse_float=reject_constant)
+        except (ValueError, RecursionError):
             return "RECORD_PARSE"
         if not isinstance(r, dict) or r.keys() != ORIGINAL.keys():
             return "SHAPE"
@@ -67,7 +96,7 @@ def intake(m, data, *, grant=True, fence=True):
         if seal(r) != r["content_hash"]:
             return "RECORD_HASH"
         # The synthetic allowlist includes exactly one record with unknown availability.
-        if r != ORIGINAL:
+        if canonical(r) != canonical(ORIGINAL):
             return "UNREVIEWED"
     if len(lines) != 1:
         return "UNREVIEWED"
@@ -87,6 +116,23 @@ class ImportReview(unittest.TestCase):
             cases[key] = rebound(raw, record_count=2 if key=="BLANK_LINE" else 1), raw
         self.assertEqual({k:intake(*v) for k,v in cases.items()},
                          {c["id"]:c["expected"] for c in FIXTURE["expected_cases"]})
+
+    def test_depth_boundary(self):
+        self.assertTrue(depth_ok(b"[" * 32 + b"]" * 32))
+        self.assertFalse(depth_ok(b"[" * 33 + b"]" * 33))
+        self.assertTrue(depth_ok(canonical({"value": '"[' * 40})))
+
+    def test_unrepresentable_record(self):
+        for invalid in (b"1e999", b"NaN", b"[" * 2000 + b"]" * 2000):
+            raw = BODY.replace(b'"100"', invalid)
+            self.assertEqual(intake(rebound(raw), raw), "RECORD_PARSE")
+
+    def test_resealed_manifest(self):
+        for patch in ({"accepted_at":"forged"}, {"grade":"V2"}, {"record_count":True},
+                      {"record_count":1.0}, {"byte_count":float(len(BODY))},
+                      {"captured_at":"1900-01-01T00:00:00.000000Z"}, {"coverage":"forged"}):
+            with self.subTest(patch=patch):
+                self.assertEqual(intake(rebound(BODY, **patch), BODY), "MANIFEST_SHAPE")
 
     def test_resealed_untrusted_data(self):
         for key in BINDING:
