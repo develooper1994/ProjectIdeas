@@ -1,4 +1,7 @@
 """Offline Draft 2020-12 design verification. No source calls or runtime approval."""
+from datetime import datetime
+from urllib.parse import urlsplit
+import re
 import hashlib
 import json
 import sys
@@ -31,6 +34,32 @@ for name, expected in inputs.items():
 schemas = {k: v for k, v in data.items() if k.endswith('.schema.json')}
 registry = Registry().with_resources((s['$id'], Resource.from_contents(s)) for s in schemas.values())
 checker = FormatChecker()
+
+# The only URL in these pinned vectors is a documentation-only HTTPS URI.
+# Do not claim general URI conformance from this fixture-specific check.
+@checker.checks("uri")
+def fixture_uri(value):
+    if not isinstance(value, str):
+        return True
+    # Restrict this offline test profile to HTTPS DNS names and unreserved paths.
+    if not re.fullmatch(r"https://[A-Za-z0-9.-]+/[A-Za-z0-9._~/-]*", value):
+        return False
+    host = urlsplit(value).hostname
+    return bool(host and len(host) <= 253 and all(
+        re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label)
+        for label in host.split(".")))
+
+
+@checker.checks("date-time", raises=ValueError)
+def fixture_instant(value):
+    if not isinstance(value, str):
+        return True
+    if not re.fullmatch(schemas["p1.schema.json"]["$defs"]["Instant"]["pattern"], value):
+        return False
+    datetime.fromisoformat(value)
+    return True
+
+
 counts = {'meta': 0, 'refs': 0, 'structural': 0, 'semantic': 0}
 
 def walk(value, schema):
@@ -75,6 +104,11 @@ pit = data['p1-pit.json']
 for target, values in [('Observation', pit['rows']), ('RightsPolicy', pit['rights']), ('QuerySpec', [c['query'] for c in pit['cases']])]:
     for i, obj in enumerate(values):
         validate(f'{target}-{i}', target, obj)
+for bad in ("fixture-rights", "https://", "https://invalid host", "https://investmentos.invalid/fixture-rights\n"):
+    validate("invalid terms URI", "RightsPolicy", {**pit["rights"][0], "terms_url": bad}, False)
+for bad in ("2026-02-29T00:00:00.000000Z", "2026-02-01T24:00:00.000000Z",
+            "2026-02-01T00:00:00.0000009Z", "2026-02-01T00:00:00.000000Z\n"):
+    validate("invalid instant", "Instant", bad, False)
 for c in pit['negative_cases']:
     if c['id'] in ('NEG-01', 'NEG-02', 'NEG-03', 'NEG-04'):
         base = pit['rows'][0] if c['target'] == 'Observation' else pit['cases'][0]['query']
