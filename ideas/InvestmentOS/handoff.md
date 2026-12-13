@@ -172,3 +172,7 @@ Owner explicitly retained the global design-only rule. [D-COL-06](research/30-co
 ## 2026-12-13 · D-COL-08 on work
 
 [Review of c9f7536](research/31-collection-acceptance.md) accepts the corrected offline pilot evidence only. COL-R11 remains open under D0-A. No change to P0-D, P1-D or live access.
+
+## 2026-12-13 · D-COL-09 readiness review
+
+[Review](research/33-collection-readiness-review.md) of ea7801f, merged with D-COL-08. COL-R12: Core stage 0/1 and baseline B11 (US-first multi-asset, early option archive) have no card or release mapping, and the v1 provider union has no US market price source; owner decision. COL-R14/R15 SEC size-cap and acceptance-zone rules added to the profile with vectors. The [Windows supplement](research/34-windows-native-supplement.md) adds D0A-L2 (prebuilt NASM objects) to the joint native review; chrono remains open. Remaining items: [closure list](planning/19-collection-design-closure.md).

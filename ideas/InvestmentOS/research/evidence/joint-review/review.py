@@ -87,6 +87,6 @@ for folder in ("specifications/sql","specifications/checks","fixtures/design/che
         assert out.strip(), key
         outcomes[key] = "PASS"
 tests = run(["-m","unittest","discover","-s","fixtures/design/checks","-p","*.py"])
-assert "Ran 39 tests" in tests and tests.strip().endswith("OK")
+assert "Ran 47 tests" in tests and tests.strip().endswith("OK")
 print(json.dumps(dict(cards=len(cards),pins=pins,planned=len(leaves),pit_permutations=n,
-                      collection=39,scripts=outcomes),indent=2,sort_keys=True))
+                      collection=47,scripts=outcomes),indent=2,sort_keys=True))
