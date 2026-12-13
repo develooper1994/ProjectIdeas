@@ -3,7 +3,7 @@
   "status": "AUTHOR_CANDIDATE_NOT_READY",
   "register_ref": {
     "path": "planning/card-register.json",
-    "git_blob": "7978583741208cd9f0bbe497f60d8bdfac0ae98d"
+    "git_blob": "4808bec72a80485ff1378041e07590d4541e2ed1"
   },
   "brief_ref": {
     "path": "planning/11-P0-P1-leaf-briefs.md",

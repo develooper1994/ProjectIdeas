@@ -21,7 +21,7 @@ Traceability: MasterPlan §18 P0; R01,R12,R15; T01,T07,T08,T14,T16,T20.
 
 ## P0-D — Design gate, no code
 
-**Owner:** Architect + independent reviewer · **Depends on:** — · **Status:** BLOCKED
+**Owner:** Architect + independent reviewer · **Depends on:** — · **Status:** VERIFIED · [Design decision](../../planning/20-design-acceptance.md)
 
 **Target paths / artifacts:** planning/; contracts/v1/ design; dependency approval register (future implementation repository unless design artifact).
 
@@ -29,7 +29,7 @@ Traceability: MasterPlan §18 P0; R01,R12,R15; T01,T07,T08,T14,T16,T20.
 
 **Acceptance fixtures / expected behavior:** All dependency versions and source conditions pinned; no critical open conflicts; exact reference commands and fixture hashes recorded; all planned phase design cards tracked.
 
-**Failure handling / exclusions:** BLOCKED until independent review and compatibility/rights evidence. No dependency installation or implementation in this planning repository.
+**Failure handling / exclusions:** Reopen on incompatible dependency or rights evidence. No dependency installation or implementation in this planning repository.
 
 **Before READY:** freeze exact signatures, schemas, dependencies/versions, input fixture and expected output files, test command, resource budget, threat/rights check and reviewer approval; no ambiguous design delegated. Design cards produce these artifacts, not application code. **Done:** acceptance evidence linked, docs updated, checkpoint committed and pushed.
 

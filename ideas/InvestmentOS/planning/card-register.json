@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "design_revision": "0.3.0-proposed",
-  "date": "2026-12-10",
+  "date": "2026-12-13",
   "status": "design-only; no implementation release published",
   "global_core_design_gate_ids": [
     "P0-D",
@@ -474,7 +474,7 @@
       "target_investmentos_version": "0.0.0-design",
       "conditional": false,
       "activation": null,
-      "status": "BLOCKED",
+      "status": "VERIFIED",
       "requirements": [],
       "tests": [],
       "acceptance_source": "phases/P0-foundation/Cards.md",
@@ -628,7 +628,7 @@
       "target_investmentos_version": "0.0.0-design",
       "conditional": false,
       "activation": null,
-      "status": "BLOCKED",
+      "status": "VERIFIED",
       "requirements": [],
       "tests": [],
       "acceptance_source": "phases/P1-evidence-data/Cards.md",
@@ -3036,6 +3036,6 @@
     "conditional_core_dependencies": 0,
     "requirement_groups_mapped": 15,
     "test_groups_mapped": 20,
-    "limitations": "Expanded DAG validated including parent completion edges. P0/P1 exact design briefs; native lock and independent review pending; no READY. Other phases remain parent-level."
+    "limitations": "P0-D and P1-D design verified under ADR-REV-002. Six remaining design gates and application-specific evidence block READY. No execution or release approval."
   }
 }

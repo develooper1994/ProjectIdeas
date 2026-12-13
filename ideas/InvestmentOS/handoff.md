@@ -2,6 +2,10 @@
 
 [Tasarım rehberi](TASARIM.md)
 
+**2026-12-13 · main · Design only.** [P0-D and P1-D approved](planning/20-design-acceptance.md) under owner delegation. [P2 design](phases/P2-research-runtime/Cards.md) is next. No application, live sources or release. Keep the joint lock for synthetic evidence only. Review the [native restrictions](research/32-joint-native-review.md) before selecting an application lock. Prefer standard facilities, reuse existing packages and justify additional dependencies.
+
+## Historical checkpoints
+
 **Checkpoint:** 2026-12-10. **Branch:** main. **Active layer:** P1 Data Layer. **Scope:** design and reference verification only. **No application code or P2 entry before required gates.** Owner removed the 13:00 deadline and re-enabled autonomous hourly execution on 2026-12-12.
 
 ## Read first
@@ -43,7 +47,7 @@ python ideas/InvestmentOS/specifications/sql/maintenance_integration_reference.p
 
 Current session environment verified Python 3.13.5/SQLite 3.46.1, no cargo/rustc, pyarrow or DuckDB; GitHub DNS lookup failed (exit 2). GitHub connector read/write works. Previously cached exact SQL was found in /tmp/investmentos-p1 and copied into /tmp/iosconfig; do not assume another agent has those files. A normal authorized checkout should use actual repository bytes.
 
-## Next tasks — external gates only
+## Earlier external gates (superseded)
 
 1. **D0-A native compatibility pilot:** obtain an approved isolated Rust environment with dependency access. Read [DEP-001/002](research/03-dependency-security.md), S00, STOR-001, H01–H10 and exact physical schema. Test actual linked SQLite minimum specified in DEP-002, WAL/FULL/FK, native driver/Arrow/Parquet/DuckDB interoperability, exact canonicalization/decimal/UTC roundtrip and OS key/encryption compatibility. Pin actual compatible versions, feature matrix, dependency lock, license/SBOM and advisory evidence. This is a narrow isolated design pilot, not application implementation. Do not substitute Python SQLite or unverified candidate versions. Reconcile any actual incompatibility and update only affected specs/fixtures/pins.
 2. **Independent cold review:** actual distinct Architecture/Data/Security reviewer(s) review P0/P1 contracts, source-rights/authority, storage/temporal invariants, fault/backup design, 28 candidate briefs, native pilot evidence and decision index. Record reviewer identity, exact immutable evidence, findings, disposition and actual decision. Author self-review is not independent approval. No fabricated subagent or signed-off status.

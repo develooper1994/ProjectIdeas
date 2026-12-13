@@ -1,5 +1,7 @@
 # P0/P1 design checkpoint — 2026-12-08
 
+**2026-12-13 update.** [P0-D and P1-D approved for design](20-design-acceptance.md). Earlier status statements below describe their original checkpoints. Application work remains blocked.
+
 Status: design progress only. P0-D and P1-D remain BLOCKED pending independent review and remaining evidence. No application code or live ingestion. No independent agent execution; author reviewed from Architect/Data/Security/SRE/Quant roles.
 
 ## Artifacts and actual checks

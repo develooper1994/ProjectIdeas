@@ -88,16 +88,18 @@ Layer exit requires a finite self-review, recorded findings, fixes and regressio
 | D-COL-06 | P1-D | Data · bounded synthetic decoding and authority review at cf8fb1a | [COL-R5–8 and evidence](../research/30-collection-decode.md). Four Rust decoding and three transport tests passed after two negative controls. 34 Python collection tests and 27 quality vectors passed. 86 distinct pinned inputs verified. Design-only, no live rights or gate promotion. |
 | D-COL-07 | P1-D | Data · review of 6c52fbbe | [SEC time and quality corrections](../specifications/25-P1-quality-and-source-repair.md). 36 collection tests and 64 quality vectors in both orders passed. Author evidence only. D0-A and both reviews remain open. |
 | D-COL-08 | P1-D | Data · owner-delegated review at c9f7536 | [COL-R9–11](../research/31-collection-acceptance.md). Corrected bounded pilot evidence accepted. P1-D promotion rejected pending D0-A and preceding review. |
-| D-COL-09 | P1-D | Data · collection readiness review of ea7801f and design follow-up; COL-R12–R16 | [Review](../research/33-collection-readiness-review.md), [closure list](19-collection-design-closure.md). COL-R12 (stage-1 US multi-asset and option archive untraced) awaits owner decision. COL-R14 SEC size cap and COL-R15 SEC acceptance zone closed at design level with eight vectors; real-data checks remain pre-activation. COL-R16 superseded by work N4. Numbering follows D-COL-08 COL-R9–R11. No gate, card or source change. |
+| D-COL-09 | P1-D | Data · merged collection readiness review | [Scope and SEC findings](../research/33-collection-readiness-review.md), [disposition](19-collection-design-closure.md). |
+| D0-A | P0-D | Data/Security, NP01–08 | [Integrated result](../research/32-joint-native-review.md) for Linux x64. COL-R11 closed for design. Product restrictions N3 and chrono remain. |
+| D-REV-P0 | P0-D | Owner-delegated review, D0-A, D0-B2, D0-C, ownership and leaf checks | [APPROVE](20-design-acceptance.md), frozen 0bbe59e. |
+| D-REV-P1 | P1-D | Owner-delegated review after P0, D1-A1, D1-B, D1-C, SR-P1, D-PLAN-03-P01 and COL reconciliation | [APPROVE](20-design-acceptance.md). COL-R12–17 disposition recorded. |
 
-## Active design layer: P1 — Data Layer
+## Active design layer: P2 — Research runtime
 
-Owner instruction 2026-12-08: finish one layer at a time. Active scope is P1, its indispensable P0 prerequisites, and its own implementation-card planning and independent review. D2-A through D7-A are not eligible for work until P1 passes required closure; their OPEN status records backlog only. D-PLAN-03 work is restricted to P0/P1 requirements. D0-A remains an explicit prerequisite blocker, not a reason to work on unrelated layers. Complete all unblocked P1 work first; when only external blockers remain, record the required evidence and pause. P1 completion requires D1-A1, D1-B, D1-C1–C4, SR-P1, exact P1 leaf briefs and actual independent gate evidence. D0-C-LIVE and optional backend activation do not block offline design. Do not claim P1 DONE based on author review alone. A next layer may become active only after documented exit acceptance. No application implementation.
+P0-D and P1-D are VERIFIED for design only. [Decision and exclusions](20-design-acceptance.md) supersede the historical checkpoints below. P2 is next under the single-layer rule. No implementation or activation.
 
 ## Remaining queue
 | ID | Gate | Needs (design artifacts, not implementation completion) | Status | Next deliverable / unblock condition |
 |---|---|---|---|---|
-| D0-A | P0-D | D-BASE-01 | BLOCKED | Actual native NP03 stress and migrations, NP04 physical/logical, NP05 original/extended and 9-target portable contract probes, NP06 Linux platform subchecks passed; [portable evidence](../research/22-portable-contract-verification.md), [extended NP05](../research/23-extended-native-contract-verification.md). NP07 run 48995641508 rejected the original locks. [Candidate results](../research/25-candidate-audit.md) passed the two storage probes and four audits with chrono maintenance warnings. Integrated license, advisory and native SBOM review and NP08 remain. Update 2026-12-13 (D-COL-09): NP08 executed ([27](../research/27-clean-offline.md)); [Windows supplement](../research/34-windows-native-supplement.md) records D0A-L2 (prebuilt NASM objects); remaining items in the [closure list](19-collection-design-closure.md). No automatic gate promotion. Owner-delegated review ADR-REV-002 after technical closure. |
 | D0-C-LIVE | Source activation (conditional) | D0-C | PARKED | Per dataset/operation: documentary permission evidence and accountable review, provider/qualified review only if needed, actual acquisition validation before enabling. Unknown operations disabled. Not a global design predecessor. |
 | D2-A | P2-D | D0-B0,D1-A0 | OPEN | Runtime/job/evidence/thesis/math schemas, state transitions and exact known-answer vectors; split into finite subtasks. |
 | D3-A | P3-D | D1-A0,D2-A | OPEN | Event/graph/metric/domain contracts and fixture coverage. |
@@ -106,8 +108,6 @@ Owner instruction 2026-12-08: finish one layer at a time. Active scope is P1, it
 | D6-A | P6-D | D2-A,D5-A | OPEN | API/MCP scope and alert/operations design, exact wire contracts and runbook tests. |
 | D7-A | P7-D | D2-A,D4-A | OPEN | Governance/sandbox/rollback contract and failure vectors. |
 | D-PLAN-03 | All | D-PLAN-01,D-PLAN-02 | OPEN | P0/P1 author subset complete; remaining P2–P7/conditional leaf planning and coverage only when corresponding layer becomes active. Native expected-output materialization and genuine review remain readiness gates. No global closure. |
-| D-REV-P0 | P0-D | D0-A, D0-B2, D0-C, applicable P0 leaf/ownership reconciliation | BLOCKED | Actual independent foundation/security review of exact accepted inputs. No later-layer prerequisites. |
-| D-REV-P1 | P1-D | D-REV-P0, D1-A1, D1-B, D1-C, SR-P1, D-PLAN-03-P01, COL-F01/F02 reconciliation | BLOCKED | Actual independent data/architecture/security review. P1 exit requires both gate acceptances. |
 | D-REV-P2 | P2-D | D2-A, current-phase self-review and leaf design, preceding accepted layer and canonical prerequisites | OPEN | Independent review of this phase only when active; exact reviewer, evidence, findings and acceptance. |
 | D-REV-P3 | P3-D | D3-A, current-phase self-review and leaf design, preceding accepted layer and canonical prerequisites | OPEN | Independent review of this phase only when active; exact reviewer, evidence, findings and acceptance. |
 | D-REV-P4 | P4-D | D4-A, current-phase self-review and leaf design, preceding accepted layer and canonical prerequisites | OPEN | Independent review of this phase only when active; exact reviewer, evidence, findings and acceptance. |
@@ -118,7 +118,7 @@ Owner instruction 2026-12-08: finish one layer at a time. Active scope is P1, it
 | D-RD | RD-D | D-BASE-01 | PARKED | Nonblocking extension; predesign and activation condition retained. |
 | D-EXT | EXT-D | D-BASE-01 | PARKED | Nonblocking extension; legal/security approval and demand required. |
 
-Current next task: review the [transport resolution](../research/29-collection-transport.md) with native TLS sources, maintenance disposition and linked component advisories, then review D0-A prerequisites before D-REV-P0. No repeat of unaffected probes.
+Current next task: D2-A, [P2 design cards](../phases/P2-research-runtime/Cards.md). Keep later layers queued.
 
 **Owner automation amendment (2026-12-12):** Resume autonomous execution hourly through all mandatory P0-D–P7-D design gates. This supersedes earlier disabled-task instructions, not the single-layer rule, native or independent evidence requirements, or the global prohibition on application code. A pending external job is a watch check, not verified progress. Reconcile actual run results, fix defects, commit and verify each coherent artifact, update handoff, and advance only on documented layer acceptance. No repetitive status or cosmetic commits. Escalate only genuine indispensable external blockers; pause after actual coding-readiness acceptance.
 

@@ -1,5 +1,7 @@
 # Data project handoff decision · 2026-12-12
 
+**2026-12-13 update.** [P0-D and P1-D approved for design](20-design-acceptance.md). Earlier status statements below describe their original checkpoints. Application work remains blocked.
+
 **Decision — hold implementation.** Use this tree for design review. Freeze a new revision after acceptance before using it to commission development. This review covers P0/P1 on top of 4bbf7da675adba329caa2eb8a225ec1cd3d0db8b. The [live ledger](09-design-closure-ledger.md) and [register](card-register.json) remain authoritative. No new project, release, exception or gate was created.
 
 ## What transfers today

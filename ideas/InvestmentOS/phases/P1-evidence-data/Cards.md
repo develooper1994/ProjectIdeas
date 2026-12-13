@@ -24,7 +24,7 @@ Traceability: R01,R02,R11,R12; T01–T04,T07,T12,T13,T16,T17.
 
 ## P1-D — Design gate
 
-**Owner:** Data + Architect + Security · **Depends on:** P0-D · **Status:** BLOCKED
+**Owner:** Data + Architect + Security · **Depends on:** P0-D · **Status:** VERIFIED · [Design decision](../../planning/20-design-acceptance.md)
 
 **Target paths / artifacts:** contracts/v1/{observation,instrument,source,query,manifest,event,rights}.schema.json specifications (future implementation repository unless design artifact).
 
@@ -32,7 +32,7 @@ Traceability: R01,R02,R11,R12; T01–T04,T07,T12,T13,T16,T17.
 
 **Acceptance fixtures / expected behavior:** Schema examples and F01–F04,F09–F10 reviewed; wrong time/rights rejected; dependency and snapshot atomicity decision frozen.
 
-**Failure handling / exclusions:** BLOCKED until reviewed; no implementation decisions delegated.
+**Failure handling / exclusions:** Reopen on failed contract or recovery checks.
 
 **Before READY:** freeze exact signatures, schemas, dependencies/versions, input fixture and expected output files, test command, resource budget, threat/rights check and reviewer approval; no ambiguous design delegated. Design cards produce these artifacts, not application code. **Done:** acceptance evidence linked, docs updated, checkpoint committed and pushed.
 

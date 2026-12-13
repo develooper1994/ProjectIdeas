@@ -1,5 +1,7 @@
 # Design review and closure ledger
 
+**2026-12-13 update.** [P0-D and P1-D approved for design](20-design-acceptance.md). Earlier status statements below describe their original checkpoints. Application work remains blocked.
+
 **Latest review authority (2026-12-12):** [ADR-REV-002](16-owner-delegated-design-acceptance.md) records owner-delegated design review as an alternative to external independent reviewer identity for P0-D–P7-D only. Every technical item, finding disposition and true reviewer mode still required. The historic review observations below remain unchanged. Independent implementation/release and runtime scientific/security separation are not waived.
 
 Status: 2026-12-08, role-based review by planning author; not independent multi-agent approval. No executable software or acceptance test was run. GitHub documentation checkpoints are real. All implementation cards remain PLANNED or PARKED, not READY.

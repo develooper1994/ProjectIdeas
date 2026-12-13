@@ -26,6 +26,8 @@
 
 ## Teknik kabul ve çalışma planı
 
+**[P0-D ve P1-D kabul kararı](planning/20-design-acceptance.md)** · [Doğrulama sonuçları](research/evidence/joint-review/design-results.json) · [Kabul kaydı](planning/evidence.json)
+
 - [Kabul yetkisi](planning/16-owner-delegated-design-acceptance.md) · [Kabul ölçütleri](planning/04-review-and-closure.md) · [Platform kapsamı](planning/17-rust-first-platform-portability.md)
 - [Bağımlılık incelemesi](research/32-joint-native-review.md) · [Bileşen listesi](research/evidence/joint-review/workspace.cdx.json) · [Tekrarlanabilir kontroller](research/evidence/joint-review/review.py)
 - [Temel altyapı kartları](phases/P0-foundation/Cards.md) · [Veri katmanı kartları](phases/P1-evidence-data/Cards.md) · [İş paketleri](planning/11-P0-P1-leaf-briefs.md) · [Kart durumları](planning/card-register.json)

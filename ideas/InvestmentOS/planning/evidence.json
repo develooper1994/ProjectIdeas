@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "register_digest": "4519e7a62daded6d2ca6422f7faea12e931ee099a9c522373d16ed037d3feede",
+  "baseline_commit": "0bbe59e1d7d72849564cb93dedb155611a62f9c9",
+  "native_lock_ref": {
+    "path": "research/evidence/collection-decode/joint-Cargo.lock",
+    "sha256": "ded51310fcb3a81393507fceb9a12df216ea8b0a48b367ce2607e41d87561a20"
+  },
+  "gate_reviews": {
+    "P0-D": {
+      "reviewer_id": "Codex",
+      "author_id": "Codex",
+      "decision": "approve",
+      "baseline_commit": "0bbe59e1d7d72849564cb93dedb155611a62f9c9",
+      "review_ref": {
+        "path": "planning/20-design-acceptance.md",
+        "sha256": "05083af46909f08ee3892e4df03e5e5dc650385adef94ed64c81d6e07b05c4bc"
+      }
+    },
+    "P1-D": {
+      "reviewer_id": "Codex",
+      "author_id": "Codex",
+      "decision": "approve",
+      "baseline_commit": "0bbe59e1d7d72849564cb93dedb155611a62f9c9",
+      "review_ref": {
+        "path": "planning/20-design-acceptance.md",
+        "sha256": "05083af46909f08ee3892e4df03e5e5dc650385adef94ed64c81d6e07b05c4bc"
+      }
+    }
+  },
+  "card_records": {},
+  "release_records": {}
+}

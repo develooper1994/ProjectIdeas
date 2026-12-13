@@ -32,13 +32,13 @@ See [P0/P1 design checkpoint](planning/06-P0-P1-design-checkpoint.md), [implemen
 ## Dependency register
 | Card | Owner | Prerequisites | Status |
 |---|---|---|---|
-| [P0-D — Design gate, no code](phases/P0-foundation/Cards.md) | Architect + independent reviewer | None | BLOCKED |
+| [P0-D — Design gate, no code](phases/P0-foundation/Cards.md) | Architect + independent reviewer | None | [VERIFIED](planning/20-design-acceptance.md) |
 | [P0-01 — Workspace and CI](phases/P0-foundation/Cards.md) | Architect | P0-D | PLANNED |
 | [P0-02 — Threat model and capability broker contract](phases/P0-foundation/Cards.md) | Security | P0-D, P0-01 | PLANNED |
 | [P0-03 — Source registry and acquisition research](phases/P0-foundation/Cards.md) | Data | P0-D, P0-01 | PLANNED |
 | [P0-04 — Local deployment, backup and fault harness](phases/P0-foundation/Cards.md) | SRE | P0-D, P0-01 | PLANNED |
 | [P0-05 — Early lawful archive schedule](phases/P0-foundation/Cards.md) | Data + SRE | P0-03, P0-04, P1-02, P1-06 | PARKED |
-| [P1-D — Design gate](phases/P1-evidence-data/Cards.md) | Data + Architect + Security | P0-D | BLOCKED |
+| [P1-D — Design gate](phases/P1-evidence-data/Cards.md) | Data + Architect + Security | P0-D | [VERIFIED](planning/20-design-acceptance.md) |
 | [P1-01 — Instrument registry and bitemporal observations](phases/P1-evidence-data/Cards.md) | Data | P1-D, P0-03 | PLANNED |
 | [P1-02 — Raw CAS and canonical ingest](phases/P1-evidence-data/Cards.md) | Data | P1-01, P0-04, P1-05 | PLANNED |
 | [P1-03 — Point-in-time query and manifest reader](phases/P1-evidence-data/Cards.md) | Data | P1-02 | PLANNED |
