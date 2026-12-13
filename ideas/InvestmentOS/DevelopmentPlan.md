@@ -1,5 +1,7 @@
 # Development plan — navigation and dependency register
 
+[Tasarım rehberi](TASARIM.md)
+
 Status: PROPOSED design, 2026-12-08. No application code authorized until core design gates. Read [engineering baseline](planning/00-baseline.md), [storage](planning/01-storage.md), [products](planning/02-products.md), [contract book](planning/03-contract-book.md), [source rights](research/02-source-rights.md) and [review/closure ledger](planning/04-review-and-closure.md). [MasterPlan](MasterPlan.md) is the vision/architecture baseline with documented overrides; [AGENTS](AGENTS.md) mandates checkpoints.
 
 ## Latest design evidence

@@ -1,5 +1,7 @@
 # Provider request contract — D1-A1b1
 
+[← Önceki](29-P1-cpi-journey.md) · [Tasarım rehberi](../TASARIM.md) · [Sonraki →](15-P1-source-registry-and-export.md)
+
 Design revision 1.0.0, target InvestmentOS 0.1.0 conditional provider coverage. Author design, not code. The normative typed union is [provider-parameters.schema.json](../contracts/v1/provider-parameters.schema.json), used by IngestRequest.parameters in p1.schema.json. This intentionally replaces the BLS-only pre-release parameter shape; no published application compatibility obligation exists. All $id URLs ending in investmentos.invalid are logical schema identifiers, never network locations. Preload exact schema bytes into the validator's local registry, deny remote resolution, assert formats.
 
 ## Common port

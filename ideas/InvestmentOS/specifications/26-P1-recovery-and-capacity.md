@@ -1,5 +1,7 @@
 # D1-C4 — Recovery, scrub, compaction and capacity acceptance
 
+[← Önceki](24-P1-fault-injection-and-reconciliation.md) · [Tasarım rehberi](../TASARIM.md)
+
 Status: author design; P1-D, target 0.1.0. Refines planning/01-storage, DL-001, STOR-001, S06, specifications 23–24. Native runtime, benchmarks, disaster drills and independent gate not yet verified. No new distributed store or production data.
 
 ## Recovery objectives and boundaries

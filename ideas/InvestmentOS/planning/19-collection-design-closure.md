@@ -1,5 +1,7 @@
 # Collection design closure list · 2026-12-13
 
+[Tasarım rehberi](../TASARIM.md)
+
 Data · D-COL-09. One list of what still separates the data collection design from "complete with no known problems". The [live ledger](09-design-closure-ledger.md) and [register](card-register.json) stay authoritative; this list adds no card, gate or status. Review baseline: `work` at b146ebe (including the D-COL-08 review and the [joint native review](../research/32-joint-native-review.md)) plus PR #1.
 
 ## Closed in this pass

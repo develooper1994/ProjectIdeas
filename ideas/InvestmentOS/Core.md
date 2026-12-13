@@ -1,5 +1,7 @@
 # InvestmentOS Core — İlk inşa edilebilir çekirdek
 
+[Tasarım rehberi](TASARIM.md)
+
 > **Sürüm:** 0.1 · **Tarih:** 29 Kasım 2026
 > **Durum:** Tasarım taslağı, doğrulanmamış
 > **İlgili:** [Vizyon](Vision.md) · [Veri katmanı](DataLayer.md) · [AI katmanı](AI.md) · [Uç katman](Edge.md) · [Araştırma](Research.md) · [Quant](Quant.md) · [İzlenebilirlik](Traceability.md) · [Open Economic Intelligence Network](../etl_pipeline/open-economic-intelligence-concept.md)

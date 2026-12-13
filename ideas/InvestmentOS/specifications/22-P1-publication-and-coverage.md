@@ -1,5 +1,7 @@
 # D1-B2b2c — Publication receipt and contiguous source coverage
 
+[← Önceki](15-P1-source-registry-and-export.md) · [Tasarım rehberi](../TASARIM.md) · [Sonraki →](23-P1-physical-layout-and-snapshots.md)
+
 Design revision 1.0.0, target 0.1.0, P1-D. Refines DL-I02/DL-I05, STOR-001, H09/H10 and MIG-01–05. This checkpoint freezes coverage and receipt semantics; exact integrated SQLite DDL and fingerprint remain open. No application code.
 
 ## Separate three independent notions

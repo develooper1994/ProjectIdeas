@@ -1,5 +1,7 @@
 # Collection v1 · Design handoff
 
+[Tasarım rehberi](../TASARIM.md) · [Sonraki →](28a-P1-collection-diagrams.md)
+
 2026-12-13 · SourceOps 0.1.0 · P1-06a–d · Data owner. Bounded offline acquisition design, author review. This is a reading and acceptance guide to existing contracts. It adds no API or product. It does not authorize implementation, live sources or a scheduler.
 
 ## What a caller receives

@@ -1,5 +1,7 @@
 # COL-001 — Data collection architecture diagrams
 
+[← Önceki](30-P1-collection-handoff.md) · [Tasarım rehberi](../TASARIM.md) · [Sonraki →](28-P1-collection-orchestration.md)
+
 Date: 2026-12-12. Visual companion to [COL-001](28-P1-collection-orchestration.md), exact parent blob `584df4e498cf986a0c2dea6590aa2e2cc1b98298`. These Mermaid diagrams illustrate the existing design; they do not introduce new state enums, wire schemas, runtime services, permissions or implementation gates. The existing specifications remain authoritative.
 
 ## 1. Component architecture and ownership

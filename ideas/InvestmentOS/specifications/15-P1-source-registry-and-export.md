@@ -1,5 +1,7 @@
 # P1 source registry and collector export — D1-A1b2a
 
+[← Önceki](13-P1-provider-request-contract.md) · [Tasarım rehberi](../TASARIM.md) · [Sonraki →](22-P1-publication-and-coverage.md)
+
 Status: author design checkpoint, revision 1.0.0, target InvestmentOS 0.1.0. P1-06 / SourceOps + EconData Core. Normative wire definitions are in [p1.schema.json](../contracts/v1/p1.schema.json): DatasetBinding, CollectorExportManifest, CollectorRecord and four payload variants. Read DL-001, H01–H10, SRC-001/002/003 and provider-request contract. No live adapter or code authorization.
 
 ## Registry authority

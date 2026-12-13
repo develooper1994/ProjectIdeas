@@ -358,11 +358,11 @@
         },
         {
           "path": "specifications/13-P1-provider-request-contract.md",
-          "git_blob": "16da92fdd15bf222c59d45cafbdb00109c574cc7"
+          "git_blob": "c5f79b4b2e91ad0d4961e945ca79a5b62a0aed20"
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
-          "git_blob": "5b8e4792a1cb4b791b14b1d79d1ca0085413a1cc"
+          "git_blob": "5cc4c7a39f07b841246e71a096dfba21635bee3b"
         },
         {
           "path": "contracts/v1/p1.schema.json",
@@ -442,11 +442,11 @@
         },
         {
           "path": "specifications/24-P1-fault-injection-and-reconciliation.md",
-          "git_blob": "1215be6e11d0090e084dbe0f4a72d078648aa497"
+          "git_blob": "12b61e3cc86efe1c74d627065509560af1f760dc"
         },
         {
           "path": "specifications/26-P1-recovery-and-capacity.md",
-          "git_blob": "7a59a98a8b9aa3fee5860a896c1e885e0d7fb6bd"
+          "git_blob": "1be048cdeb5360516d00fe72e1d7c6f9c502cc81"
         },
         {
           "path": "planning/17-rust-first-platform-portability.md",
@@ -504,7 +504,7 @@
         },
         {
           "path": "specifications/26-P1-recovery-and-capacity.md",
-          "git_blob": "7a59a98a8b9aa3fee5860a896c1e885e0d7fb6bd"
+          "git_blob": "1be048cdeb5360516d00fe72e1d7c6f9c502cc81"
         },
         {
           "path": "specifications/12-P0-privilege-and-hierarchy.md",
@@ -563,15 +563,15 @@
         },
         {
           "path": "specifications/13-P1-provider-request-contract.md",
-          "git_blob": "16da92fdd15bf222c59d45cafbdb00109c574cc7"
+          "git_blob": "c5f79b4b2e91ad0d4961e945ca79a5b62a0aed20"
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
-          "git_blob": "5b8e4792a1cb4b791b14b1d79d1ca0085413a1cc"
+          "git_blob": "5cc4c7a39f07b841246e71a096dfba21635bee3b"
         },
         {
           "path": "specifications/25-P1-quality-and-source-repair.md",
-          "git_blob": "88b02b6dabe623ce59e5231ed2df137b6b261bdf"
+          "git_blob": "63590f663c690d7500bd9fa97e54f00939e34274"
         },
         {
           "path": "research/07-source-project-roadmap.md",
@@ -645,11 +645,11 @@
         },
         {
           "path": "specifications/13-P1-provider-request-contract.md",
-          "git_blob": "16da92fdd15bf222c59d45cafbdb00109c574cc7"
+          "git_blob": "c5f79b4b2e91ad0d4961e945ca79a5b62a0aed20"
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
-          "git_blob": "5b8e4792a1cb4b791b14b1d79d1ca0085413a1cc"
+          "git_blob": "5cc4c7a39f07b841246e71a096dfba21635bee3b"
         },
         {
           "path": "specifications/27-P1-effective-configuration.md",
@@ -771,15 +771,15 @@
         },
         {
           "path": "specifications/22-P1-publication-and-coverage.md",
-          "git_blob": "9f4dd20312f7a5cbd8e98fede5403da7fb12185c"
+          "git_blob": "0585e659e559beedeedec1d1602493c1e949fe33"
         },
         {
           "path": "specifications/23-P1-physical-layout-and-snapshots.md",
-          "git_blob": "b26e014ed1ad30a54d8bb9f23415413711a9dbc7"
+          "git_blob": "da76ae2af36d307a17be178998a332df762afcae"
         },
         {
           "path": "specifications/26-P1-recovery-and-capacity.md",
-          "git_blob": "7a59a98a8b9aa3fee5860a896c1e885e0d7fb6bd"
+          "git_blob": "1be048cdeb5360516d00fe72e1d7c6f9c502cc81"
         },
         {
           "path": "specifications/27-P1-effective-configuration.md",
@@ -850,7 +850,7 @@
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
-          "git_blob": "5b8e4792a1cb4b791b14b1d79d1ca0085413a1cc"
+          "git_blob": "5cc4c7a39f07b841246e71a096dfba21635bee3b"
         },
         {
           "path": "contracts/v1/p1.schema.json",
@@ -914,11 +914,11 @@
         },
         {
           "path": "specifications/23-P1-physical-layout-and-snapshots.md",
-          "git_blob": "b26e014ed1ad30a54d8bb9f23415413711a9dbc7"
+          "git_blob": "da76ae2af36d307a17be178998a332df762afcae"
         },
         {
           "path": "specifications/24-P1-fault-injection-and-reconciliation.md",
-          "git_blob": "1215be6e11d0090e084dbe0f4a72d078648aa497"
+          "git_blob": "12b61e3cc86efe1c74d627065509560af1f760dc"
         },
         {
           "path": "specifications/checks/reader_admission_reference.py",
@@ -976,11 +976,11 @@
         },
         {
           "path": "specifications/22-P1-publication-and-coverage.md",
-          "git_blob": "9f4dd20312f7a5cbd8e98fede5403da7fb12185c"
+          "git_blob": "0585e659e559beedeedec1d1602493c1e949fe33"
         },
         {
           "path": "specifications/23-P1-physical-layout-and-snapshots.md",
-          "git_blob": "b26e014ed1ad30a54d8bb9f23415413711a9dbc7"
+          "git_blob": "da76ae2af36d307a17be178998a332df762afcae"
         },
         {
           "path": "contracts/v1/observation-physical-layout.json",
@@ -996,11 +996,11 @@
         },
         {
           "path": "specifications/28-P1-collection-orchestration.md",
-          "git_blob": "584df4e498cf986a0c2dea6590aa2e2cc1b98298"
+          "git_blob": "1b1f1dcb95c2327d89e50ae515c86e7301db7699"
         },
         {
           "path": "specifications/29-P1-cpi-journey.md",
-          "git_blob": "c88883fdf0241482f842294a1510c288167775b5"
+          "git_blob": "4a224a83d5b0489d31d7c11d81c7912578e7026d"
         },
         {
           "path": "fixtures/design/checks/cpi_journey.py",
@@ -1054,11 +1054,11 @@
         },
         {
           "path": "specifications/22-P1-publication-and-coverage.md",
-          "git_blob": "9f4dd20312f7a5cbd8e98fede5403da7fb12185c"
+          "git_blob": "0585e659e559beedeedec1d1602493c1e949fe33"
         },
         {
           "path": "specifications/24-P1-fault-injection-and-reconciliation.md",
-          "git_blob": "1215be6e11d0090e084dbe0f4a72d078648aa497"
+          "git_blob": "12b61e3cc86efe1c74d627065509560af1f760dc"
         },
         {
           "path": "fixtures/design/coverage-proof-semantics.json",
@@ -1066,7 +1066,7 @@
         },
         {
           "path": "specifications/29-P1-cpi-journey.md",
-          "git_blob": "c88883fdf0241482f842294a1510c288167775b5"
+          "git_blob": "4a224a83d5b0489d31d7c11d81c7912578e7026d"
         },
         {
           "path": "fixtures/design/checks/cpi_journey.py",
@@ -1129,7 +1129,7 @@
         },
         {
           "path": "specifications/23-P1-physical-layout-and-snapshots.md",
-          "git_blob": "b26e014ed1ad30a54d8bb9f23415413711a9dbc7"
+          "git_blob": "da76ae2af36d307a17be178998a332df762afcae"
         },
         {
           "path": "contracts/v1/p1.schema.json",
@@ -1145,7 +1145,7 @@
         },
         {
           "path": "specifications/29-P1-cpi-journey.md",
-          "git_blob": "c88883fdf0241482f842294a1510c288167775b5"
+          "git_blob": "4a224a83d5b0489d31d7c11d81c7912578e7026d"
         },
         {
           "path": "fixtures/design/checks/cpi_journey.py",
@@ -1205,11 +1205,11 @@
         },
         {
           "path": "specifications/23-P1-physical-layout-and-snapshots.md",
-          "git_blob": "b26e014ed1ad30a54d8bb9f23415413711a9dbc7"
+          "git_blob": "da76ae2af36d307a17be178998a332df762afcae"
         },
         {
           "path": "specifications/26-P1-recovery-and-capacity.md",
-          "git_blob": "7a59a98a8b9aa3fee5860a896c1e885e0d7fb6bd"
+          "git_blob": "1be048cdeb5360516d00fe72e1d7c6f9c502cc81"
         },
         {
           "path": "contracts/v1/p1.schema.json",
@@ -1264,11 +1264,11 @@
         },
         {
           "path": "specifications/23-P1-physical-layout-and-snapshots.md",
-          "git_blob": "b26e014ed1ad30a54d8bb9f23415413711a9dbc7"
+          "git_blob": "da76ae2af36d307a17be178998a332df762afcae"
         },
         {
           "path": "specifications/24-P1-fault-injection-and-reconciliation.md",
-          "git_blob": "1215be6e11d0090e084dbe0f4a72d078648aa497"
+          "git_blob": "12b61e3cc86efe1c74d627065509560af1f760dc"
         },
         {
           "path": "specifications/27-P1-effective-configuration.md",
@@ -1333,11 +1333,11 @@
         },
         {
           "path": "specifications/23-P1-physical-layout-and-snapshots.md",
-          "git_blob": "b26e014ed1ad30a54d8bb9f23415413711a9dbc7"
+          "git_blob": "da76ae2af36d307a17be178998a332df762afcae"
         },
         {
           "path": "specifications/25-P1-quality-and-source-repair.md",
-          "git_blob": "88b02b6dabe623ce59e5231ed2df137b6b261bdf"
+          "git_blob": "63590f663c690d7500bd9fa97e54f00939e34274"
         },
         {
           "path": "specifications/27-P1-effective-configuration.md",
@@ -1502,7 +1502,7 @@
         },
         {
           "path": "specifications/23-P1-physical-layout-and-snapshots.md",
-          "git_blob": "b26e014ed1ad30a54d8bb9f23415413711a9dbc7"
+          "git_blob": "da76ae2af36d307a17be178998a332df762afcae"
         },
         {
           "path": "contracts/v1/config.schema.json",
@@ -1566,11 +1566,11 @@
         },
         {
           "path": "specifications/13-P1-provider-request-contract.md",
-          "git_blob": "16da92fdd15bf222c59d45cafbdb00109c574cc7"
+          "git_blob": "c5f79b4b2e91ad0d4961e945ca79a5b62a0aed20"
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
-          "git_blob": "5b8e4792a1cb4b791b14b1d79d1ca0085413a1cc"
+          "git_blob": "5cc4c7a39f07b841246e71a096dfba21635bee3b"
         },
         {
           "path": "research/04-bls-source-profile.md",
@@ -1590,7 +1590,7 @@
         },
         {
           "path": "specifications/29-P1-cpi-journey.md",
-          "git_blob": "c88883fdf0241482f842294a1510c288167775b5"
+          "git_blob": "4a224a83d5b0489d31d7c11d81c7912578e7026d"
         },
         {
           "path": "fixtures/design/checks/cpi_journey.py",
@@ -1606,7 +1606,7 @@
         },
         {
           "path": "specifications/30-P1-collection-handoff.md",
-          "git_blob": "621297ddc1057e0c9686cfdc8709d96c207ac2d5"
+          "git_blob": "844b487867e4d6e7453d21d65f869556ec9920d6"
         },
         {
           "path": "research/29-collection-transport.md",
@@ -1696,11 +1696,11 @@
         },
         {
           "path": "specifications/13-P1-provider-request-contract.md",
-          "git_blob": "16da92fdd15bf222c59d45cafbdb00109c574cc7"
+          "git_blob": "c5f79b4b2e91ad0d4961e945ca79a5b62a0aed20"
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
-          "git_blob": "5b8e4792a1cb4b791b14b1d79d1ca0085413a1cc"
+          "git_blob": "5cc4c7a39f07b841246e71a096dfba21635bee3b"
         },
         {
           "path": "research/05-sec-edgar-profile.md",
@@ -1712,7 +1712,7 @@
         },
         {
           "path": "specifications/29-P1-cpi-journey.md",
-          "git_blob": "c88883fdf0241482f842294a1510c288167775b5"
+          "git_blob": "4a224a83d5b0489d31d7c11d81c7912578e7026d"
         },
         {
           "path": "fixtures/design/checks/sec_boundaries.py",
@@ -1724,7 +1724,7 @@
         },
         {
           "path": "specifications/30-P1-collection-handoff.md",
-          "git_blob": "621297ddc1057e0c9686cfdc8709d96c207ac2d5"
+          "git_blob": "844b487867e4d6e7453d21d65f869556ec9920d6"
         },
         {
           "path": "research/29-collection-transport.md",
@@ -1828,11 +1828,11 @@
         },
         {
           "path": "specifications/13-P1-provider-request-contract.md",
-          "git_blob": "16da92fdd15bf222c59d45cafbdb00109c574cc7"
+          "git_blob": "c5f79b4b2e91ad0d4961e945ca79a5b62a0aed20"
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
-          "git_blob": "5b8e4792a1cb4b791b14b1d79d1ca0085413a1cc"
+          "git_blob": "5cc4c7a39f07b841246e71a096dfba21635bee3b"
         },
         {
           "path": "research/07-source-project-roadmap.md",
@@ -1852,11 +1852,11 @@
         },
         {
           "path": "specifications/28-P1-collection-orchestration.md",
-          "git_blob": "584df4e498cf986a0c2dea6590aa2e2cc1b98298"
+          "git_blob": "1b1f1dcb95c2327d89e50ae515c86e7301db7699"
         },
         {
           "path": "specifications/30-P1-collection-handoff.md",
-          "git_blob": "621297ddc1057e0c9686cfdc8709d96c207ac2d5"
+          "git_blob": "844b487867e4d6e7453d21d65f869556ec9920d6"
         },
         {
           "path": "fixtures/design/checks/collection_boundary.py",
@@ -1940,11 +1940,11 @@
         },
         {
           "path": "specifications/25-P1-quality-and-source-repair.md",
-          "git_blob": "88b02b6dabe623ce59e5231ed2df137b6b261bdf"
+          "git_blob": "63590f663c690d7500bd9fa97e54f00939e34274"
         },
         {
           "path": "specifications/22-P1-publication-and-coverage.md",
-          "git_blob": "9f4dd20312f7a5cbd8e98fede5403da7fb12185c"
+          "git_blob": "0585e659e559beedeedec1d1602493c1e949fe33"
         },
         {
           "path": "fixtures/design/data-layer-invariants.json",
@@ -1956,11 +1956,11 @@
         },
         {
           "path": "specifications/28-P1-collection-orchestration.md",
-          "git_blob": "584df4e498cf986a0c2dea6590aa2e2cc1b98298"
+          "git_blob": "1b1f1dcb95c2327d89e50ae515c86e7301db7699"
         },
         {
           "path": "specifications/30-P1-collection-handoff.md",
-          "git_blob": "621297ddc1057e0c9686cfdc8709d96c207ac2d5"
+          "git_blob": "844b487867e4d6e7453d21d65f869556ec9920d6"
         },
         {
           "path": "fixtures/design/checks/collection_boundary.py",
@@ -2040,11 +2040,11 @@
         },
         {
           "path": "specifications/23-P1-physical-layout-and-snapshots.md",
-          "git_blob": "b26e014ed1ad30a54d8bb9f23415413711a9dbc7"
+          "git_blob": "da76ae2af36d307a17be178998a332df762afcae"
         },
         {
           "path": "specifications/26-P1-recovery-and-capacity.md",
-          "git_blob": "7a59a98a8b9aa3fee5860a896c1e885e0d7fb6bd"
+          "git_blob": "1be048cdeb5360516d00fe72e1d7c6f9c502cc81"
         },
         {
           "path": "specifications/sql/p1-maintenance-publication.sql",
@@ -2106,11 +2106,11 @@
         },
         {
           "path": "specifications/24-P1-fault-injection-and-reconciliation.md",
-          "git_blob": "1215be6e11d0090e084dbe0f4a72d078648aa497"
+          "git_blob": "12b61e3cc86efe1c74d627065509560af1f760dc"
         },
         {
           "path": "specifications/26-P1-recovery-and-capacity.md",
-          "git_blob": "7a59a98a8b9aa3fee5860a896c1e885e0d7fb6bd"
+          "git_blob": "1be048cdeb5360516d00fe72e1d7c6f9c502cc81"
         },
         {
           "path": "specifications/sql/migration-reference-manifest.json",
@@ -2180,7 +2180,7 @@
         },
         {
           "path": "specifications/26-P1-recovery-and-capacity.md",
-          "git_blob": "7a59a98a8b9aa3fee5860a896c1e885e0d7fb6bd"
+          "git_blob": "1be048cdeb5360516d00fe72e1d7c6f9c502cc81"
         },
         {
           "path": "planning/01-storage.md",
@@ -2239,11 +2239,11 @@
         },
         {
           "path": "specifications/25-P1-quality-and-source-repair.md",
-          "git_blob": "88b02b6dabe623ce59e5231ed2df137b6b261bdf"
+          "git_blob": "63590f663c690d7500bd9fa97e54f00939e34274"
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
-          "git_blob": "5b8e4792a1cb4b791b14b1d79d1ca0085413a1cc"
+          "git_blob": "5cc4c7a39f07b841246e71a096dfba21635bee3b"
         }
       ],
       "expected_native_output_refs": [],
@@ -2294,11 +2294,11 @@
         },
         {
           "path": "specifications/25-P1-quality-and-source-repair.md",
-          "git_blob": "88b02b6dabe623ce59e5231ed2df137b6b261bdf"
+          "git_blob": "63590f663c690d7500bd9fa97e54f00939e34274"
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
-          "git_blob": "5b8e4792a1cb4b791b14b1d79d1ca0085413a1cc"
+          "git_blob": "5cc4c7a39f07b841246e71a096dfba21635bee3b"
         },
         {
           "path": "specifications/27-P1-effective-configuration.md",

@@ -1,5 +1,7 @@
 # First evidence path · Can I reproduce January’s CPI after a correction?
 
+[← Önceki](28-P1-collection-orchestration.md) · [Tasarım rehberi](../TASARIM.md) · [Sonraki →](13-P1-provider-request-contract.md)
+
 P1 Evidence Core 0.1.0 · Data owner · synthetic acceptance scenario for the [existing leaf briefs](../planning/11-P0-P1-leaf-briefs.md). No new wire types, provider activation or change to coding gates. This joins [collection](28-P1-collection-orchestration.md), [publication](22-P1-publication-and-coverage.md) and [snapshot reads](23-P1-physical-layout-and-snapshots.md) across multiple requests.
 
 ## One bounded request, three different clocks

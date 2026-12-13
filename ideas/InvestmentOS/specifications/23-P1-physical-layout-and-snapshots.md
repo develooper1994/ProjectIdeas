@@ -1,5 +1,7 @@
 # D1-C1a — Physical observation layout and coherent snapshot contracts
 
+[← Önceki](22-P1-publication-and-coverage.md) · [Tasarım rehberi](../TASARIM.md) · [Sonraki →](25-P1-quality-and-source-repair.md)
+
 Design revision 1.0.0, P1-D. Partial author checkpoint; depends on final D1-A1 wire freeze. Normative additions are [physical layout](../contracts/v1/observation-physical-layout.json) and five definitions in [p1.schema.json](../contracts/v1/p1.schema.json): PhysicalFileRef, SnapshotMember, SnapshotSet, SnapshotLease, PageCursorClaims. Refines S01/H01–H10/DL-001/STOR-001. No production code or native compatibility claim.
 
 ## Lossless storage

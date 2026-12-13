@@ -1,5 +1,7 @@
 # InvestmentOS — Engineering handoff
 
+[Tasarım rehberi](TASARIM.md)
+
 **Checkpoint:** 2026-12-10. **Branch:** main. **Active layer:** P1 Data Layer. **Scope:** design and reference verification only. **No application code or P2 entry before required gates.** Owner removed the 13:00 deadline and re-enabled autonomous hourly execution on 2026-12-12.
 
 ## Read first

@@ -1,5 +1,7 @@
 # Current design task ledger
 
+[Tasarım rehberi](../TASARIM.md)
+
 **Current review authority:** [ADR-REV-002](16-owner-delegated-design-acceptance.md), 2026-12-12, supersedes independent external *design* reviewer identity requirement only. D-REV-P0–P7 require actual owner-delegated or genuinely independent design acceptance, frozen evidence, findings and prerequisite closure. Do not fabricate independence; no technical gate or release/implementation review waived. Existing statuses remain unchanged.
 
 As of 2026-12-08. This is the live design-work queue, not a second implementation card register. Parent P0-D through P7-D and all implementation readiness statuses remain governed by card-register.json. A DONE below means the named finite design subtask met its own acceptance, not that an independent reviewer, runtime, release or enclosing gate passed. No application code is authorized.

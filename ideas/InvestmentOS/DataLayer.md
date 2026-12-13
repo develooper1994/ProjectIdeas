@@ -1,5 +1,7 @@
 # InvestmentOS Data Layer — API-first, kendini onaran veri katmanı
 
+[Tasarım rehberi](TASARIM.md)
+
 > **Sürüm:** 0.1 · **Tarih:** 29 Kasım 2026
 > **Durum:** Historical overview, reconciled 2026-12-10. Normative Data Layer contracts: [DL-001](specifications/14-P1-data-layer-reliability.md), [STOR-001](specifications/18-storage-abstraction-and-conformance.md), [specifications 22–26](specifications/22-P1-publication-and-coverage.md), [source rights](research/02-source-rights.md). Author design evidence is not production or independent acceptance.
 > **İlgili:** [Core](Core.md) · [AI](AI.md) · [Edge](Edge.md) · [Research](Research.md) · [Vizyon](Vision.md) · [Open Economic Intelligence Network](../etl_pipeline/open-economic-intelligence-concept.md) (ortak veri altyapısı adayı; §7 zaman ve revizyon modeli ile uyumlu tutulmalı)

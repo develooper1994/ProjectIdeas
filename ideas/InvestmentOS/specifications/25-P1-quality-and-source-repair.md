@@ -1,5 +1,7 @@
 # D1-C3 — Metric quality, source evidence and bounded repair
 
+[← Önceki](23-P1-physical-layout-and-snapshots.md) · [Tasarım rehberi](../TASARIM.md) · [Sonraki →](24-P1-fault-injection-and-reconciliation.md)
+
 Status: author design checkpoint. P1-D, release 0.1.0. Normative refinement of DL-I04/I06/I07/I08/I10, specification 22 (coverage), 23 (snapshots/rights) and legacy DataLayer.md sections 5–6/9–10. No live source, LLM, network or automatic promotion is required for offline implementation.
 
 ## Quality is eligibility, not a universal trust score

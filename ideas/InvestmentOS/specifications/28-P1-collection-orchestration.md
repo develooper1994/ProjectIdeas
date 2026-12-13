@@ -1,5 +1,7 @@
 # COL-001 — Data collection architecture and orchestration boundary
 
+[← Önceki](28a-P1-collection-diagrams.md) · [Tasarım rehberi](../TASARIM.md) · [Sonraki →](29-P1-cpi-journey.md)
+
 Date: 2026-12-12. Target: existing P1 Evidence Core (0.1.0), SourceOps/EconData Core and conditional later expansion. Status: owner-requested bounded design refinement; author-side planning, independent review and native compatibility still blocked. No application implementation, live provider calls, subscription, new service or gate. This is an additive architecture decision and reconciliation input, not a replacement wire schema, new scheduler product or parallel implementation register.
 
 ## 1. Existing design assessment

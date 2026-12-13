@@ -1,5 +1,7 @@
 # Joint native review · Linux x86_64 · 2026-12-13
 
+[Tasarım rehberi](../TASARIM.md)
+
 Data/Security design review by Codex for COL-R11. Author baseline 435bc1e5147974ccb3096b822960526d20426cc5. Toolchain Rust and Cargo 1.100.1 on Debian 13, resolver 3, dev debug 0, two jobs. Exact [lock](evidence/collection-decode/joint-Cargo.lock) SHA-256 ded51310fcb3a81393507fceb9a12df216ea8b0a48b367ce2607e41d87561a20. This review covers synthetic compatibility only. Full desktop support on other platforms requires native conformance. The earlier portable wire checks do not qualify other native builds.
 
 ## Inputs and software inventory

@@ -1,5 +1,7 @@
 # D1-C2 — Fault injection and recovery reconciliation
 
+[← Önceki](25-P1-quality-and-source-repair.md) · [Tasarım rehberi](../TASARIM.md) · [Sonraki →](26-P1-recovery-and-capacity.md)
+
 Status: author design complete, production tests pending. P1-D; implementation target 0.1.0. Refines DL-I01–03/I05/I07–10, STOR-001, specifications 17, 21–23. No new service, native engine approval, application code or disaster-durability claim.
 
 ## Test protocol
