@@ -152,3 +152,7 @@ D-COL-04 at 85b03cf added seven synthetic raw response checks. All 20 CPI and th
 ## NP08 repeat · same-layout result
 
 The clean repeat following 4a6b0a7 reproduced the original physical probe executable and three physical Parquet files. [Scope and evidence](research/27-clean-offline.md). The warning disposition expired with this experiment. No additional unreviewed chrono builds. Check D0-A integrated dependencies and affected advisory/license requirements before D-REV-P0. No design gate advanced.
+
+## 2026-12-13 · Joint pilot
+
+[Four pilots, one resolver-3 lock](research/28-combined-resolution.md) after handoff review 9c504a6. All four programs executed, 71 contract cases and ten Parquet hashes matched. No pilot maintenance exception remains active. Keep application handoff on hold. Resolve the missing transport dependency scope and native checks in the live ledger.

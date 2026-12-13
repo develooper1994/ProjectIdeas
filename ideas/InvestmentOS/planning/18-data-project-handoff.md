@@ -27,3 +27,7 @@ Use one Rust workspace initially. SourceOps owns acquisition and operational hea
 Follow the [register](card-register.json) for prerequisites. Begin with P0-01a and its foundation dependencies as applicable. Demonstrate the first collection result through P1-01, P1-05, P1-02, P1-03, P1-06 and P1-04. A synthetic full-year request loses its acknowledgement, replays without a second fetch, repairs February and then corrects January. The old pin must return 100, the new pin 104, unknown public availability a gap, and revoked access no data. Require actual restart, three charged mock attempts, three durable publications and 13 retained revisions. Then finish P1-07 recovery and measured workload and P1-08 controlled repair before claiming layer completion.
 
 Live collection is a separate decision per dataset and operation. Require validated terms, current entitlement, bounded quota, controlled parity checks and a disable path. The first offline milestone needs no subscriptions, live credentials or scheduled crawler.
+
+## Follow-up · 2026-12-13
+
+[Joint resolution](../research/28-combined-resolution.md) passed for four pilot programs sharing one lock. The experiment closes the question of whether those exact pilots can coexist on the tested Linux profile. It does not supply the application transport stack, a reviewed application lock, or P0/P1 acceptance. The hold remains in effect.
