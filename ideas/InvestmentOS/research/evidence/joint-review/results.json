@@ -1,0 +1,293 @@
+{
+  "build": {
+    "exit": 0,
+    "elapsed_s": 1090.87,
+    "maxrss_kib": 1978716
+  },
+  "features": {
+    "chrono": [
+      "alloc",
+      "clock",
+      "iana-time-zone",
+      "now",
+      "std",
+      "winapi",
+      "windows-link"
+    ],
+    "aws_lc_sys": [
+      "prebuilt-nasm"
+    ],
+    "serde_json": [
+      "default",
+      "std"
+    ],
+    "aws_lc_rs": [
+      "aws-lc-sys",
+      "prebuilt-nasm"
+    ],
+    "zstd_sys": [
+      "std"
+    ],
+    "rustls": [
+      "aws-lc-rs",
+      "aws_lc_rs",
+      "std",
+      "tls12"
+    ],
+    "arrow": [
+      "ffi",
+      "prettyprint"
+    ],
+    "parquet": [
+      "arrow",
+      "arrow-array",
+      "arrow-buffer",
+      "arrow-data",
+      "arrow-ipc",
+      "arrow-schema",
+      "arrow-select",
+      "base64",
+      "zstd"
+    ],
+    "reqwest": [
+      "__rustls",
+      "__rustls-aws-lc-rs",
+      "__tls",
+      "rustls"
+    ],
+    "libsqlite3_sys": [
+      "bundled",
+      "bundled_bindings",
+      "cc",
+      "default",
+      "min_sqlite_version_3_45_3",
+      "pkg-config",
+      "vcpkg"
+    ],
+    "libduckdb_sys": [
+      "bundled",
+      "capi-v1",
+      "cc",
+      "parquet"
+    ]
+  },
+  "pilots": {
+    "decode": {
+      "sha256": "307e7c64f203405a046fc032dfe564824e4ecd14975dd9a390f596474245f357",
+      "execution": {
+        "exit": 0,
+        "elapsed_s": 0.007,
+        "maxrss_kib": 6912
+      },
+      "stdout": [
+        "",
+        "running 4 tests",
+        "test accession_join_preserves_amendment_and_unknown_availability ... ok",
+        "test bls_results_and_legacy_group ... ok",
+        "test reject_ambiguous_join_before_pairing ... ok",
+        "test exact_number_and_rejections ... ok",
+        "",
+        "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        ""
+      ],
+      "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ]
+    },
+    "np03-stress": {
+      "sha256": "f8a1133f9892fd2b92a113cd668b7961b9bc31da3944cb851801a46c73970fa2",
+      "execution": {
+        "exit": 0,
+        "elapsed_s": 0.514,
+        "maxrss_kib": 9384
+      },
+      "stdout": [
+        "NP03_STRESS_LINKED 3.54.1 2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76",
+        "NP03_BUSY_TIMEOUT_PASS elapsed_ms=157",
+        "NP03_CONCURRENT_WAL_PASS committed=256 rollback_absent=32 checkpoint_attempts=72 busy_retries=0 pinned_wal_frames=524",
+        "NP03_PROCESS_DEATH_PASS precommit_absent postcommit_present",
+        "NP03_STRESS_BACKUP_PASS rows=258",
+        "NP03_NATIVE_STRESS_PASS"
+      ],
+      "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ]
+    },
+    "np04": {
+      "sha256": "ec29a472fe76d765afed7d3cc75b471f300926aca8bd4b755081f75dfe9fbd06",
+      "execution": {
+        "exit": 0,
+        "elapsed_s": 0.609,
+        "maxrss_kib": 71232
+      },
+      "stdout": [
+        "ARROW_ROUNDTRIP_PASS rows=3 fields=31",
+        "LINKED_DUCKDB v2.0.1",
+        "DUCKDB_ROUNDTRIP_PASS rows=3 fields=31 files=2",
+        "CORRUPT_FOOTER_REJECT_PASS",
+        "NP04_PHYSICAL_PARTIAL_PASS"
+      ],
+      "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.6",
+        "libstdc++.so.6"
+      ]
+    },
+    "np04-logical": {
+      "sha256": "3a677cb988de89aa92b0681ddf7f6ebb3b25dda0b57af4c5714382a6cca415c1",
+      "execution": {
+        "exit": 0,
+        "elapsed_s": 0.109,
+        "maxrss_kib": 14488
+      },
+      "stdout": [
+        "NP04_LOGICAL_FIXTURE_PASS rows=3 fields=31 digest=c6f44839d94a751ff28b2cb2ae714722b1ebd91646724f8281f68d56e5543330",
+        "NP04_PHYSICAL_DIGESTS 8a177a0586911f4704e970e336c6252f61078926aa58f4b02c1275731443ab39 ca31edeeb5a09b298db70f4991e0e6be24ca46db63d215f40436b3fd061f22f7",
+        "NP04_NESTED_LIST_AND_MICROS_PASS",
+        "NP04_ROW_HASH_AND_DUPLICATE_REJECTION_PASS",
+        "NP04_DESCRIPTOR_EMPTY_CORRUPTION_REJECTION_PASS",
+        "NP04_LOGICAL_NATIVE_PASS"
+      ],
+      "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1",
+        "libm.so.6"
+      ]
+    },
+    "np05": {
+      "sha256": "1d4ccb32b242a65db5a77a3d907af9ffb1c85200b00c23171a6d3323686b228f",
+      "execution": {
+        "exit": 0,
+        "elapsed_s": 0.176,
+        "maxrss_kib": 11264
+      },
+      "stdout": [
+        "NP05_JCS_AND_STRICT_JSON_PASS",
+        "NP05_DECIMAL_PASS",
+        "NP05_TIME_UUID_PASS",
+        "SCHEMA_CASE p1-result-types.json \"VALID-UnitDefinition\" expected=true actual=true",
+        "SCHEMA_CASE p1-result-types.json \"VALID-Instrument\" expected=true actual=true",
+        "SCHEMA_CASE p1-result-types.json \"VALID-CorporateAction\" expected=true actual=true",
+        "SCHEMA_CASE p1-result-types.json \"VALID-QueryPage\" expected=true actual=true",
+        "SCHEMA_CASE p1-result-types.json \"VALID-IngestReceipt\" expected=true actual=true",
+        "SCHEMA_CASE p1-result-types.json \"NEG-UNIT-SCALE\" expected=false actual=false",
+        "SCHEMA_CASE p1-result-types.json \"NEG-INSTRUMENT-CLASS\" expected=false actual=false",
+        "SCHEMA_CASE p1-result-types.json \"NEG-SPLIT-MISSING\" expected=false actual=false",
+        "SCHEMA_CASE p1-result-types.json \"NEG-SPLIT-CASH\" expected=false actual=false",
+        "SCHEMA_CASE p1-result-types.json \"NEG-CONFIRMED-DATE\" expected=false actual=false",
+        "SCHEMA_CASE p1-result-types.json \"VALID-DIVIDEND\" expected=true actual=true",
+        "SCHEMA_CASE p1-result-types.json \"NEG-DIVIDEND-CURRENCY\" expected=false actual=false",
+        "SCHEMA_CASE p1-result-types.json \"NEG-PAGE-ABSTAIN\" expected=false actual=false",
+        "SCHEMA_CASE p1-result-types.json \"VALID-PAGE-ABSTAIN\" expected=true actual=true",
+        "SCHEMA_CASE p1-result-types.json \"NEG-RECEIPT-MANIFEST\" expected=false actual=false",
+        "SCHEMA_CASE p1-result-types.json \"NEG-QUARANTINE-COUNT\" expected=false actual=false",
+        "SCHEMA_CASE p1-result-types.json \"VALID-QUARANTINE\" expected=true actual=true",
+        "SCHEMA_CASE p1-result-types.json \"NEG-EXTRA-FIELD\" expected=false actual=false",
+        "SCHEMA_CASE p1-result-types.json \"VALID-EMPTY\" expected=true actual=true",
+        "SCHEMA_CASE p1-result-types.json \"NEG-EMPTY-MANIFEST\" expected=false actual=false",
+        "SCHEMA_CASE p1-result-types.json \"NEG-EMPTY-REJECTED\" expected=false actual=false",
+        "SCHEMA_CASE p1-result-types.json \"NEG-EMPTY-NO-DIAGNOSTIC\" expected=false actual=false",
+        "SCHEMA_CASE p1-result-types.json \"NEG-COMMITTED-ZERO\" expected=false actual=false",
+        "SCHEMA_CASE p1-result-types.json \"NEG-COMMITTED-REJECTED\" expected=false actual=false",
+        "SCHEMA_CASE p1-result-types.json \"VALID-PARTIAL-GAP\" expected=true actual=true",
+        "SCHEMA_CASE p1-result-types.json \"NEG-PARTIAL-NO-DIAGNOSTIC\" expected=false actual=false",
+        "SCHEMA_CASE p1-collector-export.json \"OK-DatasetBinding\" expected=true actual=true",
+        "SCHEMA_CASE p1-collector-export.json \"OK-CollectorExportManifest\" expected=true actual=true",
+        "SCHEMA_CASE p1-collector-export.json \"OK-CollectorObservation\" expected=true actual=true",
+        "SCHEMA_CASE p1-collector-export.json \"OK-CollectorInstrument\" expected=true actual=true",
+        "SCHEMA_CASE p1-collector-export.json \"OK-CollectorAction\" expected=true actual=true",
+        "SCHEMA_CASE p1-collector-export.json \"OK-CollectorFiling\" expected=true actual=true",
+        "SCHEMA_CASE p1-collector-export.json \"OK-CollectorRecord\" expected=true actual=true",
+        "SCHEMA_CASE p1-collector-export.json \"OK-record-filing\" expected=true actual=true",
+        "SCHEMA_CASE p1-collector-export.json \"OK-record-action\" expected=true actual=true",
+        "SCHEMA_CASE p1-collector-export.json \"BAD-01\" expected=false actual=false",
+        "SCHEMA_CASE p1-collector-export.json \"BAD-02\" expected=false actual=false",
+        "SCHEMA_CASE p1-collector-export.json \"BAD-03\" expected=false actual=false",
+        "SCHEMA_CASE p1-collector-export.json \"BAD-04\" expected=false actual=false",
+        "SCHEMA_CASE p1-collector-export.json \"BAD-05\" expected=false actual=false",
+        "SCHEMA_CASE p1-collector-export.json \"BAD-06\" expected=false actual=false",
+        "SCHEMA_CASE p1-collector-export.json \"OK-missing\" expected=true actual=true",
+        "SCHEMA_CASE p1-collector-export.json \"BAD-07\" expected=false actual=false",
+        "SCHEMA_CASE p1-collector-export.json \"BAD-08\" expected=false actual=false",
+        "SCHEMA_CASE p1-collector-export.json \"BAD-09\" expected=false actual=false",
+        "SCHEMA_CASE p1-collector-export.json \"BAD-10\" expected=false actual=false",
+        "SCHEMA_CASE p1-collector-export.json \"BAD-11\" expected=false actual=false",
+        "SCHEMA_CASE p1-collector-export.json \"BAD-12\" expected=false actual=false",
+        "SCHEMA_CASE p1-collector-export.json \"BAD-13\" expected=false actual=false",
+        "SCHEMA_CASE p1-collector-export.json \"BAD-14\" expected=false actual=false",
+        "SCHEMA_CASE p1-collector-export.json \"BAD-15\" expected=false actual=false",
+        "SCHEMA_CASE provider-parameters.json \"OK-bls\" expected=true actual=true",
+        "SCHEMA_CASE provider-parameters.json \"OK-sec\" expected=true actual=true",
+        "SCHEMA_CASE provider-parameters.json \"OK-kap\" expected=true actual=true",
+        "SCHEMA_CASE provider-parameters.json \"OK-tefas\" expected=true actual=true",
+        "SCHEMA_CASE provider-parameters.json \"OK-sdmx\" expected=true actual=true",
+        "SCHEMA_CASE provider-parameters.json \"OK-evds\" expected=true actual=true",
+        "SCHEMA_CASE provider-parameters.json \"OK-fixture\" expected=true actual=true",
+        "SCHEMA_CASE provider-parameters.json \"BAD-01\" expected=false actual=false",
+        "SCHEMA_CASE provider-parameters.json \"BAD-02\" expected=false actual=false",
+        "SCHEMA_CASE provider-parameters.json \"BAD-03\" expected=false actual=false",
+        "SCHEMA_CASE provider-parameters.json \"BAD-04\" expected=false actual=false",
+        "SCHEMA_CASE provider-parameters.json \"BAD-05\" expected=false actual=false",
+        "SCHEMA_CASE provider-parameters.json \"BAD-06\" expected=false actual=false",
+        "SCHEMA_CASE provider-parameters.json \"BAD-07\" expected=false actual=false",
+        "SCHEMA_CASE provider-parameters.json \"BAD-08\" expected=false actual=false",
+        "SCHEMA_CASE provider-parameters.json \"BAD-09\" expected=false actual=false",
+        "SCHEMA_CASE provider-parameters.json \"BAD-10\" expected=false actual=false",
+        "SCHEMA_CASE provider-parameters.json \"BAD-11\" expected=false actual=false",
+        "SCHEMA_CASE provider-parameters.json \"BAD-12\" expected=false actual=false",
+        "SCHEMA_CASE provider-parameters.json \"BAD-13\" expected=false actual=false",
+        "NP05_PIT_CONTENT_HASH_PASS",
+        "NP05_SCHEMA_CASES_PASS 71",
+        "NP05_PARTIAL_PASS"
+      ],
+      "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ]
+    },
+    "transport": {
+      "sha256": "1cb4d992088bc2ee6484e332186d099d918967e4860e8e401c17517016141c6e",
+      "execution": {
+        "exit": 0,
+        "elapsed_s": 0.027,
+        "maxrss_kib": 6960
+      },
+      "stdout": [
+        "",
+        "running 3 tests",
+        "test mock_deadline_and_byte_budget ... ok",
+        "test bls_shape_and_bounds ... ok",
+        "test sec_exact_binding ... ok",
+        "",
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        ""
+      ],
+      "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ]
+    }
+  },
+  "parquet": {
+    "actual-reverse.parquet": "ca31edeeb5a09b298db70f4991e0e6be24ca46db63d215f40436b3fd061f22f7",
+    "wrong-schema.parquet": "d52aee950f08d4e3270743d7f0cbf8fe256219e0f03261cb57e38dc1ae7aa339",
+    "supplement.parquet": "8fcb50f771f70a7265a1ba58121c27ec60a82905cf88c0b1be1bd48b99785ce2",
+    "np04-uncompressed.parquet": "c940ef501a0705e3c0706744c428144fbc6f3c2f07dcf39b6c3543386b7d9afe",
+    "empty.parquet": "127478be6bc231d74b09e05b67ac57bd103128db9b8d512b7c56f46b6e90142d",
+    "actual-zstd.parquet": "8a177a0586911f4704e970e336c6252f61078926aa58f4b02c1275731443ab39",
+    "np04-zstd.parquet": "1066069ecf35b8db72d24e33b4b593ccdda813eb0baba8b3c436c160f0a86188",
+    "np04-corrupt.parquet": "a2acc1319f45e3335cedcd43897fa516019888269c7b07063bf3e3e264f5bd0e",
+    "invalid-hash.parquet": "2a8f0a93d5c4f0cff0bb590efcf7cb48fce6125693bcb621fe306790ab8de0f7",
+    "corrupt.parquet": "3a22d5d92d3718284fa33af750672b9e60f71f729ad384fc8451df3850534154"
+  }
+}

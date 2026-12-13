@@ -47,7 +47,7 @@ for name, exe in sorted(binaries.items()):
             raise ValueError(name + " changed output")
     else:
         count = 4 if name == "decode" else 3
-        if not any(line.startswith(f"test result: ok. {count} passed. 0 failed. 0 ignored. 0 measured. 0 filtered out")
+        if not any(line.startswith(f"test result: ok. {count} passed; 0 failed; 0 ignored; 0 measured; 0 filtered out;")
                    for line in lines):
             raise ValueError(name + " tests incomplete")
     needed = subprocess.check_output(["readelf","-d",exe],text=True)

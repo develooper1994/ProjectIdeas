@@ -1,0 +1,18 @@
+
+running 4 tests
+test accession_join_preserves_amendment_and_unknown_availability ... ok
+test bls_results_and_legacy_group ... ok
+test reject_ambiguous_join_before_pairing ... ok
+test exact_number_and_rejections ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test mock_deadline_and_byte_budget ... ok
+test bls_shape_and_bounds ... ok
+test sec_exact_binding ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+{"exit": 0, "elapsed_s": 0.391, "maxrss_kib": 74828}
