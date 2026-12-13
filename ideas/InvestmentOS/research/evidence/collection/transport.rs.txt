@@ -1,0 +1,91 @@
+// Isolated design tests only. Never send a request or read a credential.
+use reqwest::{Client, Method, Request, redirect, retry, tls};
+use std::time::Duration;
+
+fn client(host: &str) -> Client {
+    Client::builder()
+        .https_only(true)
+        .tls_version_min(tls::Version::TLS_1_2)
+        .tls_sslkeylogfile(false)
+        .http1_only()
+        .redirect(redirect::Policy::none())
+        .retry(retry::never())
+        .no_proxy()
+        .referer(false)
+        .pool_max_idle_per_host(0)
+        .timeout(Duration::from_secs(30))
+        .connect_timeout(Duration::from_secs(5))
+        .resolve(host, "192.0.2.1:443".parse().unwrap())
+        .build().unwrap()
+}
+
+fn bls(start: u16, end: u16) -> Option<Request> {
+    if start < 1900 || end > 9999 || start > end || end - start >= 10 { return None; }
+    let body = serde_json::json!({"seriesid":["CUUR0000SA0"],
+        "startyear":start.to_string(),"endyear":end.to_string()});
+    client("api.bls.gov").post("https://api.bls.gov/publicAPI/v1/timeseries/data/")
+        .header("Content-Type","application/json").header("Accept-Encoding","identity")
+        .body(body.to_string()).build().ok()
+}
+
+fn sec(endpoint: &str, cik: &str) -> Option<Request> {
+    if cik != "0000000001" { return None; }
+    let prefix = match endpoint {
+        "submissions" => "submissions",
+        "companyfacts" => "api/xbrl/companyfacts",
+        _ => return None,
+    };
+    client("data.sec.gov").get(format!("https://data.sec.gov/{prefix}/CIK{cik}.json"))
+        .header("User-Agent","SyntheticProbe contact@example.invalid")
+        .header("Accept-Encoding","identity").build().ok()
+}
+
+#[test]
+fn bls_shape_and_bounds() {
+    let r = bls(2025,2025).unwrap();
+    assert_eq!(r.method(),Method::POST);
+    assert_eq!(r.url().as_str(),"https://api.bls.gov/publicAPI/v1/timeseries/data/");
+    assert_eq!(r.headers()["content-type"],"application/json");
+    assert_eq!(r.headers()["accept-encoding"],"identity");
+    let body: serde_json::Value = serde_json::from_slice(r.body().unwrap().as_bytes().unwrap()).unwrap();
+    assert_eq!(body,serde_json::json!({"seriesid":["CUUR0000SA0"],"startyear":"2025","endyear":"2025"}));
+    assert!(bls(2016,2025).is_some());
+    for pair in [(2015,2025),(2025,2024),(1899,1900),(9999,10000)] {
+        assert!(bls(pair.0,pair.1).is_none());
+    }
+}
+
+#[test]
+fn sec_exact_binding() {
+    for (kind,path) in [("submissions","/submissions/CIK0000000001.json"),
+                        ("companyfacts","/api/xbrl/companyfacts/CIK0000000001.json")] {
+        let r = sec(kind,"0000000001").unwrap();
+        assert_eq!(r.method(),Method::GET);
+        assert_eq!(r.url().as_str(), format!("https://data.sec.gov{path}"));
+        assert!(r.headers().contains_key("user-agent"));
+        assert!(!r.headers().contains_key("authorization"));
+        assert!(r.body().is_none());
+    }
+    for kind in ["frames","companyconcept","../history","https://example.invalid"] {
+        assert!(sec(kind,"0000000001").is_none());
+    }
+    for id in ["1","0000000000","0000000002","0000000001/"] {
+        assert!(sec("submissions",id).is_none());
+    }
+}
+
+#[test]
+fn mock_deadline_and_byte_budget() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_time().build().unwrap();
+    rt.block_on(async {
+        let deadline = Duration::from_millis(5);
+        let stalled = std::future::pending::<()>();
+        assert!(tokio::time::timeout(deadline, stalled).await.is_err());
+        const LIMIT: usize = 16 * 1024 * 1024;
+        let fits = |sizes: &[usize]| sizes.iter()
+            .try_fold(LIMIT, |remaining, n| remaining.checked_sub(*n)).is_some();
+        assert!(fits(&[LIMIT - 1, 1]));
+        assert!(!fits(&[LIMIT, 1]));
+        assert!(!fits(&[1, usize::MAX]));
+    });
+}

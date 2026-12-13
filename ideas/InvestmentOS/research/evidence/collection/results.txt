@@ -1,0 +1,9 @@
+
+running 3 tests
+test mock_deadline_and_byte_budget ... ok
+test bls_shape_and_bounds ... ok
+test sec_exact_binding ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+{"exit": 0, "elapsed_s": 1.235, "maxrss_kib": 204648}
