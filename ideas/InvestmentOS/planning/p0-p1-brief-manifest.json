@@ -7,7 +7,7 @@
   },
   "brief_ref": {
     "path": "planning/11-P0-P1-leaf-briefs.md",
-    "git_blob": "7029ba9c06b647de91d08f461e5f4e5ce0c2cf17"
+    "git_blob": "479d2658fafb2fff46d553009f66dec09d3893a6"
   },
   "semantics": "Exact author candidate allowlist and Git blob input pins; canonical register owns dependency/status. Future evidence must also record verified SHA-256, actual native expected outputs and reviewer. Empty native evidence blocks READY. Fixture roots permit only test data and expected outputs; no arbitrary code. Shared root writes need exclusive claim.",
   "leaves": [
@@ -576,6 +576,10 @@
         {
           "path": "research/07-source-project-roadmap.md",
           "git_blob": "7322770779422d57b6a7fcc885f51a8cb1c50854"
+        },
+        {
+          "path": "planning/07-release-and-product-roadmap.md",
+          "git_blob": "2bf27f38d8c4e78b6077c55fceb19f9f566aecac"
         }
       ],
       "expected_native_output_refs": [],

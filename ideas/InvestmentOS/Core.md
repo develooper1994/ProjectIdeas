@@ -357,6 +357,8 @@ Proje aşamalarla büyür. Her aşamanın çıkış kriteri ölçülebilirdir; b
 
 Aşamalar içinde paralel çalışma serbesttir; aşamalar arası geçiş kriterlere bağlıdır. Ekonometrik havuz ve opsiyon arşivi Aşama 0'dan itibaren veri biriktirir, çünkü geçmişi sonradan ücretsiz olarak elde edilemez.
 
+**Aşama 0–1 kapsam kararı (B11).** 0.1.0 çevrimdışı doğrulama sürümüdür. Düzenli üç kaynak, ABD çoklu varlık kapsamı ve izinli opsiyon arşivi için ilk operasyonel hedef, P0-05 kapsamındaki koşullu SourceOps 0.2.0 sürümüdür. [Kapsam ve kabul tablosu](planning/07-release-and-product-roadmap.md) sağlanana kadar ilgili aşama açık kalır. Sentetik veri, gerçek akış sayılmaz.
+
 ## 11. Teknik mimari
 
 ### 11.1 İlkeler

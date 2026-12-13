@@ -517,7 +517,7 @@ Every leaf has one owner, goal, prerequisites, exact allowed file set and future
 
 ## P0-05 — Early lawful archive (conditional)
 
-Owner Data + SRE; product sourceops; version 0.2.0 / product 0.2.0; PARKED. Needs P0-03, P0-04, P1-02, P1-06 plus source-specific approval. Goal: preserve lawful vintages without waiting for P6. Decided: bounded one-source UTC timer/calendar, exact scoped window key, budget and rights before effect, explicit missed-window gap. Files: registries/collection-plans/fixture.json; crates/sourceops/src/early_archive.rs; crates/sourceops/tests/early_archive.rs; fixtures/P0-05/. Command: `cargo test --locked -p investmentos-sourceops --test early_archive`. Synthetic clock triggers each permitted window once, revoked/missing rights zero dispatch, no fabricated history. Stop absent permission/profile/review; remains parked. Shared protocol applies.
+Owner Data + SRE; product sourceops; version 0.2.0 / product 0.2.0; PARKED. Needs P0-03, P0-04, P1-02, P1-06 plus source-specific approval. Goal: preserve lawful vintages without waiting for P6. Track [B11 stages 0–1](07-release-and-product-roadmap.md) per actual coverage. Decided: bounded one-source UTC timer/calendar, exact scoped window key, budget and rights before effect, explicit missed-window gap. Files: registries/collection-plans/fixture.json; crates/sourceops/src/early_archive.rs; crates/sourceops/tests/early_archive.rs; fixtures/P0-05/. Command: `cargo test --locked -p investmentos-sourceops --test early_archive`. Synthetic clock triggers each permitted window once, revoked/missing rights zero dispatch, no fabricated history. Stop absent permission/profile/review; remains parked. Shared protocol applies.
 
 ## Graph checks and decisions
 

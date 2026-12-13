@@ -4,7 +4,7 @@ Status: design coverage mapping, not verified implementation. MasterPlan R01–R
 
 | Requirement | Primary cards | Validation | State |
 |---|---|---|---|
-| R01 Source discovery, legal collection and fallback | P0-03,P0-05,P1-02,P1-06,P1-08 | T01–T04,T16; SRC-001 | Planned |
+| R01 Source discovery, legal collection and fallback | P0-03,P0-05,P1-02,P1-06,P1-08 | T01–T04,T16; SRC-001, [B11 stages 0–1 and archive coverage](07-release-and-product-roadmap.md) | Planned |
 | R02 Temporal entities, actions and graph | P1-01,P1-03,P3-03 | T01,T02,T04,T12 | Planned |
 | R03 Evidence and research exchange | P2-04,P2-05 | T04,T05,T09,T19 | Planned |
 | R04 Agent orchestration and routing | P1-05,P2-01,P2-03,P6-01 | T07–T09,T12 | Planned |

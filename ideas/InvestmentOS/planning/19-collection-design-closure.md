@@ -14,16 +14,15 @@ Data · D-COL-09. One list of what still separates the data collection design fr
 
 Regression on this branch after merging `work`: 47/47 collection checks, 70/70 quality vectors, wire check 130 structural and 20 semantic without optional validators, all SQL and spec scripts exit 0, every manifest pin resolves.
 
-## Still open
+## Disposition after branch integration
 
 | ID | Kind | Owner | Unblock condition |
 |---|---|---|---|
-| COL-R12 | Scope decision | Owner | Choose: defer stage-1 US multi-asset collection to a named release and amend Core exit criteria, or add a bounded P1 market-price scope with exact free lawful bindings and an option-chain archive decision. |
-| D0A-M1 (part of D-COL-08 COL-R11) | Design decision | D0-A reviewer under ADR-REV-002 | The joint review's chrono allowance ended with its experiment. Decide the disposition for the application lock: bounded transitive exception or an upstream arrow-rs replacement. |
-| D0A-W1 | Evidence | Data/SRE | Windows and macOS native conformance for the transport graph, including the D0A-L2 NASM build. |
-| D0A-T1 | Evidence | Data/SRE | Build and run evidence for 32-bit portable-light targets that include the transport graph (aws-lc-sys needs a C toolchain and CMake there). |
+| COL-R12 | Design mapped | Data | [B11 target](07-release-and-product-roadmap.md) preserves Core exit tests and maps live coverage to conditional SourceOps 0.2.0, P0-05. Operational stages remain open. |
+| D0A-M1 | Design decision | Data/Security | Accept only the transitive pin under the bounded reference disposition in review 32. Reject direct chrono and unreviewed application use. No product exception. |
+| D0A-W1, D0A-T1 | Unsupported native profiles | Data/SRE | Windows, macOS, ARM and 32-bit native transport require actual target builds, reviewed native inputs including Windows NASM, and execution before support. Per [ADR-PLAT-001](17-rust-first-platform-portability.md), these block the affected targets. The design-time native reference is Linux x64. |
 | SEC-A1 | Pre-activation evidence | Data | Confirm the 17:30 ET rollover rule in the EDGAR Filer Manual; measure companyfacts sizes and run the acceptance-zone check on real samples. Needs network access to sec.gov, which this environment refuses. Blocks only sec_edgar_v1 activation. |
 | RIGHTS-1 | Pre-activation evidence | Data | Refresh BLS and SEC terms documentation. Blocks only live activation, not offline design. |
-| D-REV-P0, D-REV-P1 | Review | Organiser under ADR-REV-002 | After D0A-M1, D0A-W1 and D0A-T1, freeze one commit and record the delegated reviews over collection and storage together. |
+| D-REV-P0, D-REV-P1 | Organiser review | Codex | See [current ledger](09-design-closure-ledger.md) and ADR-REV-002. |
 
-Implementation stays blocked by the global design gates until D-REV-P0 and D-REV-P1 pass. Live collection stays a separate decision per dataset and operation.
+Implementation stays blocked until all eight design gates and applicable readiness checks pass. Live collection stays a separate decision per dataset and operation.
