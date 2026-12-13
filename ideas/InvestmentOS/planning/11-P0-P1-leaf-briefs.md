@@ -403,7 +403,7 @@ Every leaf has one owner, goal, prerequisites, exact allowed file set and future
 
 **Test-first command(s):** `cargo test --locked -p investmentos-storage --test quality; cargo test --locked -p investmentos-sourceops --test health` (future acceptance; shared steps apply).
 
-**Accept:** 64 reference cases in both orders plus native calendar/DST, required/optional source, transitive origin, unit/context/stale bound; unmet required grade => gap/abstain; V0 context only. Core assessment is the sole grade authority; SourceOps health counts and repair triggers consume typed outcomes, never duplicate or override grade; verify no storage-to-SourceOps dependency and no publication dependency on P1-06d.
+**Accept:** 70 reference cases in both orders plus native calendar/DST, required/optional source, transitive origin, unit/context/stale bound; unmet required grade => gap/abstain; V0 context only. Core assessment is the sole grade authority; SourceOps health counts and repair triggers consume typed outcomes, never duplicate or override grade; verify no storage-to-SourceOps dependency and no publication dependency on P1-06d.
 
 **Stop if:** No approved policy/calendar/independence => no V1/V2; never average conflict. Shared rollback, docs and reviewer/evidence requirements apply.
 

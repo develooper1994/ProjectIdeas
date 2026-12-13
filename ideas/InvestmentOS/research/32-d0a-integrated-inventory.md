@@ -1,6 +1,6 @@
 # D0-A · Integrated graph license and native inventory
 
-2026-12-13 · Data/Security author evidence · D-COL-08 follow-up. Input: the [combined collection and storage lock](evidence/collection-decode/joint-Cargo.lock) from D-COL-06, SHA-256 ded51310fcb3a81393507fceb9a12df216ea8b0a48b367ce2607e41d87561a20, 315 records: five local probes and 310 registry packages. This is the one candidate graph that joins storage, transport and decoding. No build, deployment or gate approval.
+2026-12-13 · Data/Security author evidence · D-COL-09 follow-up. Input: the [combined collection and storage lock](evidence/collection-decode/joint-Cargo.lock) from D-COL-06, SHA-256 ded51310fcb3a81393507fceb9a12df216ea8b0a48b367ce2607e41d87561a20, 315 records: five local probes and 310 registry packages. This is the one candidate graph that joins storage, transport and decoding. No build, deployment or gate approval. Addresses the license, native TLS provenance and prebuilt-object parts of [D-COL-08 COL-R11](31-collection-acceptance.md); the chrono disposition and native advisory review remain open there.
 
 ## Method
 

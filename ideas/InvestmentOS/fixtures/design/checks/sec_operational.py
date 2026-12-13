@@ -1,7 +1,7 @@
-"""D-COL-08 design vectors for COL-R11 and COL-R12. Synthetic, no HTTP or system clock.
+"""D-COL-09 design vectors for COL-R14 and COL-R15. Synthetic, no HTTP or system clock.
 
-COL-R12: the submissions acceptanceDateTime suffix is not trusted until verified.
-COL-R11: a CIK whose companyfacts response exceeded the cap is not re-dispatched
+COL-R15: the submissions acceptanceDateTime suffix is not trusted until verified.
+COL-R14: a CIK whose companyfacts response exceeded the cap is not re-dispatched
 under the same binding generation and cap.
 """
 from datetime import date, datetime, time, timedelta
@@ -88,7 +88,7 @@ def stored_acceptance(raw, verdict):
 
 
 class OversizeGuard:
-    """SourceOps operational health for COL-R11. Not canonical data."""
+    """SourceOps operational health for COL-R14. Not canonical data."""
 
     def __init__(self):
         self.oversized = set()

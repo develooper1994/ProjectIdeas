@@ -48,10 +48,10 @@ def timely(window):
 
 # Use exact rational comparisons, never binary float or averaging.
 def grade(c):
-    if not c['authorized']: return ('DENIED', None)
-    if not c['integrity']: return ('UNAVAILABLE', None)
-    if not c['structural']: return ('REJECT', None)
-    if not c['policy'] or not c['pit']: return ('ABSTAIN', None)
+    if c['authorized'] is not True: return ('DENIED', None)
+    if c['integrity'] is not True: return ('UNAVAILABLE', None)
+    if c['structural'] is not True: return ('REJECT', None)
+    if c['policy'] is not True or c['pit'] is not True: return ('ABSTAIN', None)
     if len(c['rows']) > 32 or c.get('required_grade') not in ('V1', 'V2'):
         return ('ABSTAIN', None)
     try:
@@ -65,6 +65,8 @@ def grade(c):
         return ('ABSTAIN', None)
     if any(type(r['priority']) is not int or r['priority'] < 1 for r in c['rows']):
         return ('ABSTAIN', None)
+    if any(type(r['eligible']) is not bool for r in c['rows']):
+        return ('REJECT', None)
     rows = [r for r in c['rows'] if r['eligible'] is True]
     if not rows: return ('ABSTAIN', None)
     if c.get('required_sources') is None:
@@ -75,7 +77,7 @@ def grade(c):
         return ('V0', None)
     if any('window' in r and not timely(r['window']) for r in rows):
         return ('V0', None)
-    if not c['fresh'] or not c['coverage'] or c['unresolved'] or any(not r['domain'] for r in rows):
+    if c['fresh'] is not True or c['coverage'] is not True or c['unresolved'] is not False or any(r['domain'] is not True for r in rows):
         return ('V0', None)
     # Every comparable material observation participates; no cherry picking.
     try:
@@ -93,7 +95,8 @@ def grade(c):
         return ('V0', None)
     chosen=ranked[0]
     # Only independently attested original clusters count. Unknown independence is not evidence.
-    exception=c['exception'] and chosen['id']==c['authority_id'] and c['exception_current']
+    exception = (c['exception'] is True and chosen['id'] == c['authority_id']
+                 and c['exception_current'] is True)
     achieved = 'V2' if roots(rows) >= 2 or exception else 'V1'
     return achieved, chosen['id'] if achieved >= c['required_grade'] else None
 
@@ -136,6 +139,13 @@ def candidates(n):
 
 
 CASES.extend([
+    ('untyped authorization', dict(authorized='false'), ('DENIED', None)),
+    ('untyped PIT', dict(pit=1), ('ABSTAIN', None)),
+    ('untyped domain', dict(rows=withrow(1, domain='false')), ('V0', None)),
+    ('untyped eligibility', dict(rows=withrow(1, eligible=None)), ('REJECT', None)),
+    ('untyped conflict', dict(unresolved=None), ('V0', None)),
+    ('untyped exception', dict(exception='false', exception_current=True,
+                               rows=withrow(1, eligible=False)), ('V1','a')),
     ('unit mismatch', dict(rows=withrow(1, unit='USD')), ('V0', None)),
     ('context mismatch', dict(rows=withrow(1, context='annual')), ('V0', None)),
     ('invalid priority', dict(rows=withrow(1, priority=0)), ('ABSTAIN', None)),
