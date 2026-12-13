@@ -168,3 +168,7 @@ Owner explicitly retained the global design-only rule. [D-COL-06](research/30-co
 ## 2026-12-13 · D-COL-07 on work
 
 [Corrected SEC and quality evidence](specifications/25-P1-quality-and-source-repair.md) supersedes the 27-case baseline for P1-06d. Reproduce from InvestmentOS with Python 3.11+ and IANA zone data using `python -B -m unittest discover -s fixtures/design/checks -p '*.py'` and `python -B specifications/checks/quality_reference.py` with assertions enabled. The Data owner retains D0-A dependency review, NP08 and subsequent P0/P1 design reviews. No application or source activation.
+
+## 2026-12-13 · D-COL-08 on work
+
+[Review of c9f7536](research/31-collection-acceptance.md) accepts the corrected offline pilot evidence only. COL-R11 remains open under D0-A. No change to P0-D, P1-D or live access.

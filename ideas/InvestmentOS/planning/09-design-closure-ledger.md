@@ -85,6 +85,7 @@ Layer exit requires a finite self-review, recorded findings, fixes and regressio
 | D-COL-05 | P1-D | Data · bounded collection v1 author design and regression pass at 5c0167c + c7ed64b | [Handoff](../specifications/30-P1-collection-handoff.md), [HTTP pilot](../research/29-collection-transport.md). Separate defect review, COL-R1–4 addressed. 31 synthetic Python test methods, 27 quality vectors in both orders and 3 Rust transport tests passed. 80 distinct input pins verified. No application or live-source acceptance. |
 | D-COL-06 | P1-D | Data · bounded synthetic decoding and authority review at cf8fb1a | [COL-R5–8 and evidence](../research/30-collection-decode.md). Four Rust decoding and three transport tests passed after two negative controls. 34 Python collection tests and 27 quality vectors passed. 86 distinct pinned inputs verified. Design-only, no live rights or gate promotion. |
 | D-COL-07 | P1-D | Data · review of 6c52fbbe | [SEC time and quality corrections](../specifications/25-P1-quality-and-source-repair.md). 36 collection tests and 64 quality vectors in both orders passed. Author evidence only. D0-A and both reviews remain open. |
+| D-COL-08 | P1-D | Data · owner-delegated review at c9f7536 | [COL-R9–11](../research/31-collection-acceptance.md). Corrected bounded pilot evidence accepted. P1-D promotion rejected pending D0-A and preceding review. |
 
 ## Active design layer: P1 — Data Layer
 
