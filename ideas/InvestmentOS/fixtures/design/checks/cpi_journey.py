@@ -34,7 +34,11 @@ class Journey(unittest.TestCase):
                 publish_permit=True, notes=None, decoder=None):
         # One scope, profile, epoch and calendar. Year represents request digest
         # differences here. Response bytes never participate in request identity.
-        if not permit or not full_scope:
+        if permit is not True or full_scope is not True:
+            return "denied"
+        if type(year) is not int or type(partial) is not bool or type(lose_ack) is not bool:
+            return "invalid"
+        if not isinstance(key, str) or not key:
             return "denied"
         identity = (year, partial)
         if key in self.receipts:
@@ -42,12 +46,12 @@ class Journey(unittest.TestCase):
             return result if prior == identity else "conflict"
         if year != 2025:
             return "denied"
-        if not quota:
+        if quota is not True:
             return "quota"
         self.attempts += 1
-        if not publish_permit:
+        if publish_permit is not True:
             return "denied"
-        if not fence:
+        if fence is not True:
             return "stale"
         if decoder is not None:
             try:
@@ -87,8 +91,10 @@ class Journey(unittest.TestCase):
 
     def january(self, pin, cutoff, *, public=False, permit=True):
         # Ordinal commit times, all public availability bounds unknown.
-        if not permit:
+        if permit is not True:
             raise PermissionError
+        if type(public) is not bool or type(cutoff) is not int:
+            raise ValueError("invalid knowledge selector")
         if type(pin) is not int or not 1 <= pin < len(self.views):
             raise ValueError("unknown snapshot")
         for accepted, value, _ in reversed(self.views[pin].get("M01", ())):
@@ -120,6 +126,22 @@ class Journey(unittest.TestCase):
         self.assertEqual(self.attempts, 0)
         self.assertEqual(self.capture("D", YEAR, fence=False), "stale")
         self.assertEqual((self.attempts, self.receipts, self.views), (1, {}, [{}]))
+
+    def test_strict_controls_and_receipt_identity(self):
+        for bad in ("false", 1, None, []):
+            for flag, status in (("permit","denied"), ("full_scope","denied"),
+                                 ("partial","invalid"), ("quota","quota"),
+                                 ("publish_permit","denied"), ("fence","stale")):
+                self.assertEqual(self.capture("T", YEAR, **{flag: bad}), status)
+        self.assertEqual((self.views, self.receipts), ([{}], {}))
+        self.capture("T", FIRST, partial=True)
+        self.assertEqual(self.capture("T", None, partial=1), "invalid")
+        self.assertEqual(self.capture("T", None, partial=True, year=2025.0), "invalid")
+        with self.assertRaises(PermissionError):
+            self.january(1, 1, permit="false")
+        for selector in (dict(public=None), dict(cutoff=True)):
+            with self.assertRaises(ValueError):
+                self.january(1, **dict({"cutoff": 1}, **selector))
 
     def test_no_false_coverage(self):
         for index, (rows, outcome) in enumerate([(FIRST,"gap"), ({},"unreconciled"),

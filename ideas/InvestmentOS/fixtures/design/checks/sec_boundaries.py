@@ -11,7 +11,7 @@ FIELDS = ("accessionNumber", "filingDate", "reportDate", "acceptanceDateTime",
 def boundary(*, rights=True, endpoint="companyfacts", recent=None, chunks=(),
              retry_after=None, remaining=30):
     # All other preflight checks assumed satisfied. Count simulated dispatches.
-    if not rights:
+    if rights is not True:
         return "RIGHTS_DENIED before HTTP", 0
     if endpoint not in ("companyfacts", "submissions"):
         return "INVALID_ARGUMENT", 0
@@ -65,6 +65,8 @@ class SecBoundaries(unittest.TestCase):
         self.assertEqual(boundary(retry_after=30), ("UNAVAILABLE without retry", 1))
 
     def test_endpoint_and_array_shape(self):
+        for invalid in ("false", 1, None):
+            self.assertEqual(boundary(rights=invalid), ("RIGHTS_DENIED before HTTP", 0))
         for endpoint in ("frames", "history", "companyconcept"):
             self.assertEqual(boundary(endpoint=endpoint), ("INVALID_ARGUMENT", 0))
         arrays = {field: [] for field in FIELDS}

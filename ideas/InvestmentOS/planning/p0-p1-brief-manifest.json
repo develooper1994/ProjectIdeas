@@ -7,7 +7,7 @@
   },
   "brief_ref": {
     "path": "planning/11-P0-P1-leaf-briefs.md",
-    "git_blob": "705f9351a46e454704f97ac3a8f6583139a2bded"
+    "git_blob": "7029ba9c06b647de91d08f461e5f4e5ce0c2cf17"
   },
   "semantics": "Exact author candidate allowlist and Git blob input pins; canonical register owns dependency/status. Future evidence must also record verified SHA-256, actual native expected outputs and reviewer. Empty native evidence blocks READY. Fixture roots permit only test data and expected outputs; no arbitrary code. Shared root writes need exclusive claim.",
   "leaves": [
@@ -996,7 +996,7 @@
         },
         {
           "path": "fixtures/design/checks/cpi_journey.py",
-          "git_blob": "93535b25cca41509c414a10daa91667761a015da"
+          "git_blob": "dec9a4973b619631ddd7142d62713e43cccdbb63"
         }
       ],
       "expected_native_output_refs": [],
@@ -1062,7 +1062,7 @@
         },
         {
           "path": "fixtures/design/checks/cpi_journey.py",
-          "git_blob": "93535b25cca41509c414a10daa91667761a015da"
+          "git_blob": "dec9a4973b619631ddd7142d62713e43cccdbb63"
         }
       ],
       "expected_native_output_refs": [],
@@ -1141,7 +1141,7 @@
         },
         {
           "path": "fixtures/design/checks/cpi_journey.py",
-          "git_blob": "93535b25cca41509c414a10daa91667761a015da"
+          "git_blob": "dec9a4973b619631ddd7142d62713e43cccdbb63"
         }
       ],
       "expected_native_output_refs": [],
@@ -1582,7 +1582,7 @@
         },
         {
           "path": "fixtures/design/checks/cpi_journey.py",
-          "git_blob": "93535b25cca41509c414a10daa91667761a015da"
+          "git_blob": "dec9a4973b619631ddd7142d62713e43cccdbb63"
         },
         {
           "path": "fixtures/design/checks/cpi_wire.py",
@@ -1704,7 +1704,7 @@
         },
         {
           "path": "fixtures/design/checks/sec_boundaries.py",
-          "git_blob": "bf4a6be3867062bac22e57659a8671271cbf731d"
+          "git_blob": "d8ecec8e23a50efbb6c9e5b8e3af72d87bac08f3"
         },
         {
           "path": "specifications/30-P1-collection-handoff.md",
@@ -1728,11 +1728,11 @@
         },
         {
           "path": "fixtures/design/checks/sec_facts.py",
-          "git_blob": "8884a3c3e570d9bf75d5a700fc9600e7c7b8d24a"
+          "git_blob": "b87bacbb6de7b349caa742b239c5c835e9b15c47"
         },
         {
           "path": "fixtures/design/checks/cpi_journey.py",
-          "git_blob": "93535b25cca41509c414a10daa91667761a015da"
+          "git_blob": "dec9a4973b619631ddd7142d62713e43cccdbb63"
         },
         {
           "path": "contracts/v1/provider-parameters.schema.json",
@@ -1844,7 +1844,7 @@
         },
         {
           "path": "fixtures/design/checks/collection_boundary.py",
-          "git_blob": "92767545ae855a15ee16d8ff091f64a9f520f31c"
+          "git_blob": "073bf237cec76896303b82bf723bb890fd300bae"
         },
         {
           "path": "fixtures/design/checks/cpi_attempts.py",
@@ -1852,7 +1852,7 @@
         },
         {
           "path": "fixtures/design/checks/cpi_journey.py",
-          "git_blob": "93535b25cca41509c414a10daa91667761a015da"
+          "git_blob": "dec9a4973b619631ddd7142d62713e43cccdbb63"
         },
         {
           "path": "fixtures/design/checks/cpi_wire.py",
@@ -1860,7 +1860,7 @@
         },
         {
           "path": "specifications/checks/quality_reference.py",
-          "git_blob": "f88831027222948cfdeb7f47b82ba2f49a34c8c3"
+          "git_blob": "d981fec8d25bd9b2762e057783618095d21e16a0"
         },
         {
           "path": "research/30-collection-decode.md",
@@ -1895,7 +1895,7 @@
         "cargo test --locked -p investmentos-storage --test quality",
         "cargo test --locked -p investmentos-sourceops --test health"
       ],
-      "accept": "64 reference cases in both orders plus native calendar/DST, required/optional source, transitive origin, unit/context/stale bound; unmet required grade => gap/abstain; V0 context only. Core assessment is the sole grade authority; SourceOps health counts and repair triggers consume typed outcomes, never duplicate or override grade; verify no storage-to-SourceOps dependency and no publication dependency on P1-06d.",
+      "accept": "70 reference cases in both orders plus native calendar/DST, required/optional source, transitive origin, unit/context/stale bound; unmet required grade => gap/abstain; V0 context only. Core assessment is the sole grade authority; SourceOps health counts and repair triggers consume typed outcomes, never duplicate or override grade; verify no storage-to-SourceOps dependency and no publication dependency on P1-06d.",
       "stop": "No approved policy/calendar/independence => no V1/V2; never average conflict. Shared rollback, docs and reviewer/evidence requirements apply.",
       "contract_and_fixture_refs": [
         {
@@ -1948,7 +1948,7 @@
         },
         {
           "path": "fixtures/design/checks/collection_boundary.py",
-          "git_blob": "92767545ae855a15ee16d8ff091f64a9f520f31c"
+          "git_blob": "073bf237cec76896303b82bf723bb890fd300bae"
         },
         {
           "path": "fixtures/design/checks/cpi_attempts.py",
@@ -1956,7 +1956,7 @@
         },
         {
           "path": "fixtures/design/checks/cpi_journey.py",
-          "git_blob": "93535b25cca41509c414a10daa91667761a015da"
+          "git_blob": "dec9a4973b619631ddd7142d62713e43cccdbb63"
         },
         {
           "path": "fixtures/design/checks/cpi_wire.py",
@@ -1968,7 +1968,7 @@
         },
         {
           "path": "specifications/checks/quality_reference.py",
-          "git_blob": "f88831027222948cfdeb7f47b82ba2f49a34c8c3"
+          "git_blob": "d981fec8d25bd9b2762e057783618095d21e16a0"
         },
         {
           "path": "research/30-collection-decode.md",

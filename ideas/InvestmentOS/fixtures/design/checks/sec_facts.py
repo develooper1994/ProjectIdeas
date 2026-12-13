@@ -44,7 +44,9 @@ def assess(rows, submissions, cutoff=None):
     visible = set()
     rejected = 0
     for row in rows:
-        if (row["unit"] not in ("USD", "shares", "USD/shares", "pure") or
+        if (not isinstance(row, dict) or not {"unit", "accn", "val", "end"} <= row.keys() or
+                not isinstance(row["accn"], str) or
+                row["unit"] not in ("USD", "shares", "USD/shares", "pure") or
                 not re.fullmatch(r"[0-9]{10}-[0-9]{2}-[0-9]{6}", row["accn"])):
             rejected += 1
             continue
@@ -84,6 +86,15 @@ class Facts(unittest.TestCase):
             with self.subTest(bound=bad):
                 self.assertEqual(assess([dict(row, available_latest=bad)], {}, valid)["strict_pit"], 0)
                 self.assertEqual(assess([row], {}, bad)["strict_pit"], 0)
+
+    def test_malformed_fact_preserves_valid_neighbor(self):
+        row = FIXTURE["cases"][0]["rows"][0]
+        bad = [{k:v for k,v in row.items() if k != field}
+               for field in ("unit", "accn", "val", "end")]
+        bad.extend([None, [], dict(row, accn=123), dict(row, accn=None)])
+        for rows in (bad + [row], [row] + bad):
+            result = assess(rows, {})
+            self.assertEqual((result["accepted"], result["quarantine"]), (1, len(bad)))
 
     def test_invalid_period(self):
         row = FIXTURE["cases"][0]["rows"][0]

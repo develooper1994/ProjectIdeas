@@ -60,7 +60,7 @@ def depth_ok(line):
 
 
 def intake(m, data, *, grant=True, fence=True):
-    if not grant or any(canonical(m.get(k)) != canonical(MANIFEST[k]) for k in BINDING):
+    if grant is not True or any(canonical(m.get(k)) != canonical(MANIFEST[k]) for k in BINDING):
         return "DENIED"
     if seal(m) != m.get("content_hash"):
         return "MANIFEST_HASH"
@@ -100,7 +100,7 @@ def intake(m, data, *, grant=True, fence=True):
             return "UNREVIEWED"
     if len(lines) != 1:
         return "UNREVIEWED"
-    return "OK" if fence else "DENIED"
+    return "OK" if fence is True else "DENIED"
 
 
 class ImportReview(unittest.TestCase):
@@ -168,6 +168,11 @@ class ImportReview(unittest.TestCase):
         known = state.january(1, 1, public=True) is not None
         self.assertEqual(grade(dict(context, pit=known)), ("ABSTAIN", None))
         self.assertEqual(state.january(1, 1), 100)
+
+    def test_untyped_controls_deny(self):
+        for invalid in ("false", 1, None):
+            self.assertEqual(intake(MANIFEST, BODY, grant=invalid), "DENIED")
+            self.assertEqual(intake(MANIFEST, BODY, fence=invalid), "DENIED")
 
     def test_grade_after_commit(self):
         self.assertEqual(intake(MANIFEST, BODY), "OK")
