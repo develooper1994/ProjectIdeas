@@ -168,3 +168,7 @@ Owner explicitly retained the global design-only rule. [D-COL-06](research/30-co
 ## 2026-12-13 · D-COL-07 on work
 
 [Corrected SEC and quality evidence](specifications/25-P1-quality-and-source-repair.md) supersedes the 27-case baseline for P1-06d. Reproduce from InvestmentOS with Python 3.11+ and IANA zone data using `python -B -m unittest discover -s fixtures/design/checks -p '*.py'` and `python -B specifications/checks/quality_reference.py` with assertions enabled. The Data owner retains D0-A dependency review, NP08 and subsequent P0/P1 design reviews. No application or source activation.
+
+## 2026-12-13 · D-COL-08 readiness review
+
+[Review](research/31-collection-readiness-review.md) of ea7801f. The bounded two-provider offline v1 design is consistent at author level; the collection layer is not implementation-ready. COL-R9: Core stage 0/1 and baseline B11 (US-first multi-asset, early option archive) have no card or release mapping, and the v1 provider union has no US market price source. This needs an owner decision; nothing was added silently. Measure SEC companyfacts sizes and verify the acceptanceDateTime timezone before activating sec_edgar_v1. The wire schema check now names its optional format prerequisite.

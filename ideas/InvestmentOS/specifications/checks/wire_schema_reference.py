@@ -31,7 +31,13 @@ for name, expected in inputs.items():
 schemas = {k: v for k, v in data.items() if k.endswith('.schema.json')}
 registry = Registry().with_resources((s['$id'], Resource.from_contents(s)) for s in schemas.values())
 checker = FormatChecker()
-counts = {'meta': 0, 'refs': 0, 'structural': 0, 'semantic': 0}
+# jsonschema registers date-time and uri only when optional validators are installed.
+# Fail with the prerequisite instead of a bare AssertionError deep inside walk().
+missing = sorted({'date', 'date-time', 'uri', 'uuid'} - set(checker.checkers))
+if missing:
+    sys.exit(f'missing jsonschema format checkers {missing}; '
+             'install the format extra, e.g. pip install "jsonschema[format-nongpl]"')
+counts ={'meta': 0, 'refs': 0, 'structural': 0, 'semantic': 0}
 
 def walk(value, schema):
     if isinstance(value, dict):
