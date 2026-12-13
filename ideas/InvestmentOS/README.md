@@ -1,5 +1,7 @@
 # InvestmentOS
 
+[Bağımsız veri katmanı · EconData](EconData.md)
+
 [Tasarım rehberi](TASARIM.md) · [P0-D and P1-D design acceptance](planning/20-design-acceptance.md)
 
 Personal, autonomous, evidence-first economic and financial research and decision support. Independently reusable products; optional integrations; no mandatory paid provider or live execution.

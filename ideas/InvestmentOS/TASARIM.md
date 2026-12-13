@@ -1,5 +1,7 @@
 # InvestmentOS tasarım rehberi
 
+[Bağımsız veri katmanı · EconData](EconData.md)
+
 [Proje ana sayfası](README.md) · [Güncel kararlar](planning/09-design-closure-ledger.md) · [Teslim notları](handoff.md) · [Sürüm planı](planning/07-release-and-product-roadmap.md)
 
 **İlk okuma için** [toplama diyagramlarını](specifications/28a-P1-collection-diagrams.md) açın. Ardından [tek bir enflasyon verisinin yolculuğunu](specifications/29-P1-cpi-journey.md) izleyin. Örnek, şubat ayı eksikken aralık verisi gelse bile sistemin neden yılın tamamını aldı saymadığını gösteriyor.

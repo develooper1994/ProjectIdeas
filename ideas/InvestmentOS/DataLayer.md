@@ -1,5 +1,7 @@
 # InvestmentOS Data Layer — API-first, kendini onaran veri katmanı
 
+[Bağımsız veri katmanı · EconData](EconData.md)
+
 [Tasarım rehberi](TASARIM.md)
 
 > **Sürüm:** 0.1 · **Tarih:** 29 Kasım 2026
