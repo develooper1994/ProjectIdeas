@@ -771,7 +771,7 @@
         },
         {
           "path": "specifications/23-P1-physical-layout-and-snapshots.md",
-          "git_blob": "316c80dcfca404c6ae67bc3691c88bfe857e03ab"
+          "git_blob": "b26e014ed1ad30a54d8bb9f23415413711a9dbc7"
         },
         {
           "path": "specifications/26-P1-recovery-and-capacity.md",
@@ -910,11 +910,15 @@
         },
         {
           "path": "specifications/23-P1-physical-layout-and-snapshots.md",
-          "git_blob": "316c80dcfca404c6ae67bc3691c88bfe857e03ab"
+          "git_blob": "b26e014ed1ad30a54d8bb9f23415413711a9dbc7"
         },
         {
           "path": "specifications/24-P1-fault-injection-and-reconciliation.md",
           "git_blob": "1215be6e11d0090e084dbe0f4a72d078648aa497"
+        },
+        {
+          "path": "specifications/checks/reader_admission_reference.py",
+          "git_blob": "2e3dc3c11398093e75803a059b5e2de3b51fad54"
         }
       ],
       "expected_native_output_refs": [],
@@ -972,7 +976,7 @@
         },
         {
           "path": "specifications/23-P1-physical-layout-and-snapshots.md",
-          "git_blob": "316c80dcfca404c6ae67bc3691c88bfe857e03ab"
+          "git_blob": "b26e014ed1ad30a54d8bb9f23415413711a9dbc7"
         },
         {
           "path": "contracts/v1/observation-physical-layout.json",
@@ -1121,7 +1125,7 @@
         },
         {
           "path": "specifications/23-P1-physical-layout-and-snapshots.md",
-          "git_blob": "316c80dcfca404c6ae67bc3691c88bfe857e03ab"
+          "git_blob": "b26e014ed1ad30a54d8bb9f23415413711a9dbc7"
         },
         {
           "path": "contracts/v1/p1.schema.json",
@@ -1142,6 +1146,10 @@
         {
           "path": "fixtures/design/checks/cpi_journey.py",
           "git_blob": "dec9a4973b619631ddd7142d62713e43cccdbb63"
+        },
+        {
+          "path": "specifications/checks/reader_admission_reference.py",
+          "git_blob": "2e3dc3c11398093e75803a059b5e2de3b51fad54"
         }
       ],
       "expected_native_output_refs": [],
@@ -1193,7 +1201,7 @@
         },
         {
           "path": "specifications/23-P1-physical-layout-and-snapshots.md",
-          "git_blob": "316c80dcfca404c6ae67bc3691c88bfe857e03ab"
+          "git_blob": "b26e014ed1ad30a54d8bb9f23415413711a9dbc7"
         },
         {
           "path": "specifications/26-P1-recovery-and-capacity.md",
@@ -1252,7 +1260,7 @@
         },
         {
           "path": "specifications/23-P1-physical-layout-and-snapshots.md",
-          "git_blob": "316c80dcfca404c6ae67bc3691c88bfe857e03ab"
+          "git_blob": "b26e014ed1ad30a54d8bb9f23415413711a9dbc7"
         },
         {
           "path": "specifications/24-P1-fault-injection-and-reconciliation.md",
@@ -1321,7 +1329,7 @@
         },
         {
           "path": "specifications/23-P1-physical-layout-and-snapshots.md",
-          "git_blob": "316c80dcfca404c6ae67bc3691c88bfe857e03ab"
+          "git_blob": "b26e014ed1ad30a54d8bb9f23415413711a9dbc7"
         },
         {
           "path": "specifications/25-P1-quality-and-source-repair.md",
@@ -1490,7 +1498,7 @@
         },
         {
           "path": "specifications/23-P1-physical-layout-and-snapshots.md",
-          "git_blob": "316c80dcfca404c6ae67bc3691c88bfe857e03ab"
+          "git_blob": "b26e014ed1ad30a54d8bb9f23415413711a9dbc7"
         },
         {
           "path": "contracts/v1/config.schema.json",
@@ -2028,7 +2036,7 @@
         },
         {
           "path": "specifications/23-P1-physical-layout-and-snapshots.md",
-          "git_blob": "316c80dcfca404c6ae67bc3691c88bfe857e03ab"
+          "git_blob": "b26e014ed1ad30a54d8bb9f23415413711a9dbc7"
         },
         {
           "path": "specifications/26-P1-recovery-and-capacity.md",
@@ -2037,6 +2045,10 @@
         {
           "path": "specifications/sql/p1-maintenance-publication.sql",
           "git_blob": "2ae3dda33c04659d5cc35e809097ce28cb5bad75"
+        },
+        {
+          "path": "specifications/checks/reader_admission_reference.py",
+          "git_blob": "2e3dc3c11398093e75803a059b5e2de3b51fad54"
         }
       ],
       "expected_native_output_refs": [],
@@ -2103,6 +2115,10 @@
         {
           "path": "planning/17-rust-first-platform-portability.md",
           "git_blob": "93559de800dba838b9f9127a54ff9d19c736a779"
+        },
+        {
+          "path": "specifications/checks/reader_admission_reference.py",
+          "git_blob": "2e3dc3c11398093e75803a059b5e2de3b51fad54"
         }
       ],
       "expected_native_output_refs": [],
