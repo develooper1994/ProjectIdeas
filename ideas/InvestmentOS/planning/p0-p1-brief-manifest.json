@@ -378,7 +378,7 @@
         },
         {
           "path": "research/05-sec-edgar-profile.md",
-          "git_blob": "854fb8516e16c50c83c501bd652df418f9d3b548"
+          "git_blob": "39d62943242b68d505efdd1b3e4180e7106a1e02"
         },
         {
           "path": "research/07-source-project-roadmap.md",
@@ -1692,7 +1692,7 @@
         },
         {
           "path": "research/05-sec-edgar-profile.md",
-          "git_blob": "854fb8516e16c50c83c501bd652df418f9d3b548"
+          "git_blob": "39d62943242b68d505efdd1b3e4180e7106a1e02"
         },
         {
           "path": "fixtures/design/sec-edgar-design.json",
@@ -1705,6 +1705,10 @@
         {
           "path": "fixtures/design/checks/sec_boundaries.py",
           "git_blob": "bf4a6be3867062bac22e57659a8671271cbf731d"
+        },
+        {
+          "path": "fixtures/design/checks/sec_operational.py",
+          "git_blob": "13a440d23d2013552200499e591f493ad99dd4de"
         },
         {
           "path": "specifications/30-P1-collection-handoff.md",
