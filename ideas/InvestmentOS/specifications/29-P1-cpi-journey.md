@@ -14,8 +14,9 @@ The economic month identifies the fact. Local acceptance determines when this in
 |---|---|---|
 | Resolve | SourceOps P1-06c and policy | Match one binding, source generation, terms and purpose. Deny before transport if normalized storage is unavailable. Raw retention is checked separately. |
 | Decode | SourceOps P1-06a | Only registered series and M01–M12. M13 is an annual statistic. Preserve lossless decimals, period and footnotes. No database write by connector. |
-| Verify | EconData P1-02a and P1-06d | Verify permitted staging and hashes, independently compare expected months, flag missing February. Receipt diagnostics omit payloads. |
+| Verify | EconData P1-02a/b | Verify permitted staging and hashes, independently compare expected months, flag missing February. Receipt diagnostics omit payloads. |
 | Publish | EconData P1-02b/c | Recheck current rights, epoch and fence. Atomically commit pointer, proof, receipt and event. Lost acknowledgement triggers authorized lookup by original key. |
+| Assess | EconData P1-06d | Grade the authorized published snapshot. Missing required freshness evidence precludes V1. Assessment never changes the receipt. |
 | Read | P1-03b/a/c and offline P1-04 | Pin one snapshot set and apply cutoff inside that pin. Recheck rights at output. Include period, unit, provenance, gaps and knowledge mode in evidence. |
 
 ## Known answers

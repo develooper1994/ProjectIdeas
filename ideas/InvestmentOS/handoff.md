@@ -156,3 +156,7 @@ The clean repeat following 4a6b0a7 reproduced the original physical probe execut
 ## 2026-12-13 · Joint pilot
 
 [Four pilots, one resolver-3 lock](research/28-combined-resolution.md) after handoff review 9c504a6. All four programs executed, 71 contract cases and ten Parquet hashes matched. No pilot maintenance exception remains active. Keep application handoff on hold. Resolve the missing transport dependency scope and native checks in the live ledger.
+
+## 2026-12-13 · Bounded offline collection v1
+
+Start with [collection handoff](specifications/30-P1-collection-handoff.md). D-COL-05 closes the author-side collection design pass only. SEC-01–12 and PER-01/02 are now explicit. Eligibility assessment follows publication. The test transport is offline and the five-member lock is resolution evidence only. All provider activation, application readiness and delegated gate decisions remain separate. Do not widen the provider list to delay closure.

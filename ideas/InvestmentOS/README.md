@@ -2,7 +2,7 @@
 
 Personal, autonomous, evidence-first economic and financial research and decision support. Independently reusable products; optional integrations; no mandatory paid provider or live execution.
 
-**Data layer** · [Project handoff decision](planning/18-data-project-handoff.md) · [First collection and replay scenario](specifications/29-P1-cpi-journey.md) · [Current design status](planning/09-design-closure-ledger.md) · [Storage compatibility candidate](research/24-storage-candidate.md)
+**Data layer** · [Collection v1 handoff](specifications/30-P1-collection-handoff.md) · [Project handoff decision](planning/18-data-project-handoff.md) · [First collection and replay scenario](specifications/29-P1-cpi-journey.md) · [Current design status](planning/09-design-closure-ledger.md) · [Storage compatibility candidate](research/24-storage-candidate.md)
 
 ## Current development baseline (proposed)
 

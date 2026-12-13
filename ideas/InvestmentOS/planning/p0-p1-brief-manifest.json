@@ -7,7 +7,7 @@
   },
   "brief_ref": {
     "path": "planning/11-P0-P1-leaf-briefs.md",
-    "git_blob": "dfe9ff24df65b3f84435f5e887b982ee053e3df3"
+    "git_blob": "4a092d31cd3c482d4bf1f6fd4c21f0f0a9e1b9a8"
   },
   "semantics": "Exact author candidate allowlist and Git blob input pins; canonical register owns dependency/status. Future evidence must also record verified SHA-256, actual native expected outputs and reviewer. Empty native evidence blocks READY. Fixture roots permit only test data and expected outputs; no arbitrary code. Shared root writes need exclusive claim.",
   "leaves": [
@@ -362,7 +362,7 @@
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
-          "git_blob": "84b4e141402aa0423fdacaec40487ea6fa1563f5"
+          "git_blob": "5b8e4792a1cb4b791b14b1d79d1ca0085413a1cc"
         },
         {
           "path": "contracts/v1/p1.schema.json",
@@ -567,7 +567,7 @@
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
-          "git_blob": "84b4e141402aa0423fdacaec40487ea6fa1563f5"
+          "git_blob": "5b8e4792a1cb4b791b14b1d79d1ca0085413a1cc"
         },
         {
           "path": "specifications/25-P1-quality-and-source-repair.md",
@@ -645,7 +645,7 @@
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
-          "git_blob": "84b4e141402aa0423fdacaec40487ea6fa1563f5"
+          "git_blob": "5b8e4792a1cb4b791b14b1d79d1ca0085413a1cc"
         },
         {
           "path": "specifications/27-P1-effective-configuration.md",
@@ -846,7 +846,7 @@
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
-          "git_blob": "84b4e141402aa0423fdacaec40487ea6fa1563f5"
+          "git_blob": "5b8e4792a1cb4b791b14b1d79d1ca0085413a1cc"
         },
         {
           "path": "contracts/v1/p1.schema.json",
@@ -992,7 +992,7 @@
         },
         {
           "path": "specifications/29-P1-cpi-journey.md",
-          "git_blob": "1425ddcd255c4cd87bcf3e765c169d03415dd6e5"
+          "git_blob": "c88883fdf0241482f842294a1510c288167775b5"
         },
         {
           "path": "fixtures/design/checks/cpi_journey.py",
@@ -1058,7 +1058,7 @@
         },
         {
           "path": "specifications/29-P1-cpi-journey.md",
-          "git_blob": "1425ddcd255c4cd87bcf3e765c169d03415dd6e5"
+          "git_blob": "c88883fdf0241482f842294a1510c288167775b5"
         },
         {
           "path": "fixtures/design/checks/cpi_journey.py",
@@ -1137,7 +1137,7 @@
         },
         {
           "path": "specifications/29-P1-cpi-journey.md",
-          "git_blob": "1425ddcd255c4cd87bcf3e765c169d03415dd6e5"
+          "git_blob": "c88883fdf0241482f842294a1510c288167775b5"
         },
         {
           "path": "fixtures/design/checks/cpi_journey.py",
@@ -1558,7 +1558,7 @@
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
-          "git_blob": "84b4e141402aa0423fdacaec40487ea6fa1563f5"
+          "git_blob": "5b8e4792a1cb4b791b14b1d79d1ca0085413a1cc"
         },
         {
           "path": "research/04-bls-source-profile.md",
@@ -1578,7 +1578,7 @@
         },
         {
           "path": "specifications/29-P1-cpi-journey.md",
-          "git_blob": "1425ddcd255c4cd87bcf3e765c169d03415dd6e5"
+          "git_blob": "c88883fdf0241482f842294a1510c288167775b5"
         },
         {
           "path": "fixtures/design/checks/cpi_journey.py",
@@ -1591,6 +1591,26 @@
         {
           "path": "fixtures/design/checks/cpi_attempts.py",
           "git_blob": "9a86dc0a576d12b825612a9323e933d2dbaf233f"
+        },
+        {
+          "path": "specifications/30-P1-collection-handoff.md",
+          "git_blob": "3864d86aaa3b202d309f2d2b91afa03ecdb2df04"
+        },
+        {
+          "path": "research/29-collection-transport.md",
+          "git_blob": "654c33864bb4d3d913bbf878a2f4418baf88b862"
+        },
+        {
+          "path": "research/evidence/collection/transport.rs.txt",
+          "git_blob": "5523b5fccbd6ce4cda2e72c4097febea7ea5a8dc"
+        },
+        {
+          "path": "research/evidence/collection/Cargo.toml.txt",
+          "git_blob": "77b0d01600143d70f6a8537b9ea7d9c5b08a6f81"
+        },
+        {
+          "path": "research/evidence/collection/Cargo.lock",
+          "git_blob": "68c0116e14c2d05797eafdd4b0f154076ce24a6c"
         }
       ],
       "expected_native_output_refs": [],
@@ -1611,7 +1631,7 @@
       "commands": [
         "cargo test --locked -p investmentos-sourceops --test sec_edgar"
       ],
-      "accept": "10 pinned SEC cases; amendment new revision; unknown availability null; units/context separate; zero live calls.",
+      "accept": "SEC-01 through SEC-12 and PER-01/02. Preserve each accession without inferred supersession. Unknown availability stays null. Keep units and context separate. Use fake SEC submissions for filing metadata. Zero live calls.",
       "stop": "Unsupported endpoint/context/missing evidence => gap. Shared rollback, docs and reviewer/evidence requirements apply.",
       "contract_and_fixture_refs": [
         {
@@ -1644,7 +1664,7 @@
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
-          "git_blob": "84b4e141402aa0423fdacaec40487ea6fa1563f5"
+          "git_blob": "5b8e4792a1cb4b791b14b1d79d1ca0085413a1cc"
         },
         {
           "path": "research/05-sec-edgar-profile.md",
@@ -1656,11 +1676,43 @@
         },
         {
           "path": "specifications/29-P1-cpi-journey.md",
-          "git_blob": "1425ddcd255c4cd87bcf3e765c169d03415dd6e5"
+          "git_blob": "c88883fdf0241482f842294a1510c288167775b5"
         },
         {
           "path": "fixtures/design/checks/sec_boundaries.py",
           "git_blob": "bf4a6be3867062bac22e57659a8671271cbf731d"
+        },
+        {
+          "path": "specifications/30-P1-collection-handoff.md",
+          "git_blob": "3864d86aaa3b202d309f2d2b91afa03ecdb2df04"
+        },
+        {
+          "path": "research/29-collection-transport.md",
+          "git_blob": "654c33864bb4d3d913bbf878a2f4418baf88b862"
+        },
+        {
+          "path": "research/evidence/collection/transport.rs.txt",
+          "git_blob": "5523b5fccbd6ce4cda2e72c4097febea7ea5a8dc"
+        },
+        {
+          "path": "research/evidence/collection/Cargo.toml.txt",
+          "git_blob": "77b0d01600143d70f6a8537b9ea7d9c5b08a6f81"
+        },
+        {
+          "path": "research/evidence/collection/Cargo.lock",
+          "git_blob": "68c0116e14c2d05797eafdd4b0f154076ce24a6c"
+        },
+        {
+          "path": "fixtures/design/checks/sec_facts.py",
+          "git_blob": "bc35f3c1979d133d02bbadcc88b6546cd799beab"
+        },
+        {
+          "path": "fixtures/design/checks/cpi_journey.py",
+          "git_blob": "93535b25cca41509c414a10daa91667761a015da"
+        },
+        {
+          "path": "contracts/v1/provider-parameters.schema.json",
+          "git_blob": "b2c34659650ff964f0b495b98de5c30436e54901"
         }
       ],
       "expected_native_output_refs": [],
@@ -1716,7 +1768,7 @@
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
-          "git_blob": "84b4e141402aa0423fdacaec40487ea6fa1563f5"
+          "git_blob": "5b8e4792a1cb4b791b14b1d79d1ca0085413a1cc"
         },
         {
           "path": "research/07-source-project-roadmap.md",
@@ -1737,6 +1789,30 @@
         {
           "path": "specifications/28-P1-collection-orchestration.md",
           "git_blob": "584df4e498cf986a0c2dea6590aa2e2cc1b98298"
+        },
+        {
+          "path": "specifications/30-P1-collection-handoff.md",
+          "git_blob": "3864d86aaa3b202d309f2d2b91afa03ecdb2df04"
+        },
+        {
+          "path": "fixtures/design/checks/collection_boundary.py",
+          "git_blob": "264a4d2c5f7a3a8d05365410186af37ea17c66df"
+        },
+        {
+          "path": "fixtures/design/checks/cpi_attempts.py",
+          "git_blob": "9a86dc0a576d12b825612a9323e933d2dbaf233f"
+        },
+        {
+          "path": "fixtures/design/checks/cpi_journey.py",
+          "git_blob": "93535b25cca41509c414a10daa91667761a015da"
+        },
+        {
+          "path": "fixtures/design/checks/cpi_wire.py",
+          "git_blob": "fde3589fb56f78f681356cdc510cd1c6f045f096"
+        },
+        {
+          "path": "specifications/checks/quality_reference.py",
+          "git_blob": "f44d1a35aa3239060cd9c61600f7cae364cae4be"
         }
       ],
       "expected_native_output_refs": [],
@@ -1813,6 +1889,34 @@
         {
           "path": "specifications/28-P1-collection-orchestration.md",
           "git_blob": "584df4e498cf986a0c2dea6590aa2e2cc1b98298"
+        },
+        {
+          "path": "specifications/30-P1-collection-handoff.md",
+          "git_blob": "3864d86aaa3b202d309f2d2b91afa03ecdb2df04"
+        },
+        {
+          "path": "fixtures/design/checks/collection_boundary.py",
+          "git_blob": "264a4d2c5f7a3a8d05365410186af37ea17c66df"
+        },
+        {
+          "path": "fixtures/design/checks/cpi_attempts.py",
+          "git_blob": "9a86dc0a576d12b825612a9323e933d2dbaf233f"
+        },
+        {
+          "path": "fixtures/design/checks/cpi_journey.py",
+          "git_blob": "93535b25cca41509c414a10daa91667761a015da"
+        },
+        {
+          "path": "fixtures/design/checks/cpi_wire.py",
+          "git_blob": "fde3589fb56f78f681356cdc510cd1c6f045f096"
+        },
+        {
+          "path": "fixtures/design/collector-integrity.json",
+          "git_blob": "c6f8b9b3cc6ee401eb4dcd57fce7f05aa1b5bf7f"
+        },
+        {
+          "path": "specifications/checks/quality_reference.py",
+          "git_blob": "f44d1a35aa3239060cd9c61600f7cae364cae4be"
         }
       ],
       "expected_native_output_refs": [],
@@ -2059,7 +2163,7 @@
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
-          "git_blob": "84b4e141402aa0423fdacaec40487ea6fa1563f5"
+          "git_blob": "5b8e4792a1cb4b791b14b1d79d1ca0085413a1cc"
         }
       ],
       "expected_native_output_refs": [],
@@ -2114,7 +2218,7 @@
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
-          "git_blob": "84b4e141402aa0423fdacaec40487ea6fa1563f5"
+          "git_blob": "5b8e4792a1cb4b791b14b1d79d1ca0085413a1cc"
         },
         {
           "path": "specifications/27-P1-effective-configuration.md",

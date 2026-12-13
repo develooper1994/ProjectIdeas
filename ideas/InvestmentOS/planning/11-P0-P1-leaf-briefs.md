@@ -367,7 +367,7 @@ Every leaf has one owner, goal, prerequisites, exact allowed file set and future
 
 **Test-first command(s):** `cargo test --locked -p investmentos-sourceops --test sec_edgar` (future acceptance; shared steps apply).
 
-**Accept:** 10 pinned SEC cases; amendment new revision; unknown availability null; units/context separate; zero live calls.
+**Accept:** SEC-01 through SEC-12 and PER-01/02. Preserve each accession without inferred supersession. Unknown availability stays null. Keep units and context separate. Use fake SEC submissions for filing metadata. Zero live calls.
 
 **Stop if:** Unsupported endpoint/context/missing evidence => gap. Shared rollback, docs and reviewer/evidence requirements apply.
 

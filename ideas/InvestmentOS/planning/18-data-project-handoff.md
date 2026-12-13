@@ -31,3 +31,7 @@ Live collection is a separate decision per dataset and operation. Require valida
 ## Follow-up · 2026-12-13
 
 [Joint resolution](../research/28-combined-resolution.md) passed for four pilot programs sharing one lock. The experiment closes the question of whether those exact pilots can coexist on the tested Linux profile. It does not supply the application transport stack, a reviewed application lock, or P0/P1 acceptance. The hold remains in effect.
+
+## Collection update · 2026-12-13
+
+The [collection v1 handoff](../specifications/30-P1-collection-handoff.md) now fixes transport policy, acceptance scope and the post-publication quality boundary. [HTTP construction tests](../research/29-collection-transport.md) passed and a five-member pilot lock resolved. This does not supply a production transport or waive application readiness. Use the updated 80-input manifest for design review.
