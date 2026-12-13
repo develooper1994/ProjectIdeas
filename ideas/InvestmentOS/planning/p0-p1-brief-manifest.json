@@ -7,7 +7,7 @@
   },
   "brief_ref": {
     "path": "planning/11-P0-P1-leaf-briefs.md",
-    "git_blob": "4a092d31cd3c482d4bf1f6fd4c21f0f0a9e1b9a8"
+    "git_blob": "705f9351a46e454704f97ac3a8f6583139a2bded"
   },
   "semantics": "Exact author candidate allowlist and Git blob input pins; canonical register owns dependency/status. Future evidence must also record verified SHA-256, actual native expected outputs and reviewer. Empty native evidence blocks READY. Fixture roots permit only test data and expected outputs; no arbitrary code. Shared root writes need exclusive claim.",
   "leaves": [
@@ -571,7 +571,7 @@
         },
         {
           "path": "specifications/25-P1-quality-and-source-repair.md",
-          "git_blob": "cfda523a5d34a898a884e7f81a5fb74f48a649d7"
+          "git_blob": "88b02b6dabe623ce59e5231ed2df137b6b261bdf"
         },
         {
           "path": "research/07-source-project-roadmap.md",
@@ -1325,7 +1325,7 @@
         },
         {
           "path": "specifications/25-P1-quality-and-source-repair.md",
-          "git_blob": "cfda523a5d34a898a884e7f81a5fb74f48a649d7"
+          "git_blob": "88b02b6dabe623ce59e5231ed2df137b6b261bdf"
         },
         {
           "path": "specifications/27-P1-effective-configuration.md",
@@ -1728,7 +1728,7 @@
         },
         {
           "path": "fixtures/design/checks/sec_facts.py",
-          "git_blob": "bc35f3c1979d133d02bbadcc88b6546cd799beab"
+          "git_blob": "8884a3c3e570d9bf75d5a700fc9600e7c7b8d24a"
         },
         {
           "path": "fixtures/design/checks/cpi_journey.py",
@@ -1860,7 +1860,7 @@
         },
         {
           "path": "specifications/checks/quality_reference.py",
-          "git_blob": "f44d1a35aa3239060cd9c61600f7cae364cae4be"
+          "git_blob": "f88831027222948cfdeb7f47b82ba2f49a34c8c3"
         },
         {
           "path": "research/30-collection-decode.md",
@@ -1895,7 +1895,7 @@
         "cargo test --locked -p investmentos-storage --test quality",
         "cargo test --locked -p investmentos-sourceops --test health"
       ],
-      "accept": "27 reference cases plus calendar/DST, required/optional source, transitive origin, unit/context/stale bound; unmet required grade => gap/abstain; V0 context only. Core assessment is the sole grade authority; SourceOps health counts and repair triggers consume typed outcomes, never duplicate or override grade; verify no storage-to-SourceOps dependency and no publication dependency on P1-06d.",
+      "accept": "64 reference cases in both orders plus native calendar/DST, required/optional source, transitive origin, unit/context/stale bound; unmet required grade => gap/abstain; V0 context only. Core assessment is the sole grade authority; SourceOps health counts and repair triggers consume typed outcomes, never duplicate or override grade; verify no storage-to-SourceOps dependency and no publication dependency on P1-06d.",
       "stop": "No approved policy/calendar/independence => no V1/V2; never average conflict. Shared rollback, docs and reviewer/evidence requirements apply.",
       "contract_and_fixture_refs": [
         {
@@ -1924,7 +1924,7 @@
         },
         {
           "path": "specifications/25-P1-quality-and-source-repair.md",
-          "git_blob": "cfda523a5d34a898a884e7f81a5fb74f48a649d7"
+          "git_blob": "88b02b6dabe623ce59e5231ed2df137b6b261bdf"
         },
         {
           "path": "specifications/22-P1-publication-and-coverage.md",
@@ -1968,7 +1968,7 @@
         },
         {
           "path": "specifications/checks/quality_reference.py",
-          "git_blob": "f44d1a35aa3239060cd9c61600f7cae364cae4be"
+          "git_blob": "f88831027222948cfdeb7f47b82ba2f49a34c8c3"
         },
         {
           "path": "research/30-collection-decode.md",
@@ -2215,7 +2215,7 @@
         },
         {
           "path": "specifications/25-P1-quality-and-source-repair.md",
-          "git_blob": "cfda523a5d34a898a884e7f81a5fb74f48a649d7"
+          "git_blob": "88b02b6dabe623ce59e5231ed2df137b6b261bdf"
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",
@@ -2270,7 +2270,7 @@
         },
         {
           "path": "specifications/25-P1-quality-and-source-repair.md",
-          "git_blob": "cfda523a5d34a898a884e7f81a5fb74f48a649d7"
+          "git_blob": "88b02b6dabe623ce59e5231ed2df137b6b261bdf"
         },
         {
           "path": "specifications/15-P1-source-registry-and-export.md",

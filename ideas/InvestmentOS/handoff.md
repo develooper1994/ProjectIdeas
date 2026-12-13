@@ -164,3 +164,7 @@ Start with [collection handoff](specifications/30-P1-collection-handoff.md). D-C
 ## 2026-12-13 · Collection design and pilots only
 
 Owner explicitly retained the global design-only rule. [D-COL-06](research/30-collection-decode.md) supplements the [v1 handoff](specifications/30-P1-collection-handoff.md). The bounded synthetic author pass is complete, including the failed generic-decoder controls and corrected pilot results. Distinguish the seven final Rust tests from the earlier three transport tests. The manifest now pins 86 distinct inputs. No source activation or coding authorization. Continue outstanding D0-A work in the ledger without rerunning closed cases absent a new defect.
+
+## 2026-12-13 · D-COL-07 on work
+
+[Corrected SEC and quality evidence](specifications/25-P1-quality-and-source-repair.md) supersedes the 27-case baseline for P1-06d. Reproduce from InvestmentOS with Python 3.11+ and IANA zone data using `python -B -m unittest discover -s fixtures/design/checks -p '*.py'` and `python -B specifications/checks/quality_reference.py` with assertions enabled. The Data owner retains D0-A dependency review, NP08 and subsequent P0/P1 design reviews. No application or source activation.
