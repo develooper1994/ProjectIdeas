@@ -1,0 +1,16 @@
+[package]
+name = "investmentos-np04-probe"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+resolver = "3"
+
+[dependencies]
+arrow = { version = "=56.2.1", default-features = false }
+parquet = { version = "=56.2.1", default-features = false, features = ["arrow", "zstd"] }
+duckdb = { version = "=1.4.5", default-features = false, features = ["bundled", "parquet"] }
+
+[profile.dev]
+debug = 0

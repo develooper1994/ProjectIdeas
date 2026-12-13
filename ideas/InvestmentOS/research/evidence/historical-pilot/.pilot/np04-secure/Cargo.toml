@@ -1,0 +1,17 @@
+[package]
+name = "investmentos-np04-secure-probe"
+version = "0.0.0"
+edition = "2024"
+publish = false
+[workspace]
+resolver = "3"
+[dependencies]
+arrow = { version = "=60.2.0", default-features = false }
+parquet = { version = "=60.2.0", default-features = false, features = ["arrow", "zstd"] }
+duckdb = { version = "=1.20001.0", default-features = false, features = ["bundled", "parquet"] }
+serde_json = "=1.0.157"
+serde_json_canonicalizer = "=0.4.1"
+time = { version = "=0.3.55", features = ["parsing"] }
+sha2 = "=0.11.3"
+[profile.dev]
+debug = 0

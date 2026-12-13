@@ -1,0 +1,120 @@
+name: InvestmentOS isolated patched NP04 security and compatibility
+on:
+  push:
+    branches: ['investmentos/native-pilot-np03-20261212']
+    paths: ['.github/workflows/investmentos-np04-secure.yml']
+permissions:
+  contents: read
+concurrency:
+  group: investmentos-np04-secure
+  cancel-in-progress: false
+jobs:
+  secure-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_INCREMENTAL: '0'
+      CXXFLAGS: '-g0'
+    steps:
+      - name: Prepare exact unchanged fixture inputs and candidate source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/secure-source"
+          cd "$RUNNER_TEMP/secure-source"
+          git fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git 1bcf537902aac723d3321ebd545ab2c272fe4d9f
+          test "$(git rev-parse FETCH_HEAD)" = 1bcf537902aac723d3321ebd545ab2c272fe4d9f
+          mkdir -p "$RUNNER_TEMP/secure/src/bin"
+          git show 1bcf537902aac723d3321ebd545ab2c272fe4d9f:.pilot/np04-secure/Cargo.toml > "$RUNNER_TEMP/secure/Cargo.toml"
+          test "$(git hash-object "$RUNNER_TEMP/secure/Cargo.toml")" = 220a0b4d8506e810e718ae4acddcf2c0c2216fc9
+          git show 1bcf537902aac723d3321ebd545ab2c272fe4d9f:.pilot/np04-secure/src/bin/physical.rs > "$RUNNER_TEMP/secure/src/bin/physical.rs"
+          test "$(git hash-object "$RUNNER_TEMP/secure/src/bin/physical.rs")" = 5090b0208300944aa2a0f997c853af3a0b75c9f0
+          git show 1bcf537902aac723d3321ebd545ab2c272fe4d9f:.pilot/np04-secure/src/bin/logical.rs > "$RUNNER_TEMP/secure/src/bin/logical.rs"
+          test "$(git hash-object "$RUNNER_TEMP/secure/src/bin/logical.rs")" = 02db678e815494c821b71e3883c95f749cb18ba7
+          git fetch --depth=1 https://github.com/develooper1994/ProjectIdeas.git 6de5754a1ce20b7c534b2fe495ab393184ffb43e
+          test "$(git rev-parse FETCH_HEAD)" = 6de5754a1ce20b7c534b2fe495ab393184ffb43e
+          git show 6de5754a1ce20b7c534b2fe495ab393184ffb43e:ideas/InvestmentOS/contracts/v1/observation-physical-layout.json > "$RUNNER_TEMP/secure/observation-physical-layout.json"
+          test "$(git hash-object "$RUNNER_TEMP/secure/observation-physical-layout.json")" = fa7da6974f7f2c79054a2f0901c7a72efbf67d57
+          git show 6de5754a1ce20b7c534b2fe495ab393184ffb43e:ideas/InvestmentOS/fixtures/design/p1-pit.json > "$RUNNER_TEMP/secure/p1-pit.json"
+          test "$(git hash-object "$RUNNER_TEMP/secure/p1-pit.json")" = f102ad095be48249cdd6a4bbcda5b0204e88c886
+          cd "$RUNNER_TEMP/secure"
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          d=json.loads(pathlib.Path("observation-physical-layout.json").read_bytes());d.pop("notes")
+          b=json.dumps(d,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
+          assert b.isascii()
+          pathlib.Path("descriptor-expected.txt").write_text(hashlib.sha256(b).hexdigest()+"\n")
+          PY
+          rustup toolchain install 1.100.1 --profile minimal
+          export RUSTUP_TOOLCHAIN=1.100.1
+          rustc -Vv
+          cargo -V
+      - name: Resolve coherent dependency family and preserve exact lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          export RUSTUP_TOOLCHAIN=1.100.1
+          cd "$RUNNER_TEMP/secure"
+          cargo generate-lockfile
+          cargo fetch --locked
+          sha256sum Cargo.lock
+          echo CARGO_LOCK_BEGIN
+          cat Cargo.lock
+          echo CARGO_LOCK_END
+          cargo metadata --locked --offline --format-version 1 > metadata.json
+          cargo tree --locked --offline -e features > feature-tree.txt
+          sha256sum metadata.json feature-tree.txt
+          python3 - <<'PY'
+          import json,tomllib
+          d=json.load(open("metadata.json"));p=d["packages"]
+          lock=tomllib.load(open("Cargo.lock","rb"))
+          for n in ["arrow","arrow-array","arrow-data","arrow-schema","parquet","duckdb","libduckdb-sys"]:
+              versions={x["version"] for x in lock["package"] if x["name"]==n}
+              print("NP04_SECURE_RESOLVED",n,sorted(versions))
+              assert versions==({"1.20001.0"} if n in ["duckdb","libduckdb-sys"] else {"60.2.0"})
+          for x in lock["package"]:
+              if x["name"]=="thrift": assert tuple(map(int,x["version"].split("."))) >= (0,23,0)
+              if x["name"]=="zip": assert tuple(map(int,x["version"].split("."))) >= (9,0,5)
+          print("NP04_SECURE_FAMILY_PASS")
+          PY
+      - name: Audit exact candidate lock before native compilation
+        shell: bash
+        run: |
+          set -euo pipefail
+          export RUSTUP_TOOLCHAIN=1.100.1
+          cargo install cargo-audit --version 0.23.0 --locked
+          cargo audit --version
+          git clone --depth=1 https://github.com/RustSec/advisory-db.git "$RUNNER_TEMP/secure-advisories"
+          git -C "$RUNNER_TEMP/secure-advisories" show -s --format='NP07_ADVISORY_DB %H %cI'
+          cd "$RUNNER_TEMP/secure"
+          set +e
+          cargo audit --file Cargo.lock --db "$RUNNER_TEMP/secure-advisories" --no-fetch --json --deny warnings > audit.json
+          status=$?
+          set -e
+          echo "NP04_SECURE_AUDIT_EXIT $status"
+          python3 - <<'PY'
+          import json
+          d=json.load(open("audit.json"))
+          print("NP04_SECURE_AUDIT_REPORT",json.dumps(d,separators=(",",":")))
+          assert not d["vulnerabilities"]["found"],"vulnerable dependency candidate"
+          assert not d.get("warnings",{}).get("unsound"),"unsound dependency candidate"
+          print("NP04_SECURE_VULN_UNSOUND_CLEAR")
+          if d.get("warnings"): print("NP04_SECURE_WARNINGS_REQUIRE_REVIEW")
+          else: print("NP04_SECURE_AUDIT_CLEAR")
+          PY
+      - name: Compile and run both exact physical and logical probes offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          export RUSTUP_TOOLCHAIN=1.100.1
+          cd "$RUNNER_TEMP/secure"
+          CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}"
+          export CARGO_HOME
+          # Build only after vulnerable/unsound audit check. Remaining warnings are
+          # review blockers, not accepted exceptions. Synthetic probe only.
+          sudo --preserve-env=PATH,RUSTUP_HOME,RUSTUP_TOOLCHAIN,CARGO_HOME,CARGO_BUILD_JOBS,CARGO_INCREMENTAL,CXXFLAGS unshare --net -- /usr/bin/time -v cargo build --locked --offline --bins
+          sudo unshare --net -- ./target/debug/physical
+          sudo unshare --net -- ./target/debug/logical
+          sha256sum Cargo.lock
+          echo NP04_SECURE_NATIVE_COMPATIBILITY_PASS
