@@ -6,8 +6,8 @@ EconData veri toplama, kaynak izinleri, sürümleme, kalite, tarihsel sorgu ve k
 
 ## Depo referansı
 
-- Bağımsız depo adı `EconData`, dalı `main`. İlk tasarım aktarımı `22a7b2951b82b8180f90cc872ced93d38808ede0`. İki depo yan yana açıldığında [EconData giriş belgesi](../../../EconData/README.md) yerel çalışma alanında açılır.
-- GitHub için hedef `develooper1994/EconData`. Yerel aktarım, uzak depoya yayın anlamına gelmez. İnternetten inceleme için yukarıdaki sabit sürüm kullanılabilir.
+- [EconData ana deposu](https://github.com/develooper1994/EconData) özel erişimlidir. Çalışma dalı `main`. [Aktarım sürümü](https://github.com/develooper1994/EconData/tree/773af8e08490fcfd30ec019272f82b2ead7fa652) GitHub üzerinden yeniden indirilerek doğrulandı.
+- [Tasarım rehberi](https://github.com/develooper1994/EconData/blob/main/design/TASARIM.md) · [Kaynak kataloğu](https://github.com/develooper1994/EconData/blob/main/sources/README.md) · [Rust şablonu](https://github.com/develooper1994/EconData/blob/main/SCAFFOLD.md)
 - Yalnızca veri katmanı ve ortak altyapıya ilişkin 252 belge, sözleşme, test ve kanıt dosyası aktarıldı. Eski Git bağlantıları ve doğrulama özetleri korunur. Yeni veri katmanı kararları EconData içinde, tüketici ve sürüm uyumluluğu bu projede izlenir.
 - [Rust başlangıç şablonu](https://github.com/develooper1994/rust-data-cli-template/tree/62379b9ef7f956166a7919d49e9b407e7f534185) ayrı tutulur. Mevcut tasarım kabulü ticari dağıtım veya uygulama kodlama izni vermez.
 
