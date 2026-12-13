@@ -27,3 +27,7 @@ The bounded offline collection v1 design is internally consistent at the author 
 ## Coverage of failure handling in v1 design
 
 Rate limits: per-provider rolling limits and shared quotas specified and tested in a serial model; cross-process atomicity explicitly not established. Source drift: bounded repair in [25](../specifications/25-P1-quality-and-source-repair.md), not exercised against a real drift. Licensing/ToS: documentary only, live rights unverified. Validation: strong synthetic coverage (duplicate keys, lossless decimals, resealed authority, truncation). Storage: SQLite/Parquet pilots partial; D0-A open.
+
+## COL-R17 · merged review on main
+
+At 2417891 repeating a single timestamp 20 times produced UTC. An invalid date raised ValueError. A missing or repeated Eastern hour silently acquired a UTC value. A contradictory date with identical predictions could be ignored. Treat these as high integrity findings for the pre-activation check. The revised vectors count distinct timestamps after accession reconciliation, check contradictions before filtering ties and keep invalid or ambiguous Eastern readings unknown. Known UTC conversion remains deterministic. No source grant follows from a synthetic verdict. All 49 collection tests passed.

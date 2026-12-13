@@ -5,6 +5,7 @@ COL-R14: a CIK whose companyfacts response exceeded the cap is not re-dispatched
 under the same binding generation and cap.
 """
 from datetime import date, datetime, time, timedelta
+import re
 import unittest
 from zoneinfo import ZoneInfo
 
@@ -36,11 +37,21 @@ def expected_filing_date(local):
 
 def interpretations(raw):
     """Return the ET wall clock under each reading of a value ending in Z."""
-    if not (isinstance(raw, str) and raw.endswith(".000Z") and len(raw) == 24):
+    if not isinstance(raw, str) or not re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.000Z", raw):
         return None
-    naive = datetime.fromisoformat(raw[:-5])
-    return {"UTC": naive.replace(tzinfo=UTC).astimezone(ET),
-            "ET": naive.replace(tzinfo=ET)}
+    try:
+        naive = datetime.fromisoformat(raw[:-5])
+        if naive.year in (1, 9999):
+            return None
+        readings = {"UTC": naive.replace(tzinfo=UTC).astimezone(ET)}
+        eastern = naive.replace(tzinfo=ET)
+        # An overlap or a gap does not give one unambiguous Eastern instant.
+        if eastern.utcoffset() == eastern.replace(fold=1).utcoffset():
+            readings["ET"] = eastern
+        return readings
+    except (ValueError, OverflowError):
+        return None
 
 
 def acceptance_zone(samples, holidays=frozenset()):
@@ -50,26 +61,34 @@ def acceptance_zone(samples, holidays=frozenset()):
     Any contradiction or fewer than MIN_SAMPLES discriminating samples is UNVERIFIED.
     """
     votes = {"UTC": 0, "ET": 0}
+    seen = set()
     for form, raw, filed in samples:
+        if not isinstance(form, str):
+            return "UNVERIFIED"
         if form not in FORMS:
             continue
         readings = interpretations(raw)
+        if not readings or "ET" not in readings:
+            return "UNVERIFIED"
+        if not isinstance(filed, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", filed):
+            return "UNVERIFIED"
         try:
             filed = date.fromisoformat(filed)
         except (TypeError, ValueError):
-            return "UNVERIFIED"
-        if readings is None:
             return "UNVERIFIED"
         local = {readings[k].date() for k in readings}
         if filed in holidays or any(d in holidays or next_business_day(d) in holidays
                                     for d in local):
             continue
         predicted = {k: expected_filing_date(v) for k, v in readings.items()}
-        if predicted["UTC"] == predicted["ET"]:
+        if filed not in predicted.values():
+            return "UNVERIFIED"
+        if predicted["UTC"] == predicted["ET"] or raw in seen:
             continue
         match = [k for k, d in predicted.items() if d == filed]
         if len(match) != 1:
             return "UNVERIFIED"
+        seen.add(raw)
         votes[match[0]] += 1
     if votes["UTC"] and votes["ET"]:
         return "UNVERIFIED"
@@ -154,6 +173,20 @@ class AcceptanceZone(unittest.TestCase):
             self.assertEqual(acceptance_zone([("10-Q", raw, "2025-11-04")]), "UNVERIFIED")
         self.assertEqual(acceptance_zone([("10-Q", "2025-11-04T18:00:00.000Z", "bad")]),
                          "UNVERIFIED")
+
+    def test_repetition_is_not_evidence(self):
+        samples = [self.stamp(d, 18, d) for d in self.days[:20]]
+        self.assertEqual(acceptance_zone(samples[:1] * 20, self.holidays), "UNVERIFIED")
+        bad = self.stamp(self.days[0], 10, self.days[0] + timedelta(days=7))
+        self.assertEqual(acceptance_zone(samples + [bad], self.holidays), "UNVERIFIED")
+
+    def test_invalid_calendar_gap_and_overlap(self):
+        for raw in ("2025-02-30T18:00:00.000Z", "2025-03-09T02:30:00.000Z",
+                    "2025-11-02T01:30:00.000Z", "2025-11-04 18:00:00.000Z"):
+            self.assertIsNone(stored_acceptance(raw, "ET")["utc"])
+            self.assertEqual(acceptance_zone([("10-Q", raw, "2025-11-04")]), "UNVERIFIED")
+        self.assertEqual(stored_acceptance("2025-11-02T01:30:00.000Z", "UTC")["utc"],
+                         "2025-11-02T01:30:00.000000Z")
 
     def test_storage(self):
         raw = "2025-11-04T18:00:00.000Z"
