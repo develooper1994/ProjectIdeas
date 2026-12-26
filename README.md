@@ -15,4 +15,5 @@ The purpose of this repository is to **capture ideas before they are forgotten**
 - [Second Brain](ideas/second_brain.md)
 - [InvestmentOS](ideas/InvestmentOS/README.md)
 - [Economy Simulation Game](ideas/game/economy_sim_game.md)
+- [Side-Channel Sensing](ideas/side_channel_sensing/side_channel_sensing.md)
 - ...
