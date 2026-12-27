@@ -26,6 +26,26 @@ The simulator and schematic editor are the foundation; missions can later be exp
 
 Investigate existing simulators before deciding to build a new engine. Start with deterministic digital simulation, hierarchical subcircuits, save/load, and repeatable tests. Consider event-driven propagation, time semantics, buses, clocks, feedback and debugging. Analog and mixed-signal behavior requires additional numerical solvers and convergence considerations; assess its value and cost separately. Evaluate engine integration and mobile performance, plus all relevant licenses before adopting code.
 
+### Compiled subcircuits and simulation optimization
+
+A user-created component can retain its editable schematic and also have an optimized executable representation. Compile once, reuse across instances, and invalidate when its definition or dependencies change.
+
+- Stateless combinational blocks: optimized Boolean expressions, bit-parallel operations, or bounded lookup tables where appropriate.
+- Stateful blocks: compiled behavior with independent state for each instance.
+- Event-driven execution: avoid unnecessary evaluations when inputs and scheduled events do not change.
+- Preserve defined timing, feedback, unknown values and other simulation semantics; compare optimized and detailed execution with repeatable tests.
+- Keep the original circuit inspectable for debugging and education. Measure actual mobile performance rather than assuming compilation always wins.
+
+### Community library and potential marketplace
+
+Long-term direction: players may publish their own circuits and reusable components for others to discover, inspect, remix and incorporate into larger systems.
+
+1. Start with free sharing, descriptions, tags, examples and test cases.
+2. Add versions, dependencies, compatibility checks, attribution, ratings and community-created challenges if justified.
+3. Consider optional paid content or a marketplace only if a healthy community forms. Assess moderation, intellectual property, platform billing, revenue sharing and the risk of pay-to-win content before committing.
+
+The ecosystem should encourage invention and learning; essential circuit-building functionality should not depend on buying community components.
+
 ## Initial market and technical research
 
 - [Turing Complete](https://store.steampowered.com/app/1444480/Turing_Complete): desktop game about digital circuits and CPU architecture; no official mobile version identified in initial search. Its [developer announcements](https://steamcommunity.com/app/1444480/announcements/) describe a move from Godot to a custom engine.
@@ -40,6 +60,14 @@ Investigate existing simulators before deciding to build a new engine. Start wit
 - [SimulIDE](https://simulide.com/p/): analog/digital and microcontroller simulation with subcircuits; investigate reusable architecture and AGPL licensing.
 
 The combination of missions, sandbox and reusable components already exists in mobile products. A potential advantage must come from execution, touch usability, depth, enjoyable original challenges, or a distinctive creative experience. Download counts are indicators of interest, not verified sales or profitability.
+
+## Review and suggested validation sequence
+
+- **Technical feasibility:** plausible for digital circuits; a full mixed-signal simulator is significantly more demanding. Reuse an existing backend if its architecture, license and mobile constraints fit.
+- **Commercial viability:** interest in existing apps is confirmed; paid conversion, retention and willingness to pay for this specific concept remain unknown. Merely moving a desktop game to mobile is not a sufficient differentiator.
+- **Core proposition:** a useful electronics tool that is satisfying to play, with a creative sandbox and a personal library of composable components.
+- **Main risk:** touch-based wiring and debugging must be enjoyable rather than tedious. Avoid overbuilding the simulation engine before testing the editor and game loop together.
+- **Suggested order:** investigate engines and competitors; validate a small playable digital editor with reusable blocks and a few original challenges; broaden content if promising; explore community sharing; evaluate analog and a commercial marketplace independently later.
 
 ## Next discussion
 
