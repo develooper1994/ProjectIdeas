@@ -1,5 +1,8 @@
 # Economy Simulation Game — Rakipler, araştırma altyapıları ve özgünlük
 
+> **Tags:** `simulator`, `research`, `economy`.
+> **Category:** [Simulator](README.md).
+
 > Tarih: 28 Aralık 2026 · Durum: Ön araştırma, tasarım kararı değil.
 > Ana fikir: [Economy Simulation Game](economy_sim_game.md).
 > Yöntem: Mağaza sayfaları, geliştirici dokümantasyonu, proje depoları ve akademik yayınların web üzerinden taranması. Oyunları kurup oynamadık; model doğruluğu, performans, lisans ve oyun kalitesi bağımsız test edilmedi. Aşağıdaki benzerlikler özellik açıklamalarına dayanır. Dünyadaki bütün projelerin tarandığı veya özgünlüğün kanıtlandığı iddia edilmez.
