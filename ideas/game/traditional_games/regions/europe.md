@@ -120,6 +120,16 @@ Named occurrences, not necessarily distinct game rules. Families are tentative c
 | Sack race | Racing | P2 · D17 (65/100) |
 | Pretend house | Role play | P3 · D19 (51/100) |
 
+## Russia — additional local variant
+
+[Culture.ru — Nozhichki / Zemlerezka](https://www.culture.ru/events/1986715/dvorovaya-igra-nozhichki) · [Soviet childhood account](https://files.eric.ed.gov/fulltext/EJ1179168.pdf#page=28)
+
+| Local name / variant | Tentative mechanic family | Digital priority |
+| --- | --- | --- |
+| Zemelki / Zemlerezka | Territory partition | P1 · D20 (92/100) |
+
+See the [territory games research](../territory_games/README.md) for the abstract digital adaptation; historical sharp-object play should not be imitated.
+
 ## Visual references
 
 ![British conkers (observational lead)](https://c02.purpledshub.com/uploads/sites/47/2024/01/conkers.jpg?w=1200&webp=1)

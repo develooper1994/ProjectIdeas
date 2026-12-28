@@ -10,11 +10,11 @@
 | --- | ---: |
 | [Africa](regions/africa.md) | 33 |
 | [East, Southeast and South Asia](regions/east_south_asia.md) | 112 |
-| [West and Central Asia](regions/west_central_asia.md) | 55 |
-| [Europe](regions/europe.md) | 30 |
+| [West and Central Asia](regions/west_central_asia.md) | 57 |
+| [Europe](regions/europe.md) | 31 |
 | [Americas](regions/americas.md) | 59 |
 | [Oceania](regions/oceania.md) | 17 |
-| **Regional total** | **306** |
+| **Regional total** | **309** |
 
 ## Source-specific archives
 
@@ -23,9 +23,16 @@
 | [International Inspiration map](archives.md#british-council--unicef--uk-sport--international-inspiration-map) | 22 |
 | [Yulunga](archives.md#australian-sports-commission--yulunga) | 132 |
 | [Children's Games documentary archive](archives.md#francis-alÿs--childrens-games-visual-field-observations) | 51 |
-| **Total source occurrences including regional inventory** | **511** |
+| **Total source occurrences including regional inventory** | **514** |
 
 The totals count catalog occurrences, not globally unique games. Aliases grouped on one row count once; repeated regional names and overlapping archive items are not deduplicated. Documentary observations and mixed-age games are research leads, not confirmed traditional children's games.
+
+## Detailed game families
+
+- [Marbles — 17 independent digital adaptation candidates](marbles/README.md): variants and further archive leads; these finer-grained records are not added again to the regional headline count.
+- [Saplatmaç and territory games](territory_games/README.md): enclosure, partition and related target variants.
+
+The regional catalog is still incomplete. A local-game-family audit is needed to catch overlooked games and different mechanics sharing the same name.
 
 ## Mechanics as a discovery space
 
@@ -42,6 +49,7 @@ The totals count catalog occurrences, not globally unique games. Aliases grouped
 | Jumping, balance and rhythm | Seksek, elastic jumping, Ampe, hand clapping — sequences and timing. |
 | Chase and team coordination | Kho Kho, Patintero, Kabaddi — positioning, prediction and changing roles. |
 | Hiding, guessing and word play | Taguan, Fukuwarai, riddles — partial information and inference. |
+| Territory and enclosure | Saplatmaç, Zemelki — path blocking, area partition and geometry. |
 | Cooperative and pretend play | Circle games, string figures, pretend house — shared patterns, improvisation. |
 
 A mechanic-family tag is an analytical lens, not a claim that the games are identical or derive from one another. The diagram is a conceptual map, not a computed embedding.
@@ -52,7 +60,7 @@ See the [ranked digital adaptation catalog](digital_game_priorities.md) for the 
 
 | Priority | Regional records |
 | --- | ---: |
-| P1 — research first | 83 |
+| P1 — research first | 86 |
 | P2 — second wave | 77 |
 | P3 — defer | 26 |
 | U — rules/mechanics pending | 120 |

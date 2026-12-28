@@ -30,6 +30,10 @@ The story should give the player's actions a reason or meaning, not interrupt an
 
 Avoid mandatory accounts, shared engines, large campaigns, complex economies or multiplayer services unless the selected loop truly benefits. A single polished mini-game is a valid outcome.
 
+## Family-level exploration
+
+One object or local name can cover many distinct games. Treat [marble variants](marbles/README.md) as individual candidate games, not merely modes of one title. [Saplatmaç and territory variants](territory_games/README.md) are additional distinct candidates; preserve their different victory conditions.
+
 ## Idea sketches
 
 These are original design directions inspired by generic traditional mechanics, not reconstructions of any existing digital game. No uniqueness or commercial viability is claimed. The classic source and rules must be checked before prototyping.

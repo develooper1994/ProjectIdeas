@@ -14,6 +14,13 @@ Start with an independently created playable baseline using verified traditional
 
 See [adaptation design principles and candidate concepts](adaptation_design.md).
 
+## Independent game families
+
+- [Marbles / Misket](marbles/README.md) — 17 separately indexed adaptation candidates, each with its own baseline and evolution.
+- [Saplatmaç and territory games](territory_games/README.md) — path enclosure, territory partition and distinct regional knockdown variants.
+
+The broader inventory is incomplete. Continue auditing local folklore and game archives; a toy name is not a single ruleset.
+
 ## Categories
 
 | Category | Examples | Core interaction |

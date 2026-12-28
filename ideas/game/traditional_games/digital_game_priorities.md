@@ -31,28 +31,37 @@ The same label is applied to regional occurrences carrying that tentative mechan
 | Rank | Family ID / category | F | R | C | E | Score | Priority | Catalog occurrences |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
 | 1 | D01 — Marbles and rolling targets | 5 | 5 | 4 | 5 | 95 | P1 | 10 |
-| 2 | D02 — Alignment / capture boards | 5 | 5 | 5 | 2 | 91 | P1 | 11 |
-| 3 | D03 — Seed-sowing boards | 5 | 5 | 5 | 2 | 91 | P1 | 12 |
-| 4 | D05 — Knucklebones and flick targets | 5 | 4 | 4 | 4 | 86 | P1 | 12 |
-| 5 | D09 — Stacking and card flipping | 5 | 4 | 4 | 4 | 86 | P1 | 2 |
-| 6 | D04 — Pebbles and five stones | 4 | 4 | 5 | 4 | 85 | P1 | 12 |
-| 7 | D10 — Card and board recognition | 5 | 4 | 5 | 2 | 85 | P1 | 3 |
-| 8 | D06 — Seven stones / stack and chase | 4 | 5 | 3 | 5 | 84 | P1 | 4 |
-| 9 | D08 — Spinning tops & collisions | 4 | 4 | 4 | 5 | 83 | P1 | 8 |
-| 10 | D07 — Cup and ball / skill toys | 4 | 4 | 4 | 4 | 80 | P1 | 9 |
-| 11 | D13 — Foot and paddle juggling | 4 | 4 | 4 | 3 | 77 | P2 | 9 |
-| 12 | D18 — Spatial puzzles and strings | 4 | 4 | 4 | 3 | 77 | P2 | 2 |
-| 13 | D11 — Hopscotch, jumping and rhythm | 4 | 3 | 5 | 3 | 76 | P2 | 30 |
-| 14 | D16 — Tip-cat and bat-like target play | 4 | 4 | 3 | 4 | 75 | P2 | 6 |
-| 15 | D12 — Flying kites | 3 | 4 | 3 | 5 | 72 | P2 | 10 |
-| 16 | D14 — Grid tag and team pursuit | 4 | 4 | 2 | 4 | 70 | P2 | 10 |
-| 17 | D17 — Balance and races | 3 | 3 | 4 | 3 | 65 | P2 | 10 |
-| 18 | D15 — Chase, hide and stop/go | 3 | 3 | 3 | 3 | 60 | P3 | 18 |
-| 19 | D19 — Social and verbal play | 2 | 3 | 3 | 2 | 51 | P3 | 8 |
+| 2 | D20 — Territory / path enclosure | 5 | 5 | 4 | 4 | 92 | P1 | 2 |
+| 3 | D02 — Alignment / capture boards | 5 | 5 | 5 | 2 | 91 | P1 | 11 |
+| 4 | D03 — Seed-sowing boards | 5 | 5 | 5 | 2 | 91 | P1 | 12 |
+| 5 | D05 — Knucklebones and flick targets | 5 | 4 | 4 | 4 | 86 | P1 | 13 |
+| 6 | D09 — Stacking and card flipping | 5 | 4 | 4 | 4 | 86 | P1 | 2 |
+| 7 | D04 — Pebbles and five stones | 4 | 4 | 5 | 4 | 85 | P1 | 12 |
+| 8 | D10 — Card and board recognition | 5 | 4 | 5 | 2 | 85 | P1 | 3 |
+| 9 | D06 — Seven stones / stack and chase | 4 | 5 | 3 | 5 | 84 | P1 | 4 |
+| 10 | D08 — Spinning tops & collisions | 4 | 4 | 4 | 5 | 83 | P1 | 8 |
+| 11 | D07 — Cup and ball / skill toys | 4 | 4 | 4 | 4 | 80 | P1 | 9 |
+| 12 | D13 — Foot and paddle juggling | 4 | 4 | 4 | 3 | 77 | P2 | 9 |
+| 13 | D18 — Spatial puzzles and strings | 4 | 4 | 4 | 3 | 77 | P2 | 2 |
+| 14 | D11 — Hopscotch, jumping and rhythm | 4 | 3 | 5 | 3 | 76 | P2 | 30 |
+| 15 | D16 — Tip-cat and bat-like target play | 4 | 4 | 3 | 4 | 75 | P2 | 6 |
+| 16 | D12 — Flying kites | 3 | 4 | 3 | 5 | 72 | P2 | 10 |
+| 17 | D14 — Grid tag and team pursuit | 4 | 4 | 2 | 4 | 70 | P2 | 10 |
+| 18 | D17 — Balance and races | 3 | 3 | 4 | 3 | 65 | P2 | 10 |
+| 19 | D15 — Chase, hide and stop/go | 3 | 3 | 3 | 3 | 60 | P3 | 18 |
+| 20 | D19 — Social and verbal play | 2 | 3 | 3 | 2 | 51 | P3 | 8 |
 
 ## Candidate concepts
 
+### D20 — Territory / path enclosure (P1)
+
+- Reference games: Saplatmaç, Zemelki. See [territory games](territory_games/README.md).
+- Digital direction: abstract turn-based path enclosure and area-partition games, with geometry and blocking rather than physical sharp objects.
+
+
 ### D01 — Marbles and rolling targets (P1)
+
+- [Separate marble candidate catalog: 17 distinct rule concepts](marbles/README.md). Do not collapse all marble games into a single project.
 
 - Reference games: Misket, Kancha, Guli, Koolchee koolchee.
 - Digital direction: 2D drag-and-release; friction, rebound, obstacles, turn-based target variants.
@@ -174,10 +183,10 @@ A high adaptation score is a reason to test a traditional loop, not to publish a
 
 | Tier | Regional catalog records |
 | --- | ---: |
-| P1 | 83 |
+| P1 | 86 |
 | P2 | 77 |
 | P3 | 26 |
 | U | 120 |
-| Total | 306 |
+| Total | 309 |
 
-The 205 source-specific archive occurrences (22 International Inspiration, 132 Yulunga, 51 documentary records) remain indexed as separate research leads rather than scored from names alone. Together the catalog has 511 occurrences, with overlaps and aliases. Neither these counts nor the family scores represent unique games or a completed world census.
+The 205 source-specific archive occurrences (22 International Inspiration, 132 Yulunga, 51 documentary records) remain indexed as separate research leads rather than scored from names alone. Together the catalog has 514 occurrences, with overlaps and aliases. Neither these counts nor the family scores represent unique games or a completed world census.

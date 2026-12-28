@@ -152,6 +152,17 @@ Named occurrences, not necessarily distinct game rules. Families are tentative c
 | Ghommemah | Pending | U — research pending |
 | Three Sticks | Pending | U — research pending |
 
+## Türkiye — additional local variants
+
+[Emet Ceviz Dere Research Association](https://ecdad.org.tr/kulturumuz/cocukluk-donemi-oyunlarimiz/saplatmac-civi-oyunu/) · [Burdur cultural publication](https://burdur.ktb.gov.tr/Eklenti/46252%2Ccocukoyunlari.pdf?0=#page=75) · [MEB Çaktırma](https://snbaio.meb.k12.tr/meb_iys_dosyalar/62/01/738006/dosyalar/2024_09/17102554_23110340_anadolucocukoyunlari.pdf?CHK=aa2dca918d984d1580517bf4082afd26#page=179)
+
+| Local name / variant | Tentative mechanic family | Digital priority |
+| --- | --- | --- |
+| Saplatmaç / Çivi Saplama | Path enclosure | P1 · D20 (92/100) |
+| Çivi Oyunu / Çivi Çakma / Çaktırma (knockdown variants) | Target knockdown | P1 · D05 (86/100) |
+
+See the [territory games research](../territory_games/README.md) for distinct digital candidates. Historical sharp-object play is not recommended for physical imitation.
+
 ## Visual references
 
 ![Assyk demonstration](https://storage.yvision.kz/images/user/sksportkz/SiBCAN2trNWiOm8ecCM7R94X3tajV7.jpg)
