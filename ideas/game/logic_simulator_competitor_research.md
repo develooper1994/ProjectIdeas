@@ -1,5 +1,6 @@
 # Mobile Logic Simulator Game — Rakip, teknik altyapı ve fırsat araştırması
 
+> **Tags:** `simulator`, `research`, `engineering`.
 > Tarih: 28 Aralık 2026 · Durum: Masa başı araştırması; geliştirme kararı değil.
 > Ana fikir: [Mobile Logic Simulator Game](logic_simulator_game.md).
 > Kapsam: Mobil/masaüstü/tarayıcı oyunları, simülatörler, öğretim araçları, yeniden kullanılabilir kod, derleme, topluluk ve ticari riskler.
@@ -149,3 +150,35 @@ Oyun tasarımı önerisi: 'Devre tasarlamak için devre tasarlamak' yerine iste�
 5. Mevcut ürün aynı UX'i yeterince sağlarsa geliştirme yerine mevcut açık kaynak altyapıya katkı/araç oluşturma daha mantıklı olabilir.
 
 **Karar:** Fikir özgün değil, fakat bir mobil ürün ve özgün oyun deneyimi olarak potansiyeli tamamen elenmemeli. Teknik yapılabilirlik dijital kısımla sınırlandığında görece yüksek; ticari fark ve oyuncunun geri gelme nedeni belirsiz. Kod incelemesi ve prototip/oyuncu testi yapılmadan yatırım kararı verilmemeli.
+
+
+## 11. Multi-domain extension — 2026-12-28
+
+The user expanded the concept beyond schematic/logic to analog and mechanical simulation with diverse external inputs. Digital-only findings above are retained as a subsystem study. Analog, mechanics and external inputs are now concept requirements, not necessarily all in the first release.
+
+### Closely related examples (initial targeted scan, not exhaustive)
+
+| Product | Relationship |
+|---|---|
+| [PixPhys](https://store.steampowered.com/app/1558100/) | Physics sandbox with mechanical creations, engines and electronics/control circuitry; particularly relevant as a direct cross-domain game. |
+| [Stormworks: Build and Rescue](https://store.steampowered.com/app/573090/) / [physics sensor update](https://store.steampowered.com/news/posts/?appids=573090&enddate=1677258053&feed=steam_community_announcements) | Mechanical vehicles, control systems, inputs from physics sensors; feedback between systems already exists. |
+| [Scrap Mechanic](https://scrapmechanic.wiki.gg/wiki/Logic_Gate) | Logic gates with sensors, switches, timers and mechanical creations. |
+| [Space Engineers](https://store.steampowered.com/app/244850/) | Physical engineering sandbox with mass, inertia and damage. |
+| [Algodoo](https://www.algodoo.com/) | Interactive physics experiments, gears, motors and fluids. |
+| [The Powder Toy](https://store.steampowered.com/app/1148350/) | Particle physics, heat, pressure, gravity and electronics in the same sandbox. |
+| [EveryCircuit](https://everycircuit.com/) / [SimulIDE](https://simulide.com/p/) | Analog/digital interactive simulation; precedents for electronics. |
+| [Smart Logic Simulator](https://play.google.com/store/apps/details?id=com.tomaszczart.smartlogicsimulator) | Actual mobile sensors and actuators as external inputs/outputs. |
+| [Modelica Association](https://modelica.org/association/) / [OpenModelica](https://openmodelica.org/) / [FMI](https://fmi-standard.org/) | Technical references for multi-domain modeling and simulator interoperability; not games or a selected engine. |
+
+### Visual references
+
+[![Stormworks — connected control nodes and vehicle](https://newcdn.igromania.ru/mnt/game_screenshots_gallery/f/d/f/4/a/265299/723a287f05b4e7a4_original.jpg)](https://www.igromania.ru/game/43518/Stormworks_Build_and_Rescue.html)
+*Control signals and physical construction in one environment.*
+
+[![PixPhys — physical construction](https://mmo13.ru/download/content/202103/30/03/image_60626b6c48edc9.12321873.jpg)](https://mmo13.ru/games/58980_pixphys)
+*Mechanical systems and sandbox experimentation.*
+
+[![Algodoo — mechanisms and forces](https://sti.eduscol.education.fr/system/files/images/ressources/pedagogiques/4646/4646-paste-1403520413.png)](https://sti.eduscol.education.fr/ressources_pedagogiques/academie-de-versailles-presentation-du-logiciel-algodoo)
+*Mechanics experiments, gears, springs and fluid behavior. External reference only.*
+
+**Conclusion:** combining physics and electronic control has prior game examples, and general multi-domain simulation is established in engineering tools. The hypothesis to verify is a portable, approachable, integrated laboratory with circuit-level analog/digital behavior, visible mechanical outcomes, reusable components and configurable external inputs. A deeper competitor and technical evaluation is warranted if the idea moves forward; this targeted scan is not a full review of the expanded scope. Do not claim novelty on the basis of combining domains alone.
