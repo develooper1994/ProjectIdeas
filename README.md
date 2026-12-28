@@ -14,6 +14,11 @@ The purpose of this repository is to **capture ideas before they are forgotten**
 - [ETL Pipelines](ideas/etl_pipeline/etl_pipeline.md)
 - [Second Brain](ideas/second_brain.md)
 - [InvestmentOS](ideas/InvestmentOS/README.md)
-- [Economy Simulation Game](ideas/game/economy_sim_game.md)
 - [Side-Channel Sensing](ideas/side_channel_sensing/side_channel_sensing.md)
 - ...
+
+## [Simulator](ideas/game/README.md)
+
+- [Engineering Simulator Game](ideas/game/logic_simulator_game.md) — formerly Logic Simulator; digital, analog, mechanical and external inputs.
+- [Cafe & Restaurant Simulation](ideas/game/cafe_restaurant_game_ideas.md)
+- [Economy Simulation Game](ideas/game/economy_sim_game.md)
