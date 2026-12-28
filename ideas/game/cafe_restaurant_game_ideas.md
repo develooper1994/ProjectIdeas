@@ -138,6 +138,59 @@ The visual references already embedded above cover boutique decoration, manual c
 
 Open risks: excessive scope, losing the charm of the original café, repetitive micromanagement of multiple outlets, and an endgame that becomes a passive idle game. This is a particularly interesting direction to discuss later, not a final selection or an implementation instruction.
 
+### Progressive complexity — pressure-driven rather than forced levels
+
+User clarification (2026-12-28): skilled manual work comes first, then human employees and delegation, then operational problems motivate automation. Progression is optional, demand is never guaranteed, costs fluctuate, and complexity must increase slowly. These are design principles; the additional mechanics below are proposals for later discussion.
+
+| Phase | Player activity and pressure | Possible response |
+| --- | --- | --- |
+| 1. Small shop / survival | Personally prepare and serve orders, decorate, replenish materials, pay rent and other changing expenses; limited capital and possibly starting debt. Good service increases the probability of repeat and new customers; poor service tends to reduce it. | Improve quality, pricing, layout, menu and purchasing; remain small if viable. |
+| 2. Expand or relocate | Demand may exceed capacity, but increasing capacity never guarantees demand. Renovation, moving and higher fixed costs can create new financial pressure. | Expand, move, specialize, restrict opening hours or remain boutique. |
+| 3. First employees | More ingredients, wider or changing menus, manual workload and rising order complexity. Hire employees to assist; wages vary and add to operating costs. Individual staff problems emerge. Player still works hands-on and manual work rarely disappears entirely at this phase. | Delegate tasks, train staff, adjust shifts and workflow, specialize the menu, improve equipment. |
+| 4. Full delegation | Employees run daily production and service. The owner no longer has to work in the kitchen unless they choose. Personnel shortages, mistakes, coordination and inconsistent quality may still require intervention. | Hire supervisors, set priorities and standards, create procedures, improve retention or redesign workflow. |
+| 5. Purchasing and storage optimization | Growing material consumption, variable prices and stock availability make per-unit costs and inventory management meaningful. | Negotiate wholesale purchases, recurring deliveries and supplier/storage agreements; rent or build storage and refrigeration; balance bulk discounts against cash, waste and inventory risk. |
+| 6. Human-machine hybrid | Repeated staffing and operational problems make automation attractive, but it costs money and introduces maintenance, downtime and operating expenses. | Invest selectively in machines, conveyors and automatic order routing. Retain human staff wherever useful. Automation is a choice, not an imposed upgrade. |
+| 7. Multiple outlets | Growing complexity of branches, alternative shop types and management. | Hire managers, share storage, operate a central kitchen, organize distribution and standardize or differentiate outlets. |
+| 8. Food empire | Production, sourcing, logistics, brands and finance become strategic decisions. | Optionally integrate upstream, operate manufacturing, distribute to third parties, franchise or build a group of independent outlets. |
+
+#### Human delegation before machine automation
+
+[![Pizza Connection 3 — employee and shift planning reference](https://assetsio.gnwcdn.com/p01.jpg?auto=webp&fit=bounds&format=jpg&height=2048&quality=85&width=2048)](https://www.eurogamer.pl/pizza-connection-3-recenzja)
+
+Visual reference: [Pizza Connection 3 review and staff planning screenshot](https://www.eurogamer.pl/pizza-connection-3-recenzja). Reference only, not a proposed UI.
+
+Employees can have different skills, wages, availability, preferences, reliability and training needs. Potential events include absence, resignation, fatigue, mistakes and conflicts. The player can assign responsibility, priorities, station coverage and procedures. Supervisors may take over routine decisions as the business grows. Skilled employees also provide real advantages, including craftsmanship, flexible responses to change and personal customer service. Avoid depicting human workers only as problems to be replaced. Automation should solve recurring bottlenecks without making the economy or employees irrelevant. Problems should be understandable, reasonably predictable and solvable rather than arbitrary punishments.
+
+#### Purchasing and inventory as a new gameplay layer
+
+[![Wholesale produce storage — temperature-controlled warehouse](https://www.gsm.berlin/files/content/abholmarkt/bilder/4.jpg)](https://www.gsm.berlin/de/kunden/abholmarkt.html)
+
+Visual reference: [GSM Berlin wholesale market / Abholmarkt](https://www.gsm.berlin/de/kunden/abholmarkt.html).
+
+Possible supplier choices: local small purchases, negotiated bulk prices, recurring guaranteed quantities, variable spot prices, shared storage, outsourced logistics, renting warehouses or owning facilities. Tradeoffs: cash tied in stock, expiry dates, quality deterioration, energy/storage costs, minimum order sizes, late deliveries, supplier concentration, and changing demand. Later, aggregate purchasing across outlets and supply central kitchens or sell excess production where appropriate.
+
+#### Demand and economy
+
+- Demand is probabilistic and influenced by reputation, prices, location, service, menu, competition, season and local events. A larger or renovated store does not guarantee more visitors, and capacity is distinct from demand.
+- Materials are consumed and replenished; wages, rents, utilities and ingredient prices can vary over time. Consider starting debt, lease terms, payment dates, cash reserves and financing as accessible game abstractions, not a full accounting course.
+- The ability to remain small, downsize, move, outsource, change menus or close an unprofitable branch should be considered. Growth is encouraged through new choices, savings and convenience, not mandatory levels.
+- Introduce new systems only as the player encounters their underlying problems. Use understandable indicators and warnings instead of unreadable complexity.
+
+```mermaid
+flowchart LR
+    A[Manual work] --> B[More recurring workload]
+    B --> C[Hire and delegate]
+    C --> D[Coordination and quality problems]
+    D --> E[Improve procedures or train staff]
+    D --> F[Selective machine automation]
+    E --> G[Freed player time]
+    F --> G
+    G --> H[Remain at chosen scale or expand]
+    H --> B
+```
+
+The loop must remain enjoyable and optional. Avoid forcing growth through endless problems or replacing substantive gameplay with an idle-game waiting loop. Specific thresholds, probabilities, costs and balancing will be decided later.
+
 ## 6. Cooperative cooking and service (open direction)
 
 The original conversation was inspired by Overcooked 1 and 2. Explore an original cooperative cooking or café experience: divide responsibilities, coordinate orders, recover from unexpected demand, and improve teamwork. It could be a separate game or a mode, but should not copy existing levels, artwork, interface or distinctive content.
