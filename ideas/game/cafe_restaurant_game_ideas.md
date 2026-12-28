@@ -248,6 +248,55 @@ Employees can be trained, promoted, reassigned, dismissed or replaced. Explore n
 - Make difficulty approachable and perhaps configurable later. Exact balance and event probabilities are not yet defined.
 - The challenge should shift from performing tasks to designing and managing systems as the business grows.
 
+### Competitive food-sector ecosystem, consolidation and multiple views
+
+User additions (2026-12-28): rivals may capture both customers and the player's suppliers. The player can own diverse food businesses simultaneously (café, döner shop, ice cream parlor, fine dining, çiğ köfte shop, etc.). Public economic and social conditions change, so businesses do not retain their performance indefinitely. Buying competitors and selling businesses to competitors are possible. Market dominance or an eventual monopoly may be achievable, but even a monopoly cannot guarantee an eternal competitive moat. The user also proposes multiple views, with menus changing at each view. The following interpretation of views as management scales is tentative; confirm later, and keep food-menu management distinct from UI menus.
+
+#### Shared competitive economy
+
+[![Capitalism Lab — fast food unit management and product competition](https://www.capitalismlab.com/newsletter/caplab101/Fast-Food-Joint-1.png)](https://capitalismlab.com/launcher/)
+
+Visual and gameplay reference: [Capitalism Lab Service Industry DLC](https://capitalismlab.com/launcher/).
+
+- Rivals compete for customer demand, limited supplier capacity, scarce ingredients, talented employees, desirable properties, logistics, technology, attention and reputation. A competitor may obtain a better contract or reserve supplies that the player needs.
+- Suppliers and rival businesses have their own capacity, cash, contracts, preferences, strategies and constraints. Supplier relationships are meaningful but not permanently guaranteed.
+- Explore exclusive contracts or preferred allocation, alternate sourcing, bargaining, competing on quality versus price, and selectively building internal supply. Do not make any of these permanent immunity.
+- Distinct business models share a market but have different ingredients, equipment, labor, operating margins, service times, seasons and demand segments. Examples: café, döner, ice cream, fine dining, çiğ köfte, bakery, pizzeria, fast food, catering and production facilities.
+- Public purchasing power, income, population mix, foot traffic, tourism, weather, trends and neighborhood changes can alter both total and relative demand. Success in one sector or period does not guarantee future success. A multi-business portfolio may hedge demand changes but adds governance and coordination costs.
+
+#### Acquisitions, divestment and changing market structure
+
+[![Capitalism Lab — corporate overview and financial performance](https://www.capitalismlab.com/wp/wp-content/uploads/2023/07/corp1280x960.png)](https://www.capitalismlab.com/economics-simulation/)
+
+Visual reference: [Capitalism Lab economic simulation](https://www.capitalismlab.com/economics-simulation/).
+
+- Buy an existing rival, its individual outlets, assets, production facilities, supplier or brand; bids and negotiations depend on willingness to sell and financial viability.
+- Sell one's shop, chain, brand or other business to a rival, or close, restructure or split a business. Acquisitions and divestments may be valid recovery or strategic decisions, not simply linear upgrades.
+- Acquired operations can bring employees, liabilities, contracts, reputation and integration costs. Decide whether to maintain brand and autonomy, consolidate shared services or rebrand.
+- Players may build local, regional or sector-specific market dominance and potentially monopoly-like positions. Such dominance is not a victory screen or a permanent moat. New entrants, substitutes, customer preference changes, cost shifts, operational complacency, supplier bargaining and possible competition-policy events can erode it. Regulatory mechanics are only a proposal, not a legal simulation commitment.
+- Maintain credible market dynamics at all scales; avoid making rivals artificially match the player or inventing unavoidable penalties merely because the player succeeds.
+
+#### Zoom / management views and contextual menus (proposed interpretation)
+
+[![Restaurant Empire II — detailed restaurant interior view](https://s.pacn.ws/1/p/jw/restaurant-empire-ii-steam-358309.3.jpg?v=n3r3wg&width=1280)](https://www.play-asia.com/en/restaurant-empire-ii/13/707oh1)
+
+Visual reference: [Restaurant Empire II gameplay screenshot](https://www.play-asia.com/en/restaurant-empire-ii/13/707oh1).
+
+The player may change perspectives throughout the game rather than unlock a new HUD that permanently removes the earlier gameplay. Each view exposes relevant actions and menus, with shared underlying simulation state.
+
+| View | Contextual menus, illustrative |
+| --- | --- |
+| Product / work station | Recipe, ingredients, tools, preparation, tuning and quality |
+| Store | Layout, décor, customer orders, employees, daily stock, food menu and local costs |
+| Street / neighborhood | Locations, rent, local demand, foot traffic, competitors and nearby suppliers |
+| City / network | Outlets, local competition, staffing allocations, shared depots, routes, market segments |
+| Company / group | Subsidiaries, budgets, contracts, acquisitions, divestments, brands and executive delegation |
+| Regional / global market (optional) | Factories, trade, supplier networks, market share, long-term competitive strategy |
+
+Provide drill-down and roll-up from the portfolio to individual stores, products and workers while keeping one coherent state. Opening a higher-level view does not remove the ability to operate a shop manually or to focus on an earlier scale. Hide irrelevant complexity until it becomes useful; display relevant action menus based on the current view. Food menus can also evolve independently by location, target customer, time and business model. Exact camera, UI transitions and available views remain open.
+
+Additional references: [Restaurant Empire II](https://www.play-asia.com/en/restaurant-empire-ii/13/707oh1), [Capitalism Lab](https://www.capitalismlab.com/economics-simulation/) and its [Service Industry DLC](https://capitalismlab.com/launcher/). These examples are related research, not evidence of originality or a proposal to copy a specific game's UI.
+
 ## 6. Cooperative cooking and service (open direction)
 
 The original conversation was inspired by Overcooked 1 and 2. Explore an original cooperative cooking or café experience: divide responsibilities, coordinate orders, recover from unexpected demand, and improve teamwork. It could be a separate game or a mode, but should not copy existing levels, artwork, interface or distinctive content.
