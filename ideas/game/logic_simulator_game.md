@@ -75,3 +75,31 @@ The combination of missions, sandbox and reusable components already exists in m
 - Compare actual mobile player experiences and identify underserved needs.
 - Explore entertaining applications of circuits without turning the project into a management game.
 - Define a minimal vertical slice only when the concept is sufficiently clear.
+
+## Visual references and inspiration
+
+> External screenshots for design research only, not project assets or a proposed final UI. The original game's artwork, interface and levels must remain distinct.
+
+### Digital schematic editor — DLS
+
+[![DLS — dark circuit schematic, hierarchical components and waveform analyzer](https://img.itch.zone/aW1hZ2UvMzk3MTgvMTczNTgyNC5wbmc%3D/original/m%2FnyR5.png)](https://makingartstudios.itch.io/dls)
+
+Source: [ DLS — Making Art Studios](https://makingartstudios.itch.io/dls). Reference: signal readability, hierarchical blocks and debugging tools.
+
+### Processor design — Turing Complete
+
+[![Turing Complete — CPU design sandbox](https://cdn.cloudflare.steamstatic.com/steam/apps/1444480/ss_49556255a39a45d67e360f28b853643f05e19851.jpg)](https://store.steampowered.com/app/1444480/Turing_Complete)
+
+Source: [Turing Complete screenshots](https://steamdb.info/app/1444480/screenshots/). Reference: assembling increasingly complex digital systems.
+
+### Interactive mobile circuit simulation — CRUMB
+
+[![CRUMB — interactive circuit simulator on a phone](https://static.wixstatic.com/media/172a29_38c3e4f4c51e42adbd63cb490d12d477~mv2.png/v1/fill/w_979%2Ch_524%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_auto/MainScreenShot_iphone13starlight_landscape_shadowed.png)](https://www.crumbsim.com/)
+
+Source: [CRUMB](https://www.crumbsim.com/). Reference: mobile interaction and visual feedback; 3D is not a requirement.
+
+### Live signal feedback — EveryCircuit
+
+[![EveryCircuit — mobile schematic and animated signal visualization](https://is1-ssl.mzstatic.com/image/thumb/Purple123/v4/de/6b/48/de6b4830-89db-1296-c5a5-7455a0ecca37/pr_source.png/576x768bb.png)](https://everycircuit.com/)
+
+Source: [EveryCircuit](https://everycircuit.com/). Reference: immediate visual feedback and waveforms on small screens.
