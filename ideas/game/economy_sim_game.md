@@ -1,5 +1,8 @@
 # Economy Simulation Game — Gerçekçi dünya ekonomisi simülasyonu oyunu
 
+> **Tags:** `simulator`, `economy`, `strategy`.
+> **Category:** [Simulator](README.md).
+
 > **Sürüm:** 0.1 · **Tarih:** 29 Kasım 2026
 > **Durum:** Ekstra fikir; şimdilik bağlam dışı
 > **Köken:** [InvestmentOS Vision](../InvestmentOS/Vision.md) §15 — Global Economic Digital Twin
