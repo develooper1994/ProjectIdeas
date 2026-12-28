@@ -7,11 +7,18 @@
 | [Simulators](simulators/README.md) | Engineering, cafe & restaurant, economy; each with its research. |
 | [Small games](small_games/README.md) | Independent, limited-scope game ideas and [research](small_games/research.md). |
 | [Traditional & mini games](traditional_games/README.md) | Traditional board, street, dexterity and childhood games; [world research catalog](traditional_games/world_catalog.md), [classic-to-original adaptation design](traditional_games/adaptation_design.md). |
+| [Boxed & tabletop games](board_games/README.md) | Mechanic research, published-game references and independent original concepts. |
+
+**Cross-catalog:** [Player-mode filters (solo / two / 3+)](player_modes.md) · [Research workflow](research_workflow.md)
 
 ## Visual catalogs
 
 [![Small game concepts](assets/small_game_concepts.svg)](small_games/README.md)
 
 [![Traditional mini games](assets/traditional_mini_games.svg)](traditional_games/README.md)
+
+[![Board mechanic map](assets/board_mechanic_map.svg)](board_games/README.md)
+
+[![Supplementary family discovery](assets/family_discovery.svg)](traditional_games/family_discovery.md)
 
 Keep concept illustrations, diagrams and sourced visual references inside the relevant Markdown documents. Shared illustrations live in `assets/`. Each larger idea has its own directory with `README.md` and `research.md`. Avoid duplicating ideas; link related documents instead.

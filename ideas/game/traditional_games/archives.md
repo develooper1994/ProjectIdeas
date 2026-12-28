@@ -1,5 +1,7 @@
 # Cross-regional and specialist archives
 
+**Supplementary:** [Expanded family discovery](family_discovery.md) · [Player-mode filters](../player_modes.md) · [Research workflow](../research_workflow.md).
+
 [World catalog](world_catalog.md)
 
 ## British Council / UNICEF / UK Sport — International Inspiration map

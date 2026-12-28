@@ -1,5 +1,7 @@
 # Digital Game Priorities
 
+**Supplementary:** [Expanded family discovery](family_discovery.md) · [Player-mode filters](../player_modes.md) · [Research workflow](../research_workflow.md).
+
 [Traditional games](README.md) · [World catalog](world_catalog.md) · [Archives](archives.md) · [Classic-to-original adaptation design](adaptation_design.md)
 
 > Decision aid — not a production roadmap or a verified market-gap analysis. Preserve the full traditional-games archive; prioritize digital adaptation research rather than historical popularity or geographic origin.

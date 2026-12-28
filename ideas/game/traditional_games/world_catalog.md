@@ -1,5 +1,7 @@
 # Traditional Children's Games — World Research Catalog
 
+**Supplementary:** [43 source observations and family discovery](family_discovery.md) — separately audited, not added to the 514 occurrences. [Player-mode filters](../player_modes.md).
+
 > Research snapshot: 2026-12-29. This is an expanding index, not a claim to have found every traditional game in the world.
 
 [Back to traditional mini-game ideas](README.md)
