@@ -50,3 +50,7 @@ Kaynak: [anyLogistix](https://www.anylogistix.com/). İncelenecek yön: ticaret 
 [![Captain of Industry — üretim istatistikleri ve endüstriyel simülasyon](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1594320/0e30b4becc64c8a35dcc53779337c27238b9c24b/ss_0e30b4becc64c8a35dcc53779337c27238b9c24b.1920x1080.jpg?t=1755288516)](https://store.steampowered.com/app/1594320/Captain_of_Industry/)
 
 Kaynak: [Captain of Industry — Steam](https://store.steampowered.com/app/1594320/Captain_of_Industry/). İncelenecek yön: üretim zincirlerinin ve zaman içindeki ekonomik değişimlerin görselleştirilmesi.
+
+## Rakip araştırması — 28 Aralık 2026
+
+[Ekonomi simülasyonu rakipleri ve araştırma altyapıları](economy_sim_competitor_research.md): ticari oyunlar, eğitim simülatörleri, akademik modeller, açık kodlu projeler, görsel referanslar ve uygulanabilirlik değerlendirmesi. Mevcut fikir henüz özgünlük veya geliştirme kararı aşamasında değildir.
