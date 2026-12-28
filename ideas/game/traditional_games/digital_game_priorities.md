@@ -1,6 +1,6 @@
 # Digital Game Priorities
 
-[Traditional games](README.md) · [World catalog](world_catalog.md) · [Archives](archives.md)
+[Traditional games](README.md) · [World catalog](world_catalog.md) · [Archives](archives.md) · [Classic-to-original adaptation design](adaptation_design.md)
 
 > Decision aid — not a production roadmap or a verified market-gap analysis. Preserve the full traditional-games archive; prioritize digital adaptation research rather than historical popularity or geographic origin.
 
@@ -158,6 +158,10 @@ The same label is applied to regional occurrences carrying that tentative mechan
 | 5 | Nine / Three Stones and Mangala | One verified rule set, legal moves, local turns and optional puzzles. | A faithful implementation alone may offer little beyond existing board apps. |
 
 The prototype order is separate from the scoring order: balance one physics experiment, one dexterity test, one potentially distinctive multi-action loop and one familiar strategy baseline. Do not start them all or build a shared engine/collection before a good game is found. No implementation commitment.
+
+## Classic baseline, then original evolution
+
+A high adaptation score is a reason to test a traditional loop, not to publish another conventional clone. Build the classic baseline first using independently created assets and verified regional rules. Then test original mechanical changes; optionally develop a distinct theme, title, narrative and progression. Cosmetic changes alone do not establish differentiation. See [adaptation design](adaptation_design.md) for the process and candidate concepts. Keep the initial feasibility scores separate from later measured differentiation and competitor evidence.
 
 ## Research gate before selecting a game
 

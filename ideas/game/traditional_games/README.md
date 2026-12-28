@@ -1,12 +1,18 @@
 # Traditional & Mini Games
 
-[Back to games](../README.md) · **[World traditional children's games research](world_catalog.md)** · [Source archives](archives.md) · **[Digital game priorities](digital_game_priorities.md)**
+[Back to games](../README.md) · **[World traditional children's games research](world_catalog.md)** · [Source archives](archives.md) · **[Digital game priorities](digital_game_priorities.md)** · [Classic-to-original adaptation design](adaptation_design.md)
 
 > Brainstorming — 2026-12-28. Independent from the larger simulator ideas. Traditional game rules may vary by region; no implementation commitment.
 
 ## Concept
 
 Explore small digital adaptations of traditional board and street games, with original artwork and interfaces. Each game could stand alone or become part of an optional mini-game collection. Avoid unnecessary platform architecture, mandatory accounts, online multiplayer or monetization in the first experiment.
+
+## Adaptation strategy
+
+Start with an independently created playable baseline using verified traditional rules, then explore an original evolved version. The new game may retain the core interaction while changing objectives, rules, physics, progression, visual identity and optional story. Simple retheming or renaming is not sufficient evidence of a new opportunity. Keep classic and evolved rules distinct; a classic mode is optional in the final game.
+
+See [adaptation design principles and candidate concepts](adaptation_design.md).
 
 ## Categories
 

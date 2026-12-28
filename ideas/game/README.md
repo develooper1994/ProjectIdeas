@@ -6,7 +6,7 @@
 | --- | --- |
 | [Simulators](simulators/README.md) | Engineering, cafe & restaurant, economy; each with its research. |
 | [Small games](small_games/README.md) | Independent, limited-scope game ideas and [research](small_games/research.md). |
-| [Traditional & mini games](traditional_games/README.md) | Traditional board, street, dexterity and childhood games; [world research catalog](traditional_games/world_catalog.md). |
+| [Traditional & mini games](traditional_games/README.md) | Traditional board, street, dexterity and childhood games; [world research catalog](traditional_games/world_catalog.md), [classic-to-original adaptation design](traditional_games/adaptation_design.md). |
 
 ## Visual catalogs
 
