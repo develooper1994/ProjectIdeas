@@ -24,3 +24,20 @@
 For personal engineering utility, test DependencyWhy/BuildDiff against one actual legacy CMake cross-compilation failure. For InvestmentOS, investigate one non-vintage data source and one provider mismatch using existing tools. No broader platform warranted at this stage.
 
 Public descriptions were reviewed; repository code, license compatibility, project activity, and real-world behavior have not been comprehensively audited. Differentiation hypotheses remain unvalidated.
+
+## Visual screening matrix
+
+![Qualitative tool feature matrix](assets/tool_feature_matrix.svg)
+
+### Preliminary discussion scores
+
+| Idea | Utility | MVP ease | Originality |
+| --- | ---: | ---: | ---: |
+| DependencyWhy | 5 | 5 | 3 |
+| DataTimeMachine | 4 | 5 | 3 |
+| BuildDiff | 5 | 5 | 2 |
+| DecisionDrift | 4 | 3 | 4 |
+| DeviceReplay | 5 | 3 | 3 |
+| SourceConsensus | 4 | 3 | 3 |
+
+Informal estimates (1–5), not measured data.
