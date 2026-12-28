@@ -17,3 +17,9 @@ Do not claim that embedding-based opportunity discovery is novel. A lightweight,
 The manually constructed game idea matrix led to seven candidate loops; basic public search identified highly overlapping games for Black Box, Unknown Rules and hidden-information trading. This supports the value of competitor screening, not the superiority of embedding methods. No numerical embeddings, clustering benchmark or real market-gap measurement has yet been performed.
 
 Evaluate any future prototype against an ordinary keyword search baseline: time to find a close existing product, false novelty rate, coverage of real user problems, and usefulness of surviving ideas.
+
+## Visual reference
+
+![Qualitative concept-space map](assets/idea_space_map.svg)
+
+The diagram is illustrative and does not reproduce the cited research figures.
