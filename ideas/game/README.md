@@ -16,3 +16,7 @@ Each research file retains example links, images and conclusions. A `simulator` 
 
 - [Classified game idea catalog](small_game_ideas.md) — seven independent concepts across deduction, construction, resilient systems and decision-making.
 - [Competitor and feasibility research](small_game_research.md) — includes rejected/high-overlap concepts and candidates for deeper discussion.
+
+## Traditional & Mini Games
+
+- [Traditional board and street mini games](traditional_mini_games.md) — familiar low-scope games, physics and dexterity, regional rules, and optional collection ideas.
