@@ -1,7 +1,7 @@
 # Cafe & Restaurant Game Ideas
 
 > **Tags:** `simulator`, `restaurant`, `management`, `automation`.
-> **Category:** [Simulator](README.md).
+> **Category:** [Simulator](../../README.md).
 
 > Brainstorming draft — 2026-12-28. Several independent game concepts or a possible shared direction; no finalized mechanics, target platform, implementation or commercial commitment.
 
@@ -324,7 +324,7 @@ Initial references, not an exhaustive competitor study. The presence of similar 
 
 ## Originality check — initial follow-up (2026-12-28)
 
-**Follow-up research:** [Scalable Restaurant Simulation — Competitor Research and Decision Gate](cafe_restaurant_competitor_research.md). The broader scan identifies Big Ambitions as the strongest released adjacent competitor and Cloche as a direct mobile management comparison. Toque remains an announced, unreleased competitor. No full-scope development commitment is recommended without validating the proposed core loop.
+**Follow-up research:** [Scalable Restaurant Simulation — Competitor Research and Decision Gate](research.md). The broader scan identifies Big Ambitions as the strongest released adjacent competitor and Cloche as a direct mobile management comparison. Toque remains an announced, unreleased competitor. No full-scope development commitment is recommended without validating the proposed core loop.
 
 The user questioned originality. The component mechanics are demonstrably not new, and some competitors combine several of them already. Treat novelty as unproven and do not claim that no competing product exists.
 

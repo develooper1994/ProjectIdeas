@@ -1,6 +1,6 @@
 # Small Game Concepts — Competitor and Feasibility Research
 
-> Research date: 2026-12-28. Companion to [the classified catalog](small_game_ideas.md). First-pass public research, not an exhaustive market scan or proof of novelty. Developer descriptions establish advertised features, not verified play quality. No game has been playtested here.
+> Research date: 2026-12-28. Companion to [the classified catalog](README.md). First-pass public research, not an exhaustive market scan or proof of novelty. Developer descriptions establish advertised features, not verified play quality. No game has been playtested here.
 
 ## Findings by concept
 
@@ -42,7 +42,7 @@ Search used public English-language web results, Steam, itch.io, publisher pages
 
 ## Visual comparison
 
-![Original diagrams of the seven candidate mechanics](assets/small_game_concepts.svg)
+![Original diagrams of the seven candidate mechanics](../assets/small_game_concepts.svg)
 
 The illustrations represent candidate concepts, not the cited competing games.
 

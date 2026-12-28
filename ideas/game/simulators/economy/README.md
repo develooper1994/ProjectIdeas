@@ -1,11 +1,11 @@
 # Economy Simulation Game — Gerçekçi dünya ekonomisi simülasyonu oyunu
 
 > **Tags:** `simulator`, `economy`, `strategy`.
-> **Category:** [Simulator](README.md).
+> **Category:** [Simulator](../../README.md).
 
 > **Sürüm:** 0.1 · **Tarih:** 29 Kasım 2026
 > **Durum:** Ekstra fikir; şimdilik bağlam dışı
-> **Köken:** [InvestmentOS Vision](../InvestmentOS/Vision.md) §15 — Global Economic Digital Twin
+> **Köken:** [InvestmentOS Vision](../../../InvestmentOS/Vision.md) §15 — Global Economic Digital Twin
 
 ## Fikir
 
@@ -56,4 +56,4 @@ Kaynak: [Captain of Industry — Steam](https://store.steampowered.com/app/15943
 
 ## Rakip araştırması — 28 Aralık 2026
 
-[Ekonomi simülasyonu rakipleri ve araştırma altyapıları](economy_sim_competitor_research.md): ticari oyunlar, eğitim simülatörleri, akademik modeller, açık kodlu projeler, görsel referanslar ve uygulanabilirlik değerlendirmesi. Mevcut fikir henüz özgünlük veya geliştirme kararı aşamasında değildir.
+[Ekonomi simülasyonu rakipleri ve araştırma altyapıları](research.md): ticari oyunlar, eğitim simülatörleri, akademik modeller, açık kodlu projeler, görsel referanslar ve uygulanabilirlik değerlendirmesi. Mevcut fikir henüz özgünlük veya geliştirme kararı aşamasında değildir.

@@ -41,16 +41,16 @@ Independent, small games organized by core player activity rather than theme. Pr
 
 ## Existing larger concepts (not replaced)
 
-- [Engineering Simulator](logic_simulator_game.md): mixed-domain building and experimentation.
-- [Cafe & Restaurant](cafe_restaurant_game_ideas.md): service, management, automation and competition.
-- [Economy Simulator](economy_sim_game.md): actors, economic policy and systemic feedback.
+- [Engineering Simulator](../simulators/engineering/README.md): mixed-domain building and experimentation.
+- [Cafe & Restaurant](../simulators/cafe_restaurant/README.md): service, management, automation and competition.
+- [Economy Simulator](../simulators/economy/README.md): actors, economic policy and systemic feedback.
 
 ## Research
 
-See [competitor and feasibility research](small_game_research.md) when available. The key question is not merely whether a concept has competitors, but whether its player loop offers an enjoyable, distinct experience at a realistically bounded scope.
+See [competitor and feasibility research](research.md) when available. The key question is not merely whether a concept has competitors, but whether its player loop offers an enjoyable, distinct experience at a realistically bounded scope.
 
 ## Concept illustrations
 
-![Original schematic illustrations of all seven game concepts](assets/small_game_concepts.svg)
+![Original schematic illustrations of all seven game concepts](../assets/small_game_concepts.svg)
 
 Illustrative concepts, not screenshots of existing products or finished UI designs.

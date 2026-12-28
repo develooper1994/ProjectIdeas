@@ -21,7 +21,6 @@ The purpose of this repository is to **capture ideas before they are forgotten**
 
 ## [Games & Simulators](ideas/game/README.md)
 
-- [Engineering Simulator Game](ideas/game/logic_simulator_game.md) — formerly Logic Simulator; digital, analog, mechanical and external inputs.
-- [Cafe & Restaurant Simulation](ideas/game/cafe_restaurant_game_ideas.md)
-- [Economy Simulation Game](ideas/game/economy_sim_game.md)
-- [Small Game Idea Catalog](ideas/game/small_game_ideas.md) — [research](ideas/game/small_game_research.md)
+- [Simulators](ideas/game/simulators/README.md) — engineering, cafe & restaurant, economy.
+- [Small Game Ideas](ideas/game/small_games/README.md) — [research](ideas/game/small_games/research.md).
+- [Traditional & Mini Games](ideas/game/traditional_games/README.md) — traditional board, street and childhood games.

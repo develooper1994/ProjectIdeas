@@ -2,7 +2,7 @@
 
 > Brainstorming draft — 2026-12-27; scope expanded 2026-12-28. Formerly Mobile Logic Simulator Game.
 > **Tags:** `simulator`, `engineering`, `electronics`, `mechanics`, `sandbox`.
-> **Category:** [Simulator](README.md). No implementation commitment or finalized technical choices.
+> **Category:** [Simulator](../../README.md). No implementation commitment or finalized technical choices.
 
 ## Concept — revised direction (2026-12-28)
 
@@ -23,7 +23,7 @@ Different views may coexist: schematic for electronics, mechanical assembly view
 
 Keep domain engines and their state separate behind a typed port/adapter interface. Digital discrete-event simulation, analog continuous-time solvers, and mechanical physics can have different step sizes and schedules. Investigate synchronization, conversion, feedback loops, conservation/units, numerical stability, and deterministic record/replay. Consider Modelica/FMI as references for multi-domain composition and co-simulation, not an automatic choice of runtime. Begin with a limited interactive cross-domain example before expanding the scope. Mobile performance, precision and gameplay fidelity need to be measured; engineering-grade accuracy is not assumed.
 
-See [the expanded competitor research](logic_simulator_competitor_research.md#11-multi-domain-extension--2026-12-28) for relevant examples. Previous logic-only research remains useful for the digital subsystem, not as the current full product scope.
+See [the expanded competitor research](research.md#11-multi-domain-extension--2026-12-28) for relevant examples. Previous logic-only research remains useful for the digital subsystem, not as the current full product scope.
 
 ## Player experience
 
@@ -125,4 +125,4 @@ Source: [EveryCircuit](https://everycircuit.com/). Reference: immediate visual f
 
 ## Further research — 2026-12-28
 
-See [Logic Simulator competitor and technical research](logic_simulator_competitor_research.md) for mobile/desktop/browser competitors, visual references, educational tools, open-source engine candidates, compiled simulation, community and marketplace analysis, and prototype validation criteria. Some previously proposed differentiators already exist, and no implementation decision has been made.
+See [Logic Simulator competitor and technical research](research.md) for mobile/desktop/browser competitors, visual references, educational tools, open-source engine candidates, compiled simulation, community and marketplace analysis, and prototype validation criteria. Some previously proposed differentiators already exist, and no implementation decision has been made.

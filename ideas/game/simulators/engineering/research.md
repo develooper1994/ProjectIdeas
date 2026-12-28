@@ -2,7 +2,7 @@
 
 > **Tags:** `simulator`, `research`, `engineering`.
 > Tarih: 28 Aralık 2026 · Durum: Masa başı araştırması; geliştirme kararı değil.
-> Ana fikir: [Mobile Logic Simulator Game](logic_simulator_game.md).
+> Ana fikir: [Mobile Logic Simulator Game](README.md).
 > Kapsam: Mobil/masaüstü/tarayıcı oyunları, simülatörler, öğretim araçları, yeniden kullanılabilir kod, derleme, topluluk ve ticari riskler.
 > Yöntem ve sınır: Ürün sayfaları, mağaza açıklamaları, geliştirici duyuruları, dokümantasyon ve kaynak depoları araştırıldı. Ürünler kurularak oynanmadı, kaynak kodun tamamı incelenmedi, Android/iOS benchmark veya lisans uyumluluk denetimi yapılmadı. İndirme eşikleri değişebilir; satış ve aktif kullanıcı sayısı değildir. Bütün dünya projelerinin tarandığı veya özgünlük kanıtlandığı iddia edilmez.
 

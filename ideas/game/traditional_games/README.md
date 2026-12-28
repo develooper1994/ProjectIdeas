@@ -1,5 +1,7 @@
 # Traditional & Mini Games
 
+[Back to games](../README.md) · **[World traditional children's games research](world_catalog.md)** · [Source archives](archives.md)
+
 > Brainstorming — 2026-12-28. Independent from the larger simulator ideas. Traditional game rules may vary by region; no implementation commitment.
 
 ## Concept
@@ -38,7 +40,7 @@ Research commercial and open-source digital implementations and specific regiona
 
 ## Visual catalog
 
-![Original illustrations for nine men's morris, five stones, marbles, mangala, spinning top, seven tiles, five-in-a-row and hopscotch](assets/traditional_mini_games.svg)
+![Original illustrations for nine men's morris, five stones, marbles, mangala, spinning top, seven tiles, five-in-a-row and hopscotch](../assets/traditional_mini_games.svg)
 
 ## Traditional game photo references
 
