@@ -103,3 +103,7 @@ Source: [CRUMB](https://www.crumbsim.com/). Reference: mobile interaction and vi
 [![EveryCircuit — mobile schematic and animated signal visualization](https://is1-ssl.mzstatic.com/image/thumb/Purple123/v4/de/6b/48/de6b4830-89db-1296-c5a5-7455a0ecca37/pr_source.png/576x768bb.png)](https://everycircuit.com/)
 
 Source: [EveryCircuit](https://everycircuit.com/). Reference: immediate visual feedback and waveforms on small screens.
+
+## Further research — 2026-12-28
+
+See [Logic Simulator competitor and technical research](logic_simulator_competitor_research.md) for mobile/desktop/browser competitors, visual references, educational tools, open-source engine candidates, compiled simulation, community and marketplace analysis, and prototype validation criteria. Some previously proposed differentiators already exist, and no implementation decision has been made.
