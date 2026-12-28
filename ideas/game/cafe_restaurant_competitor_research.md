@@ -1,5 +1,8 @@
 # Scalable Restaurant Simulation — Competitor Research and Decision Gate
 
+> **Tags:** `simulator`, `research`, `restaurant`.
+> **Category:** [Simulator](README.md).
+
 > Desk research, 2026-12-28. Companion to [game concepts](cafe_restaurant_game_ideas.md). No implementation commitment. Feature claims are based on current public store pages, developer descriptions, update notes, and a few illustrative reviews. No competitor was personally playtested; no exhaustive market census, sales estimate, or validated absence claim is made.
 
 ## Executive conclusion
