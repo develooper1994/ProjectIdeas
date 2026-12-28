@@ -15,6 +15,7 @@ The purpose of this repository is to **capture ideas before they are forgotten**
 - [Second Brain](ideas/second_brain.md)
 - [InvestmentOS](ideas/InvestmentOS/README.md)
 - [Side-Channel Sensing](ideas/side_channel_sensing/side_channel_sensing.md)
+- [IdeaSpace — Product Discovery and Opportunity Mapping](ideas/idea_space.md)
 - ...
 
 ## [Simulator](ideas/game/README.md)
