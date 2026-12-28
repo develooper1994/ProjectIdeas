@@ -319,6 +319,18 @@ Initial references, not an exhaustive competitor study. The presence of similar 
 | [Good Pizza, Great Pizza](https://store.steampowered.com/app/770810/good_pizza_great_pizza) | Accessible food crafting, customer requests and cozy shop identity |
 | [Cook, Serve, Delicious!](https://store.steampowered.com/app/247020/Cook_Serve_Delicious/) | Time-management cooking and equipment/menu progression |
 
+## Originality check — initial follow-up (2026-12-28)
+
+The user questioned originality. The component mechanics are demonstrably not new, and some competitors combine several of them already. Treat novelty as unproven and do not claim that no competing product exists.
+
+- [Toque: Restaurant Tycoon](https://store.steampowered.com/app/5556560/Toque_Restaurant_Tycoon/) — particularly close announced competitor. Store page lists direct third-person shift work, tycoon management, employee shifts, multiple restaurant formats, recipes, repeat customers, twenty rival restaurants, loans and expansion. Planned release March 2027 as checked on 2026-12-28; unreleased features are developer claims, not verified gameplay.
+- [Capitalism Lab — Service Industry DLC](https://www.capitalismlab.com/service-dlc/) — diversified food and service businesses, startup constraints, logistics, import/export and supply chains.
+- [Restaurant Empire II](https://store.steampowered.com/app/32900/Restaurant_Empire_II/) — longstanding restaurant management simulation, multiple cuisines, cities and recipes.
+- [Kitchen Fever: Food Tycoon](https://play.google.com/store/apps/details?id=com.unimob.kitchen.fever) — mobile food preparation, ingredient production, employees and equipment upgrades; Google Play showed 1M+ downloads at this check (not revenue).
+- Existing references PlateUp!, Automachef and Espresso Tycoon also overlap with important parts of the concept.
+
+Potential differentiation hypothesis, not verified uniqueness: seamless, reversible zoom across hands-on shop work, human delegation, machine workflow design, and open-ended competitive economic management in one coherent simulation, with demand uncertainty and business failure possible at any scale. Validate actual competitors' gameplay and scope before committing development resources. A combination of existing mechanics alone does not establish market opportunity.
+
 ## Future discussion
 
 - Compare competitors' mechanical depth, player reviews and underserved needs; research mobile and PC independently.
