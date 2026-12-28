@@ -191,6 +191,63 @@ flowchart LR
 
 The loop must remain enjoyable and optional. Avoid forcing growth through endless problems or replacing substantive gameplay with an idle-game waiting loop. Specific thresholds, probabilities, costs and balancing will be decided later.
 
+### Survival, tradeoffs and an evolving market
+
+User clarification: workers are imperfect people. The player must handle their problems, possibly dismiss and replace employees, and poor service combined with growing expenses may accelerate business failure. The game should retain a near-constant struggle to stay viable: start sweet and cute, and gradually add complexity that keeps the player engaged. Continuous price/performance optimization is a central activity. Survival pressure should remain meaningful at all scales without forcing expansion.
+
+Additional mechanics proposed for discussion:
+
+#### Dynamic value and cost tradeoffs
+
+Every major purchase, employee, ingredient, service and building may have multiple dimensions: price, quality, throughput, consistency, flexibility, maintenance, risk and suitability for the customer's target segment. A cheap employee may need training; an expensive machine may be unjustified at low demand; a prime location may not cover its rent. The optimum changes as competitors, demand, wage levels, rent, ingredient costs and capacity change. Avoid obvious universal best items and pure percentage upgrades.
+
+#### Evolving customer segments and reputation
+
+[![Tastemaker — customer review and restaurant feedback interface](https://clan.akamai.steamstatic.com/images/37954720/d64bc0bb8191e7cb53ea29b6b3a769ef1e5afc1f.jpg)](https://steamcommunity.com/app/1289340/allnews/)
+
+Visual reference: [Tastemaker community announcements](https://steamcommunity.com/app/1289340/allnews/).
+
+Customers differ in preferences: affordability, speed, craftsmanship, atmosphere, comfort and consistency. A café can specialize rather than try to satisfy every customer. Reputation may accumulate or deteriorate over time; recovery should be possible. Offer interpretable reviews and operational metrics so that a drop in demand can be investigated rather than feeling arbitrary. A packed café may still perform poorly financially if margins are weak.
+
+#### Competition and living local markets
+
+[![Pizza Connection 3 — city and target customers](https://d.allegroimg.com/original/124315/178713c84fce844a5658372ce9ed)](https://allegro.pl/artykul/pizza-connection-3-recenzja-gry-AVyy76ZMVcr)
+
+Visual reference: [Pizza Connection 3 review](https://allegro.pl/artykul/pizza-connection-3-recenzja-gry-AVyy76ZMVcr).
+
+Competitors may open, close, change prices, target customer segments, hire workers, launch products or affect supplier demand. Location, foot traffic, nearby offices, local events, seasonality and neighborhood changes affect demand. Consider opportunities to acquire a struggling shop or collaborate on purchasing. Rival behavior should be understandable and not artificially scale to punish a successful player.
+
+#### Financial pressure and recovery
+
+```mermaid
+flowchart TD
+    A[Higher rent and labor expenses] --> B[Cash pressure]
+    B --> C[Possible cost cutting]
+    C --> D[Potential service quality decline]
+    D --> E[Possible customer loss]
+    E --> F[Lower revenue]
+    F --> B
+```
+
+Distinguish margins, profit, cash available and payment deadlines in a player-friendly way. A profitable operation can still face liquidity problems. Give actionable recovery options: simplify a menu, change prices, retrain or replace staff, renegotiate contracts, move, sell idle equipment, downsize, close or restructure debt. Failure should be a possible consequence of decisions, not unavoidable bad luck. Recovery/restart mechanisms remain open.
+
+#### Opportunities and shocks
+
+Seasonal demand, weather, events, a rival closing, bulk supply offers, rent renegotiation, equipment faults, supplier delays and price changes may create both opportunities and problems. Events should be partly foreseeable and legible with varied timing, and not exclusively negative. The player can build reserves, use alternative suppliers, plan temporary menus, negotiate and adapt. Do not rely only on a scripted series of escalating disasters.
+
+#### Human organizations as an optimization layer
+
+Employees can be trained, promoted, reassigned, dismissed or replaced. Explore notice/transition costs, hiring time and knowledge lost when a worker leaves. Workers also have strengths and can resist poor decisions through turnover; good supervision may reduce problems. At scale, supervisors and managers delegate routine decisions and report exceptional issues instead of requiring the player to fix every local incident. Optional policies, budgets and quality targets could guide manager behavior, with tradeoffs and oversight.
+
+#### Avoid a punishment or idle loop
+
+- The cute, cozy identity should remain even as the underlying business gets more challenging.
+- Pressure grows through interconnected systems and player-selected commitments, not artificial compulsory expansion or guaranteed failure.
+- Offer useful periods of stability, successes, creative decoration and hands-on work to balance the survival pressure.
+- Players should diagnose causes and receive timely feedback; reward prevention and good systems, not repeated clicking to clear emergencies.
+- Make difficulty approachable and perhaps configurable later. Exact balance and event probabilities are not yet defined.
+- The challenge should shift from performing tasks to designing and managing systems as the business grows.
+
 ## 6. Cooperative cooking and service (open direction)
 
 The original conversation was inspired by Overcooked 1 and 2. Explore an original cooperative cooking or café experience: divide responsibilities, coordinate orders, recover from unexpected demand, and improve teamwork. It could be a separate game or a mode, but should not copy existing levels, artwork, interface or distinctive content.
