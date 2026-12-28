@@ -39,3 +39,20 @@ Prioritize G04, G06 and G03, in that order if minimizing art and content burden.
 ## Limitations
 
 Search used public English-language web results, Steam, itch.io, publisher pages and selected educational references. No complete Steam catalog, download data, sales, mobile-store search or hands-on review. Lack of a found exact competitor is weak evidence. Scope estimates are qualitative. The next step is to test player enjoyment with a paper or simple interactive prototype, and perform targeted competitor research only on promising directions.
+
+## Visual comparison
+
+![Original diagrams of the seven candidate mechanics](assets/small_game_concepts.svg)
+
+The illustrations represent candidate concepts, not the cited competing games.
+
+### Subjective comparison from discussion
+
+| Concept | Differentiation | Mechanical depth | Replayability | Ease of development |
+| --- | ---: | ---: | ---: | ---: |
+| Reuse | 4 | 4 | 4 | 5 |
+| Self-Healing Systems | 4 | 5 | 5 | 3 |
+| Reverse Factory | 3 | 4 | 3 | 4 |
+| Cascade | 3 | 4 | 4 | 4 |
+
+Scores are informal judgments on a 1–5 scale, not measured evidence.
