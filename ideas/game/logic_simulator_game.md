@@ -1,10 +1,29 @@
-# Mobile Logic Simulator Game
+# Engineering Simulator Game — Multi-domain interactive laboratory
 
-> Brainstorming draft — 2026-12-27. No implementation commitment or finalized technical choices.
+> Brainstorming draft — 2026-12-27; scope expanded 2026-12-28. Formerly Mobile Logic Simulator Game.
+> **Tags:** `simulator`, `engineering`, `electronics`, `mechanics`, `sandbox`.
+> **Category:** [Simulator](README.md). No implementation commitment or finalized technical choices.
 
-## Concept
+## Concept — revised direction (2026-12-28)
 
-A mobile-first circuit-building game and interactive electronics laboratory. The central activity is designing, testing, debugging, and composing circuits, rather than business management or an imposed storyline. Android and potentially iOS; original gameplay, levels, and visual design.
+A mobile-first, interactive multi-domain engineering laboratory and sandbox game. Digital logic remains a building block, not the entire product. The user explicitly wants analog electronics, mechanics and configurable external inputs to be integrated, rather than another schematic/logic-only simulator. The central activity is designing, testing, debugging and composing working systems. Android remains an initial platform hypothesis, not a restriction on later desktop/web support.
+
+- **Digital:** gates, clocks, buses, memory, controllers and reusable logic modules.
+- **Analog:** continuous signals, sensors, amplifiers, filters, comparators, ADC/DAC, power and motor drivers; mixed-signal interfaces.
+- **Mechanical:** motors, gears, shafts, springs, masses, joints, loads, friction and motion; force/torque and position/velocity feedback.
+- **External inputs:** interactive knobs/switches, virtual environment signals, recorded or generated time series, device sensors where available and permissioned, and optional adapters to external data sources, devices or other simulation processes. Inputs have explicit types, units, ranges, timestamps, sample rates and missing-data handling. Live inputs can be recorded and replayed for reproducible tests. No requirement to allow arbitrary executable code or unsafe physical-device control.
+- **Outputs and interactions:** displays, lights, virtual actuators, motors, plots, sounds and visual demonstrations; a mechanical system can feed its position or speed back to electronic controls.
+- **Other domains to consider later:** heat, fluid systems, hydraulics, pneumatics and environmental models. These are optional, not initial implementation commitments.
+
+Example gameplay: build a motor-driven mechanism; a sensor measures speed; an analog circuit conditions the signal, a digital controller acts on a motor driver, the mechanical load changes, and the feedback alters the control response. Players can disturb the system with load, input, or environmental changes and see the result. A working device is the reward, not simply a correct truth table. Alternative examples include a small elevator, thermostat, robot or automated greenhouse.
+
+Different views may coexist: schematic for electronics, mechanical assembly view for moving parts, and a common signal/connection view with instruments and charts. No requirement that every domain be represented as a logic schematic. Original gameplay and visual design.
+
+### Multi-domain execution (research direction)
+
+Keep domain engines and their state separate behind a typed port/adapter interface. Digital discrete-event simulation, analog continuous-time solvers, and mechanical physics can have different step sizes and schedules. Investigate synchronization, conversion, feedback loops, conservation/units, numerical stability, and deterministic record/replay. Consider Modelica/FMI as references for multi-domain composition and co-simulation, not an automatic choice of runtime. Begin with a limited interactive cross-domain example before expanding the scope. Mobile performance, precision and gameplay fidelity need to be measured; engineering-grade accuracy is not assumed.
+
+See [the expanded competitor research](logic_simulator_competitor_research.md#11-multi-domain-extension--2026-12-28) for relevant examples. Previous logic-only research remains useful for the digital subsystem, not as the current full product scope.
 
 ## Player experience
 
@@ -13,7 +32,7 @@ A mobile-first circuit-building game and interactive electronics laboratory. The
 - Players can choose inputs, observe signals, pause, step, and experiment freely.
 - Hierarchical circuits: expose named input/output ports on a circuit and turn it into a reusable black-box component, inspired by general schematic/block-diagram workflows. Nested composition enables increasingly complex designs.
 - Personal component library and persistent projects; sharing, importing and community challenges are ideas for later evaluation.
-- Potential extensions: analog components, mixed-signal circuits, larger systems, virtual sensors or microcontrollers. These are not required by the initial concept.
+- Analog, mixed-signal and mechanical interaction plus external input support are part of the revised concept; depth and initial prototype scope remain open. Virtual sensors and microcontrollers are candidates.
 - Keep the interface comfortable for touch: zoom, snap, easy wiring, selection, undo, and uncluttered ports.
 
 ## Creative direction (open questions)
@@ -24,7 +43,7 @@ How can a circuit be satisfying to build even without a mission? Animated signal
 
 The simulator and schematic editor are the foundation; missions can later be expressed as test cases against the same engine. Separate the circuit data model and simulation backend from rendering, touch interactions, progression and content.
 
-Investigate existing simulators before deciding to build a new engine. Start with deterministic digital simulation, hierarchical subcircuits, save/load, and repeatable tests. Consider event-driven propagation, time semantics, buses, clocks, feedback and debugging. Analog and mixed-signal behavior requires additional numerical solvers and convergence considerations; assess its value and cost separately. Evaluate engine integration and mobile performance, plus all relevant licenses before adopting code.
+Investigate existing simulators before deciding to build a new engine. Start with deterministic digital simulation, hierarchical subcircuits, save/load, and repeatable tests. Consider event-driven propagation, time semantics, buses, clocks, feedback and debugging. Analog and mixed-signal behavior requires additional numerical solvers and convergence considerations; the revised scope also requires mechanical-domain modeling and cross-domain communication. Evaluate cost and fidelity separately before choosing the implementation scope. Evaluate engine integration and mobile performance, plus all relevant licenses before adopting code.
 
 ### Compiled subcircuits and simulation optimization
 
