@@ -35,3 +35,47 @@ A small collection can offer traditional rules and optional clearly labeled new 
 - [MEB traditional game activity cards](https://kayihanilkokulu.meb.k12.tr/meb_iys_dosyalar/03/09/242266/dosyalar/2023_03/12233730_MOR-KARTLAR.pdf#page=73): Seven Tiles reference.
 
 Research commercial and open-source digital implementations and specific regional rule sets before choosing a game. This is a preliminary traditional-game catalog, not a verified market-gap analysis.
+
+## Visual catalog
+
+![Original illustrations for nine men's morris, five stones, marbles, mangala, spinning top, seven tiles, five-in-a-row and hopscotch](assets/traditional_mini_games.svg)
+
+## Traditional game photo references
+
+These externally hosted reference photographs are linked to their source pages and are not proposed game art. The local schematic above remains usable if an external image URL changes.
+
+### Nine Men's Morris — board reference
+
+[![Nine Men's Morris — board reference](https://b1803394.smushcdn.com/1803394/wp-content/uploads/2023/11/Nine-Mens-Full-Board-View.jpg?lossy=1&strip=1&webp=1)](https://www.meeplemountain.com/reviews/nine-mens-morris/)
+
+Source: [Meeple Mountain](https://www.meeplemountain.com/reviews/nine-mens-morris/).
+
+### Five Stones — hand-held stones
+
+[![Five Stones — hand-held stones](https://cdn.neoldu.com.tr/other/cocukken-oynadigimiz-oyunlar-001.webp)](https://www.neoldu.com.tr/cocukken-oynadigimiz-oyunlar-8455h.htm)
+
+Source: [Neoldu](https://www.neoldu.com.tr/cocukken-oynadigimiz-oyunlar-8455h.htm).
+
+### Marbles — street game
+
+[![Marbles — street game](https://images.chesscomfiles.com/uploads/v1/images_users/tiny_mce/metehankoraltan08/phpmaBNtE.jpeg)](https://www.chess.com/tr/blog/metehankoraltan08/nasil-bilye-oynanir)
+
+Source: [Chess.com community post](https://www.chess.com/tr/blog/metehankoraltan08/nasil-bilye-oynanir).
+
+### Mangala — wooden board
+
+[![Mangala — wooden board](https://cdn.myikas.com/images/9c3f2e0b-367c-49e4-b91d-46a33e41dbc0/81c2d7e4-035a-4359-a56f-a90fed78c09a/image_1080.webp)](https://limonzi.com/mangala-ahsap-turk-zeka-ve-strateji-oyunu)
+
+Source: [Limonzi product reference](https://limonzi.com/mangala-ahsap-turk-zeka-ve-strateji-oyunu).
+
+### Spinning top — wooden toy and string
+
+[![Spinning top — wooden toy and string](https://images.tcdn.com.br/img/img_prod/1357317/piao_madeira_5624_1_79c8920e880af0c0b1d5436911ea6c3b.jpg)](https://www.artega.com.br/artesanato/piao-madeira)
+
+Source: [Artega product reference](https://www.artega.com.br/artesanato/piao-madeira).
+
+### Seven Tiles — traditional street game
+
+[![Seven Tiles — traditional street game](https://images.gonulluyuzbiz.gov.tr/public/117185.jpg)](https://gonulluyuzbiz.gov.tr/Activity/Detail/60641)
+
+Source: [Gönüllüyüz Biz activity reference](https://gonulluyuzbiz.gov.tr/Activity/Detail/60641).
