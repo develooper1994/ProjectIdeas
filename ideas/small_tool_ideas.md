@@ -35,3 +35,9 @@
 ## Related work
 
 See [tool research notes](small_tool_research.md) for sources and preliminary differentiation hypotheses. Prefer reuse, integration, small contributions and existing libraries. None of the working titles establish novelty or availability.
+
+## Original feature-space screening visualization
+
+![Qualitative tool feature matrix](assets/tool_feature_matrix.svg)
+
+The cells are subjective screening hypotheses, not market research measurements.
