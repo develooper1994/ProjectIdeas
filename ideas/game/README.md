@@ -20,3 +20,11 @@ Each research file retains example links, images and conclusions. A `simulator` 
 ## Traditional & Mini Games
 
 - [Traditional board and street mini games](traditional_mini_games.md) — familiar low-scope games, physics and dexterity, regional rules, and optional collection ideas.
+
+## Visual catalogs
+
+[![Small game concepts](assets/small_game_concepts.svg)](small_game_ideas.md)
+
+[![Traditional and mini games](assets/traditional_mini_games.svg)](traditional_mini_games.md)
+
+Keep concept illustrations, diagrams and sourced competitor visual references in the relevant Markdown documents; do not leave visual research solely in chat. Prefer repository-owned original diagrams for durability and clearly label external reference images and sources.
