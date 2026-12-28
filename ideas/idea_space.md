@@ -42,3 +42,21 @@ Applicable to software, physical products, games, services and business models, 
 ## Prior art
 
 See [IdeaSpace research notes](idea_space_research.md). The fundamental vector-space product-landscape approach has direct academic precedents; any differentiation must be validated.
+
+## Conceptual visualization
+
+![Qualitative IdeaSpace cluster map](assets/idea_space_map.svg)
+
+![Feature matrix used for a manual idea-space screening experiment](assets/tool_feature_matrix.svg)
+
+These maps are qualitative sketches, not measured embeddings.
+
+```mermaid
+flowchart TD
+    A[Existing products and user problems] --> B[Semantic space]
+    A --> C[Structured feature space]
+    B --> D[Candidate gaps]
+    C --> D
+    D --> E[Competitor and demand evidence]
+    E --> F[Feasibility and opportunity screening]
+```
