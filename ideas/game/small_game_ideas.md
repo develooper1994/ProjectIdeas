@@ -48,3 +48,9 @@ Independent, small games organized by core player activity rather than theme. Pr
 ## Research
 
 See [competitor and feasibility research](small_game_research.md) when available. The key question is not merely whether a concept has competitors, but whether its player loop offers an enjoyable, distinct experience at a realistically bounded scope.
+
+## Concept illustrations
+
+![Original schematic illustrations of all seven game concepts](assets/small_game_concepts.svg)
+
+Illustrative concepts, not screenshots of existing products or finished UI designs.
