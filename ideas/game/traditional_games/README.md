@@ -1,6 +1,6 @@
 # Traditional & Mini Games
 
-[Back to games](../README.md) · **[World traditional children's games research](world_catalog.md)** · [Source archives](archives.md)
+[Back to games](../README.md) · **[World traditional children's games research](world_catalog.md)** · [Source archives](archives.md) · **[Digital game priorities](digital_game_priorities.md)**
 
 > Brainstorming — 2026-12-28. Independent from the larger simulator ideas. Traditional game rules may vary by region; no implementation commitment.
 
@@ -20,6 +20,8 @@ Explore small digital adaptations of traditional board and street games, with or
 Five Stones and five-in-a-row are distinct interpretations; confirm which variants are intended before design.
 
 ## Small initial experiments
+
+See the [digital adaptation ranking](digital_game_priorities.md) for the full cross-regional screening and optional prototype order. Preserve this archive separately from development decisions.
 
 - Nine Men's Morris: local two-player board and legal-move validation; optional computer opponent later.
 - Marbles: top-down 2D flicking with aim and power, simple friction/collisions, one target or circle challenge, then local turn-taking.

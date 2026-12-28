@@ -46,14 +46,18 @@ The totals count catalog occurrences, not globally unique games. Aliases grouped
 
 A mechanic-family tag is an analytical lens, not a claim that the games are identical or derive from one another. The diagram is a conceptual map, not a computed embedding.
 
-## Mini-game research priorities (not implementation commitments)
+## Digital adaptation priorities
 
-1. Marble physics (aim, rebound, friction); compare rules by community.
-2. Five-stone dexterity (timing and sequence); distinguish from five-in-a-row board games.
-3. Alignment boards (three/nine stones and variants); look for distinctive win/capture rules.
-4. Seven-stone stack and chase (two separate mechanics); compare regional variations.
-5. Cup-and-ball and spinning toys (compact physics loops).
-6. Seed-sowing strategy (accessible teaching, multiple rule sets).
+See the [ranked digital adaptation catalog](digital_game_priorities.md) for the scoring method, candidate concepts, and first experiments. The complete regional inventory remains intact; each row carries a provisional family-level priority (or U for unverified mechanics).
+
+| Priority | Regional records |
+| --- | ---: |
+| P1 — research first | 83 |
+| P2 — second wave | 77 |
+| P3 — defer | 26 |
+| U — rules/mechanics pending | 120 |
+
+Source-specific archive titles are not scored until their mechanics are verified. Digital fit is not evidence of market opportunity.
 
 ## What remains open
 

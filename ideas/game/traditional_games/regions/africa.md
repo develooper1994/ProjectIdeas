@@ -2,117 +2,119 @@
 
 [World catalog](../world_catalog.md) · [Traditional games](../README.md)
 
+[Digital adaptation priorities](../digital_game_priorities.md) — P1: first research, P2: second wave, P3: deferred, U: insufficient rule evidence. Scores are inherited from mechanic families, not validated per-game scores.
+
 Named occurrences, not necessarily distinct game rules. Families are tentative cross-cultural tags, not assertions of common origin. “Pending” means the source identifies a name but its rules/age context require further verification. Mixed-age and ceremonial leads are retained as research, not automatically child-appropriate activities.
 
 ## South Africa
 
 [Source 1](https://www.scielo.org.za/pdf/saje/v40s2/02.pdf#page=11)
 
-| Local name / variant | Tentative mechanic family |
-| --- | --- |
-| Upuca/Diketo | Pebble dexterity |
-| Morabaraba | Alignment strategy |
-| Kgati | Rope jumping |
-| Mancala | Seed sowing |
-| Mbube mbube | Chase |
+| Local name / variant | Tentative mechanic family | Digital priority |
+| --- | --- | --- |
+| Upuca/Diketo | Pebble dexterity | P1 · D04 (85/100) |
+| Morabaraba | Alignment strategy | P1 · D02 (91/100) |
+| Kgati | Rope jumping | P2 · D11 (76/100) |
+| Mancala | Seed sowing | P1 · D03 (91/100) |
+| Mbube mbube | Chase | P3 · D15 (60/100) |
 
 ## Nigeria
 
 [Source 2](https://www.scielo.org.za/pdf/saje/v40s2/02.pdf#page=11)
 
-| Local name / variant | Tentative mechanic family |
-| --- | --- |
-| Okwe | Pebble dexterity |
-| Dara/Doki | Alignment strategy |
-| Ayo | Seed sowing |
-| Ekun meeran mee | Chase |
-| Rope skipping | Rope jumping |
+| Local name / variant | Tentative mechanic family | Digital priority |
+| --- | --- | --- |
+| Okwe | Pebble dexterity | P1 · D04 (85/100) |
+| Dara/Doki | Alignment strategy | P1 · D02 (91/100) |
+| Ayo | Seed sowing | P1 · D03 (91/100) |
+| Ekun meeran mee | Chase | P3 · D15 (60/100) |
+| Rope skipping | Rope jumping | P2 · D11 (76/100) |
 
 ## Ghana
 
 [Source 3](https://curriculumresources.edu.gh/wp-content/uploads/2025/12/PEH-CORE_LM_Year-2_-TV.pdf#page=58)
 
-| Local name / variant | Tentative mechanic family |
-| --- | --- |
-| Ampe | Rhythm and jumping |
-| Langa | Pending |
-| Pilolo | Pending |
-| Chaskele | Pending |
-| Sansankroma | Pending |
-| Kallanga | Pending |
-| Oware | Seed sowing |
-| Antoakyire | Pending |
-| Tumatu | Pending |
-| Alokoto | Pending |
-| Draughts | Board strategy |
-| Kyekyekule | Pending |
+| Local name / variant | Tentative mechanic family | Digital priority |
+| --- | --- | --- |
+| Ampe | Rhythm and jumping | P2 · D11 (76/100) |
+| Langa | Pending | U — research pending |
+| Pilolo | Pending | U — research pending |
+| Chaskele | Pending | U — research pending |
+| Sansankroma | Pending | U — research pending |
+| Kallanga | Pending | U — research pending |
+| Oware | Seed sowing | P1 · D03 (91/100) |
+| Antoakyire | Pending | U — research pending |
+| Tumatu | Pending | U — research pending |
+| Alokoto | Pending | U — research pending |
+| Draughts | Board strategy | P1 · D02 (91/100) |
+| Kyekyekule | Pending | U — research pending |
 
 ## Ghana
 
 [Source 4](https://www.scielo.org.za/pdf/saje/v40s2/02.pdf#page=11)
 
-| Local name / variant | Tentative mechanic family |
-| --- | --- |
-| Pombo | Pebble dexterity |
+| Local name / variant | Tentative mechanic family | Digital priority |
+| --- | --- | --- |
+| Pombo | Pebble dexterity | P1 · D04 (85/100) |
 
 ## Botswana
 
 [Source 5](https://www.scielo.org.za/pdf/saje/v40s2/02.pdf#page=11)
 
-| Local name / variant | Tentative mechanic family |
-| --- | --- |
-| Dinketo | Pebble dexterity |
+| Local name / variant | Tentative mechanic family | Digital priority |
+| --- | --- | --- |
+| Dinketo | Pebble dexterity | P1 · D04 (85/100) |
 
 ## Zimbabwe
 
 [Source 6](https://www.scielo.org.za/pdf/saje/v40s2/02.pdf#page=11)
 
-| Local name / variant | Tentative mechanic family |
-| --- | --- |
-| Kudoda | Pebble dexterity |
-| Gadha/fishu-fishu | Rope jumping |
-| Bao | Seed sowing |
+| Local name / variant | Tentative mechanic family | Digital priority |
+| --- | --- | --- |
+| Kudoda | Pebble dexterity | P1 · D04 (85/100) |
+| Gadha/fishu-fishu | Rope jumping | P2 · D11 (76/100) |
+| Bao | Seed sowing | P1 · D03 (91/100) |
 
 ## Kenya
 
 [Source 7](https://www.scielo.org.za/pdf/saje/v40s2/02.pdf#page=11)
 
-| Local name / variant | Tentative mechanic family |
-| --- | --- |
-| Ndaale/Lkor | Pebble dexterity |
-| Shisima | Alignment strategy |
+| Local name / variant | Tentative mechanic family | Digital priority |
+| --- | --- | --- |
+| Ndaale/Lkor | Pebble dexterity | P1 · D04 (85/100) |
+| Shisima | Alignment strategy | P1 · D02 (91/100) |
 
 ## Niger
 
 [Source 8](https://www.scielo.org.za/pdf/saje/v40s2/02.pdf#page=11)
 
-| Local name / variant | Tentative mechanic family |
-| --- | --- |
-| Dili | Board strategy |
+| Local name / variant | Tentative mechanic family | Digital priority |
+| --- | --- | --- |
+| Dili | Board strategy | P1 · D02 (91/100) |
 
 ## Uganda
 
 [Source 9](https://www.scielo.org.za/pdf/saje/v40s2/02.pdf#page=11)
 
-| Local name / variant | Tentative mechanic family |
-| --- | --- |
-| Onwe | Seed sowing |
+| Local name / variant | Tentative mechanic family | Digital priority |
+| --- | --- | --- |
+| Onwe | Seed sowing | P1 · D03 (91/100) |
 
 ## Senegal
 
 [Source 10](https://www.scielo.org.za/pdf/saje/v40s2/02.pdf#page=11)
 
-| Local name / variant | Tentative mechanic family |
-| --- | --- |
-| Wari | Seed sowing |
+| Local name / variant | Tentative mechanic family | Digital priority |
+| --- | --- | --- |
+| Wari | Seed sowing | P1 · D03 (91/100) |
 
 ## Côte d’Ivoire
 
 [Source 11](https://www.scielo.org.za/pdf/saje/v40s2/02.pdf#page=11)
 
-| Local name / variant | Tentative mechanic family |
-| --- | --- |
-| Awale | Seed sowing |
+| Local name / variant | Tentative mechanic family | Digital priority |
+| --- | --- | --- |
+| Awale | Seed sowing | P1 · D03 (91/100) |
 
 ## Visual references
 
