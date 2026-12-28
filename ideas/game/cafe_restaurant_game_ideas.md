@@ -97,6 +97,47 @@ A possible combination of the preceding concepts, allowing the player to operate
 
 Human workflow automation could be as important as machines. Players might define staff roles, priorities and conditions without needing to program. Neither growth nor automation needs to be forced. A small shop should also remain a legitimate play style. Investigate whether such breadth would help or dilute the central gameplay.
 
+### User-preferred direction: from a boutique café to a food empire
+
+The user expressed particular interest in the scalable restaurant simulation. Start with a small boutique café that the player cares about: decorate it, prepare products manually, fulfill orders, and manage its finances. The opening should be easy to learn and approachable. Progression should introduce many stages and optionally allow the player to open alternative types of shops, eventually discovering a path to a food empire.
+
+Indicative progression (brainstorming, not fixed):
+
+| Stage | Main activities | New gameplay |
+| --- | --- | --- |
+| Boutique café | Manual preparation, décor, orders, daily costs | Crafting and direct service |
+| Growing café | A larger menu, more customers, staff | Task delegation and workflow layout |
+| Efficient restaurant | Organize workstations, equipment and automation | Process design and optimization |
+| Multiple businesses | Cafés, bakeries, pizzerias, restaurants or other food shops | Distinct business models and local management |
+| Central production | Warehouses, central kitchens, bulk preparation | Supply chains, scheduling and logistics |
+| Food empire | Brands, franchises, production facilities and possible upstream sourcing | Strategic management across an entire network |
+
+Progression need not be linear. The player may specialize in premium products, operate several branches, diversify into other food businesses, or integrate manufacturing and distribution. The original shop should remain meaningful and revisitable; the suggested ability to return to manual work is not yet a commitment.
+
+```mermaid
+flowchart TD
+    A[Small boutique café] --> B[Premium café]
+    A --> C[Café chain]
+    A --> D[Restaurant]
+    A --> E[Bakery and pastry shop]
+    A --> F[Automated café]
+    B --> G[Fine dining or specialty brand]
+    C --> H[Franchise network]
+    D --> I[Restaurant chain]
+    E --> J[Central food production]
+    F --> K[Autonomous restaurant network]
+    H --> L[Food empire]
+    I --> L
+    J --> L
+    K --> L
+```
+
+The key proposed distinction is that gameplay changes with scale, not just the amount of money and identical shops: doing the work, organizing the work, automating the work, then coordinating businesses. Keep the early café enjoyable even when the player does not want to expand. Later game complexity must be introduced gradually rather than overwhelming the opening.
+
+The visual references already embedded above cover boutique decoration, manual crafting, automated kitchens and industrial production. More references for branch management and logistics can be added as those directions are explored.
+
+Open risks: excessive scope, losing the charm of the original café, repetitive micromanagement of multiple outlets, and an endgame that becomes a passive idle game. This is a particularly interesting direction to discuss later, not a final selection or an implementation instruction.
+
 ## 6. Cooperative cooking and service (open direction)
 
 The original conversation was inspired by Overcooked 1 and 2. Explore an original cooperative cooking or café experience: divide responsibilities, coordinate orders, recover from unexpected demand, and improve teamwork. It could be a separate game or a mode, but should not copy existing levels, artwork, interface or distinctive content.
