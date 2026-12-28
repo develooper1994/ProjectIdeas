@@ -1,0 +1,50 @@
+# Small Game Idea Catalog
+
+> Brainstorming archive — 2026-12-28. Working titles, not implementation commitments or claims of originality.
+
+## Scope
+
+Independent, small games organized by core player activity rather than theme. Prefer one compelling loop, limited art requirements, 2D, optional simulation depth, and a short prototype. Existing larger simulator concepts remain separate.
+
+## Discovery and deduction
+
+| ID | Working title | Core loop | Minimal prototype |
+| --- | --- | --- | --- |
+| G01 | Black Box | Probe a hidden machine, observe inputs/outputs, infer its behavior, and predict unseen cases. | One input-output interface, a finite rule library, a test budget and prediction goals. |
+| G02 | Unknown Rules | Discover unfamiliar rules of a fictional world by experimenting, then use them to solve spatial puzzles. | One grid, a few hidden interaction rules, goal tiles and reset. |
+| G03 | Reverse Factory | Identify a manufactured object's unknown transformation sequence from examples and intermediate observations. | A handful of reversible and irreversible transforms, short pipelines and test samples. |
+
+## Construction and systems
+
+| ID | Working title | Core loop | Minimal prototype |
+| --- | --- | --- | --- |
+| G04 | Reuse | Dismantle a previous structure and reuse its limited components to fulfill a different objective; nothing is discarded by default. | Persistent inventory, a grid, connectors, successive goals. |
+| G05 | Cascade | Intervene in a network of interacting systems before failures propagate; balance interventions and trade-offs. | Small graph, visible capacity and flow, limited actions, deterministic scenarios. |
+| G06 | Self-Healing Systems | Design small autonomous networks that recover from random component failures without player repair. | A graph, configurable local response rules, seeded failures and performance scoring. |
+
+## Decision and management
+
+| ID | Working title | Core loop | Minimal prototype |
+| --- | --- | --- | --- |
+| G07 | Trading Under Uncertainty | Make trades with incomplete, imperfect information; decide how much to spend on evidence before acting. | Fictional goods, order cards, few agents, limited information budget and short rounds. |
+
+## Relationships
+
+- Production + inference → G03.
+- Automation + random failure → G06.
+- Trade + incomplete information → G07.
+- Building + repeated dismantling → G04.
+- Time management + cascading events → G05.
+- Discovery + experimentation → G01 and G02 (distinct abstract machine vs spatial world).
+- G05 and G06 share a failure model but differ in player agency: intervention versus advance design.
+- These may remain separate even if some logic could be reused.
+
+## Existing larger concepts (not replaced)
+
+- [Engineering Simulator](logic_simulator_game.md): mixed-domain building and experimentation.
+- [Cafe & Restaurant](cafe_restaurant_game_ideas.md): service, management, automation and competition.
+- [Economy Simulator](economy_sim_game.md): actors, economic policy and systemic feedback.
+
+## Research
+
+See [competitor and feasibility research](small_game_research.md) when available. The key question is not merely whether a concept has competitors, but whether its player loop offers an enjoyable, distinct experience at a realistically bounded scope.
