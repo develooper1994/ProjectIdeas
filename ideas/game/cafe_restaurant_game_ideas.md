@@ -1,5 +1,8 @@
 # Cafe & Restaurant Game Ideas
 
+> **Tags:** `simulator`, `restaurant`, `management`, `automation`.
+> **Category:** [Simulator](README.md).
+
 > Brainstorming draft — 2026-12-28. Several independent game concepts or a possible shared direction; no finalized mechanics, target platform, implementation or commercial commitment.
 
 ## Motivation
