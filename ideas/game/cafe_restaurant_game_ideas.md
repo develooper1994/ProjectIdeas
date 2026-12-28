@@ -321,6 +321,8 @@ Initial references, not an exhaustive competitor study. The presence of similar 
 
 ## Originality check — initial follow-up (2026-12-28)
 
+**Follow-up research:** [Scalable Restaurant Simulation — Competitor Research and Decision Gate](cafe_restaurant_competitor_research.md). The broader scan identifies Big Ambitions as the strongest released adjacent competitor and Cloche as a direct mobile management comparison. Toque remains an announced, unreleased competitor. No full-scope development commitment is recommended without validating the proposed core loop.
+
 The user questioned originality. The component mechanics are demonstrably not new, and some competitors combine several of them already. Treat novelty as unproven and do not claim that no competing product exists.
 
 - [Toque: Restaurant Tycoon](https://store.steampowered.com/app/5556560/Toque_Restaurant_Tycoon/) — particularly close announced competitor. Store page lists direct third-person shift work, tycoon management, employee shifts, multiple restaurant formats, recipes, repeat customers, twenty rival restaurants, loans and expansion. Planned release March 2027 as checked on 2026-12-28; unreleased features are developer claims, not verified gameplay.
