@@ -38,3 +38,7 @@ Investigate semantic product mapping, market gap discovery, computational creati
 ## Scope
 
 Applicable to software, physical products, games, services and business models, but independent of any particular game project. Start as a research method for evaluating other ProjectIdeas entries. Expand only if experiments demonstrate meaningful improvements over manual research.
+
+## Prior art
+
+See [IdeaSpace research notes](idea_space_research.md). The fundamental vector-space product-landscape approach has direct academic precedents; any differentiation must be validated.
