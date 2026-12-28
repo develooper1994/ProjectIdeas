@@ -16,10 +16,12 @@ The purpose of this repository is to **capture ideas before they are forgotten**
 - [InvestmentOS](ideas/InvestmentOS/README.md)
 - [Side-Channel Sensing](ideas/side_channel_sensing/side_channel_sensing.md)
 - [IdeaSpace — Product Discovery and Opportunity Mapping](ideas/idea_space.md)
+- [Small Software Tool Ideas](ideas/small_tool_ideas.md) — [research](ideas/small_tool_research.md)
 - ...
 
-## [Simulator](ideas/game/README.md)
+## [Games & Simulators](ideas/game/README.md)
 
 - [Engineering Simulator Game](ideas/game/logic_simulator_game.md) — formerly Logic Simulator; digital, analog, mechanical and external inputs.
 - [Cafe & Restaurant Simulation](ideas/game/cafe_restaurant_game_ideas.md)
 - [Economy Simulation Game](ideas/game/economy_sim_game.md)
+- [Small Game Idea Catalog](ideas/game/small_game_ideas.md) — [research](ideas/game/small_game_research.md)
