@@ -60,3 +60,7 @@ Scores are informal judgments on a 1–5 scale, not measured evidence.
 ## G08 — Arcade canyon flight
 
 See [focused precedent scan](flight_action/research.md). Afterburner Alley is a close existing canyon jet-combat example, so the initial theme is not a validated gap. Compare alternative control models and the optional target/flight tradeoff before development.
+
+## G09 — Running archer
+
+See [focused precedent scan](archer_runner/research.md). The Pathless is the user's inspiration; Bow & Go and Blocky Archer Run are close running-plus-archery examples. Existing rope runners also overlap. The hypothesis is optional vertical route transfers with simple swipe avoidance and optional target scoring; test before investing in complexity. [Shared action runner design](action_runner/README.md).

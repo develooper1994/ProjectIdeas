@@ -32,7 +32,10 @@ Independent, small games organized by core player activity rather than theme. Pr
 
 | ID | Working title | Core loop | Initial experiment |
 | --- | --- | --- | --- |
-| G08 | [Vector Rift](flight_action/README.md) | Arcade fictional jet flight: dodge terrain, choose optional target scoring opportunities, navigate changing airspace. | Compare hidden 3×3 sectors and continuous guided flight; [close precedent scan](flight_action/research.md). Discussion draft, no implementation yet. |
+| G08 | [Vector Rift](flight_action/README.md) | Auto-progress fictional flight; swipe through changing airspace, reward avoidance and optional target scoring. | Hidden 3×3 sectors with smooth animation; [research](flight_action/research.md). |
+| G09 | [Threadtrail](archer_runner/README.md) | Auto-running archer: swipe to dodge, optional tap scoring, optional rope transfer to another route level. | Three-lane ground runner, then one optional scoring target and upper route; [research](archer_runner/research.md). |
+
+See the [shared action runner design](action_runner/README.md) for simplicity, rising base speed, progression and test requirements. Both are discussion drafts, not implemented.
 
 ## Relationships
 
