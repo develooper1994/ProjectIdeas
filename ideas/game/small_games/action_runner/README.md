@@ -24,6 +24,7 @@ See [experience flow](experience_flow.md) for varied route geometry, region tran
 | Environment / locomotion | Meaningful distinct motion or encounter |
 | --- | --- |
 | Ground runner, animal or wheeled craft | Lanes, jumps, elevation, intersections and route branches |
+| Winter slopes / skier or snowboarder | Gravity-inspired automatic descent, slalom, snow-surface variation, jumps, open slopes and tree lanes; [winter sports candidate](winter_sports.md) |
 | Forest / agile original primate or vine-swinging traveler | Tree trunks, canopy layers, branches and vine transfers, openings into broad vistas |
 | Air / fictional aircraft or flying creature | Altitude, corridor cross-sections, banking and brief arcade chases |
 | Underwater / diver or submersible | Depth, currents, narrow passages and floating/drifting objects |

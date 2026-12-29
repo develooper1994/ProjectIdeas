@@ -27,6 +27,10 @@ The user admired the sensation of ground-relative motion in Afterburner Alley ([
 
 Route geometry must actually change in 3D (curve, climb, descend, bank, branch), not simply translate textures forward. Build connected sets of locations with legible visual transitions: tunnel to valley to open plateau, forest floor to canopy to clearing, underwater cave to reef to deep open water. Preserve local grid and screen-relative swipes through the transition. Use landmarks, sightline changes and near/far parallax to make each region distinguishable. See [experience flow and scene transitions](experience_flow.md).
 
+## Winter slope candidate
+
+A skiing/snowboarding variant can use downhill automatic progress, swipe-based lateral lane changes, optional jump timing and varied slope geometry. The same grid persists across wide pistes, woods, narrow passes and open snowfields. See [winter sports](winter_sports.md) for the separate concept and research. No realistic skiing instructions or simulation commitment.
+
 ## Five difficulty levels and independent settings
 
 Values below are proposals, not tuning specifications. All five levels are selectable; no forced unlock. Difficulty may change normal maximum speed, encounter density, timing and combinations, while preserving feasible swipe sequences.

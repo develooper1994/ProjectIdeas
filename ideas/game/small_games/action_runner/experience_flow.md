@@ -13,6 +13,7 @@ Also vary **where the player feels they are**. A run is a journey through connec
 | Theme | Example journey (not a fixed level) |
 | --- | --- |
 | Flight | Broad plateau → twisting valley → tunnel → high cliff opening → open sky |
+| Winter sports | Open snowy plateau → winding slope among trees → narrow snow passage → broad valley panorama → gentle finish |
 | Forest | Forest floor → dense trunks → canopy/branch route → waterfall or ravine → clearing |
 | Aquatic | Shallow reef → channels → cavern → open water → rising toward surface |
 | Ground traveler | Village outskirts → varied terrain → bridge/overpass → ruins → open plain |
