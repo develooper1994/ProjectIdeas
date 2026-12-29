@@ -1,6 +1,6 @@
 # Vector Rift — Arcade Canyon Flight
 
-[Small game catalog](../README.md) · [Precedent research](research.md) · [Game mechanics lab](../../mechanics/README.md)
+[Small game catalog](../README.md) · [Precedent research](research.md) · [Speed and action mechanics](speed_and_actions.md) · [Game mechanics lab](../../mechanics/README.md)
 
 > Working name, concept discussion, 2026-12-29. Independent original arcade flight concept. No development commitment or market novelty claim. The initial inspiration is the broad obstacle-avoidance runner loop, not a reproduction of Subway Surfers or any named game's assets, maps, characters or interfaces.
 
@@ -31,6 +31,12 @@ The 3×3 idea is a **cross-section of the air corridor**, not a mandatory on-scr
 - **Feedback:** speed through parallax, stylized vapor, smooth bank/pitch animation, responsive but not instantaneous direction changes, readable warning shapes, optional reduced camera movement and optional no-audio mode. Do not simulate realistic flight instruments or combat procedures.
 
 The key hypothesis is a single, understandable coupling: flight correction makes target alignment temporarily harder; trying to complete a target challenge consumes attention/time that might be better spent navigating. If this interaction is frustrating on mobile, remove the focus penalty and compare. Automatically firing at everything risks making shooting a passive decoration; fully manual aim may overload touch controls. Test two input options rather than assume either wins.
+
+## Longitudinal speed and jump replacement
+
+Speed adds an independent timing decision to the two-dimensional corridor cross-section: at rate v, progress along the route changes over time. Compare visual speed feedback, a bounded optional burst, and an optional pulse-to-charge loop. Do not automatically accelerate on every successful target; keep a safe path at cruise speed. The action replacing a runner's jump may be a marked fictional pulse, a forward burst, or a timing-gate interaction. See [speed and action mechanics](speed_and_actions.md) for variants, fairness requirements, progression and test criteria.
+
+![Optional pulse, burst and charge mechanics](../../assets/vector_rift_speed.svg)
 
 ## Controls and presentation
 
