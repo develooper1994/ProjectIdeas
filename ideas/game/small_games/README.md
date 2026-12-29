@@ -6,6 +6,10 @@
 
 Independent, small games organized by core player activity rather than theme. Prefer one compelling loop, limited art requirements, 2D, optional simulation depth, and a short prototype. Existing larger simulator concepts remain separate.
 
+## Mobile spatial puzzles
+
+See [Spatial puzzle lab](../mechanics/talos_inspired/README.md), [laser and signal specialization](../mechanics/talos_inspired/laser_research.md) and [mobile-first design](../mobile_first_design.md) for 39 independent mini-game proposals, several additional signal variants and a staged research/testing plan. Progressive puzzles preferred, 2D/2.5D/3D alternatives allowed. These are designs, not completed prototypes.
+
 ## Discovery and deduction
 
 | ID | Working title | Core loop | Minimal prototype |

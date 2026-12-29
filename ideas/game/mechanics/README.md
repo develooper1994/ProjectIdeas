@@ -6,6 +6,12 @@
 
 ![Generated mechanics — schematic examples](../assets/generated_mechanics_batch01.svg)
 
+## Mobile spatial puzzle research
+
+- [Talos-inspired independent puzzle lab](talos_inspired/README.md): 39 mechanic-derived candidate mini-games with original schematic illustrations, [laser specialization](talos_inspired/laser_research.md), [series coverage and IP boundaries](talos_inspired/coverage_and_ip.md). Mechanic audit complete against the listed element inventory; room-by-room research pending. This is a research branch and does not reorder the existing prototype discussion by itself.
+- [Mobile-first design and reference preferences](../mobile_first_design.md).
+- [Marbles / Misket](../traditional_games/marbles/README.md): distinct research track, deepen original physics/aim/rules and puzzle opportunities; retain traditional baseline separately.
+
 ## New prototype design shortlist
 
 - [Five alternative mechanic families](next_prototype_families.md): contact-based control transfer, shared gravity with anchoring, field-guided groups, time-echo teamwork, and changing territory. Each links to a dedicated visual design card, reference gallery and multiple game ideas; these are not implemented prototypes. Motion & Encounter is design-complete for now; its playable prototype remains pending.

@@ -10,6 +10,8 @@
 | [Boxed & tabletop games](board_games/README.md) | Mechanic research, published-game references and independent original concepts. |
 | [Mechanics lab](mechanics/README.md) | Original mechanic generation, design space, player-mode filters and prototype hypotheses. |
 
+**Design preferences:** [Mobile-first controls and player reference games](mobile_first_design.md) · [Spatial puzzle lab and laser specialization](mechanics/talos_inspired/README.md) · [Marble games](traditional_games/marbles/README.md).
+
 **Cross-catalog:** [Player-mode filters (solo / two / 3+)](player_modes.md) · [Research workflow](research_workflow.md)
 
 **Playable research:** [Standalone HTML experiments](mechanics/prototypes/README.md) · [Scalable progression](mechanics/progression_and_topology.md) · [Science and minigame inspiration](mechanics/inspiration_sources.md) · [Economic and bluff families](board_games/economy_and_bluff.md)
