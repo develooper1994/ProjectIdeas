@@ -29,7 +29,11 @@
 | G23 | [Herd Mentality](https://bigpotato.com/products/herd-mentality) · [The Mind](https://store.asmodee.com/products/the-mind) | Majority alignment and silent coordination are established. | Explore A23: disagreement becomes next-round resource; consensus yields more immediately. |
 | G36 | [Wavelength](https://www.asmodeenordics.com/product/wavelength/) · [Herd Mentality](https://bigpotato.com/products/herd-mentality) · [Dixit](https://www.libellud.com/game/dixit/) | Group prediction and voting exist. | Hold: previous-round forecast distinct from current choice; exclude own vote and test collusion. |
 
-## Current shortlist
+## Follow-up
+
+The [depth study](depth_study.md) replaces initial ordering with bounded comparative evidence and [combination checks](mechanic_combinations.md). This remains structural evidence, not proof of enjoyment.
+
+## Initial shortlist
 
 | Experiment | Players | Evidence | Stop condition |
 | --- | --- | --- | --- |

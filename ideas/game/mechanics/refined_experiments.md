@@ -75,6 +75,10 @@ Axx denotes a refined rule model, preserving the source Gxx record. Each diagram
 **Next test:** Test explicit public upcoming requirements first. No individual minority punishment. More than three players requires a separate tie/partition design.
 
 
-## Test order
+## Follow-up
+
+Read [depth study](depth_study.md) and [mechanic combinations](mechanic_combinations.md) for the bounded batch tests and updated priorities. The original cards above remain traceable.
+
+## Historical test order
 
 A32 → A34 → A07 → A03 (solo rule prototypes), then A10/A23 paper tests with humans and A05 simple slide model. Keep one main variable per experiment. Before investing in art, story, or networking, observe whether a person can predict consequences, explain the tradeoff, distinguish error from randomness and wants another level. No human playtest was performed in this research turn.

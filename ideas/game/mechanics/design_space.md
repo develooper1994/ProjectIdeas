@@ -64,3 +64,7 @@ Select two or more mechanics from the existing references, apply one deliberate 
 ## Decision fingerprints
 
 Represent a mechanic by what is spent, which state changes, who sees the information, which future choices change, and when a different action is preferable. Compare close precedents by this decision fingerprint rather than graphics or genre. Remove the proposed new rule as an ablation and check whether the solution/behavior changes. See [research comparison](mechanic_review.md) and [bounded rule checks](rule_checks.md). Solvability is not fun.
+
+## Test coupling and diversity
+
+Separate a rule pair from its coupled transition. Test the bases and the coupled model against identical objectives, preserve both action costs and observations, and check an adaptive policy rather than a fixed sequence for hidden-state problems. Deduplicate exact state symmetries; measure outcome diversity, viable-action differences and solution properties as screening signals, not human difficulty. [Depth study](depth_study.md) and [combination experiments](mechanic_combinations.md) record bounded examples.

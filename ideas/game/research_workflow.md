@@ -34,3 +34,7 @@ The [mechanics lab](mechanics/README.md) now takes precedence over collecting ad
 ### Evidence-based refinement
 
 The [mechanics review](mechanics/mechanic_review.md) adds precedent evidence and rule-level checks. Prefer fewer, deeper interactions: compare close examples, define independent consequential decisions, run ablations or bounded searches, visualize actual transitions, and require human tests before game development. Preserve deferred and merged ideas for traceability.
+
+### Level yield and combinations
+
+Run the [bounded depth checks](mechanics/depth_study.md) before ranking by replayability. Distinguish valid generated instances, symmetry-deduplicated instances, actual diverse decisions, and human enjoyment. [Combination experiments](mechanics/mechanic_combinations.md) must isolate a consequential dependency and test adaptive information where relevant. Keep failure/negative results and reproducible code.

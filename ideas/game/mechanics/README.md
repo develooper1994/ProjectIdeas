@@ -6,7 +6,13 @@
 
 ![Generated mechanics — schematic examples](../assets/generated_mechanics_batch01.svg)
 
-## Current evidence-based review
+## Current depth study
+
+- [Depth, level yield and replayability](depth_study.md): bounded batch checks expose both strong candidates and weak rules; A34 and A32 now lead solo research.
+- [Mechanic combinations](mechanic_combinations.md): C01 Paid Extraction and C02 Dissent Protocol with original diagrams and verified small decision witnesses.
+- [Reproducible research harness](experiments/README.md): deterministic Python script for the reported checks; not a game implementation.
+
+## Previous evidence-based review
 
 - [Precedent and mechanism comparison](mechanic_review.md): 13 candidates and revised dispositions.
 - [Seven refined decision experiments](refined_experiments.md): seven original rule illustrations; solo, duel and three-human modes.
