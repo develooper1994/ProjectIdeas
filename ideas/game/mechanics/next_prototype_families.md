@@ -6,6 +6,18 @@
 
 ![Original comparison of five independent mechanic prototypes](../assets/next_prototype_families.svg)
 
+## Dedicated design cards and discussion order
+
+| Order | Family | Independent game idea candidates | Status |
+| --- | --- | --- | --- |
+| 1 | [NX01 — Contact Relay](families/contact_relay/README.md) | Marble Relay, Body Hop, Relay Sprint, Relay Duel | Ready for discussion; not coded |
+| 2 | [NX02 — Hold the World](families/hold_the_world/README.md) | Gravity Garden, Frozen Cargo, Polarity Arena | Ready for discussion; not coded |
+| 3 | [NX03 — Pulse Swarm](families/pulse_swarm/README.md) | School Shift, Spark Garden, Cloud Shepherd, Pulse Rally | Ready for discussion; not coded |
+| 4 | [NX04 — Echo Relay](families/echo_relay/README.md) | Two Keys, Echo Couriers, Shadow Rhythm | Ready for discussion; not coded |
+| 5 | [NX05 — Moving Boundaries](families/moving_boundaries/README.md) | Garden Districts, Split Current, Border Duel | Ready for discussion; not coded |
+
+Each detailed card embeds an original schematic and a linked external reference picture and includes source links, player modes, progression, success criteria and the minimal experiment. Discuss one family at a time, beginning with NX01 in this order. Keep or revise other concepts without committing to implementation.
+
 ## NX01 — Contact Relay (control transfer)
 
 **Core:** A controllable token touches another eligible token. A deliberately timed transfer (tap while an eligible contact is highlighted; test automatic transfer separately) changes which token is controlled. The previous token keeps its motion or rests according to the simple chosen rule. You can reach different places by switching to tokens of different clearly marked movement behavior.
@@ -16,7 +28,7 @@
 - **Modes:** 1 initially; 2 alternating passes or direct local score race later; 3+ optional pass relay only if social rules are fair. No networking required.
 - **Small test:** 6×6 grid, three tokens, one barrier, two transfer opportunities, exit. Compare ordinary fixed-avatar movement vs transfer. The previous token's remaining motion is deferred until the transfer is readable.
 - **Existing related research:** prior G17 Impulse Exchange and G03/A03 shared aperture. NX01 is not a new label for conservation of impulse; the distinguishing hypothesis is that *player control identity* changes on contact.
-- **Critical overlap check:** [Collide-a-Ball 2](https://www.nintendo.com/us/store/products/collide-a-ball-2-switch/) uses simultaneous arrival/collisions as a goal; this establishes related collision puzzle design, not proof of the exact transfer model or a market gap. A broader search for contact/possession-based controls is still needed.
+- **Critical overlap check:** [Collide-a-Ball 2](https://www.nintendo.com/us/store/products/collide-a-ball-2-switch/) uses simultaneous arrival/collisions as a goal; this establishes related collision puzzle design, not proof of the exact transfer model or a market gap. Closer examples [Ctrl Alt Ego](https://mindthunk.com/) and [The Swapper](https://store.steampowered.com/app/231160/The_Swapper/) demonstrate control/body transfer; see the dedicated card for the specific contact-trigger hypothesis. Broader search remains incomplete.
 
 ## NX02 — Hold the World (shared gravity + one anchor)
 
@@ -68,7 +80,7 @@
 | NX04 Echo Relay | Coordinate across time | 1 | Small | Timing becomes a controllable second actor; high precedent overlap |
 | NX05 Moving Boundaries | Enclose while preserving connectivity | 1 or 2 | Small | Scoring area competes with maintaining access; existing family evolution |
 
-Discussion recommendation: NX01, then NX03, then NX02; these offer distinct tactile/arcade experiences and can be explored without system-management screens. NX04 and NX05 are worth keeping as adjacent puzzle/social experiments, with explicit high precedent overlap. Priority is qualitative, not a measured ranking. Prototype only after the decision and failure conditions are clear. Preserve single/two/3+ player modes as hypotheses, not features. Use readable feedback, quick restart, optional objectives and independently varied layouts. No mandatory grind, gambling, joystick or commercial assets. Test comprehension, fairness, replay and actual enjoyment; not extrapolated novelty, retention or market demand.
+Sequential discussion order agreed as NX01, NX02, NX03, NX04, NX05. Earlier qualitative development recommendation was NX01, then NX03, then NX02; these offer distinct tactile/arcade experiences and can be explored without system-management screens. NX04 and NX05 are worth keeping as adjacent puzzle/social experiments, with explicit high precedent overlap. Priority is qualitative, not a measured ranking. Prototype only after the decision and failure conditions are clear. Preserve single/two/3+ player modes as hypotheses, not features. Use readable feedback, quick restart, optional objectives and independently varied layouts. No mandatory grind, gambling, joystick or commercial assets. Test comprehension, fairness, replay and actual enjoyment; not extrapolated novelty, retention or market demand.
 
 ## Research boundary
 

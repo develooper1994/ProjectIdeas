@@ -8,7 +8,7 @@
 
 ## New prototype design shortlist
 
-- [Five alternative mechanic families](next_prototype_families.md): contact-based control transfer, shared gravity with anchoring, field-guided groups, time-echo teamwork, and changing territory. These are design cards with scoped precedent research, not implemented prototypes. Motion & Encounter is design-complete for now; its playable prototype remains pending.
+- [Five alternative mechanic families](next_prototype_families.md): contact-based control transfer, shared gravity with anchoring, field-guided groups, time-echo teamwork, and changing territory. Each links to a dedicated visual design card, reference gallery and multiple game ideas; these are not implemented prototypes. Motion & Encounter is design-complete for now; its playable prototype remains pending.
 
 ## Playable experiments and new inputs
 
