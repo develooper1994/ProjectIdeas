@@ -28,6 +28,12 @@ Independent, small games organized by core player activity rather than theme. Pr
 | --- | --- | --- | --- |
 | G07 | Trading Under Uncertainty | Make trades with incomplete, imperfect information; decide how much to spend on evidence before acting. | Fictional goods, order cards, few agents, limited information budget and short rounds. |
 
+## Action and dexterity
+
+| ID | Working title | Core loop | Initial experiment |
+| --- | --- | --- | --- |
+| G08 | [Vector Rift](flight_action/README.md) | Arcade fictional jet flight: dodge terrain, choose optional target scoring opportunities, navigate changing airspace. | Compare hidden 3×3 sectors and continuous guided flight; [close precedent scan](flight_action/research.md). Discussion draft, no implementation yet. |
+
 ## Relationships
 
 - Production + inference → G03.

@@ -56,3 +56,7 @@ The illustrations represent candidate concepts, not the cited competing games.
 | Cascade | 3 | 4 | 4 | 4 |
 
 Scores are informal judgments on a 1–5 scale, not measured evidence.
+
+## G08 — Arcade canyon flight
+
+See [focused precedent scan](flight_action/research.md). Afterburner Alley is a close existing canyon jet-combat example, so the initial theme is not a validated gap. Compare alternative control models and the optional target/flight tradeoff before development.

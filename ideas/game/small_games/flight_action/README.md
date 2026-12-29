@@ -1,0 +1,70 @@
+# Vector Rift — Arcade Canyon Flight
+
+[Small game catalog](../README.md) · [Precedent research](research.md) · [Game mechanics lab](../../mechanics/README.md)
+
+> Working name, concept discussion, 2026-12-29. Independent original arcade flight concept. No development commitment or market novelty claim. The initial inspiration is the broad obstacle-avoidance runner loop, not a reproduction of Subway Surfers or any named game's assets, maps, characters or interfaces.
+
+## Core proposal
+
+Pilot a stylized fast fictional aircraft through a twisting valley. Avoid terrain and fictional hazards while choosing optional moving drone targets and flight objectives. Keep the feeling of flight rather than an aircraft skin placed on a conventional lane runner. The enjoyable decision should be **when to pursue a score opportunity, and when to let it pass to preserve control**.
+
+![Three candidate control models](../../assets/vector_rift_control_models.svg)
+
+### Three plausible control models
+
+| Model | Movement | Strength | Risk |
+| --- | --- | --- | --- |
+| A — 3×3 airspace | Nine logical positions across horizontal offset and altitude. Swipes or taps move to a neighboring position, with short smooth transitions. | Very small mobile prototype; readable planning and fair obstacle patterns. | Visible tiles and instant snaps may feel like sliding a cursor instead of piloting. |
+| B — Continuous canyon (recommended first experience) | Continuous horizontal and vertical offsets relative to a curved route, limited drift and smooth centering. Invisible logical sectors help generate patterns. | Flight feeling, bank and pitch, meaningful approach trajectories, simple controls. | Needs camera/readability tuning and a reachability validator. |
+| C — Hybrid route / short open pockets | Continue through curved segments, occasionally enter a wider abstract arena or fork where direction and route are more flexible. | Variation without requiring a full-world simulator; optional exploration/short encounter. | Camera transition, controls and level design can double scope; already has genre precedents. |
+
+The 3×3 idea is a **cross-section of the air corridor**, not a mandatory on-screen checkerboard. Think left/center/right × low/mid/high. A separate renderer shows perspective terrain; obstacles have depth and time-to-cross. Logical sectors can grow to 3×2, 4×3, ellipse, irregular openings or a continuous safe region. Increasing cell count is not inherently more fun.
+
+## Proposed identity: flight and focus
+
+![Independent maneuver and focus concept](../../assets/vector_rift_focus.svg)
+
+- Travel continuously along a stylized route. The camera follows turns of the canyon, while player-controlled horizontal and vertical offset alters the plane's trajectory and appearance.
+- **Flight choice:** smoother steering keeps the game's abstract focus meter steady; large corrections temporarily widen the visual focus ring. This affects only the game score/target interaction, not real aircraft or weapons behavior.
+- **Focus choice:** optional fictional training drones/energy targets use brief, clearly visible scoring windows. A manually confirmed shot, or an accessible assisted-fire option, is available when the player has a sufficient focus window. Missing a target does not immediately end the run.
+- **Route choice:** encounter sequences offer a safer passage or an optional target-bearing branch. Read ahead, commit or skip. Avoid requiring the player to look in two directions at once.
+- **Feedback:** speed through parallax, stylized vapor, smooth bank/pitch animation, responsive but not instantaneous direction changes, readable warning shapes, optional reduced camera movement and optional no-audio mode. Do not simulate realistic flight instruments or combat procedures.
+
+The key hypothesis is a single, understandable coupling: flight correction makes target alignment temporarily harder; trying to complete a target challenge consumes attention/time that might be better spent navigating. If this interaction is frustrating on mobile, remove the focus penalty and compare. Automatically firing at everything risks making shooting a passive decoration; fully manual aim may overload touch controls. Test two input options rather than assume either wins.
+
+## Controls and presentation
+
+Initial camera: behind the aircraft (third person), landscape as primary candidate, portrait also worth a test. No mandatory twin-stick control. First test drag on a floating control area for horizontal/vertical relative movement, with a separate confirm button. Compare discrete swipe model to continuous drag on identical abstract encounters. Include sensitivity, inversion and reduced roll preferences; no forced motion controls. Optional aim assistance must be visible and not make challenge outcomes arbitrary.
+
+The plane banks and climbs visibly, but the controls are an arcade model. Avoid camera roll that hides hazards; use shadows, color-independent outlines and clear depth signals. Terrain is a fictional stylized desert/ice/sci-fi canyon or valley, not a mapped real location. A broad corridor can bend, ascend, descend and branch; flight direction is not always screen-straight. Short freer pockets are later experiments, not required for the first prototype.
+
+## Game mode and progression
+
+| Phase | Challenge | New decision |
+| --- | --- | --- |
+| Learn | Simple open corridor with one visible hazard, no firing requirement | Control movement and read depth. |
+| First targets | One optional fictional scoring target inside a large safe opening | Choose whether to take the opportunity. |
+| Fork | Two valid routes: safer passage or more challenging target path | Plan and accept tradeoff. |
+| Curves | Gentle changes in route direction, corridor width and height | Anticipate movement and bank. |
+| Mastery | Composite encounters with different shapes and brief focus windows | Manage momentum and optional scores. |
+| Variation | Seeded route/encounter challenge, time trial or no-target challenge | Repeat with different objectives or paths. |
+| Later (optional) | Short wide pocket, alternate path, custom shape | Explore bounded freer flight without requiring open-world simulation. |
+
+Single human first, offline. Two-human idea: asynchronous same-seed score challenges or local alternating runs rather than mandatory networking. Multiplayer dogfights are not an MVP requirement. Goal types: finish flight, clean navigation, optional target accuracy, score streak, different routes, short time challenge. Score should reflect skill rather than monotonically rewarding raw time. Offer target-free flight challenges and practice/reset options; no forced grind/unlocks. Avoid real money, biometric monitoring, or live service requirements.
+
+## Fair generation and scaling
+
+Use reusable **segments**, each with route curve, corridor shape, obstacle occupancy at depth, optional scoring opportunities, and entry/exit state constraints. Represent feasible player positions separately from the visual mesh. A 3×3 discrete occupancy prototype allows a small time-expanded reachability check; every mandatory challenge must have at least one traversable state sequence at the chosen arcade transition limit. A continuous model later uses conservative safe corridors and input-range checks for the actual control model. No random impossible obstacle combinations. Reward paths can be optional and harder but visible in advance. Distinguish size, geometry, timing, camera, target density and challenge objectives as separate difficulty axes.
+
+## Minimal playable test (not implemented)
+
+1. Generate one curved route or straight segment in an original low-poly fictional valley; third-person camera and primitive shapes.
+2. Implement nine hidden sector positions, smooth positional interpolation, boundary/obstacle collisions, reset and score. Compare with identical continuous drag controls.
+3. Add one optional fictional target type, abstract focus ring and confirm input. Keep game rules independent of specific weapon systems, real-world procedures or realistic damage.
+4. Design 5–10 small hand-authored encounters, including a safe bypass and a tempting optional target; validate reachability and readable preview under both control modes.
+5. Compare time-to-first-success, collisions, voluntarily skipped targets, control comfort (including motion sickness), score variation and voluntary replay. Observe human players before choosing the camera/input model.
+6. Only then add seeded route generation, branching, mission milestones or freer pockets. If neither mode feels good without progression rewards, revise or discard.
+
+## Design decision still open
+
+A strict 3×3 runner is fastest to build but risks feeling unlike flight. Full free flight is more expressive but duplicates the scope of established arcade combat and may overwhelm mobile players. **Prototype a continuous canyon against a discrete 3×3 baseline, preserving route freedom as a later option.** The differentiator is not canyon shooting alone: close commercial precedents already exist (see research). Test the coupling of route choice, moment-to-moment control and optional target focus rather than adding a long list of combat features. No code or playtest in this concept discussion.
