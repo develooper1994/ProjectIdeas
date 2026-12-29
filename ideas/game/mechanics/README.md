@@ -1,0 +1,41 @@
+# Mechanics Lab
+
+[Games](../README.md) · [Design space](design_space.md) · [36 generated mechanics](catalog.md) · [Prototype cards](prototype_cards.md)
+
+> Move from collecting games to constructing reusable original interactions. The previous traditional and boxed-game catalogs remain provenance, not an instruction to clone existing games.
+
+![Generated mechanics — schematic examples](../assets/generated_mechanics_batch01.svg)
+
+## Current batch
+
+- 36 candidate mechanisms; 10 provisionally P1.
+- Primary modes: 21 solo, 12 two humans, 3 three or more humans.
+- Six detailed bounded test plans, with original schematic illustrations.
+- No prototype or product implementation yet. No claim of global novelty.
+
+| Human players | Primary candidates | Optional-inclusive |
+| --- | --- | --- |
+| 1 | 21 | 26 |
+| 2 | 12 | 35 |
+| 3+ | 3 | 20 |
+
+## First experiments
+
+| ID | Mechanic | What makes the decision interesting | First mode |
+| --- | --- | --- | --- |
+| G07 | Delayed Footprint | An action changes the future playable geometry. | 1 |
+| G32 | Hidden Cost Map | Information costs consume the budget needed to execute a guaranteed route. | 1 |
+| G34 | Hollow Set | The scored outcome is the configuration left behind. | 1 |
+| G01 | Elastic Exit | Extraction must respect neighboring tension. | 1 |
+| G03 | Rail Split | Program a physical release rather than merely aim. | 1 |
+| G10 | Signal Budget | Each person knows different constraints and spends a limited communication resource. | 2 |
+
+These are prioritized for compact tests, not identified market gaps. Keep gameplay mechanics independent of theme; derive story or audio only after the interaction earns its place.
+
+## Organization
+
+- `design_space.md`: categorical representation, generation operators, coverage and rejection rules.
+- `catalog.md`: all candidates, research references, human modes, prototype estimates, ratings and minimal tests.
+- `prototype_cards.md`: six explicit action/transition/win/fail experiments.
+
+Continue in numbered batches only if new combinations add a meaningful decision. Existing [research workflow](../research_workflow.md) governs competitor checks, validation and documentation. 

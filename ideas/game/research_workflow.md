@@ -26,3 +26,7 @@ Indexed → mechanic summarized → rule verified → competitor checked → ori
 - Boxed games: 40 mechanic groups, source references and abstract directions. Digital catalog examples establish existing implementation activity, not absence of competition.
 - Generated cross-catalog player-mode views over 103 candidate rows. Existing regional rows lack uniform player-count metadata; do not classify them by guesswork.
 - Status: mechanic summarized / provisional. Rule-level reconciliation, source-by-source deduplication, competitor feature comparisons, cultural checks and playtests remain candidate-specific work. No continuously running or scheduled service is implied by this research pass.
+
+## Mechanics-first research phase
+
+The [mechanics lab](mechanics/README.md) now takes precedence over collecting additional game names. Use the existing source inventory to generate distinct state/action/constraint combinations, record primary and optional player modes separately, prioritize low-cost tests, then scan competitors and validate before committing to game development. The current 36-mechanic batch and six test plans are documented there.
