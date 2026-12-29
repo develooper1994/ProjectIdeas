@@ -38,3 +38,7 @@ The [mechanics review](mechanics/mechanic_review.md) adds precedent evidence and
 ### Level yield and combinations
 
 Run the [bounded depth checks](mechanics/depth_study.md) before ranking by replayability. Distinguish valid generated instances, symmetry-deduplicated instances, actual diverse decisions, and human enjoyment. [Combination experiments](mechanics/mechanic_combinations.md) must isolate a consequential dependency and test adaptive information where relevant. Keep failure/negative results and reproducible code.
+
+### From mechanics to scalable play
+
+Read [progression and topology](mechanics/progression_and_topology.md). Treat shapes, graph edges/scoring hyperedges, objectives, rule complexity, and player count as separate configurable axes. Add a short tutorial, challenge goal, voluntary mastery and replay seed before expanding scope. [Playable experiments](mechanics/prototypes/README.md) provide the first bounded offline UI; require actual human testing before claiming fun or commercial opportunity. Integrate [economic/deception families](board_games/economy_and_bluff.md) and [science/minigame sources](mechanics/inspiration_sources.md) without cloning specific commercial games.

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mechanics Lab — Playable experiments</title><style>
+:root{color-scheme:dark;--bg:#0b1820;--panel:#142630;--line:#2a4350;--muted:#abc1ca;--mint:#56e0bf;--gold:#f3b764;--text:#edf5f4;font:16px/1.45 system-ui,-apple-system,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#16343d,var(--bg) 55%);color:var(--text);min-height:100vh}header{max-width:1060px;margin:auto;padding:22px 22px 9px;display:flex;justify-content:space-between;align-items:center;gap:12px}header strong{font-size:19px;letter-spacing:.04em}#record{display:flex;gap:13px;color:var(--muted);font-size:12px}#record strong{color:var(--mint);font-size:16px}main{max-width:1060px;margin:auto;padding:12px 22px 52px}.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 24px}.mode{text-align:left;white-space:normal;display:flex;flex-direction:column;gap:3px;min-height:79px}.mode-name{font-weight:750}.mode-sub{font-size:11px;color:var(--muted)}.mode.selected{background:#1e454b;border-color:var(--mint)}.eyebrow{font-size:12px;color:var(--mint);letter-spacing:.07em;text-transform:uppercase}h1{font-size:clamp(27px,4vw,40px);line-height:1.05;margin:7px 0 6px;letter-spacing:-.03em}h2{font-size:17px;margin:8px 0 12px}p{color:var(--muted);margin:7px 0 14px}#meta{margin:0 0 18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin:12px 0}.panel.compact{padding:14px 18px}.controls{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.seed{display:flex;align-items:center;gap:8px;flex-wrap:wrap}label{display:block;color:var(--muted);font-weight:600;font-size:12px;margin-bottom:5px}input,select{color:var(--text);background:#0d2029;border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;max-width:100%}input{width:120px}button{color:var(--text);font:600 14px/1.25 system-ui,sans-serif;border:1px solid #3c5964;border-radius:9px;padding:9px 12px;background:#203642;cursor:pointer;min-height:40px;transition:background .14s,border-color .14s}button:hover:not(:disabled){border-color:var(--mint);background:#2b4650}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button:disabled{opacity:.44;cursor:not-allowed}.primary,.active{background:var(--mint);color:#092720;border-color:var(--mint)}.primary:hover:not(:disabled),.active:hover:not(:disabled){background:#8ee9d3;color:#092720}.levels,.actions,.query-list{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.levels button{padding:9px 13px}.statusline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}.pill{display:inline-block;font-size:12px;color:var(--muted);background:#0c1e27;border:1px solid var(--line);border-radius:18px;padding:5px 10px;margin:2px 4px 2px 0}.boards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,4vw,40px);max-width:650px;margin:auto;text-align:center}.board{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:5px;aspect-ratio:auto;align-items:center;justify-content:center}.tile{display:grid;place-items:center;aspect-ratio:1;min-width:0;min-height:0;padding:0;font:700 clamp(14px,3vw,25px) system-ui;border:1px solid #587679;border-radius:10px}.tile.dark,.chip.dark{background:#187569;color:#c6fff1}.tile.light,.chip.light{background:#f6cc82;color:#45351c}.tile.empty{background:#0c1f27;color:#57727c;border-style:dashed}.tile.masked{background:#425868;color:#fff}.tile.exposed{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}.tile.hint{outline:4px solid var(--gold);outline-offset:2px}.tile:disabled{opacity:.65}.tile.empty:disabled{opacity:.8}.void{aspect-ratio:1}.legend{display:flex;flex-wrap:wrap;gap:13px;margin:18px 0;font-size:12px;color:var(--muted)}.chip{font-style:normal;display:inline-grid;place-items:center;width:23px;height:23px;border-radius:6px;margin-right:4px}.notice{margin:15px 0 9px;border-left:3px solid #70abb2;padding:10px 12px;background:#0e2029;font-size:14px;border-radius:6px}.notice.success{border-color:var(--mint);background:#123a34}.notice.warning{border-color:var(--gold);background:#412d24}.small{font-size:12px;color:var(--muted)}.routecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:11px}.routecard{background:#0d2029;border:1px solid var(--line);border-radius:12px;padding:13px}.routecard h2{margin:0;color:var(--muted)}.cost{font-size:32px;font-weight:800;color:var(--mint);letter-spacing:-.06em}.routecard p{font-size:13px;margin:5px 0 8px}details{margin:16px 0}summary{cursor:pointer;color:var(--mint);font-size:14px;font-weight:600}table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0;text-align:center}td,th{padding:7px;border-bottom:1px solid var(--line)}th{color:var(--muted)}.scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.scoreboard>div{background:#0d2029;border:1px solid var(--line);padding:12px;border-radius:9px;display:grid;gap:4px}.scoreboard strong{font-size:30px;color:var(--mint)}.scoreboard small{color:var(--muted)}.pass{text-align:center;padding:32px 12px;background:#0d2029;border-radius:10px}.graph{position:relative;aspect-ratio:1;width:min(100%,500px);margin:6px auto 12px;background:#0c2029;border:1px solid var(--line);border-radius:12px}.graph svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(19px,5vw,30px);height:clamp(19px,5vw,30px);min-height:0;padding:0;border-radius:50%;font-size:17px;line-height:1}.node.p0{background:#187569;color:#d4fff5;border-color:#56e0bf}.node.p1{background:#b5742e;color:#fff7df;border-color:#f3b764}.node.marked{outline:3px solid #fff}.node:disabled{opacity:.75}.footer{color:var(--muted);font-size:12px;text-align:center} @media(max-width:650px){header{padding:16px}#record{gap:6px;flex-direction:column}main{padding:6px 12px 30px}.nav{grid-template-columns:1fr 1fr;gap:7px;margin-bottom:18px}.mode{min-height:74px}.panel{padding:12px}.routecards{grid-template-columns:repeat(2,1fr)}.boards{gap:13px}.tile{border-radius:6px}.controls{gap:10px}.statusline{font-size:13px}.node{font-size:13px}.graph{width:100%}}
+</style></head><body><header><strong>MECHANICS LAB</strong><div id="record"></div></header><main><nav class="nav" id="nav" aria-label="Mekanik seçimi"></nav><div id="meta"></div><div id="game"></div><p class="footer">Bağımsız ve çevrimdışı araştırma prototipleri · Hesap, ağ veya ücret gerektirmez.</p></main>
+<script id="core-script">/* Independent mechanic experiments. No external assets or dependencies. */
+(function(root){
+"use strict";
+const bit=i=>1<<i, indices=(m,n)=>Array.from({length:n},(_,i)=>i).filter(i=>m&bit(i));
+function rng(seed){let s=(Number(seed)>>>0)||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return(s>>>0)/4294967296;}}
+const pick=(a,r)=>a[Math.floor(r()*a.length)];
+function topology(level){
+ const configs=[{w:3,h:3,k:3,name:"Pocket"},{w:3,h:3,k:4,name:"Square"},{w:4,h:3,k:4,name:"Wide"},{w:5,h:5,k:5,name:"Cross",keep:(x,y)=>x===2||y===2||Math.abs(x-2)+Math.abs(y-2)<=2},{w:4,h:4,k:5,name:"Hollow ring",keep:(x,y)=>x===0||y===0||x===3||y===3},{w:5,h:5,k:6,name:"Open square"},{w:5,h:5,k:6,name:"Diamond",keep:(x,y)=>Math.abs(x-2)+Math.abs(y-2)<=2}];
+ const c=configs[Math.max(0,Math.min(configs.length-1,level-1))],cells=[];
+ for(let y=0;y<c.h;y++)for(let x=0;x<c.w;x++)if(!c.keep||c.keep(x,y))cells.push({x,y});
+ const n=cells.length,adj=cells.map(a=>cells.reduce((m,b,j)=>m|(Math.abs(a.x-b.x)+Math.abs(a.y-b.y)===1?bit(j):0),0));
+ let boundary=0;adj.forEach((m,i)=>{if(indices(m,n).length<4)boundary|=bit(i);});
+ return {w:c.w,h:c.h,k:c.k,name:c.name,cells,n,adj,boundary,full:(1<<n)-1};
+}
+function exposed(t,occ,i){return !!(occ&bit(i))&&!!((t.boundary&bit(i))||(t.adj[i]&(t.full^occ)));}
+function extract(t,occ,dark,i){if(!exposed(t,occ,i))throw Error("Not exposed");if(dark&bit(i))dark^=t.adj[i]&occ;return{occ:occ&~bit(i),dark:dark&~bit(i)}}
+function outcomes(t,initial,removal){
+ const results=new Map();
+ function walk(occ,dark,path){if(!(occ&removal)){let k=dark&occ;const item=results.get(k)||{count:0,path:path.slice()};item.count++;results.set(k,item);return;}
+ for(const i of indices(occ&removal,t.n))if(exposed(t,occ,i)){let next=extract(t,occ,dark,i);walk(next.occ,next.dark,[...path,i]);}}
+ walk(t.full,initial,[]);return results;
+}
+function extractionLevel(level,seed){
+ const t=topology(level),r=rng((seed+Math.imul(level,57643))>>>0);let fallback;
+ for(let tries=0;tries<80;tries++){
+  let initial=0;for(let i=0;i<t.n;i++)if(r()<.47)initial|=bit(i);
+  let occ=t.full,dark=initial,removed=0;
+  for(let k=0;k<t.k;k++){let i=pick(indices(occ,t.n).filter(i=>exposed(t,occ,i)),r);removed|=bit(i);({occ,dark}=extract(t,occ,dark,i));}
+  const result=outcomes(t,initial,removed),total=[...result.values()].reduce((n,v)=>n+v.count,0);
+  const options=[...result.entries()].filter(([,v])=>v.count<total&&v.count<=Math.max(2,total*.55));
+  const [target,item]=options.length?pick(options,r):[...result.entries()][0];
+  const lvl={t,initial,removed,target,solution:item.path,orders:total,wins:item.count,patterns:result.size,hidden:-1};
+  if(options.length&&result.size>=2)return lvl;
+  fallback=lvl;
+ }return fallback;
+}
+function hiddenLevel(seed){const t=topology(2),initial=(rng(seed)()<.5)?1:3,removed=15,target=0;return {t,initial,removed,target,solution:outcomes(t,initial,removed).get(target).path,hidden:1,orders:24,wins:initial===1?8:4,patterns:outcomes(t,initial,removed).size};}
+function hintExtraction(l,occ,dark){
+ if((occ|l.removed)!==l.t.full)return null;
+ const find=(o,c)=>{if(!(o&l.removed))return c===l.target?[]:null;for(const i of indices(o&l.removed,l.t.n))if(exposed(l.t,o,i)){const n=extract(l.t,o,c,i),p=find(n.occ,n.dark);if(p!==null)return[i,...p]}return null;};return find(occ,dark);
+}
+function permutations(xs){if(!xs.length)return[[]];return xs.flatMap((x,i)=>permutations(xs.filter((_,j)=>i!==j)).map(p=>[x,...p]));}
+function queries(n,revealCost,compareCost){const q=[];for(let i=0;i<n;i++){q.push({type:"reveal",i,cost:revealCost,id:"r"+i});for(let j=i+1;j<n;j++)q.push({type:"compare",i,j,cost:compareCost,id:"c"+i+j});}return q;}
+const answer=(q,w)=>q.type==="reveal"?w[q.i]:w[q.i]<w[q.j];
+function routeSolver(worlds,qs){
+ const memo=new Map(),n=worlds[0].length;
+ function rec(ws){const key=ws.map(w=>w.join(",")).join(";");if(memo.has(key))return memo.get(key);
+ let best={cost:Infinity,type:"route",i:0};for(let i=0;i<n;i++){let cost=Math.max(...ws.map(w=>w[i]));if(cost<best.cost)best={cost,type:"route",i};}
+ for(const q of qs){const groups=new Map();for(const w of ws){const k=answer(q,w);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(w);}if(groups.size<2)continue;
+  let cost=q.cost+Math.max(...[...groups.values()].map(x=>rec(x).cost));if(cost<best.cost)best={cost,type:"query",q};}
+ memo.set(key,best);return best;}return rec(worlds);
+}
+function routeLevel(level,seed){
+ const r=rng((seed+Math.imul(level,15733))>>>0),n=level<5?3:4,values=n===3?[3,5,7]:[2,4,6,8],all=permutations(values),rc=level%3===0?2:1,cc=level%3===1?2:1,qs=queries(n,rc,cc);
+ for(let tries=0;tries<60;tries++){let k=Math.min(all.length,(level<=2?2+level:level<=4?5:6+level%3));let chosen=all.slice();
+  for(let i=chosen.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[chosen[i],chosen[j]]=[chosen[j],chosen[i]];}
+  const worlds=chosen.slice(0,k),optimal=routeSolver(worlds,qs),direct=Math.min(...Array.from({length:n},(_,i)=>Math.max(...worlds.map(w=>w[i]))));
+  if(optimal.cost<direct)return {n,worlds,qs,rc,cc,budget:optimal.cost,actual:pick(worlds,r),optimal:optimal.cost,direct};
+ }
+ const worlds=[[3,5,7],[5,3,7]],q=queries(3,1,1);return{n:3,worlds,qs:q,rc:1,cc:1,budget:4,actual:pick(worlds,r),optimal:4,direct:5};
+}
+function resolveClaim(actual,claim,demand,inspected){const truth=actual===claim,value=claim===demand?3:1;return truth?(inspected?[value+1,-1]:[value,1]):(inspected?[-1,2]:[value,-2]);}
+function graph(kind){const nodes=[],edges=[],lines=[];const edge=(a,b)=>edges.push([a,b]);const add=(x,y)=>{nodes.push({x,y});return nodes.length-1;};
+ if(kind==="grid"){for(let y=0;y<4;y++)for(let x=0;x<4;x++)add(18+x*21.33,18+y*21.33);for(let y=0;y<4;y++)for(let x=0;x<4;x++){let i=y*4+x;if(x<3)edge(i,i+1);if(y<3)edge(i,i+4);if(x<2)lines.push([i,i+1,i+2]);if(y<2)lines.push([i,i+4,i+8]);}}
+ else {const hex=kind==="hex",rings=kind==="two"?2:kind==="four"?4:3,sides=hex?6:4,per=sides*2;
+  for(let r=0;r<rings;r++){const radius=44-r*((hex?24:34)/(rings-1)),v=[];for(let j=0;j<sides;j++){let angle=-Math.PI/2+(hex?0:-Math.PI/4)+2*Math.PI*j/sides;let rr=hex?radius:radius*Math.SQRT2;v.push([50+rr*Math.cos(angle),50+rr*Math.sin(angle)]);}
+  // square coordinates use radius<=44; hex vertices use circumradius.
+  for(let j=0;j<sides;j++){let k=(j+1)%sides;add(...v[j]);add((v[j][0]+v[k][0])/2,(v[j][1]+v[k][1])/2);}
+  for(let i=0;i<per;i++)edge(r*per+i,r*per+(i+1)%per);
+  for(let j=0;j<sides;j++)lines.push([r*per+2*j,r*per+2*j+1,r*per+(2*j+2)%per]);
+  if(r>0)for(let j=1;j<per;j+=2)edge((r-1)*per+j,r*per+j);
+  if(r>=2)for(let j=1;j<per;j+=2)lines.push([(r-2)*per+j,(r-1)*per+j,r*per+j]);}}
+ const n=nodes.length,adj=Array.from({length:n},()=>[]);for(const[a,b]of edges){adj[a].push(b);adj[b].push(a);}
+ return {nodes,edges,lines,adj,pieces:Math.max(3,Math.floor(n/3)),name:({two:"2 square rings",three:"3 square rings",four:"4 square rings",hex:"3 hexagonal rings",grid:"4 × 4 lattice"})[kind]};
+}
+function newLineClaims(g,board,p,claimed){return g.lines.map((l,i)=>l.every(j=>board[j]===p)&&!claimed.has(i)?i:-1).filter(i=>i>=0);}
+root.MechanicsCore={rng,topology,exposed,extract,outcomes,extractionLevel,hiddenLevel,hintExtraction,routeSolver,routeLevel,answer,resolveClaim,graph,newLineClaims,indices,bit};
+})(globalThis);
+</script><script id="ui-script">(function(){
+"use strict";
+const C=globalThis.MechanicsCore,$=id=>document.getElementById(id),app=$("game"),meta=$("meta");
+let mode="extract",seed=42017,stage=1,state=null;
+let saved={wins:{},clean:{},cleared:{},cleanCleared:{},shapes:{},matches:{}};try{saved={...saved,...JSON.parse(localStorage.getItem("mechanics-lab-v1")||"{}")};}catch{}
+function save(){try{localStorage.setItem("mechanics-lab-v1",JSON.stringify(saved));}catch{}}
+function win(key,clean=true){const id=key+":"+stage+":"+seed;saved.cleared[id]=true;saved.wins[key]=(saved.wins[key]||0)+1;if(clean){saved.cleanCleared[id]=true;saved.clean[key]=(saved.clean[key]||0)+1;}if(key==="extract")saved.shapes[state.level.t.name]=true;save();stats();}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const btn=(label,action,cls="",disabled=false)=>`<button class="${cls}" data-action="${action}" ${disabled?"disabled":""}>${label}</button>`;
+const seedControl=()=>`<label>Tohum <input id="seed" type="number" min="1" max="4294967295" value="${seed}"></label><div class="actions">${btn("Uygula","apply")}${btn("Yeni meydan okuma","shuffle","primary")}</div>`;
+function stats(){const w=Object.keys(saved.cleared).length,cl=Object.keys(saved.cleanCleared).length,sh=Object.keys(saved.shapes).length;$("record").innerHTML=`<span title="Benzersiz seviye/tohum"><strong>${w}</strong> farklı hedef</span><span><strong>${cl}</strong> yardımsız</span><span title="3 farklı biçim hedefi"><strong>${Math.min(sh,3)}/3</strong> biçim</span>`;}
+const modes={extract:["Reaktif çıkarma","1 oyuncu","Şekli koru, renkleri dönüştür"],route:["Bilginin bedeli","1 oyuncu","Bilgi ve hareket aynı bütçeden"],bluff:["İddia pazarı","2 oyuncu","Güven, denetle, blöf yap"],graph:["Bağlantı düellosu","2 oyuncu","Değişken tahtada hatlar kur"]};
+function renderNav(){ $("nav").innerHTML=Object.entries(modes).map(([k,v])=>`<button class="mode ${mode===k?"selected":""}" data-action="mode:${k}" aria-pressed="${mode===k}"><span class="mode-name">${v[0]}</span><span class="mode-sub">${v[1]} · ${v[2]}</span></button>`).join("");}
+function finish(key,clean){if(!state.reported){state.reported=true;win(key,clean);}}
+function reset(){
+ if(mode==="extract"){const level=stage===8?C.hiddenLevel(seed):C.extractionLevel(stage,seed);state={level,occ:level.t.full,dark:level.initial,removed:0,scan:false,moves:0,hint:-1,assist:false,done:false,reported:false,msg:"Çıkarmak için dışarıya veya boş hücreye komşu bir taşı seç."};}
+ if(mode==="route"){const l=C.routeLevel(stage,seed);state={l,worlds:l.worlds.slice(),money:l.budget,done:false,answerLog:[],used:new Set(),assist:false,msg:"Olası maliyetleri incele. Her durumda bütçeye sığan bir yol seç.",reported:false};}
+ if(mode==="bluff"){state={round:0,scores:[0,0],audits:[3,3],history:[],phase:"pass-claim",actual:0,demand:0,claim:null,done:false,reported:false};newClaim();}
+ if(mode==="graph"){const kind=$("graph-kind")?.value||state?.kind||"two",g=C.graph(kind);state={kind,g,board:Array(g.nodes.length).fill(-1),claimed:new Set(),owner:{},points:[0,0],placed:[0,0],turn:0,moves:0,selected:-1,passes:0,done:false,reported:false,msg:"Oyuncu 1: boş bir düğüme taş yerleştir."};}
+ render();
+}
+function switchMode(m){mode=m;stage=1;state=null;reset();}
+function ui(){
+ renderNav();stats();const v=modes[mode];meta.innerHTML=`<div class="eyebrow">${v[1]} · Deney prototipi</div><h1>${v[0]}</h1><p>${v[2]}</p>`; 
+}
+function stageControl(max,labels){return `<div class="levels" role="group" aria-label="Seviye">${Array.from({length:max},(_,i)=>btn(labels?.[i]||i+1,"stage:"+(i+1),stage===i+1?"active":"")).join("")}</div>`;}
+function render(){ui();if(mode==="extract")renderExtract();if(mode==="route")renderRoute();if(mode==="bluff")renderBluff();if(mode==="graph")renderGraph();}
+function boardHTML(t,occ,dark,{target=false,hidden=-1,scan=false,hint=-1,done=false,removedMask=0}={}){
+ let slots="";for(let y=0;y<t.h;y++)for(let x=0;x<t.w;x++){const i=t.cells.findIndex(a=>a.x===x&&a.y===y);if(i<0){slots+='<span class="void"></span>';continue;}
+ const filled=!!(occ&C.bit(i)),isDark=!!(dark&C.bit(i)),masked=i===hidden&&!scan&&filled,label=masked?"?":filled?(isDark?"◆":"●"):"·",classes=["tile",!filled?"empty":masked?"masked":isDark?"dark":"light",i===hint?"hint":"",!target&&filled&&C.exposed(t,occ,i)?"exposed":""].join(" ");
+ if(target)slots+=`<span class="${classes}" aria-label="${filled?(isDark?"Koyu hedef":"Açık hedef"):"Boş hedef"}">${label}</span>`;
+ else slots+=`<button class="${classes}" aria-label="Hücre ${i+1}: ${masked?"gizli":filled?(isDark?"koyu":"açık"):"boş"}" data-action="remove:${i}" ${!filled||done||!C.exposed(t,occ,i)?"disabled":""}>${label}</button>`;}
+ return `<div class="board" style="--cols:${t.w}">${slots}</div>`;
+}
+function renderExtract(){
+ const s=state,l=s.level,t=l.t,remain=t.k-s.moves,goalOcc=t.full&~l.removed;
+ app.innerHTML=`<section class="panel controls"><div><label>Seviye ve biçim</label>${stageControl(8,["1","2","3","4","5","6","7","Gizli"])}</div><div class="seed">${seedControl()}</div></section>
+ <section class="panel"><div class="statusline"><div><span class="pill">${t.name} · ${t.n} hücre</span><span class="pill">${remain} kaldırma kaldı</span>${l.hidden>=0?`<span class="pill">${s.scan?"İnceleme kullanıldı":"1 inceleme hakkı"}</span>`:""}</div><strong>${s.done?(s.success?"Başardın!":"Hedef tutmadı"):"Hedef: kalan şekil + renk"}</strong></div>
+ <div class="boards"><div><h2>Oyun alanı</h2>${boardHTML(t,s.occ,s.dark,{hidden:l.hidden,scan:s.scan,hint:s.hint,done:s.done})}</div><div><h2>Hedef şekil</h2>${boardHTML(t,goalOcc,l.target,{target:true})}</div></div>
+ <div class="legend"><span><i class="chip dark">◆</i> Koyu taşı çıkarınca komşular renk değiştirir.</span><span><i class="chip light">●</i> Açık taş renk değiştirmez.</span></div>
+ <div class="notice ${s.done?(s.success?"success":"warning"):""}" role="status">${esc(s.msg)}</div>
+ <div class="actions">${btn("Baştan başla","reset")}${l.hidden>=0?btn(s.scan?"İncelendi":"Gizli taşı incele","scan","",s.scan||s.done||!(s.occ&C.bit(l.hidden))):btn("İpucu","hint","",s.done)}${btn("Sonraki seviye","next","primary",!s.success||stage>=8)}</div></section>
+ <section class="panel compact"><h2>Meydan okuma</h2><p>Hedef şekli ve renkleri tam olarak tuttur. Yardımsız kazan, sonra farklı tohumla aynı biçimde yeni bir bulmaca dene. Koyu/gizli taşların etkisi yalnızca oyun kurallarına bağlıdır.</p><p class="small">Doğrulanan örnek: ${l.orders} yasal çıkarma sırası${l.hidden>=0&&!s.done?" · Gizli durum sonucu saklı":` · ${l.wins} kazanan sıralama`}. Hedef: üç farklı biçimde başarı ve yardımsız çözümler.</p></section>`;
+}
+function remove(i){
+ const s=state,l=s.level;if(s.done||!C.exposed(l.t,s.occ,i))return;
+ const wasDark=!!(s.dark&C.bit(i)),isHidden=i===l.hidden;({occ:s.occ,dark:s.dark}=C.extract(l.t,s.occ,s.dark,i));s.moves++;s.hint=-1;s.msg=isHidden?`Gizli taş ${wasDark?"koyu":"açık"} çıktı.`:wasDark?"Koyu taş komşularının rengini çevirdi.":"Açık taş kaldırıldı.";
+ if(!(l.removed&C.bit(i))){s.done=true;s.success=false;s.msg="Hedefte kalması gereken bir taşı çıkardın. Tekrar deneyebilirsin.";}
+ else if(s.moves===l.t.k){s.done=true;s.success=s.occ===(l.t.full&~l.removed)&&s.dark===l.target;s.msg=s.success?"Hedef tamamlandı! Farklı biçim veya yeni tohum deneyebilirsin.":"Şekil doğru olsa da renk dizilimi tutmadı. Sırayı değiştir.";if(s.success)finish("extract",!s.assist);}
+ render();
+}
+function renderRoute(){
+ const s=state,l=s.l,n=l.n,qs=l.qs,L=i=>String.fromCharCode(65+i);
+ app.innerHTML=`<section class="panel controls"><div><label>Seviye</label>${stageControl(7)}</div><div class="seed">${seedControl()}</div></section>
+ <section class="panel"><div class="statusline"><span class="pill">Bütçe ${s.money} / ${l.budget}</span><span class="pill">${s.worlds.length} olası durum</span><strong>${s.done?(s.success?"Rota güvenli":"Meydan okuma bitti"):"Garantili rota seç"}</strong></div>
+ <div class="routecards">${Array.from({length:n},(_,i)=>{const v=s.worlds.map(w=>w[i]),max=Math.max(...v),min=Math.min(...v);return `<div class="routecard"><h2>Rota ${L(i)}</h2><div class="cost">${min===max?min:min+"–"+max}</div><p>En kötü: ${max}</p>${btn("Rotayı seç","commit:"+i,max<=s.money?"primary":"",s.done)}</div>`;}).join("")}</div>
+ <h2>Bilgi edin</h2><div class="query-list">${qs.map(q=>{const possible=new Set(s.worlds.map(w=>C.answer(q,w))).size>1;return btn(q.type==="reveal"?`${L(q.i)} maliyeti · ${q.cost}`:`${L(q.i)} &lt; ${L(q.j)}? · ${q.cost}`,"query:"+q.id,"",s.done||!possible||s.used.has(q.id)||q.cost>s.money)}).join("")}</div>
+ <details open><summary>Mevcut olasılıklar (${s.worlds.length})</summary><table><thead><tr>${Array.from({length:n},(_,i)=>"<th>"+L(i)+"</th>").join("")}</tr></thead><tbody>${s.worlds.map(w=>"<tr>"+w.map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("")}</tbody></table></details>
+ <div class="notice ${s.done?(s.success?"success":"warning"):""}" role="status">${esc(s.msg)}</div><p class="small">${s.answerLog.map(esc).join(" · ")}</p>
+ <div class="actions">${btn("Tekrar","reset")}${btn("İpucu","routehint","",s.done)}${btn("Sonraki seviye","next","primary",!s.success||stage>=7)}</div></section>
+ <section class="panel compact"><h2>Amaç</h2><p>Her olasılıkta rota bütçeye sığmalı. Bilgiye harcadığın her puan yolculuk bütçesini azaltır. Seviye çözülebilirliği minimax ile kontrol edilir. Yeni tohum farklı olasılıklar verir.</p></section>`;
+}
+function query(id){const s=state,q=s.l.qs.find(q=>q.id===id);if(!q||s.done||s.money<q.cost||s.used.has(id)||new Set(s.worlds.map(w=>C.answer(q,w))).size<2)return;
+ const ans=C.answer(q,s.l.actual),L=i=>String.fromCharCode(65+i);s.money-=q.cost;s.used.add(id);s.worlds=s.worlds.filter(w=>C.answer(q,w)===ans);
+ s.answerLog.push(q.type==="reveal"?`${L(q.i)}=${ans}`:`${L(q.i)}<${L(q.j)}: ${ans?"evet":"hayır"}`);s.msg="Bilgi olasılıkları daralttı; kalan bütçeni kontrol et.";
+ if(C.routeSolver(s.worlds,s.l.qs).cost>s.money){s.done=true;s.success=false;s.msg="Kalan bütçeyle garantili rota yok. Daha az veya farklı bilgi edinmeyi dene.";}render();
+}
+function commitRoute(i){const s=state;if(s.done)return;const max=Math.max(...s.worlds.map(w=>w[i]));s.done=true;s.success=max<=s.money;s.msg=s.success?`Garantili rota! Gerçek maliyet ${s.l.actual[i]}, en kötü maliyet ${max}, kalan ${s.money-max}.`:"Bir olasılıkta bütçe aşılıyor; şansa dayanmak yeterli değil.";if(s.success)finish("route",!s.assist);render();}
+function newClaim(){const s=state,r=C.rng((seed+Math.imul(s.round+1,92821))>>>0);s.actual=r()<.5?0:1;s.demand=r()<.5?0:1;s.claim=null;s.phase="pass-claim";}
+const sym=i=>i===0?"Çember ●":"Üçgen ▲",pname=i=>"Oyuncu "+(i+1);
+function renderBluff(){
+ const s=state,claimant=s.round%2,auditor=1-claimant;
+ let body="";
+ if(s.done)body=`<div class="pass"><h2>${s.scores[0]===s.scores[1]?"Berabere":pname(s.scores[0]>s.scores[1]?0:1)+" kazandı"}</h2><p>8 tur tamamlandı. Yeni tohumla farklı iddialar dene.</p>${btn("Yeni karşılaşma","shuffle","primary")}</div>`;
+ else if(s.phase==="pass-claim")body=`<div class="pass"><h2>Cihazı ${pname(claimant)} alsın</h2><p>Diğer oyuncu ekrana bakmasın.</p>${btn("Gizli simgeyi aç","claim-view","primary")}</div>`;
+ else if(s.phase==="claim")body=`<h2>Gizli simgen: ${sym(s.actual)}</h2><p>Talep edilen simge ${sym(s.demand)}: 3 puan. Diğer simge: 1 puan. Doğru söyleyebilir veya oyundaki iddianı değiştirebilirsin.</p><div class="actions">${btn("Çember olduğunu iddia et","claim:0","primary")}${btn("Üçgen olduğunu iddia et","claim:1","primary")}</div>`;
+ else if(s.phase==="pass-audit")body=`<div class="pass"><h2>Cihazı ${pname(auditor)} alsın</h2><p>Gizli simge saklandı.</p>${btn("İddiayı göster","audit-view","primary")}</div>`;
+ else if(s.phase==="audit")body=`<h2>İddia: ${sym(s.claim)}</h2><p>Talep: ${sym(s.demand)}. Kalan denetim hakkın: ${s.audits[auditor]}.</p><div class="actions">${btn("Kabul et","verdict:0","primary")}${btn("Denetle","verdict:1","",s.audits[auditor]===0)}</div>`;
+ else{const h=s.history.at(-1);body=`<h2>${h.truth?"Doğru iddia":"Blöf"} · ${h.inspected?"Denetlendi":"Kabul edildi"}</h2><p>Gerçek: ${sym(h.actual)}. İddia: ${sym(h.claim)}. İddia sahibi ${h.delta[0]>=0?"+":""}${h.delta[0]}, denetçi ${h.delta[1]>=0?"+":""}${h.delta[1]} puan.</p>${btn(s.round===7?"Sonucu gör":"Sonraki tur","advance","primary")}`;}
+ app.innerHTML=`<section class="panel controls"><div><label>Karşılaşma</label><strong>8 tur · Roller dönüşümlü</strong></div><div class="seed">${seedControl()}</div></section><section class="panel"><div class="scoreboard">${s.scores.map((v,i)=>`<div><span>${pname(i)}</span><strong>${v}</strong><small>${s.audits[i]} denetim</small></div>`).join("")}</div><div class="statusline"><span class="pill">Tur ${Math.min(s.round+1,8)} / 8</span></div>${body}</section><section class="panel compact"><h2>Oyun kuralları</h2><table><thead><tr><th></th><th>Kabul</th><th>Denetim</th></tr></thead><tbody><tr><th>Doğru</th><td>Değer / +1</td><td>Değer+1 / −1</td></tr><tr><th>Blöf</th><td>Değer / −2</td><td>−1 / +2</td></tr></tbody></table><p class="small">Puanlar iddia sahibi / denetçi sırasındadır. Gerçek para veya bahis yok. İddia sonuçları her tur açılır; önceki turlara göre karar verebilirsin.</p><details><summary>Geçmiş turlar (${s.history.length})</summary>${s.history.map((h,i)=>`<p>${i+1}. ${pname(i%2)} · ${sym(h.claim)} · ${h.truth?"doğru":"blöf"} · ${h.inspected?"denetim":"kabul"}</p>`).join("")}</details></section>`;
+}
+function verdict(inspected){const s=state;if(s.phase!=="audit")return;let a=s.round%2,b=1-a;if(inspected&&s.audits[b]<=0)return;if(inspected)s.audits[b]--;let delta=C.resolveClaim(s.actual,s.claim,s.demand,inspected);s.scores[a]+=delta[0];s.scores[b]+=delta[1];s.history.push({truth:s.actual===s.claim,actual:s.actual,claim:s.claim,inspected,delta});s.phase="result";render();}
+function renderGraph(){const s=state,g=s.g,phase=s.placed.every(x=>x===g.pieces)?"move":"place",p=s.turn;
+ const lines=g.edges.map(([i,j])=>`<line x1="${g.nodes[i].x}" y1="${g.nodes[i].y}" x2="${g.nodes[j].x}" y2="${g.nodes[j].y}" stroke="#719795" stroke-width=".6"/>`).join("");
+ const claims=g.lines.map((l,i)=>s.claimed.has(i)?`<polyline points="${l.map(j=>g.nodes[j].x+","+g.nodes[j].y).join(" ")}" stroke="${s.owner[i]===0?"#56e0bf":"#f3b764"}" stroke-width="1.2" fill="none" opacity=".8"/>`:"").join("");
+ app.innerHTML=`<section class="panel controls"><div><label>Tahta topolojisi</label><select id="graph-kind">${[["two","2 kare halka"],["three","3 kare halka"],["four","4 kare halka"],["hex","3 altıgen halka"],["grid","4×4 kafes"]].map(([k,v])=>`<option value="${k}" ${k===s.kind?"selected":""}>${v}</option>`).join("")}</select></div><div class="actions">${btn("Yeni karşılaşma","reset","primary")}</div></section><section class="panel"><div class="scoreboard">${s.points.map((v,i)=>`<div><span><i class="chip ${i?"light":"dark"}">${i?"●":"◆"}</i> ${pname(i)}</span><strong>${v}</strong><small>${s.placed[i]} / ${g.pieces} taş</small></div>`).join("")}</div><div class="statusline"><span class="pill">${g.nodes.length} düğüm · ${g.lines.length} hat</span><strong>${s.done?"Oyun bitti":pname(p)+" · "+(phase==="place"?"Yerleştir":"Hareket")}</strong></div>
+ <div class="graph" role="group" aria-label="Bağlantı tahtası"><svg viewBox="0 0 100 100" aria-hidden="true">${lines}${claims}</svg>${g.nodes.map((n,i)=>{let owner=s.board[i],allowed=!s.done&&(phase==="place"?owner<0:(owner===p||s.selected>=0&&owner<0&&g.adj[s.selected].includes(i)));return `<button class="node ${owner===0?"p0":owner===1?"p1":""} ${s.selected===i?"marked":""}" style="--x:${n.x}%;--y:${n.y}%" data-action="node:${i}" aria-label="Düğüm ${i+1} ${owner<0?"boş":pname(owner)}" ${allowed?"":"disabled"}>${owner===0?"◆":owner===1?"●":"·"}</button>`}).join("")}</div><div class="notice ${s.done?"success":""}" role="status">${esc(s.msg)}</div><p class="small">Hareket aşaması: ${s.moves} / 20 tur · Kullanılmamış hat: ${g.lines.length-s.claimed.size}</p><div class="actions">${btn("Pas","pass","",s.done||phase!=="move"||hasMove(s))}</div></section><section class="panel compact"><h2>Hedef</h2><p>Önce taşları yerleştir; sonra bağlı boş düğüme taşı. Üç taş düz bir hat oluşturursa o hat bir defa puan verir. Taş alınmaz; aynı hat tekrar puan vermez. 20 hareket turu, tüm hatlar veya iki ardışık zorunlu pas sonunda en yüksek puan kazanır. Bu yeni kural modeli, geleneksel dokuz taşın kopyası değildir.</p></section>`;
+}
+function hasMove(s){return s.board.some((v,i)=>v===s.turn&&s.g.adj[i].some(j=>s.board[j]<0));}
+function graphEnd(s){s.done=true;saved.matches.graph=(saved.matches.graph||0)+1;save();s.msg=s.points[0]===s.points[1]?"Berabere!":pname(s.points[0]>s.points[1]?0:1)+" kazandı.";}
+function afterNode(s,moving){const p=s.turn,got=C.newLineClaims(s.g,s.board,p,s.claimed);for(const k of got){s.claimed.add(k);s.owner[k]=p;s.points[p]++;}s.passes=0;s.selected=-1;if(moving)s.moves++;s.turn=1-p;s.msg=got.length?pname(p)+" "+got.length+" yeni hat kurdu!":pname(s.turn)+" sırası.";
+ if(s.moves>=20||s.claimed.size===s.g.lines.length)graphEnd(s);else if(s.placed.every(x=>x===s.g.pieces)&&!hasMove(s))s.msg=pname(s.turn)+" için yasal hareket yok: pas geç.";render();}
+function node(i){const s=state,p=s.turn;if(s.done)return;const moving=s.placed.every(x=>x===s.g.pieces);if(!moving){if(s.board[i]!==-1||s.placed[p]>=s.g.pieces)return;s.board[i]=p;s.placed[p]++;afterNode(s,false);return;}
+ if(s.board[i]===p){s.selected=i;s.msg="Bağlı boş düğümlerden birini seç.";render();return;}if(s.selected<0||s.board[i]!==-1||!s.g.adj[s.selected].includes(i))return;s.board[s.selected]=-1;s.board[i]=p;afterNode(s,true);}
+app.addEventListener("change",e=>{if(e.target.id==="graph-kind"){reset();}});
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-action]");if(!b||b.disabled)return;const [a,v]=b.dataset.action.split(":");if(a==="mode")return switchMode(v);if(a==="stage"){stage=+v;return reset();}if(a==="reset")return reset();if(a==="next"){stage++;return reset();}if(a==="apply"){let val=Number($("seed")?.value);if(Number.isFinite(val)&&val>=1){seed=(Math.floor(val)>>>0)||1;reset();}return;}if(a==="shuffle"){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return reset();}
+ if(mode==="extract"){if(a==="remove")return remove(+v);if(a==="scan"){state.scan=true;state.msg="Gizli taşın mevcut rengi açıldı. Dört çıkarma için sıranı planla.";render();}if(a==="hint"){state.assist=true;let h=C.hintExtraction(state.level,state.occ,state.dark);state.hint=h?.[0]??-1;state.msg=h?.length?"Bir sonraki güvenli taş işaretlendi.":"Bu durumdan hedefe ulaşılamıyor; tekrar başla.";render();}}
+ if(mode==="route"){if(a==="query")return query(v);if(a==="commit")return commitRoute(+v);if(a==="routehint"){state.assist=true;const best=C.routeSolver(state.worlds,state.l.qs),L=i=>String.fromCharCode(65+i);state.msg=best.type==="route"?`Rota ${L(best.i)} garantili olabilir.`:best.q.type==="reveal"?`${L(best.q.i)} maliyetini öğrenmeyi dene.`:`${L(best.q.i)} ile ${L(best.q.j)} maliyetini karşılaştır.`;render();}}
+ if(mode==="bluff"){if(a==="claim-view"&&state.phase==="pass-claim"){state.phase="claim";render();}if(a==="claim"&&state.phase==="claim"){state.claim=+v;state.phase="pass-audit";render();}if(a==="audit-view"&&state.phase==="pass-audit"){state.phase="audit";render();}if(a==="verdict")verdict(v==="1");if(a==="advance"&&state.phase==="result"){if(state.round===7){state.done=true;saved.matches.bluff=(saved.matches.bluff||0)+1;save();render();}else{state.round++;newClaim();render();}}}
+ if(mode==="graph"){if(a==="node")return node(+v);if(a==="pass"&&!hasMove(state)&&!state.done){state.selected=-1;state.passes++;state.moves++;state.turn=1-state.turn;state.msg=pname(state.turn)+" sırası.";if(state.passes>=2||state.moves>=20)graphEnd(state);render();}}
+});
+reset();
+})();
+</script></body></html>

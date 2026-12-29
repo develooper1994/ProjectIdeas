@@ -6,6 +6,10 @@ Boxed games are a separate research branch; not all are traditional children's g
 
 ![Board-game mechanic map](../assets/board_mechanic_map.svg)
 
+## Supplementary economic and social research
+
+[Monopoly / Hepsi Benim, ownership, liquidity, negotiation, deception and verification](economy_and_bluff.md) expands the original B01–B40 taxonomy with B41–B52. Hepsi Benim is a secondary-source lead, not a reconstructed ruleset.
+
 ## Research coverage
 
 | Source | Purpose |

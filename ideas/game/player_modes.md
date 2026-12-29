@@ -147,3 +147,9 @@ P2 / review candidates: [F02.04](traditional_games/family_discovery.md) · [F04.
 ## Coverage note
 
 The [earlier D01–D20 family prioritization](traditional_games/digital_game_priorities.md) remains a separate family-level screening over the regional catalog: source player counts and digital modes have not been verified for all its underlying games. Do not infer the mode of every regional occurrence from a family label. Add verified per-game metadata incrementally instead of inventing missing counts.
+
+## Subsequent additions (not included in the older 103-row counts)
+
+- [B41–B52 economy and bluff extensions](board_games/economy_and_bluff.md) include row-level proposed modes.
+- [S/V science and videogame minigame leads](mechanics/inspiration_sources.md) include first modes.
+- [Playable research](mechanics/prototypes/README.md): solo extraction and paid certainty; two local humans Claim Market and Graph Line Relay. 3+ remains a research branch, not a supported prototype mode.

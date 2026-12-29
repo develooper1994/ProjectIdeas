@@ -54,3 +54,7 @@ Digital modes (1, 2, 3+) are hypotheses, not the published game's original playe
 ## Boundaries
 
 No modern commercial game is a classic-mode implementation target. Use generic decision mechanics as inputs for original rules, objectives, components, visual language and progression. For historical games verify the rules and rights status of the specific source; independently render the board and pieces. Even familiar mechanics need a meaningful differentiator and player testing before investing.
+
+## B41–B52: economic and social extensions
+
+See [economic and bluff mechanics](economy_and_bluff.md) for the first-class extensions and sources. These supplement, rather than silently change, the original 40-family snapshot.

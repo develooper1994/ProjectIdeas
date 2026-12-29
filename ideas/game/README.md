@@ -12,6 +12,8 @@
 
 **Cross-catalog:** [Player-mode filters (solo / two / 3+)](player_modes.md) · [Research workflow](research_workflow.md)
 
+**Playable research:** [Standalone HTML experiments](mechanics/prototypes/README.md) · [Scalable progression](mechanics/progression_and_topology.md) · [Science and minigame inspiration](mechanics/inspiration_sources.md) · [Economic and bluff families](board_games/economy_and_bluff.md)
+
 ## Visual catalogs
 
 [![Small game concepts](assets/small_game_concepts.svg)](small_games/README.md)

@@ -6,7 +6,14 @@
 
 ![Generated mechanics — schematic examples](../assets/generated_mechanics_batch01.svg)
 
-## Current depth study
+## Playable experiments and new inputs
+
+- [Four offline playable experiments](prototypes/README.md): extraction, paid certainty, local bluff match and scalable graph duel. Test before investing in production.
+- [Scalable progression and topology](progression_and_topology.md): shape, rules, difficulty, goals and achievements.
+- [Science and videogame minigames](inspiration_sources.md): interdisciplinary S/V mechanic leads.
+- [Economy and deception research](../board_games/economy_and_bluff.md): Monopoly, Hepsi Benim lead, ownership, negotiation and bluff mechanisms.
+
+## Previous depth study
 
 - [Depth, level yield and replayability](depth_study.md): bounded batch checks expose both strong candidates and weak rules; A34 and A32 now lead solo research.
 - [Mechanic combinations](mechanic_combinations.md): C01 Paid Extraction and C02 Dissent Protocol with original diagrams and verified small decision witnesses.
