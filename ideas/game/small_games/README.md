@@ -37,6 +37,10 @@ Independent, small games organized by core player activity rather than theme. Pr
 
 See the [shared action runner design](action_runner/README.md) for a theme-independent mechanic family, swipe controls, variable pacing, relative-motion encounters and prototype requirements. Both examples are discussion drafts, not implemented. Additional candidate settings: forest canopy (original primate or vine traveler), underwater, water surface and space. See [moving world, grid and settings](action_runner/world_and_settings.md). See [encounters, pacing and sensory design](action_runner/encounters_and_pacing.md).
 
+## Parked care / observation family
+
+- [Passive Care](passive_care/README.md) — continuous fictional garden, companion or tiny habitat with occasional optional visits. Separate side idea, not prioritized or implemented.
+
 ## Relationships
 
 - Production + inference → G03.

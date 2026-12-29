@@ -10,6 +10,10 @@
 
 - [Five alternative mechanic families](next_prototype_families.md): contact-based control transfer, shared gravity with anchoring, field-guided groups, time-echo teamwork, and changing territory. Each links to a dedicated visual design card, reference gallery and multiple game ideas; these are not implemented prototypes. Motion & Encounter is design-complete for now; its playable prototype remains pending.
 
+## Parked side idea
+
+- [Passive Care](../small_games/passive_care/README.md): persistent virtual garden/companion/habitat, optional brief check-ins; kept outside the current discussion queue.
+
 ## Playable experiments and new inputs
 
 - [Four offline playable experiments](prototypes/README.md): extraction, paid certainty, local bluff match and scalable graph duel. Test before investing in production.
