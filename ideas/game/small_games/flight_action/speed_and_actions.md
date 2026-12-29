@@ -2,13 +2,13 @@
 
 [Concept](README.md) · [Precedents](research.md)
 
-> 2026-12-29 follow-up. Optional design hypotheses, not playtested. All targets and actions are fictional arcade scoring interactions. The [shared runner design](../action_runner/README.md) governs current priorities: rising capped automatic base speed, optional slight speed changes, swipe avoidance first, optional single tap. Earlier boost/throttle/charge proposals are not commitments.
+> 2026-12-29 follow-up. Optional design hypotheses, not playtested. All targets and actions are fictional arcade scoring interactions. The [shared runner design](../action_runner/README.md) governs current priorities: bounded variable automatic base speed with low-pressure recovery intervals, optional slight speed changes, swipe avoidance first, optional single tap. Earlier boost/throttle/charge proposals are not commitments.
 
 ## A third movement dimension
 
 The original 3×3 model discretizes a corridor's horizontal and vertical cross-section (x, y). Add progress along the route (s) and a controllable rate of progress v = ds/dt. Speed is a state variable, not a fourth spatial coordinate. Render the aircraft in continuous 3D regardless of whether steering is discretized. For curved corridors, s follows the local route rather than a fixed world axis.
 
-The extra player decision is **when to arrive**, not just **where to pass**. Timed or moving gates, route forks and optional scoring opportunities can make arrival timing matter. Do not require throttle control; test constant-speed baseline, rising capped base speed, visual-only and slight temporary changes before considering any speed-control input.
+The extra player decision is **when to arrive**, not just **where to pass**. Timed or moving gates, route forks and optional scoring opportunities can make arrival timing matter. Do not require throttle control; test constant-speed baseline, varying bounded base speed and recovery intervals, visual-only and slight temporary changes before considering any speed-control input.
 
 ![Three speed and action hypotheses](../../assets/vector_rift_speed.svg)
 
@@ -32,11 +32,11 @@ Separate presentation from simulation. A moderate, steady progress rate can feel
 
 For fixed preview distance D, time to encounter is approximately T = D/v. Doubling speed halves reaction time if D is unchanged. This is why boosts can make the game suddenly unfair. In boosted mode, expand the preview distance according to speed, reserve an intelligible safe passage, cap duration/acceleration and avoid late surprise obstacles. If the player would have no feasible recovery path at the transition, redesign the sequence or visibly disallow boost before the commitment. Do not move obstacles invisibly or give blanket invulnerability to disguise poor design.
 
-Example optional effect tuning, not specifications: current base speed 1.0×; short burst 1.05×–1.10×. Base speed itself rises gradually to a cap; larger boost or manual brake is deferred. A slower mode may make aiming easier but ought not be universally dominant: some optional gates or chains reward timed arrival, not raw speed. A higher speed should not automatically mean a higher score; reward completed challenges.
+Example optional effect tuning, not specifications: current base speed 1.0×; short burst 1.05×–1.10×. Base speed may rise, hold or fall within a cap; alternate demanding passages with genuine lower-pressure recovery. Larger boosts or manual brake are deferred. A slower mode may make aiming easier but ought not be universally dominant: some optional gates or chains reward timed arrival, not raw speed. A higher speed should not automatically mean a higher score; reward completed challenges.
 
 ## Progressive challenge
 
-1. Swipe avoidance and visually communicate speed; gradually raise baseline speed after initial learning; no target action required.
+1. Swipe avoidance and visually communicate speed; try bounded pace waves and recovery intervals after initial learning; no target action required.
 2. One clearly marked optional pulse target or breakable gate beside an open bypass.
 3. One open straight passage with an optional short burst; no surprise hazard.
 4. A visible timing gate and two sequences with the same spatial layout but different arrival windows.

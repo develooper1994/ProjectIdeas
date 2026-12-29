@@ -14,7 +14,7 @@
 
 **Playable research:** [Standalone HTML experiments](mechanics/prototypes/README.md) · [Scalable progression](mechanics/progression_and_topology.md) · [Science and minigame inspiration](mechanics/inspiration_sources.md) · [Economic and bluff families](board_games/economy_and_bluff.md)
 
-**Action runner family:** [Shared design and current constraints](small_games/action_runner/README.md) · [Vector Rift — arcade canyon flight](small_games/flight_action/README.md) · [Threadtrail — running archer](small_games/archer_runner/README.md).
+**Motion & Encounter family:** [Theme-independent shared design](small_games/action_runner/README.md) · [Vector Rift — arcade canyon flight](small_games/flight_action/README.md) · [Threadtrail — running archer](small_games/archer_runner/README.md) · [Relative motion, tempo and sensory design](small_games/action_runner/encounters_and_pacing.md).
 
 ## Visual catalogs
 

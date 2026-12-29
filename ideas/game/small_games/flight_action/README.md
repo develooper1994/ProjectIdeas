@@ -6,7 +6,7 @@
 
 ## Current design priority
 
-Auto-progress, capped rising base speed, four direction swipes and at most one optional tap are the initial design. Avoidance alone should be rewarding and complete; shooting, focus, boost, speed timing and open pockets are alternatives or follow-up experiments, not required features. See the [shared runner design](../action_runner/README.md), which supersedes earlier control and mechanic preferences.
+Auto-progress, bounded variable base speed with recovery intervals, four direction swipes and at most one optional tap are the initial design. Avoidance alone should be rewarding and complete; shooting, focus, boost, speed timing and open pockets are alternatives or follow-up experiments, not required features. See the [shared runner design](../action_runner/README.md), which supersedes earlier control and mechanic preferences.
 
 ## Core proposal
 
@@ -23,6 +23,10 @@ Pilot a stylized fast fictional aircraft through a twisting valley. Avoid terrai
 | C — Hybrid route / short open pockets | Continue through curved segments, occasionally enter a wider abstract arena or fork where direction and route are more flexible. | Variation without requiring a full-world simulator; optional exploration/short encounter. | Camera transition, controls and level design can double scope; already has genre precedents. |
 
 The 3×3 idea is a **cross-section of the air corridor**, not a mandatory on-screen checkerboard. Think left/center/right × low/mid/high. A separate renderer shows perspective terrain; obstacles have depth and time-to-cross. Logical sectors can grow to 3×2, 4×3, ellipse, irregular openings or a continuous safe region. Increasing cell count is not inherently more fun.
+
+## Relative-motion encounters
+
+Fictional objects may approach, stand still, move alongside, retreat or cross the route. If a marked clearable obstacle is both target and hazard, allow either a readable swipe bypass or an optional tap interaction. A short stylized duel/chase can occur while retaining the same gestures; optional and deferred until the simple avoidance loop works. See [encounters and pacing](../action_runner/encounters_and_pacing.md). No realistic aircraft/drone or weapon systems.
 
 ## Optional experiment: flight and focus
 
@@ -46,7 +50,7 @@ Speed adds an independent timing decision to the two-dimensional corridor cross-
 
 Initial camera: behind the aircraft (third person), portrait first; landscape only if readability requires it. Auto-progress, left/right/up/down swipes across hidden sectors with smooth bank and pitch animation. No joystick, twin-stick, continuous manual drag or required aiming/throttle. Optional tap for one clearly signposted target interaction. Test sector-based control before any alternative. Include reduced-roll preferences and visible, predictable assistance.
 
-The plane banks and climbs visibly, but the controls are an arcade model. Avoid camera roll that hides hazards; use shadows, color-independent outlines and clear depth signals. Terrain is a fictional stylized desert/ice/sci-fi canyon or valley, not a mapped real location. A broad corridor can bend, ascend, descend and branch; flight direction is not always screen-straight. Short freer pockets are later experiments, not required for the first prototype.
+The plane banks and climbs visibly, but the controls are an arcade model. Avoid camera roll that hides hazards; use shadows, color-independent outlines and clear depth signals. Terrain is a fictional stylized desert/ice/sci-fi canyon or valley, not a mapped real location. Start with simple geometric art and original optional musical accompaniment; upgrade visual detail only if needed. A broad corridor can bend, ascend, descend and branch; flight direction is not always screen-straight. Short freer pockets are later experiments, not required for the first prototype.
 
 ## Game mode and progression
 
@@ -60,7 +64,7 @@ The plane banks and climbs visibly, but the controls are an arcade model. Avoid 
 | Variation | Seeded route/encounter challenge, time trial or no-target challenge | Repeat with different objectives or paths. |
 | Later (optional) | Short wide pocket, alternate path, custom shape | Explore bounded freer flight without requiring open-world simulation. |
 
-Single human first, offline. Two-human idea: asynchronous same-seed score challenges or local alternating runs rather than mandatory networking. Multiplayer dogfights are not an MVP requirement. Goal types: finish flight, clean navigation, optional target accuracy, score streak, different routes, short time challenge. Score should reflect skill rather than monotonically rewarding raw time. Offer target-free flight challenges and practice/reset options; no forced grind/unlocks. Avoid real money, biometric monitoring, or live service requirements.
+Single human first, offline. Two-human idea: asynchronous same-seed score challenges or local alternating runs rather than mandatory networking. Brief fictional game-controlled duel/chase encounters are optional; multiplayer dogfights are not an MVP requirement. Goal types: finish flight, clean navigation, optional target accuracy, score streak, different routes, short time challenge. Score should reflect skill rather than monotonically rewarding raw time. Offer target-free flight challenges and practice/reset options; no forced grind/unlocks. Avoid real money, biometric monitoring, or live service requirements.
 
 ## Fair generation and scaling
 
@@ -69,7 +73,7 @@ Use reusable **segments**, each with route curve, corridor shape, obstacle occup
 ## Minimal playable test (not implemented)
 
 1. Generate one curved route or straight segment in an original low-poly fictional valley; third-person camera and primitive shapes.
-2. Implement nine hidden sector positions, four directional swipes, smooth positional interpolation, collisions, reset and avoidance score. Test capped rising base speed after a fixed-speed baseline.
+2. Implement nine hidden sector positions, four directional swipes, smooth positional interpolation, collisions, reset and avoidance score. Test bounded variable pace, with a low-pressure recovery phase, after a fixed-speed baseline.
 3. Add one optional fictional target type and simple tap interaction; measure whether focus or speed is needed at all. Keep game rules independent of specific weapon systems, real-world procedures or realistic damage.
 4. Design 5–10 small hand-authored encounters, including a safe bypass and a tempting optional target; validate reachability and readable preview across the planned speed range.
 5. Compare time-to-first-success, collisions, voluntarily skipped targets, control comfort (including motion sickness), score variation and voluntary replay. Observe human players before choosing the camera/input model.
