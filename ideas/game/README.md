@@ -18,6 +18,8 @@
 
 **Motion & Encounter family:** [Theme-independent shared design](small_games/action_runner/README.md) · [Vector Rift — arcade canyon flight](small_games/flight_action/README.md) · [Threadtrail — running archer](small_games/archer_runner/README.md) · [Relative motion, tempo and sensory design](small_games/action_runner/encounters_and_pacing.md).
 
+**Reference archive:** [Visual and source index](references/README.md) — all indexed research documents, local illustrations and external source links.
+
 ## Visual catalogs
 
 [![Small game concepts](assets/small_game_concepts.svg)](small_games/README.md)

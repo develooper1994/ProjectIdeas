@@ -16,6 +16,12 @@ The aim is to discover compact, worthwhile *original* games by studying mechanis
 | Document | English Markdown, embedded original diagrams or legally usable credited visuals, citations, links, per-mode candidate views, priority. | Validate links, IDs, counts, and avoid double-counting. |
 | Validate | Small prototype only after evidence and design; usability, fun, input clarity, play modes, replay. | Stop if no compelling differentiation. |
 
+## Evidence and visual capture (required)
+
+- Before displaying an external image or research link in conversation, resolve the actual source page and direct image URL when available. Preserve them in the relevant English Markdown document during the same update. Embed the image in the document with a meaningful caption, link to its source, and record the visual purpose and license/status when known. Do not rely on transient chat previews or search result identifiers as the only record.
+- Store original illustrations in the repository's `assets/`, embedded in the related idea document; third-party reference images normally remain remote source links unless license/permission allows local copying. Do not use reference images as production assets. When exact prior chat media cannot be recovered, label replacements accurately; record broken/blocked sources separately rather than claiming they work.
+- Record every research/source link shown to the user with descriptive context. Maintain [the reference archive](references/README.md) by indexing new/changed concept and research docs. Verify relative image paths against the Git tree, distinguish a listed remote URL from a URL independently tested for availability, and do not imply that linked copyright material may be freely reused.
+
 ## Status vocabulary
 
 Indexed → mechanic summarized → rule verified → competitor checked → original concept validated → prototype tested. Unknowns and deferred candidates remain explicit, not deleted.

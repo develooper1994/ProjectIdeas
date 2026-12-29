@@ -12,6 +12,34 @@
 - Keep undo/restart, clear cause/effect animation, color-independent shape/pattern labels, readable large touch targets, 30–180s trial levels as hypotheses, no forced timer where timing is not the core. Challenge metrics are optional move count, clean routes, useful alternate solutions, logical insight.
 - All illustrations below are original abstract sketches, not screens or source-level diagrams; no art, code, music or text from the referenced games is used.
 
+## Third-party reference gallery
+
+The externally hosted images below match the visual subjects shown during the design discussion. The original chat's automatically selected image URLs were not available to recover, so these are newly resolved, traceable references, not verified pixel-identical copies. They remain third-party research references, not game assets or a license grant. They are linked rather than copied into the repository; a remote host may change or block display. Original local diagrams remain available offline.
+
+### Laser networks and connections
+
+[![Laser networks and connections](https://cdn.mos.cms.futurecdn.net/uZkQAraA7yztNAjTEQe4s9.jpg)](https://www.pcgamer.com/if-you-like-metaphysical-nonsense-and-weird-architecture-the-talos-principle-2-should-be-right-up-your-alley/)
+
+Source: [PC Gamer](https://www.pcgamer.com/if-you-like-metaphysical-nonsense-and-weird-architecture-the-talos-principle-2-should-be-right-up-your-alley/) · [Direct image](https://cdn.mos.cms.futurecdn.net/uZkQAraA7yztNAjTEQe4s9.jpg). Observe network readability, junctions and visual contrast; not a source layout to reproduce.
+
+### Color transformations
+
+[![Color transformations](https://estnn.com/app/uploads/2023/11/The-Talos-Principle-2-RGB-converter.webp)](https://estnn.com/the-talos-principle-2-rgb-converter-how-to-use-it/)
+
+Source: [ESTNN](https://estnn.com/the-talos-principle-2-rgb-converter-how-to-use-it/) · [Direct image](https://estnn.com/app/uploads/2023/11/The-Talos-Principle-2-RGB-converter.webp). Observe the distinction between incoming and outgoing signals; create independent symbolic rules.
+
+### Gravity and space
+
+[![Gravity and space](https://cdn.staticneo.com/ew/4/43/Talos_Principle_2_Verdant_Canyon_21.jpg)](https://www.neoseeker.com/the-talos-principle-2/walkthrough/Verdant_Canyon)
+
+Source: [Neoseeker](https://www.neoseeker.com/the-talos-principle-2/walkthrough/Verdant_Canyon) · [Direct image](https://cdn.staticneo.com/ew/4/43/Talos_Principle_2_Verdant_Canyon_21.jpg). Observe spatial orientation and depth; do not reconstruct the room.
+
+### Geometric connections
+
+[![Geometric connections](https://indiegameculture.com/wp-content/uploads/2023/11/the-talos-principle-2-tetromino-puzzles.jpg)](https://indiegameculture.com/guides/the-talos-principle-2-puzzle-design-guide/)
+
+Source: [Indie Game Culture](https://indiegameculture.com/guides/the-talos-principle-2-puzzle-design-guide/) · [Direct image](https://indiegameculture.com/wp-content/uploads/2023/11/the-talos-principle-2-tetromino-puzzles.jpg). Observe the broad idea of shapes connecting routes; derive original geometry and goals.
+
 ## Candidate catalog
 
 ### State, constraints and selective access

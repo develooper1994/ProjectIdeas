@@ -6,6 +6,10 @@ The user's strong interest in the laser puzzles merits a dedicated branch, with 
 
 ![Original beam, crossing, conversion, inversion, storage and radius concepts](../../assets/talos_mechanic_families_2.svg)
 
+## Visual references
+
+The [reference gallery in the spatial puzzle catalog](README.md#third-party-reference-gallery) preserves the four examples shown in discussion, including laser networks and color transformations. The original diagram above illustrates our independent candidates; externally hosted reference screenshots are not game assets.
+
 ## Subfamilies and independent game hypotheses
 
 | Abstract principle | Original candidate or extension | Mobile interaction | Depth / progression |
