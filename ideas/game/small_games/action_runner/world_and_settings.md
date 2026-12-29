@@ -23,6 +23,10 @@ Keep logical positions, collision shapes and the rendered route aligned when the
 
 The user admired the sensation of ground-relative motion in Afterburner Alley ([focused precedent scan](../flight_action/research.md)). Use that as broad sensory inspiration, not a recreation of its content or interface. Same grid, changing world. Start with geometric terrain, silhouette markers and simple lighting; prioritize hazard legibility, stable gestures and optional reduced camera motion.
 
+## World continuity beyond one location
+
+Route geometry must actually change in 3D (curve, climb, descend, bank, branch), not simply translate textures forward. Build connected sets of locations with legible visual transitions: tunnel to valley to open plateau, forest floor to canopy to clearing, underwater cave to reef to deep open water. Preserve local grid and screen-relative swipes through the transition. Use landmarks, sightline changes and near/far parallax to make each region distinguishable. See [experience flow and scene transitions](experience_flow.md).
+
 ## Five difficulty levels and independent settings
 
 Values below are proposals, not tuning specifications. All five levels are selectable; no forced unlock. Difficulty may change normal maximum speed, encounter density, timing and combinations, while preserving feasible swipe sequences.
@@ -37,10 +41,10 @@ Values below are proposals, not tuning specifications. All five levels are selec
 
 - **Difficulty:** selectable 1–5. Each standard difficulty has a finite maximum actual speed, including any temporary effects. Cruise may ramp to that ceiling and hold it.
 - **Recovery intervals:** independent On/Off. When on, the chosen difficulty influences duration, frequency and encounter density. When off, no deliberate low-pressure recovery schedule; natural route transitions and manual pause remain. Default On is a proposed UX choice, not a requirement.
-- **Speed mode:** Standard capped / optional endless acceleration. Standard always enforces the finite speed ceiling. A fixed maximum-speed-from-start profile may be tested separately. Endless acceleration increases requested speed without a gameplay design ceiling, but finite machine precision, frame/input limits and solvability must be validated; end or explicitly bound supported runs if those guarantees cannot be kept. Do not promise physically infinite speed. Keep separate records by mode/difficulty and note recovery setting.
+- **Speed mode:** Standard capped / optional endless acceleration. Standard always enforces the finite speed ceiling. Brief encounter-triggered acceleration, if used, stays below that ceiling; recovery can slow down afterwards. Endless acceleration may continue the increasing speed schedule independently of the changing intensity of encounters. A fixed maximum-speed-from-start profile may be tested separately. Endless acceleration increases requested speed without a gameplay design ceiling, but finite machine precision, frame/input limits and solvability must be validated; end or explicitly bound supported runs if those guarantees cannot be kept. Do not promise physically infinite speed. Keep separate records by mode/difficulty and note recovery setting.
 - **Comfort and audio:** independent controls, not a difficulty penalty.
 
-Recovery primarily means less workload, not deceleration: at maximum cruise speed, an obstacle-light open route, clear view and calmer original music can offer a respite. Keep intensity and speed independent. No hidden changes once the player commits to an encounter.
+Recovery primarily means less workload; a smooth post-event slowdown is an optional expressive beat, not a requirement: at maximum cruise speed, an obstacle-light open route, clear view and calmer original music can offer a respite. Keep intensity and speed independent. No hidden changes once the player commits to an encounter.
 
 ![Original settings and speed mode schematic](../../assets/motion_settings.svg)
 

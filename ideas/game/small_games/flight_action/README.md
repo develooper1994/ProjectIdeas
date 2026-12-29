@@ -26,7 +26,7 @@ The 3×3 idea is a **lateral/vertical cross-section of a rolling route-relative 
 
 ## Moving world illusion
 
-Keep the same logical grid while the world, route and camera move around it. The user admired the sensation of a world passing beneath the craft in Afterburner Alley; take this as broad sensory inspiration, not a reproduction of that game's levels or presentation. Narrow tunnel, curved valley, rising/falling route, open vista and suspended passage can all share exactly the same swipes. See [world movement and settings](../action_runner/world_and_settings.md). Keep visual hazards aligned to logical positions and transitions.
+Keep the same logical grid while the world, route and camera move around it. The user admired the sensation of a world passing beneath the craft in Afterburner Alley; take this as broad sensory inspiration, not a reproduction of that game's levels or presentation. Narrow tunnel, curved valley, rising/falling route, open vista and suspended passage can all share exactly the same swipes. See [world movement and settings](../action_runner/world_and_settings.md). Keep visual hazards aligned to logical positions and transitions. Actual route curvature and elevation, landmarks and connected changes of location should prevent an endlessly straight or single-canyon impression. A short fictional chase/duel can create an automatic bounded acceleration beat, followed by calmer travel and optional speed easing. See [experience flow](../action_runner/experience_flow.md).
 
 ## Relative-motion encounters
 

@@ -38,7 +38,9 @@ Start with short scripted one-on-one game encounters against a simple fictional 
 
 ## 3. Pacing: excitement, breathing room, mastery
 
-**Current design (2026-12-30):** five selectable difficulties, independently optional recovery, finite maximum speed for normal play, and a distinct endless-acceleration challenge. Recovery can occur at maximum cruise speed by reducing encounter workload. See [world movement and settings](world_and_settings.md) for authoritative rules.
+A core objective is avoiding the feeling of straight-line travel, one location or repeated emotional tempo even when inputs stay the same. See [experience flow and scene transitions](experience_flow.md). A brief fictional duel/chase can trigger a bounded automatic acceleration when there is headroom, then a smooth slowdown as danger subsides if recovery is enabled. At the standard cap use visual/musical intensity and relative encounter motion rather than exceeding it. Surprise the player with a new event, not an unavoidable late collision.
+
+**Current design (2026-12-30):** five selectable difficulties, independently optional recovery, finite maximum speed for normal play, and a distinct endless-acceleration challenge. Recovery can occur at maximum cruise speed by reducing encounter workload or include a smooth post-encounter decrease in speed. See [world movement and settings](world_and_settings.md) for authoritative rules.
 
 Do not confuse continuous motion with continuously increasing speed. Separate four axes:
 

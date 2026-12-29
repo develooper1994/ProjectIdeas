@@ -10,13 +10,14 @@
 - **Avoidance is a complete skill, not merely failure prevention.** Surviving, clean runs, precise passages, alternative safe routes and optional near-miss challenges can score without any attacks. Do not force hits to earn speed, advance or compete. An avoidance-only run can finish and enjoy meaningful goals. Compare separate mastery records rather than making target-heavy play universally optimal.
 - **Configurable tempo.** Five selectable difficulty levels; recovery is an independent on/off setting with frequency, duration and encounter density scaled by difficulty. Every standard mode has a finite maximum actual speed (including temporary effects); recovery may occur at that maximum by reducing encounter workload. A distinct optional endless-acceleration mode has no gameplay design cap, subject to validated implementation limits. Pause is always available.
 - **Relative-motion encounters.** A moving, stationary or withdrawing fictional object can be an obstacle, an optional target, or both. Avoidance and optional hit interactions must be distinct satisfying choices. A short stylized duel/chase encounter is a candidate in any theme; no realistic weapon or combat simulation.
+- **Changing experience, same controls.** Avoid the impression of a straight route, a single place, or a mechanically repeating rhythm. Let changes of heading/altitude, narrow/open spaces, regions, encounters, speed, music and lighting shape distinct emotional beats. See [experience flow and scene transitions](experience_flow.md). The grid and gestures remain stable.
 - **Depth without complexity.** Change route layouts, passable openings, timing and optional goals independently. Add mechanics only if they make the simple loop better. Keep camera readable while showing fluid character or aircraft animation.
 - **Original games.** Draw inspiration from broad genre interactions, not named games' worlds, characters, UI, levels, music or art. Derived games can share a design grammar without becoming identical reskins.
 - **Playable offline first**, single player. Optional same-seed score challenges for two or more players later. No mandatory network or progression grind.
 
 ![Original schematic of example motion models and changing tempo](../../assets/action_runner_family.svg)
 
-See [world movement and settings](world_and_settings.md) for the hidden grid, five difficulty levels, recovery toggle and speed modes; [encounters, pace and sensory design](encounters_and_pacing.md) covers encounter and audiovisual design.
+See [experience flow](experience_flow.md) for varied route geometry, region transitions and intensity arcs; [world movement and settings](world_and_settings.md) for the hidden grid, five difficulty levels, recovery toggle and speed modes; [encounters, pace and sensory design](encounters_and_pacing.md) covers encounter and audiovisual design.
 
 ## Derivation across environments
 
@@ -50,7 +51,7 @@ Gesture semantics must stay predictable. For the archer, prefer a dedicated upwa
 
 ## Speed and pacing model
 
-In normal mode a finite maximum speed v_cap(d) is defined for every difficulty d = 1–5. Actual speed (including temporary effects) cannot exceed it. Cruise may ramp to and hold the cap. Recovery, when selected, primarily reduces encounter density while speed can remain at the cap. Optional endless acceleration omits the gameplay design cap, with practical numeric, performance and reachable-path constraints. Compare fixed maximum speed as an optional challenge. Speed and encounter intensity are independent. See [world and settings](world_and_settings.md).
+In normal mode a finite maximum speed v_cap(d) is defined for every difficulty d = 1–5. Actual speed (including temporary effects) cannot exceed it. Cruise may ramp to and hold the cap. Recovery, when selected, primarily reduces encounter density and can also smoothly reduce actual speed after a brief high-intensity encounter; speed may alternatively remain at the cap. A short fictional chase/duel may increase speed if headroom exists; at the cap communicate escalation via relative motion, workload and presentation instead. Optional endless acceleration omits the gameplay design cap, with practical numeric, performance and reachable-path constraints. Compare fixed maximum speed as an optional challenge. Speed and encounter intensity are independent. See [world and settings](world_and_settings.md).
 
 At higher speed, reveal hazards farther ahead, preserve time-to-react and validate that every challenge has a feasible swipe sequence. No surprise obstacles, no unavoidable failures. Tune lane transition times, readable previews and encounter density together. Speed alone is not enough to sustain progression.
 
