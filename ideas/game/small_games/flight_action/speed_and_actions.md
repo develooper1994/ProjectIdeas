@@ -2,7 +2,7 @@
 
 [Concept](README.md) · [Precedents](research.md)
 
-> 2026-12-29 follow-up. Optional design hypotheses, not playtested. All targets and actions are fictional arcade scoring interactions. The [shared runner design](../action_runner/README.md) governs current priorities: capped automatic base speed, five difficulty levels, independently optional recovery and a separate endless-acceleration challenge, optional slight speed changes, swipe avoidance first, optional single tap. Earlier boost/throttle/charge proposals are not commitments.
+> 2026-12-29 follow-up. Optional design hypotheses, not playtested. All targets and actions are fictional arcade scoring interactions. The [shared runner design](../action_runner/README.md) governs current priorities: capped automatic base speed, five difficulty levels, independently optional recovery and an optional internal acceleration stress test (not a player mode), optional slight speed changes, swipe avoidance first, optional single tap. Earlier boost/throttle/charge proposals are not commitments.
 
 ## A third movement dimension
 
@@ -32,7 +32,7 @@ Separate presentation from simulation. A moderate, steady progress rate can feel
 
 For fixed preview distance D, time to encounter is approximately T = D/v. Doubling speed halves reaction time if D is unchanged. This is why boosts can make the game suddenly unfair. In boosted mode, expand the preview distance according to speed, reserve an intelligible safe passage, cap duration/acceleration and avoid late surprise obstacles. If the player would have no feasible recovery path at the transition, redesign the sequence or visibly disallow boost before the commitment. Do not move obstacles invisibly or give blanket invulnerability to disguise poor design.
 
-Example optional effect tuning, not specifications: current base speed 1.0×; short burst 1.05×–1.10×. Normal mode always has a finite cap including temporary effects. Base speed may ramp to and hold it; recovery is optional and can lower encounter density without slowing down. Endless acceleration is a distinct challenge. Larger boosts or manual brake are deferred. A slower mode may make aiming easier but ought not be universally dominant: some optional gates or chains reward timed arrival, not raw speed. A higher speed should not automatically mean a higher score; reward completed challenges.
+Example optional effect tuning, not specifications: current base speed 1.0×; short burst 1.05×–1.10×. Normal mode always has a finite cap including temporary effects. Base speed may ramp to and hold it; recovery is optional and can lower encounter density without slowing down. Acceleration beyond the playable range is an internal hardware/engine stress test only; it is bounded by documented device and runtime limits. Larger boosts or manual brake are deferred. A slower mode may make aiming easier but ought not be universally dominant: some optional gates or chains reward timed arrival, not raw speed. A higher speed should not automatically mean a higher score; reward completed challenges.
 
 ## Progressive challenge
 

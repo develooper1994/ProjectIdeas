@@ -6,7 +6,7 @@
 
 ## Current design priority
 
-Auto-progress, difficulty-specific speed cap in standard mode, optional recovery, separate endless-acceleration challenge, four direction swipes and at most one optional tap are the initial design. Avoidance alone should be rewarding and complete; shooting, focus, boost, speed timing and open pockets are alternatives or follow-up experiments, not required features. See the [shared runner design](../action_runner/README.md), which supersedes earlier control and mechanic preferences.
+Auto-progress, difficulty-specific finite speed caps in every player run, optional recovery, four direction swipes and at most one optional tap are the initial design. Avoidance alone should be rewarding and complete; shooting, focus, boost, speed timing and open pockets are alternatives or follow-up experiments, not required features. See the [shared runner design](../action_runner/README.md), which supersedes earlier control and mechanic preferences.
 
 ## Core proposal
 

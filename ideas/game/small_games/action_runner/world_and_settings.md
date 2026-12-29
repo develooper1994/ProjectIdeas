@@ -41,12 +41,12 @@ Values below are proposals, not tuning specifications. All five levels are selec
 
 - **Difficulty:** selectable 1–5. Each standard difficulty has a finite maximum actual speed, including any temporary effects. Cruise may ramp to that ceiling and hold it.
 - **Recovery intervals:** independent On/Off. When on, the chosen difficulty influences duration, frequency and encounter density. When off, no deliberate low-pressure recovery schedule; natural route transitions and manual pause remain. Default On is a proposed UX choice, not a requirement.
-- **Speed mode:** Standard capped / optional endless acceleration. Standard always enforces the finite speed ceiling. Brief encounter-triggered acceleration, if used, stays below that ceiling; recovery can slow down afterwards. Endless acceleration may continue the increasing speed schedule independently of the changing intensity of encounters. A fixed maximum-speed-from-start profile may be tested separately. Endless acceleration increases requested speed without a gameplay design ceiling, but finite machine precision, frame/input limits and solvability must be validated; end or explicitly bound supported runs if those guarantees cannot be kept. Do not promise physically infinite speed. Keep separate records by mode/difficulty and note recovery setting.
+- **Playable speed:** always finite and capped for each difficulty, including encounter-triggered acceleration. Recovery can slow down afterwards. A fixed maximum-speed-from-start preset may be tested at a finite playable cap. No public endless acceleration mode, option, leaderboard or requirement. The former endless-acceleration idea is a developer-only stress test: sweep requested speed over a bounded range and stop at measured device/engine limits. It may be abandoned if not informative. See [prototype validation](prototype_validation.md). Record normal scores by difficulty and recovery setting.
 - **Comfort and audio:** independent controls, not a difficulty penalty.
 
 Recovery primarily means less workload; a smooth post-event slowdown is an optional expressive beat, not a requirement: at maximum cruise speed, an obstacle-light open route, clear view and calmer original music can offer a respite. Keep intensity and speed independent. No hidden changes once the player commits to an encounter.
 
-![Original settings and speed mode schematic](../../assets/motion_settings.svg)
+![Original player settings and separate internal stress-test schematic](../../assets/motion_settings.svg)
 
 ## Forest candidate
 
@@ -58,7 +58,7 @@ An original agile primate or vine-swinging traveler moves through trunks, underg
 2. Same inputs and equivalent encounter layout in straight tunnel, curved valley, ascent/descent and broad open vista; test whether the perceived movement and height differ without confusing controls.
 3. Check reachable transitions, visual warning time, motion comfort and reduced-motion option.
 4. Test five profiles, each with finite speed cap, and recovery on/off. Compare unchanged speed with optional easing; verify standard cap is never exceeded.
-5. Test endless acceleration separately; expand lookahead or adjust future encounter spacing to preserve feasible input windows. Verify device performance and supported speed bounds.
+5. If useful, run an internal acceleration stress sweep, separate from human play. Bound it by tested hardware, timing, streaming, precision and stability limits; stop when thresholds fail. Do not tune normal encounters around unplayable speeds.
 6. Specialize forest or flight only after the core is enjoyable. Add optional original audio and target/route actions afterward; do not build a universal engine first.
 
 No final speed values, grid size beyond the initial example, forest character, implementation API or timings are prescribed. Playtests remain necessary.
