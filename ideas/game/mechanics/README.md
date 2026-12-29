@@ -6,7 +6,15 @@
 
 ![Generated mechanics — schematic examples](../assets/generated_mechanics_batch01.svg)
 
-## Current batch
+## Current evidence-based review
+
+- [Precedent and mechanism comparison](mechanic_review.md): 13 candidates and revised dispositions.
+- [Seven refined decision experiments](refined_experiments.md): seven original rule illustrations; solo, duel and three-human modes.
+- [Bounded rule checks](rule_checks.md): four state searches and an information check. Initial priority A32, A34, A07, then A03; multiplayer needs human tests.
+
+Previous heuristic scores are historical, not verified market or playability evidence.
+
+## Initial batch
 
 - 36 candidate mechanisms; 10 provisionally P1.
 - Primary modes: 21 solo, 12 two humans, 3 three or more humans.

@@ -6,6 +6,8 @@
 
 These six cover three different design domains and two primary player-count modes. They are test plans, not implemented games. All rules below are deliberately small, independent designs. A deterministic puzzle must be verified with a solver or manual reachable-state check before publishing levels.
 
+**Current model revisions:** [Refined mechanics](refined_experiments.md) and [bounded checks](rule_checks.md). The original drafts below remain traceable.
+
 ## G07 — Delayed Footprint (solo, grid)
 
 - State: 4×4 grid, player, goal, pending blockers with timers.

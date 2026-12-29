@@ -60,3 +60,7 @@ Examples rejected or deferred before cataloging:
 ## Repeatable generation process
 
 Select two or more mechanics from the existing references, apply one deliberate operator from above, then produce a bounded experiment. Normalize its tuple and compare to existing G-series records; merge near-duplicates and retain variants only when their dominant decision differs. Rank by feedback clarity, strategic tradeoff, low effort and digital advantage. Run a competitor scan and a playtest separately before labeling a candidate successful. The batch is generated once and committed; there is no scheduled task or continuously executing generator.
+
+## Decision fingerprints
+
+Represent a mechanic by what is spent, which state changes, who sees the information, which future choices change, and when a different action is preferable. Compare close precedents by this decision fingerprint rather than graphics or genre. Remove the proposed new rule as an ablation and check whether the solution/behavior changes. See [research comparison](mechanic_review.md) and [bounded rule checks](rule_checks.md). Solvability is not fun.

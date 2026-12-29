@@ -6,6 +6,8 @@
 
 ![Original schematic for six selected mechanics](../assets/generated_mechanics_batch01.svg)
 
+**Later review:** [Internet comparison](mechanic_review.md) and [refined experiments](refined_experiments.md) supersede the earlier priorities while preserving the batch below.
+
 ## Rating and mode legend
 
 - Primary mode: first human-player configuration worth testing. Optional modes are separate rule-design hypotheses, **not** supported features. 1 = solo, 2 = two humans, 3+ = multiple humans. No AI or networking assumed in the first solo prototype.

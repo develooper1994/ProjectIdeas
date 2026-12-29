@@ -30,3 +30,7 @@ Indexed → mechanic summarized → rule verified → competitor checked → ori
 ## Mechanics-first research phase
 
 The [mechanics lab](mechanics/README.md) now takes precedence over collecting additional game names. Use the existing source inventory to generate distinct state/action/constraint combinations, record primary and optional player modes separately, prioritize low-cost tests, then scan competitors and validate before committing to game development. The current 36-mechanic batch and six test plans are documented there.
+
+### Evidence-based refinement
+
+The [mechanics review](mechanics/mechanic_review.md) adds precedent evidence and rule-level checks. Prefer fewer, deeper interactions: compare close examples, define independent consequential decisions, run ablations or bounded searches, visualize actual transitions, and require human tests before game development. Preserve deferred and merged ideas for traceability.
