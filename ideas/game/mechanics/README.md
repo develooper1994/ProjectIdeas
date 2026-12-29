@@ -6,6 +6,10 @@
 
 ![Generated mechanics — schematic examples](../assets/generated_mechanics_batch01.svg)
 
+## New prototype design shortlist
+
+- [Five alternative mechanic families](next_prototype_families.md): contact-based control transfer, shared gravity with anchoring, field-guided groups, time-echo teamwork, and changing territory. These are design cards with scoped precedent research, not implemented prototypes. Motion & Encounter is design-complete for now; its playable prototype remains pending.
+
 ## Playable experiments and new inputs
 
 - [Four offline playable experiments](prototypes/README.md): extraction, paid certainty, local bluff match and scalable graph duel. Test before investing in production.
