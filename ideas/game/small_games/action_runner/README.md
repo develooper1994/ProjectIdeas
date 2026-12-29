@@ -2,13 +2,13 @@
 
 [Small games](../README.md) · [Vector Rift / flight](../flight_action/README.md) · [Threadtrail / archer](../archer_runner/README.md)
 
-> Consolidated design, 2026-12-29. This document defines a theme-independent movement/encounter family, superseding earlier preferences for joystick-like control, mandatory targeting, monotonically increasing speed, large boosts and feature-heavy progression. Aircraft and archer are examples rather than the definition. Working concepts, not a development commitment or proof of originality.
+> Consolidated design, 2026-12-30. This document defines a theme-independent movement/encounter family, superseding earlier preferences for joystick-like control, mandatory targeting, monotonically increasing speed, large boosts and feature-heavy progression. Aircraft and archer are examples rather than the definition. Working concepts, not a development commitment or proof of originality.
 
 ## Design rules
 
-- **Automatic movement, minimal input.** A player should understand movement and avoidance almost immediately. Use discrete swipes and at most one optional action (tap); no virtual joystick, twin-stick, manual crosshair, required throttle or complex combinations.
+- **Automatic movement, minimal input.** A player should understand movement and avoidance almost immediately. Use a small hidden route-relative 3D grid, discrete swipes and at most one optional action (tap); the world and route change around the player; no virtual joystick, twin-stick, manual crosshair, required throttle or complex combinations.
 - **Avoidance is a complete skill, not merely failure prevention.** Surviving, clean runs, precise passages, alternative safe routes and optional near-miss challenges can score without any attacks. Do not force hits to earn speed, advance or compete. An avoidance-only run can finish and enjoy meaningful goals. Compare separate mastery records rather than making target-heavy play universally optimal.
-- **Variable baseline tempo.** Progression may grow in skill and challenge over time, but instantaneous baseline speed and encounter intensity may rise, plateau or fall. Insert genuine low-pressure moving stretches and allow pause/stop. Temporary speed effects are small relative to the current baseline (or presentation only). No mandatory throttle, energy economy or speed meter.
+- **Configurable tempo.** Five selectable difficulty levels; recovery is an independent on/off setting with frequency, duration and encounter density scaled by difficulty. Every standard mode has a finite maximum actual speed (including temporary effects); recovery may occur at that maximum by reducing encounter workload. A distinct optional endless-acceleration mode has no gameplay design cap, subject to validated implementation limits. Pause is always available.
 - **Relative-motion encounters.** A moving, stationary or withdrawing fictional object can be an obstacle, an optional target, or both. Avoidance and optional hit interactions must be distinct satisfying choices. A short stylized duel/chase encounter is a candidate in any theme; no realistic weapon or combat simulation.
 - **Depth without complexity.** Change route layouts, passable openings, timing and optional goals independently. Add mechanics only if they make the simple loop better. Keep camera readable while showing fluid character or aircraft animation.
 - **Original games.** Draw inspiration from broad genre interactions, not named games' worlds, characters, UI, levels, music or art. Derived games can share a design grammar without becoming identical reskins.
@@ -16,13 +16,14 @@
 
 ![Original schematic of example motion models and changing tempo](../../assets/action_runner_family.svg)
 
-See [encounters, pace and sensory design](encounters_and_pacing.md) for the expanded design grammar and prototype sequence.
+See [world movement and settings](world_and_settings.md) for the hidden grid, five difficulty levels, recovery toggle and speed modes; [encounters, pace and sensory design](encounters_and_pacing.md) covers encounter and audiovisual design.
 
 ## Derivation across environments
 
 | Environment / locomotion | Meaningful distinct motion or encounter |
 | --- | --- |
 | Ground runner, animal or wheeled craft | Lanes, jumps, elevation, intersections and route branches |
+| Forest / agile original primate or vine-swinging traveler | Tree trunks, canopy layers, branches and vine transfers, openings into broad vistas |
 | Air / fictional aircraft or flying creature | Altitude, corridor cross-sections, banking and brief arcade chases |
 | Underwater / diver or submersible | Depth, currents, narrow passages and floating/drifting objects |
 | Surface water / boat or aquatic creature | Lateral routes, wave timing, floating obstacles and currents |
@@ -49,7 +50,7 @@ Gesture semantics must stay predictable. For the archer, prefer a dedicated upwa
 
 ## Speed and pacing model
 
-Let v_base(t) be a bounded speed schedule that can rise, hold or fall as the encounter rhythm changes. Actual progress speed may be v(t) = v_base(t) × (1 + δ(t)), where a small, short-lived optional effect δ returns smoothly to zero. For example, 5–10% is an initial test range, **not** a fixed tuning target. A purely visual acceleration effect has δ = 0. Keep speed and encounter density independent: fast open travel can be relaxing, slow densely packed navigation can be demanding. Start with authored low/medium/high and recovery sequences; optionally test a bounded pace director using in-game events (not biometric data), with predictable previews and clear difficulty choice. Avoid cumulative boosts or forced acceleration on success.
+In normal mode a finite maximum speed v_cap(d) is defined for every difficulty d = 1–5. Actual speed (including temporary effects) cannot exceed it. Cruise may ramp to and hold the cap. Recovery, when selected, primarily reduces encounter density while speed can remain at the cap. Optional endless acceleration omits the gameplay design cap, with practical numeric, performance and reachable-path constraints. Compare fixed maximum speed as an optional challenge. Speed and encounter intensity are independent. See [world and settings](world_and_settings.md).
 
 At higher speed, reveal hazards farther ahead, preserve time-to-react and validate that every challenge has a feasible swipe sequence. No surprise obstacles, no unavoidable failures. Tune lane transition times, readable previews and encounter density together. Speed alone is not enough to sustain progression.
 
@@ -69,9 +70,9 @@ Reward completed challenges and survival; do not make aggression, raw speed or r
 ## Prototype order and decision gate
 
 1. Create **two independent tiny prototypes**, each using auto-progress and swipe-only avoidance, fixed low speed first.
-2. Test bounded varying speed and readable anticipation, including low-pressure recovery stretches. If the avoidance loop is not fun alone, repair or discard the idea before adding actions.
+2. Test capped speed and readable anticipation, five levels and independently optional recovery. If the avoidance loop is not fun alone, repair or discard the idea before adding actions.
 3. Introduce one optional tap action and compare with no targets. Add stationary, approaching and retreating fictional objects one at a time with a visible bypass. The player should learn the action without a lengthy tutorial.
-4. For flight, compare camera/animation and shapes before changing control complexity. For archer, test one clearly signposted automatic rope transfer, then an alternate elevated route.
+4. For flight, hold grid control fixed while the world bends, ascends, descends and opens into wide vistas; compare camera and animation. For archer, test one clearly signposted automatic rope transfer, then an alternate elevated route.
 5. Test small speed effects only if they add enjoyment. Compare the same encounter patterns and record collisions, misunderstood gestures, voluntary replays, comfort, target skips and perceived agency.
 6. Test minimal original music with optional calm/intense layers and readable minimal visuals. Add a short abstract duel only if the same inputs remain clear. Then consider procedural generation, missions, progression, additional environments or shared reusable code. Share segment/score logic if useful; do not build a platform first.
 

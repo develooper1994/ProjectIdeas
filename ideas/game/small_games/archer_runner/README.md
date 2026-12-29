@@ -14,7 +14,7 @@ Unlike flight, verticality is **route topology** rather than freely selecting al
 
 ## Controls
 
-- Auto-run with a bounded variable baseline speed and recovery intervals; see the [shared rules](../action_runner/README.md).
+- Auto-run with a difficulty-specific maximum speed and optional recovery intervals; see the [shared rules](../action_runner/README.md).
 - Swipe left/right to move between lane positions. Swipe up to jump, down to slide or drop to an indicated lower route.
 - Optional tap to fire at one clearly highlighted arcade target within the current interaction window; compare assisted selection with simple alignment, no crosshair or manual aim.
 - Later test an upward swipe at a visibly marked anchor to perform a short authored rope transfer to an accessible raised route. If the input is ambiguous, use a separate clearly signaled contextual interaction test or remove the rope.
@@ -33,7 +33,7 @@ Unlike flight, verticality is **route topology** rather than freely selecting al
 
 ## Moving encounters and optional chase
 
-Approaching, stationary and receding fictional objects can be scored or avoided according to marked role. Include a brief stylized runner duel/chase against a fictional avatar only if the same swipes and optional tap remain understandable. Archer is one example of the broader [motion and encounter family](../action_runner/README.md). Other themes are not required to use a bow or ground routes. Start with minimal geometric art and optional original music; see [encounters and pacing](../action_runner/encounters_and_pacing.md).
+Approaching, stationary and receding fictional objects can be scored or avoided according to marked role. Include a brief stylized runner duel/chase against a fictional avatar only if the same swipes and optional tap remain understandable. Archer is one example of the broader [motion and encounter family](../action_runner/README.md). Other themes are not required to use a bow or ground routes. A forest canopy/vine-swinging game with an original character is a candidate variation. Start with minimal geometric art and optional original music; see [encounters and pacing](../action_runner/encounters_and_pacing.md).
 
 ## Progression
 

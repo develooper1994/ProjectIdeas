@@ -6,7 +6,7 @@
 
 ## Current design priority
 
-Auto-progress, bounded variable base speed with recovery intervals, four direction swipes and at most one optional tap are the initial design. Avoidance alone should be rewarding and complete; shooting, focus, boost, speed timing and open pockets are alternatives or follow-up experiments, not required features. See the [shared runner design](../action_runner/README.md), which supersedes earlier control and mechanic preferences.
+Auto-progress, difficulty-specific speed cap in standard mode, optional recovery, separate endless-acceleration challenge, four direction swipes and at most one optional tap are the initial design. Avoidance alone should be rewarding and complete; shooting, focus, boost, speed timing and open pockets are alternatives or follow-up experiments, not required features. See the [shared runner design](../action_runner/README.md), which supersedes earlier control and mechanic preferences.
 
 ## Core proposal
 
@@ -19,10 +19,14 @@ Pilot a stylized fast fictional aircraft through a twisting valley. Avoid terrai
 | Model | Movement | Strength | Risk |
 | --- | --- | --- | --- |
 | A — 3×3 airspace | Nine logical positions across horizontal offset and altitude. Directional swipes move to a neighboring position, with short smooth transitions. | Very small mobile prototype; readable planning and fair obstacle patterns. | Visible tiles and instant snaps may feel like sliding a cursor instead of piloting. |
-| B — Continuous canyon (deferred alternative) | Continuous horizontal and vertical offsets relative to a curved route, limited drift and smooth centering. Invisible logical sectors help generate patterns. | Flight feeling, bank and pitch, meaningful approach trajectories, simple controls. | Needs camera/readability tuning and a reachability validator. |
-| C — Hybrid route / short open pockets | Continue through curved segments, occasionally enter a wider abstract arena or fork where direction and route are more flexible. | Variation without requiring a full-world simulator; optional exploration/short encounter. | Camera transition, controls and level design can double scope; already has genre precedents. |
+| B — Dynamic world / hidden grid (preferred extension) | Same hidden grid and swipes; route and world bend, climb, descend and open into vast scenery. | Convincing motion without extra steering inputs. | Needs readable camera transitions and consistent collision frame. |
+| C — Open vista / fork | Preserve the local grid as walls recede or paths branch into an open environment. | Perceived freedom with meaningful optional route choice. | Keep swipes and branch transitions legible. |
 
-The 3×3 idea is a **cross-section of the air corridor**, not a mandatory on-screen checkerboard. Think left/center/right × low/mid/high. A separate renderer shows perspective terrain; obstacles have depth and time-to-cross. Logical sectors can grow to 3×2, 4×3, ellipse, irregular openings or a continuous safe region. Increasing cell count is not inherently more fun.
+The 3×3 idea is a **lateral/vertical cross-section of a rolling route-relative 3D grid**, not a mandatory on-screen checkerboard. Think left/center/right × low/mid/high. A separate renderer shows perspective terrain; obstacles have depth and time-to-cross. Logical sectors can grow to 3×2, 4×3, ellipse, irregular openings or a continuous safe region. Increasing cell count is not inherently more fun.
+
+## Moving world illusion
+
+Keep the same logical grid while the world, route and camera move around it. The user admired the sensation of a world passing beneath the craft in Afterburner Alley; take this as broad sensory inspiration, not a reproduction of that game's levels or presentation. Narrow tunnel, curved valley, rising/falling route, open vista and suspended passage can all share exactly the same swipes. See [world movement and settings](../action_runner/world_and_settings.md). Keep visual hazards aligned to logical positions and transitions.
 
 ## Relative-motion encounters
 
@@ -50,7 +54,7 @@ Speed adds an independent timing decision to the two-dimensional corridor cross-
 
 Initial camera: behind the aircraft (third person), portrait first; landscape only if readability requires it. Auto-progress, left/right/up/down swipes across hidden sectors with smooth bank and pitch animation. No joystick, twin-stick, continuous manual drag or required aiming/throttle. Optional tap for one clearly signposted target interaction. Test sector-based control before any alternative. Include reduced-roll preferences and visible, predictable assistance.
 
-The plane banks and climbs visibly, but the controls are an arcade model. Avoid camera roll that hides hazards; use shadows, color-independent outlines and clear depth signals. Terrain is a fictional stylized desert/ice/sci-fi canyon or valley, not a mapped real location. Start with simple geometric art and original optional musical accompaniment; upgrade visual detail only if needed. A broad corridor can bend, ascend, descend and branch; flight direction is not always screen-straight. Short freer pockets are later experiments, not required for the first prototype.
+The plane banks and climbs visibly, but the controls are an arcade model. Avoid camera roll that hides hazards; use shadows, color-independent outlines and clear depth signals. Terrain is a fictional stylized desert/ice/sci-fi canyon or valley, not a mapped real location. Start with simple geometric art and original optional musical accompaniment; upgrade visual detail only if needed. A broad corridor can bend, ascend, descend and branch; flight direction is not always screen-straight. Wider/open scenery uses the same local grid. Full free flight is outside the current design.
 
 ## Game mode and progression
 
@@ -73,7 +77,7 @@ Use reusable **segments**, each with route curve, corridor shape, obstacle occup
 ## Minimal playable test (not implemented)
 
 1. Generate one curved route or straight segment in an original low-poly fictional valley; third-person camera and primitive shapes.
-2. Implement nine hidden sector positions, four directional swipes, smooth positional interpolation, collisions, reset and avoidance score. Test bounded variable pace, with a low-pressure recovery phase, after a fixed-speed baseline.
+2. Implement nine hidden sector positions, four directional swipes, smooth positional interpolation, collisions, reset and avoidance score. Test capped speed and optional low-density recovery at the same speed, then five difficulty profiles.
 3. Add one optional fictional target type and simple tap interaction; measure whether focus or speed is needed at all. Keep game rules independent of specific weapon systems, real-world procedures or realistic damage.
 4. Design 5–10 small hand-authored encounters, including a safe bypass and a tempting optional target; validate reachability and readable preview across the planned speed range.
 5. Compare time-to-first-success, collisions, voluntarily skipped targets, control comfort (including motion sickness), score variation and voluntary replay. Observe human players before choosing the camera/input model.
@@ -81,4 +85,4 @@ Use reusable **segments**, each with route curve, corridor shape, obstacle occup
 
 ## Design decision still open
 
-A strict 3×3 runner is fastest to build but risks feeling unlike flight. Full free flight is more expressive but duplicates the scope of established arcade combat and may overwhelm mobile players. **Prototype discrete 3×3 swipes first, rendered as fluid continuous movement. Preserve continuous steering and freer routes as later options only if they remain immediately intuitive.** The differentiator is not canyon shooting alone: close commercial precedents already exist (see research). Test the coupling of route choice, moment-to-moment control and optional target focus rather than adding a long list of combat features. No code or playtest in this concept discussion.
+A strict 3×3 runner is fastest to build but risks feeling unlike flight. Full free flight is more expressive but duplicates the scope of established arcade combat and may overwhelm mobile players. **Prototype discrete 3×3 swipes first, rendered as fluid continuous movement. Keep the grid as the control abstraction while making the world bend, widen, rise and descend.** The differentiator is not canyon shooting alone: close commercial precedents already exist (see research). Test the coupling of route choice, moment-to-moment control and optional target focus rather than adding a long list of combat features. No code or playtest in this concept discussion.

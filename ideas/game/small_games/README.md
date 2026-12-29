@@ -35,7 +35,7 @@ Independent, small games organized by core player activity rather than theme. Pr
 | G08 | [Vector Rift](flight_action/README.md) | Auto-progress fictional flight; swipe through changing airspace, reward avoidance and optional target scoring. | Hidden 3×3 sectors with smooth animation; [research](flight_action/research.md). |
 | G09 | [Threadtrail](archer_runner/README.md) | Auto-running archer: swipe to dodge, optional tap scoring, optional rope transfer to another route level. | Three-lane ground runner, then one optional scoring target and upper route; [research](archer_runner/research.md). |
 
-See the [shared action runner design](action_runner/README.md) for a theme-independent mechanic family, swipe controls, variable pacing, relative-motion encounters and prototype requirements. Both examples are discussion drafts, not implemented. Additional candidate settings: underwater, water surface and space. See [encounters, pacing and sensory design](action_runner/encounters_and_pacing.md).
+See the [shared action runner design](action_runner/README.md) for a theme-independent mechanic family, swipe controls, variable pacing, relative-motion encounters and prototype requirements. Both examples are discussion drafts, not implemented. Additional candidate settings: forest canopy (original primate or vine traveler), underwater, water surface and space. See [moving world, grid and settings](action_runner/world_and_settings.md). See [encounters, pacing and sensory design](action_runner/encounters_and_pacing.md).
 
 ## Relationships
 

@@ -38,18 +38,20 @@ Start with short scripted one-on-one game encounters against a simple fictional 
 
 ## 3. Pacing: excitement, breathing room, mastery
 
+**Current design (2026-12-30):** five selectable difficulties, independently optional recovery, finite maximum speed for normal play, and a distinct endless-acceleration challenge. Recovery can occur at maximum cruise speed by reducing encounter workload. See [world movement and settings](world_and_settings.md) for authoritative rules.
+
 Do not confuse continuous motion with continuously increasing speed. Separate four axes:
 
-- Baseline movement speed: can increase, hold or decrease smoothly.
+- Baseline movement speed: can ramp and hold a difficulty-specific maximum; optional authored profiles may change it within the cap.
 - Encounter density: number and spacing of upcoming hazards or targets.
 - Encounter complexity: route and timing decisions, relative motion, combinations.
 - Sensory intensity: music layers, animation, effects, camera and color.
 
-A high-speed wide empty route may be restful. A slow narrow route may be demanding. Each authored sequence can alternate low-pressure exploration, rising challenge, brief peak and recovery. Recovery is still playable: cruise, admire scenery, pass a simple optional opening or collect low-risk score opportunities. Offer actual pause/quit and short mission endpoints rather than pressuring longer sessions. Comfortable optional replays matter more than session duration alone.
+A high-speed wide empty route may be restful. A slow narrow route may be demanding. With recovery enabled, sequences alternate low-pressure travel, rising challenge, peaks and recovery scheduled according to difficulty. With recovery off, no dedicated recovery schedule; ordinary route transitions and pause remain available. Recovery is still playable: cruise, admire scenery, pass a simple optional opening or collect low-risk score opportunities. Offer actual pause/quit and short mission endpoints rather than pressuring longer sessions. Comfortable optional replays matter more than session duration alone.
 
-Start with authored pace patterns and a capped baseline, not an opaque difficulty system. Later test a lightweight optional director using observable in-game events (clean streaks, collisions in recent segments, repeated failed encounters) to schedule easier or harder **future** segments. Do not change current challenge after the player commits, remove achievements secretly, monitor physiology, or use manipulative retention systems. Let the user choose difficulty and disable adaptation. Preserve a fixed seeded pace for comparable score challenges.
+Start with authored pace patterns and a capped baseline, not an opaque difficulty system. Later test a lightweight optional director using observable in-game events (clean streaks, collisions in recent segments, repeated failed encounters) to schedule easier or harder **future** segments. Do not change current challenge after the player commits, remove achievements secretly, monitor physiology, or use manipulative retention systems. Let the user choose one of five difficulties, toggle recovery independently and disable adaptation. Preserve a fixed seeded pace for comparable score challenges.
 
-Check feasibility and visual warning time across the permitted player and encounter speeds. Reserve a usable path for ordinary avoidance; speed cannot make a challenge physically impossible under the chosen swipe transition model. Test fixed speed, wave-shaped speed, and constant speed with changing encounter density using the same segments. Keep speed effects small and separately adjustable.
+Check feasibility and visual warning time across the permitted player and encounter speeds. Reserve a usable path for ordinary avoidance; speed cannot make a challenge physically impossible under the chosen swipe transition model. Test capped speed and varying encounter density at the same speed with recovery enabled or disabled; compare unlimited acceleration separately. Keep speed effects small and separately adjustable.
 
 ## 4. Original music and sound — design brief
 
@@ -70,10 +72,10 @@ Prototype with geometry, solid/limited palette, silhouette-readable avatar, simp
 1. Generic geometric movement + swipe avoidance, stationary obstacles, fixed cruise.
 2. Add approaching, same-direction/retreating and lateral encounters; ensure fair previews and meaningful no-hit play.
 3. Add one optional tap for fictional target scoring/clearable obstacle.
-4. Add wave-shaped authored tempo plus recovery; measure perceived comfort, fairness, collisions and voluntary replays, not just session length.
+4. Add five profiles with optional recovery at capped speed; measure perceived comfort, fairness, collisions and voluntary replays, not just session length.
 5. Compare optional short duel/chase with normal route segments.
 6. Test original audio loop and simple visuals independently; music can be toggled off without making play inaccessible.
-7. Only then specialize the good core into ground, air, underwater, surface-water or space themes. Do not engineer a universal engine first.
+7. Only then specialize the good core into ground, forest, air, underwater, surface-water or space themes. Do not engineer a universal engine first.
 
 ## Focused design precedents
 
