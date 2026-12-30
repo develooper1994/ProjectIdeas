@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" role="img" aria-label="Traffic shortcut creates a new bottleneck">
+<rect x="0" y="0" width="340" height="190" rx="12" fill="#172b35"/>
+<g stroke="#758e98" stroke-width="12" stroke-linecap="round"><path d="M30 95 L170 35 L310 95 L170 155 Z" fill="none"/></g>
+<path d="M170 35 V155" stroke="#e99b49" stroke-width="9" stroke-dasharray="7 5"/>
+<g transform="translate(55 84) rotate(-23)"><rect x="-9" y="-5" width="18" height="10" rx="3" fill="#f1bd61"/><path d="M2-4 V4" stroke="#715b3c" stroke-width="2"/></g>
+<g transform="translate(77 75) rotate(-23)"><rect x="-9" y="-5" width="18" height="10" rx="3" fill="#f1bd61"/><path d="M2-4 V4" stroke="#715b3c" stroke-width="2"/></g>
+<g transform="translate(99 66) rotate(-23)"><rect x="-9" y="-5" width="18" height="10" rx="3" fill="#f1bd61"/><path d="M2-4 V4" stroke="#715b3c" stroke-width="2"/></g>
+<g transform="translate(121 57) rotate(-23)"><rect x="-9" y="-5" width="18" height="10" rx="3" fill="#f1bd61"/><path d="M2-4 V4" stroke="#715b3c" stroke-width="2"/></g>
+<g transform="translate(143 48) rotate(-23)"><rect x="-9" y="-5" width="18" height="10" rx="3" fill="#f1bd61"/><path d="M2-4 V4" stroke="#715b3c" stroke-width="2"/></g>
+<g transform="translate(185 148) rotate(-23)"><rect x="-9" y="-5" width="18" height="10" rx="3" fill="#f1bd61"/></g>
+<g transform="translate(208 138) rotate(-23)"><rect x="-9" y="-5" width="18" height="10" rx="3" fill="#f1bd61"/></g>
+<g transform="translate(231 128) rotate(-23)"><rect x="-9" y="-5" width="18" height="10" rx="3" fill="#f1bd61"/></g>
+<g transform="translate(254 118) rotate(-23)"><rect x="-9" y="-5" width="18" height="10" rx="3" fill="#f1bd61"/></g>
+<g transform="translate(277 108) rotate(-23)"><rect x="-9" y="-5" width="18" height="10" rx="3" fill="#f1bd61"/></g>
+<circle cx="30" cy="95" r="10" fill="#63c9a4"/><circle cx="310" cy="95" r="10" fill="#63c9a4"/><circle cx="170" cy="35" r="8" fill="#d6e4e9"/><circle cx="170" cy="155" r="8" fill="#d6e4e9"/>
+<g font-family="system-ui,sans-serif"><text x="187" y="99" fill="#ffbe75" font-size="12">Kestirme</text><text x="170" y="179" fill="#c9d9df" font-size="11" text-anchor="middle">Yeni yol, yeni darboğaz oluşturabilir.</text></g></svg>

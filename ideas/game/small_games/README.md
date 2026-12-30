@@ -32,6 +32,10 @@ See [Spatial puzzle lab](../mechanics/talos_inspired/README.md), [laser and sign
 | --- | --- | --- | --- |
 | G07 | Trading Under Uncertainty | Make trades with incomplete, imperfect information; decide how much to spend on evidence before acting. | Fictional goods, order cards, few agents, limited information budget and short rounds. |
 
+## Traffic and network puzzles
+
+- [Traffic Paradox](traffic_paradox/README.md) — G10, mobile-first traffic-flow/route-choice puzzle inspired by the conditional Braess paradox; optional larger simulation branch. [Initial research](traffic_paradox/research.md).
+
 ## Action and dexterity
 
 | ID | Working title | Core loop | Initial experiment |

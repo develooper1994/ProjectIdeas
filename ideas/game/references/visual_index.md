@@ -2,7 +2,7 @@
 
 [Reference archive](README.md) · [External sources](source_links.md)
 
-> Visuals embedded directly in the linked research documents are indexed here for retrieval. 120 image placements: 57 local and 63 external. 43 unique local images and 58 distinct external image URLs. All local image paths were checked against the repository tree. The external image URLs are links to third-party research material, not bundled game assets; availability and licenses are not universally verified.
+> Visuals embedded directly in the linked research documents are indexed here for retrieval. 121 image placements: 58 local and 63 external. 44 unique local images and 58 distinct external image URLs. All local image paths were checked against the repository tree. The external image URLs are links to third-party research material, not bundled game assets; availability and licenses are not universally verified.
 
 ## Local original diagrams and illustrations
 
@@ -51,6 +51,7 @@
 | [assets/vector_rift_focus.svg](../assets/vector_rift_focus.svg) | [small_games/flight_action/README.md](../small_games/flight_action/README.md) |
 | [assets/vector_rift_speed.svg](../assets/vector_rift_speed.svg) | [small_games/flight_action/README.md](../small_games/flight_action/README.md) · [small_games/flight_action/speed_and_actions.md](../small_games/flight_action/speed_and_actions.md) |
 | [assets/winter_slope_grid.svg](../assets/winter_slope_grid.svg) | [small_games/action_runner/winter_sports.md](../small_games/action_runner/winter_sports.md) |
+| [assets/traffic_paradox.svg](../assets/traffic_paradox.svg) | [small_games/traffic_paradox/README.md](../small_games/traffic_paradox/README.md) |
 
 ## External visual references by research document
 

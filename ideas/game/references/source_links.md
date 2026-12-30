@@ -2,7 +2,7 @@
 
 [Reference archive](README.md) · [Game catalog](../README.md) · [Visual references](visual_index.md)
 
-> Inventory of external HTTP(S) URLs present in the 64 existing idea/research Markdown documents after the visual update on 2026-12-30, excluding this generated archive. 569 unique URLs, including remote image files and source pages. Each destination is recorded verbatim with links to the documents containing it. This is a source inventory, not a fresh review of every remote URL, licensing, or availability. Sources stay embedded in their relevant documents; this index is a navigation aid. Update when new references are added.
+> Inventory of external HTTP(S) URLs present in the 66 existing idea/research Markdown documents after the visual update on 2026-12-30, excluding this generated archive. 574 unique URLs, including remote image files and source pages. Each destination is recorded verbatim with links to the documents containing it. This is a source inventory, not a fresh review of every remote URL, licensing, or availability. Sources stay embedded in their relevant documents; this index is a navigation aid. Update when new references are added.
 
 ## aaai.org
 
@@ -139,6 +139,10 @@
 
 - <https://capitalismlab.com/launcher/> — [simulators/cafe_restaurant/README.md](../simulators/cafe_restaurant/README.md)
 
+## captaingames.itch.io
+
+- <https://captaingames.itch.io/freeways> — [small_games/traffic_paradox/research.md](../small_games/traffic_paradox/research.md)
+
 ## cdn-ak.f.st-hatena.com
 
 - <https://cdn-ak.f.st-hatena.com/images/fotolife/j/jo_ji/20221001/20221001181810.jpg> — [simulators/cafe_restaurant/README.md](../simulators/cafe_restaurant/README.md)
@@ -247,6 +251,10 @@
 ## developer.apple.com
 
 - <https://developer.apple.com/app-store/review/guidelines/> — [simulators/engineering/research.md](../simulators/engineering/research.md)
+
+## dinopoloclub.com
+
+- <https://dinopoloclub.com/games/mini-motorways/> — [small_games/traffic_paradox/research.md](../small_games/traffic_paradox/research.md)
 
 ## dl.digra.org
 
@@ -447,6 +455,10 @@
 ## hempuli.itch.io
 
 - <https://hempuli.itch.io/baba> — [mechanics/mechanic_review.md](../mechanics/mechanic_review.md)
+
+## homepage.rub.de
+
+- <https://homepage.rub.de/Dietrich.Braess/Paradox-BNW.pdf#page=1> — [small_games/traffic_paradox/research.md](../small_games/traffic_paradox/research.md)
 
 ## i.etsystatic.com
 
@@ -674,6 +686,7 @@
 
 ## play.google.com
 
+- <https://play.google.com/store/apps/details?id=net.playtouch.trafficmanager> — [small_games/traffic_paradox/research.md](../small_games/traffic_paradox/research.md)
 - <https://play.google.com/store/apps/details?id=com.alexmeckes.herd> — [mechanics/families/pulse_swarm/README.md](../mechanics/families/pulse_swarm/README.md) · [mechanics/next_prototype_families.md](../mechanics/next_prototype_families.md)
 - <https://play.google.com/store/apps/details?id=com.beewist.circuitlogic> — [simulators/engineering/README.md](../simulators/engineering/README.md) · [simulators/engineering/research.md](../simulators/engineering/research.md)
 - <https://play.google.com/store/apps/details?id=com.cgartstudio.skyrush> — [small_games/flight_action/research.md](../small_games/flight_action/research.md)
@@ -903,6 +916,10 @@
 ## stpfriends.org
 
 - <https://stpfriends.org/Documents/JohnDorranceParkProjects/BRTeachGuide_2011.pdf#page=20> — [traditional_games/marbles/README.md](../traditional_games/marbles/README.md)
+
+## supernet.isenberg.umass.edu
+
+- <https://supernet.isenberg.umass.edu/braess/braess-new.html> — [small_games/traffic_paradox/research.md](../small_games/traffic_paradox/research.md)
 
 ## sybogames.com
 

@@ -6,10 +6,10 @@
 
 | Inventory | Count | Access |
 | --- | ---: | --- |
-| Reviewed concept/research Markdown files | 64 | Document map below |
-| Unique external URLs (including direct images) | 569 | [Source link index](source_links.md) |
-| Image placements in the existing documents | 120 | [Visual evidence index](visual_index.md) |
-| Unique local embedded illustrations | 43 | [Local image index](visual_index.md#local-original-diagrams-and-illustrations) |
+| Reviewed concept/research Markdown files | 66 | Document map below |
+| Unique external URLs (including direct images) | 574 | [Source link index](source_links.md) |
+| Image placements in the existing documents | 121 | [Visual evidence index](visual_index.md) |
+| Unique local embedded illustrations | 44 | [Local image index](visual_index.md#local-original-diagrams-and-illustrations) |
 | External image placements | 63 | [External visual list](visual_index.md#external-visual-references-by-research-document) |
 
 Eight recently discussed reference subjects were added to their relevant files: [Talos puzzle gallery](../mechanics/talos_inspired/README.md#third-party-reference-gallery) and [winter sports gallery](../small_games/action_runner/winter_sports.md#visual-reference-gallery). Links shown in earlier discussions that already appeared in files are preserved and indexed here. Not a guarantee that every automatically rendered past chat image is recoverable, identical or still online. External image sources are linked, not duplicated into the project. All local original diagrams remain embedded in the original document.
@@ -68,6 +68,8 @@ Eight recently discussed reference subjects were added to their relevant files: 
 | small_games | [small_games/flight_action/speed_and_actions.md](../small_games/flight_action/speed_and_actions.md) | 0 | 1 |
 | small_games | [small_games/passive_care/README.md](../small_games/passive_care/README.md) | 3 | 1 |
 | small_games | [small_games/research.md](../small_games/research.md) | 14 | 1 |
+| small_games | [small_games/traffic_paradox/README.md](../small_games/traffic_paradox/README.md) | 0 | 1 |
+| small_games | [small_games/traffic_paradox/research.md](../small_games/traffic_paradox/research.md) | 5 | 0 |
 | traditional_games | [traditional_games/README.md](../traditional_games/README.md) | 15 | 7 |
 | traditional_games | [traditional_games/adaptation_design.md](../traditional_games/adaptation_design.md) | 0 | 1 |
 | traditional_games | [traditional_games/archives.md](../traditional_games/archives.md) | 7 | 0 |
