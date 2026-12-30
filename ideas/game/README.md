@@ -18,6 +18,8 @@
 
 **Motion & Encounter family:** [Theme-independent shared design](small_games/action_runner/README.md) · [Vector Rift — arcade canyon flight](small_games/flight_action/README.md) · [Threadtrail — running archer](small_games/archer_runner/README.md) · [Relative motion, tempo and sensory design](small_games/action_runner/encounters_and_pacing.md).
 
+**Optimization research:** [33 problem families and original mini-game directions](mechanics/optimization_lab/README.md) · [Network domains](mechanics/optimization_lab/network_transfer.md) · [Worked examples](mechanics/optimization_lab/worked_examples.md).
+
 **Traffic puzzle:** [Traffic Paradox — autonomous network flow](small_games/traffic_paradox/README.md) · [Initial research](small_games/traffic_paradox/research.md).
 
 **Reference archive:** [Visual and source index](references/README.md) — all indexed research documents, local illustrations and external source links.

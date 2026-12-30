@@ -6,10 +6,10 @@
 
 | Inventory | Count | Access |
 | --- | ---: | --- |
-| Reviewed concept/research Markdown files | 66 | Document map below |
-| Unique external URLs (including direct images) | 574 | [Source link index](source_links.md) |
-| Image placements in the existing documents | 121 | [Visual evidence index](visual_index.md) |
-| Unique local embedded illustrations | 44 | [Local image index](visual_index.md#local-original-diagrams-and-illustrations) |
+| Reviewed concept/research Markdown files | 69 | Document map below |
+| Unique external URLs (including direct images) | 606 | [Source link index](source_links.md) |
+| Image placements in the existing documents | 123 | [Visual evidence index](visual_index.md) |
+| Unique local embedded illustrations | 46 | [Local image index](visual_index.md#local-original-diagrams-and-illustrations) |
 | External image placements | 63 | [External visual list](visual_index.md#external-visual-references-by-research-document) |
 
 Eight recently discussed reference subjects were added to their relevant files: [Talos puzzle gallery](../mechanics/talos_inspired/README.md#third-party-reference-gallery) and [winter sports gallery](../small_games/action_runner/winter_sports.md#visual-reference-gallery). Links shown in earlier discussions that already appeared in files are preserved and indexed here. Not a guarantee that every automatically rendered past chat image is recoverable, identical or still online. External image sources are linked, not duplicated into the project. All local original diagrams remain embedded in the original document.
@@ -36,6 +36,9 @@ Eight recently discussed reference subjects were added to their relevant files: 
 | mechanics | [mechanics/mechanic_combinations.md](../mechanics/mechanic_combinations.md) | 1 | 2 |
 | mechanics | [mechanics/mechanic_review.md](../mechanics/mechanic_review.md) | 30 | 0 |
 | mechanics | [mechanics/next_prototype_families.md](../mechanics/next_prototype_families.md) | 11 | 1 |
+| mechanics | [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md) | 36 | 0 |
+| mechanics | [mechanics/optimization_lab/network_transfer.md](../mechanics/optimization_lab/network_transfer.md) | 0 | 1 |
+| mechanics | [mechanics/optimization_lab/worked_examples.md](../mechanics/optimization_lab/worked_examples.md) | 0 | 1 |
 | mechanics | [mechanics/progression_and_topology.md](../mechanics/progression_and_topology.md) | 5 | 1 |
 | mechanics | [mechanics/prototype_cards.md](../mechanics/prototype_cards.md) | 0 | 1 |
 | mechanics | [mechanics/prototypes/README.md](../mechanics/prototypes/README.md) | 0 | 2 |

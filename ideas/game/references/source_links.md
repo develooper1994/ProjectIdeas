@@ -2,7 +2,7 @@
 
 [Reference archive](README.md) · [Game catalog](../README.md) · [Visual references](visual_index.md)
 
-> Inventory of external HTTP(S) URLs present in the 66 existing idea/research Markdown documents after the visual update on 2026-12-30, excluding this generated archive. 574 unique URLs, including remote image files and source pages. Each destination is recorded verbatim with links to the documents containing it. This is a source inventory, not a fresh review of every remote URL, licensing, or availability. Sources stay embedded in their relevant documents; this index is a navigation aid. Update when new references are added.
+> Inventory of external HTTP(S) URLs present in the 69 existing idea/research Markdown documents after the optimization catalog update on 2026-12-30, excluding this generated archive. 606 unique URLs, including remote image files and source pages. Each destination is recorded verbatim with links to the documents containing it. This is a source inventory, not a fresh review of every remote URL, licensing, or availability. Sources stay embedded in their relevant documents; this index is a navigation aid. Update when new references are added.
 
 ## aaai.org
 
@@ -15,6 +15,10 @@
 ## acikerisim.ege.edu.tr
 
 - <https://acikerisim.ege.edu.tr/bitstreams/40e303df-ee43-457a-be5e-6e40bf4ab8e8/download#page=156> — [traditional_games/marbles/README.md](../traditional_games/marbles/README.md)
+
+## aima.cs.berkeley.edu
+
+- <https://aima.cs.berkeley.edu/4th-ed/slides-pdf/chapter04a.pdf#page=16> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
 
 ## allegro.pl
 
@@ -141,7 +145,7 @@
 
 ## captaingames.itch.io
 
-- <https://captaingames.itch.io/freeways> — [small_games/traffic_paradox/research.md](../small_games/traffic_paradox/research.md)
+- <https://captaingames.itch.io/freeways> — [small_games/traffic_paradox/research.md](../small_games/traffic_paradox/research.md) · [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
 
 ## cdn-ak.f.st-hatena.com
 
@@ -153,7 +157,7 @@
 
 ## cdn.aaai.org
 
-- <https://cdn.aaai.org/AAAI/2008/AAAI08-154.pdf> — [mechanics/inspiration_sources.md](../mechanics/inspiration_sources.md) · [mechanics/mechanic_review.md](../mechanics/mechanic_review.md)
+- <https://cdn.aaai.org/AAAI/2008/AAAI08-154.pdf> — [mechanics/inspiration_sources.md](../mechanics/inspiration_sources.md) · [mechanics/mechanic_review.md](../mechanics/mechanic_review.md) · [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
 
 ## cdn.akamai.steamstatic.com
 
@@ -228,6 +232,10 @@
 
 - <https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2004.019.0168> — [traditional_games/regions/east_south_asia.md](../traditional_games/regions/east_south_asia.md)
 
+## cs.stanford.edu
+
+- <https://cs.stanford.edu/~knuth/programs.html> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+
 ## csplusplus.com
 
 - <https://csplusplus.com/network-lab/fault-tolerance/> — [small_games/research.md](../small_games/research.md)
@@ -252,9 +260,19 @@
 
 - <https://developer.apple.com/app-store/review/guidelines/> — [simulators/engineering/research.md](../simulators/engineering/research.md)
 
+## developers.google.com
+
+- <https://developers.google.com/optimization/assignment> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+- <https://developers.google.com/optimization/cp> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+- <https://developers.google.com/optimization/flow?hl=en> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+- <https://developers.google.com/optimization/pack> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+- <https://developers.google.com/optimization/routing/vrptw> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+- <https://developers.google.com/optimization/routing?hl=en> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+- <https://developers.google.com/optimization/scheduling/job_shop> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+
 ## dinopoloclub.com
 
-- <https://dinopoloclub.com/games/mini-motorways/> — [small_games/traffic_paradox/research.md](../small_games/traffic_paradox/research.md)
+- <https://dinopoloclub.com/games/mini-motorways/> — [small_games/traffic_paradox/research.md](../small_games/traffic_paradox/research.md) · [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
 
 ## dl.digra.org
 
@@ -539,6 +557,10 @@
 - <https://instructions.hasbro.com/en-us/instruction/acquire> — [board_games/economy_and_bluff.md](../board_games/economy_and_bluff.md)
 - <https://instructions.hasbro.com/en-us/instruction/monopoly-board-game-for-ages-8-for-2-6-players-includes-8-tokens-tokens-may-vary> — [board_games/economy_and_bluff.md](../board_games/economy_and_bluff.md)
 
+## iopscience.iop.org
+
+- <https://iopscience.iop.org/article/10.1088/1751-8121/ac3cdf> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+
 ## is1-ssl.mzstatic.com
 
 - <https://is1-ssl.mzstatic.com/image/thumb/Purple123/v4/de/6b/48/de6b4830-89db-1296-c5a5-7455a0ecca37/pr_source.png/576x768bb.png> — [simulators/engineering/README.md](../simulators/engineering/README.md) · [simulators/engineering/research.md](../simulators/engineering/research.md)
@@ -575,6 +597,10 @@
 
 - <https://krizovatka.skaut.cz/files/780ec320-2079-47f3-b48d-de8ce32c150c#page=34> — [traditional_games/marbles/README.md](../traditional_games/marbles/README.md)
 
+## learn.mit.edu
+
+- <https://learn.mit.edu/c/topic/programming-coding?resource=21471> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+
 ## limonzi.com
 
 - <https://limonzi.com/mangala-ahsap-turk-zeka-ve-strateji-oyunu> — [traditional_games/README.md](../traditional_games/README.md)
@@ -605,6 +631,11 @@
 ## mathworld.wolfram.com
 
 - <https://mathworld.wolfram.com/15Puzzle.html> — [board_games/mechanics_catalog.md](../board_games/mechanics_catalog.md)
+- <https://mathworld.wolfram.com/BirthdayProblem.html> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+- <https://mathworld.wolfram.com/MontyHallProblem.html> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+- <https://mathworld.wolfram.com/NontransitiveDice.html> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+- <https://mathworld.wolfram.com/ParrondosParadox.html> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+- <https://mathworld.wolfram.com/SecretaryProblem.html> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
 
 ## metc.org
 
@@ -664,6 +695,14 @@
 
 - <https://noodlecake.com/games/altos-adventure/> — [small_games/action_runner/winter_sports.md](../small_games/action_runner/winter_sports.md)
 
+## ocw.mit.edu
+
+- <https://ocw.mit.edu/courses/15-082j-network-optimization-fall-2010/pages/syllabus/> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+- <https://ocw.mit.edu/courses/15-760a-operations-management-spring-2002/e6c66bef8fc37c9f4928ea8f816895ab_lecture8_feb22.pdf#page=9> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+- <https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/a4a7f356ba3e65a00ad2bdcfed6e0f35_MIT6_046JS15_lec17.pdf#page=1> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+- <https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/07deed5b5a439ef982ef40aaa282d444_lec16.pdf#page=9> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+- <https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec11.pdf#page=8> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+
 ## offworldtradingcompany.stardock.com
 
 - <https://offworldtradingcompany.stardock.com/> — [simulators/economy/research.md](../simulators/economy/research.md)
@@ -682,16 +721,20 @@
 
 ## plato.stanford.edu
 
+- <https://plato.stanford.edu/archives/spr2019/entries/voting-methods/> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
 - <https://plato.stanford.edu/archives/sum2026/entries/epistemic-game/> — [board_games/economy_and_bluff.md](../board_games/economy_and_bluff.md) · [mechanics/inspiration_sources.md](../mechanics/inspiration_sources.md)
+- <https://plato.stanford.edu/entries/paradox-simpson/> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+- <https://plato.stanford.edu/entries/prisoner-dilemma/> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
 
 ## play.google.com
 
-- <https://play.google.com/store/apps/details?id=net.playtouch.trafficmanager> — [small_games/traffic_paradox/research.md](../small_games/traffic_paradox/research.md)
+- <https://play.google.com/store/apps/details?id=com.Afterburn.Railbound> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+- <https://play.google.com/store/apps/details?id=com.DavidCarpenfelt.DigitalLogicSimMobile> — [simulators/engineering/research.md](../simulators/engineering/research.md)
+- <https://play.google.com/store/apps/details?id=com.ZIMGAMES.SwingMaster.Android> — [small_games/archer_runner/research.md](../small_games/archer_runner/research.md)
 - <https://play.google.com/store/apps/details?id=com.alexmeckes.herd> — [mechanics/families/pulse_swarm/README.md](../mechanics/families/pulse_swarm/README.md) · [mechanics/next_prototype_families.md](../mechanics/next_prototype_families.md)
 - <https://play.google.com/store/apps/details?id=com.beewist.circuitlogic> — [simulators/engineering/README.md](../simulators/engineering/README.md) · [simulators/engineering/research.md](../simulators/engineering/research.md)
 - <https://play.google.com/store/apps/details?id=com.cgartstudio.skyrush> — [small_games/flight_action/research.md](../small_games/flight_action/research.md)
 - <https://play.google.com/store/apps/details?id=com.circuitjam> — [simulators/engineering/research.md](../simulators/engineering/research.md)
-- <https://play.google.com/store/apps/details?id=com.DavidCarpenfelt.DigitalLogicSimMobile> — [simulators/engineering/research.md](../simulators/engineering/research.md)
 - <https://play.google.com/store/apps/details?id=com.duracodefactory.logiccircuitsimulatorpro> — [simulators/engineering/README.md](../simulators/engineering/README.md) · [simulators/engineering/research.md](../simulators/engineering/research.md)
 - <https://play.google.com/store/apps/details?id=com.everycircuit.free> — [simulators/engineering/README.md](../simulators/engineering/README.md) · [simulators/engineering/research.md](../simulators/engineering/research.md)
 - <https://play.google.com/store/apps/details?id=com.hwqgrhhjfd.idlefastfood> — [simulators/cafe_restaurant/research.md](../simulators/cafe_restaurant/research.md)
@@ -711,8 +754,8 @@
 - <https://play.google.com/store/apps/details?id=com.tutstecmobile.ninetydegreespuzzle> — [mechanics/families/hold_the_world/README.md](../mechanics/families/hold_the_world/README.md) · [mechanics/next_prototype_families.md](../mechanics/next_prototype_families.md)
 - <https://play.google.com/store/apps/details?id=com.unimob.kitchen.fever> — [simulators/cafe_restaurant/README.md](../simulators/cafe_restaurant/README.md) · [simulators/cafe_restaurant/research.md](../simulators/cafe_restaurant/research.md)
 - <https://play.google.com/store/apps/details?id=com.ustwo.monumentvalley> — [mobile_first_design.md](../mobile_first_design.md)
-- <https://play.google.com/store/apps/details?id=com.ZIMGAMES.SwingMaster.Android> — [small_games/archer_runner/research.md](../small_games/archer_runner/research.md)
 - <https://play.google.com/store/apps/details?id=jp.co.hit_point.nekoatsume> — [small_games/passive_care/README.md](../small_games/passive_care/README.md)
+- <https://play.google.com/store/apps/details?id=net.playtouch.trafficmanager> — [small_games/traffic_paradox/research.md](../small_games/traffic_paradox/research.md)
 - <https://play.google.com/store/apps/details?id=pl.cyfrogen.gates.android> — [simulators/engineering/research.md](../simulators/engineering/research.md)
 
 ## play.nintendo.com
@@ -792,6 +835,10 @@
 
 - <https://sonobudoyo.jogjaprov.go.id/en/tulisan/read/kelereng-nekeran-atau-gundu--permainan-sederhana-yang-mengajarkan-ketangkasan-dan-sportivitas> — [traditional_games/marbles/README.md](../traditional_games/marbles/README.md)
 
+## staff.science.uva.nl
+
+- <https://staff.science.uva.nl/~ulle/teaching/comsoc/2010/slides/comsoc-matching.pdf#page=4> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+
 ## stardewvalleywiki.com
 
 - <https://stardewvalleywiki.com/Fishing> — [mechanics/inspiration_sources.md](../mechanics/inspiration_sources.md)
@@ -832,6 +879,10 @@
 - <https://store.asmodee.com/products/azul> — [board_games/mechanics_catalog.md](../board_games/mechanics_catalog.md)
 - <https://store.asmodee.com/products/skull> — [board_games/economy_and_bluff.md](../board_games/economy_and_bluff.md)
 - <https://store.asmodee.com/products/the-mind> — [mechanics/mechanic_review.md](../mechanics/mechanic_review.md)
+
+## store.epicgames.com
+
+- <https://store.epicgames.com/p/train-valley-ead642?lang=en-US> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
 
 ## store.playstation.com
 
@@ -919,7 +970,7 @@
 
 ## supernet.isenberg.umass.edu
 
-- <https://supernet.isenberg.umass.edu/braess/braess-new.html> — [small_games/traffic_paradox/research.md](../small_games/traffic_paradox/research.md)
+- <https://supernet.isenberg.umass.edu/braess/braess-new.html> — [small_games/traffic_paradox/research.md](../small_games/traffic_paradox/research.md) · [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
 
 ## sybogames.com
 
@@ -960,6 +1011,11 @@
 ## thehimalayantimes.com
 
 - <https://thehimalayantimes.com/ampArticle/1005883> — [traditional_games/regions/east_south_asia.md](../traditional_games/regions/east_south_asia.md)
+
+## theory.stanford.edu
+
+- <https://theory.stanford.edu/~tim/f16/l/l7.pdf#page=1> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+- <https://theory.stanford.edu/~trevisan/cs261/all-notes-2010.pdf#page=110> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
 
 ## thinkygames.com
 
@@ -1014,6 +1070,10 @@
 ## web-japan.org
 
 - <https://web-japan.org/kidsweb/virtual/fukuwarai/fukuwarai01.html> — [traditional_games/regions/east_south_asia.md](../traditional_games/regions/east_south_asia.md)
+
+## web.stanford.edu
+
+- <https://web.stanford.edu/~boyd/cvxbook/bv_cvxslides.pdf#page=145> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
 
 ## wiki.erepublik.com
 
@@ -1231,6 +1291,10 @@
 ## www.horniman.ac.uk
 
 - <https://www.horniman.ac.uk/object/nn16174.7/> — [traditional_games/family_discovery.md](../traditional_games/family_discovery.md)
+
+## www.ibm.com
+
+- <https://www.ibm.com/docs/en/ztpf/1.1.2026?topic=processing-deadlock> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
 
 ## www.ieper.be
 
@@ -1551,6 +1615,7 @@
 ## www.zachtronics.com
 
 - <https://www.zachtronics.com/opus-magnum/> — [mechanics/inspiration_sources.md](../mechanics/inspiration_sources.md)
+- <https://www.zachtronics.com/zachademics/> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
 
 ## www.zmangames.com
 

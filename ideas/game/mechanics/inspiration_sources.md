@@ -4,6 +4,8 @@
 
 Do not turn every scientific mechanism into a serious simulation. Extract the smallest enjoyable decision, test an abstract model, and only then consider theme or realistic physics. Published games below demonstrate broad interactions, not authorized copies. No distinctive code, art, characters, level geometry, cards, text, or music is reproduced.
 
+For expanded operations research, probability and decision science with explicit solution approaches, see [Optimization & Paradox Lab](optimization_lab/README.md).
+
 ## Interdisciplinary inspiration
 
 | ID | Discipline | Principle | Independent mechanic hypothesis | First modes | Reference |

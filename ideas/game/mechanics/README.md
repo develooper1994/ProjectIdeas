@@ -12,6 +12,10 @@
 - [Mobile-first design and reference preferences](../mobile_first_design.md).
 - [Marbles / Misket](../traditional_games/marbles/README.md): distinct research track, deepen original physics/aim/rules and puzzle opportunities; retain traditional baseline separately.
 
+## Optimization and paradox research
+
+- [Optimization & Paradox Lab](optimization_lab/README.md) — 33 research families with solution methods and independent gameplay hypotheses; [network domains](optimization_lab/network_transfer.md) and [15 worked examples](optimization_lab/worked_examples.md). Compare overlaps before creating separate games; no prototypes implemented.
+
 ## New prototype design shortlist
 
 - [Five alternative mechanic families](next_prototype_families.md): contact-based control transfer, shared gravity with anchoring, field-guided groups, time-echo teamwork, and changing territory. Each links to a dedicated visual design card, reference gallery and multiple game ideas; these are not implemented prototypes. Motion & Encounter is design-complete for now; its playable prototype remains pending.

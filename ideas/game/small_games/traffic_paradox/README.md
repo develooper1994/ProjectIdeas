@@ -42,6 +42,10 @@ These are different rule hypotheses, not separate shipping commitments. Prioriti
 - Optional sandbox mode and no-timer thinking mode; optional mastery, clean runs and fewer changes. Color and animation explain consequences without forcing color-only recognition.
 - Primary mode: **1 player**. Optional 2-player same-seed score challenge or co-op with separate abstract network regions. 3+ only if meaningful, later; no online requirement.
 
+## Other network domains
+
+See [Network Transfer](../../mechanics/optimization_lab/network_transfer.md) for toy rail, data packets, logistics, water-like flow, fictional space transport, and their distinct capacity/timing/route rules. See [Optimization & Paradox Lab](../../mechanics/optimization_lab/README.md) for related problem families. Do not treat an identical network reskin as a distinct mechanic.
+
 ## Possible larger simulator
 
 A separate, later simulation branch could add district growth, commuters and freight, recurring rush periods, construction and public transit, road budgets and competing travel choices. No need for a full city builder or realistic traffic model in the first version. The mechanics might also generalize to pedestrian, ferry, or fictional parcel networks without treating those as the same released game.
