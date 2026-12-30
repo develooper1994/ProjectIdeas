@@ -35,3 +35,7 @@ Static calculation and dynamic animation can be separate. Start with tiny fixed 
 ## Connection to prior work
 
 The existing [Traffic Paradox](../../small_games/traffic_paradox/README.md) remains a small candidate within this family. [Source registry](README.md#source-registry) contains S01–S05 on network equilibrium and flow, S07–S09 on queues, scheduling and resource waits, and G01–G04 on existing traffic/rail games. For a technical prototype, implement only the selected abstract rules, not physical rail, utility or communication systems. No market-wide novelty claim.
+
+## Optional real geography and mixed systems
+
+[Unified game](unified_game.md) explores multiple network domains within one progression. [Real-data inputs](real_data.md) record candidate satellite, population, map, transit and traffic data with rights/access caveats. [Competitor scan](competitors.md) shows existing multimodal and actual-map products; real maps alone are not novel.

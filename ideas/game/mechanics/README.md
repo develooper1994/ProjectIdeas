@@ -78,3 +78,5 @@ These are prioritized for compact tests, not identified market gaps. Keep gamepl
 - `prototype_cards.md`: six explicit action/transition/win/fail experiments.
 
 Continue in numbered batches only if new combinations add a meaningful decision. Existing [research workflow](../research_workflow.md) governs competitor checks, validation and documentation. 
+
+- [Unified Systems & Patterns experiment](optimization_lab/unified_game.md) — prefer one coherent title when mechanics naturally combine; compare alternatives with [competitors](optimization_lab/competitors.md), [pattern discovery](optimization_lab/pattern_compression.md) and [seven-level browser tests](optimization_lab/prototype/README.md).

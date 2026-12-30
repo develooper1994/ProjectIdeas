@@ -2,7 +2,7 @@
 
 [Reference archive](README.md) · [Game catalog](../README.md) · [Visual references](visual_index.md)
 
-> Inventory of external HTTP(S) URLs present in the 69 existing idea/research Markdown documents after the optimization catalog update on 2026-12-30, excluding this generated archive. 606 unique URLs, including remote image files and source pages. Each destination is recorded verbatim with links to the documents containing it. This is a source inventory, not a fresh review of every remote URL, licensing, or availability. Sources stay embedded in their relevant documents; this index is a navigation aid. Update when new references are added.
+> Inventory of external HTTP(S) URLs present in the 74 existing idea/research Markdown documents after the unified game and prototype update on 2026-12-30, excluding this generated archive. 646 unique URLs, including remote image files and source pages. Each destination is recorded verbatim with links to the documents containing it. This is a source inventory, not a fresh review of every remote URL, licensing, or availability. Sources stay embedded in their relevant documents; this index is a navigation aid. Update when new references are added.
 
 ## aaai.org
 
@@ -38,6 +38,7 @@
 - <https://apps.apple.com/gb/app/bow-go/id6816440699> — [small_games/archer_runner/research.md](../small_games/archer_runner/research.md)
 - <https://apps.apple.com/tr/app/bridge-constructor-portal/id1311353234> — [mobile_first_design.md](../mobile_first_design.md)
 - <https://apps.apple.com/tr/app/hitman-go/id731645633> — [mobile_first_design.md](../mobile_first_design.md)
+- <https://apps.apple.com/tr/app/price-of-anarchy/id6845254916> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
 - <https://apps.apple.com/tr/app/the-talos-principle/id1250484428?platform=ipad> — [mobile_first_design.md](../mobile_first_design.md)
 - <https://apps.apple.com/us/app/circuit-logic-logic-gates/id6795006416> — [simulators/engineering/research.md](../simulators/engineering/research.md)
 - <https://apps.apple.com/us/app/crumb/id1639868071> — [simulators/engineering/research.md](../simulators/engineering/research.md)
@@ -221,6 +222,10 @@
 
 - <https://clan.fastly.steamstatic.com/images/39986779/fb279a1ef84aef661976bd3bd14cdbf46b5de149.png> — [simulators/cafe_restaurant/README.md](../simulators/cafe_restaurant/README.md)
 
+## classic.csunplugged.org
+
+- <https://classic.csunplugged.org/activities/text-compression/> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
+
 ## collections.museumsvictoria.com.au
 
 - <https://collections.museumsvictoria.com.au/articles/16983> — [traditional_games/marbles/README.md](../traditional_games/marbles/README.md)
@@ -272,7 +277,9 @@
 
 ## dinopoloclub.com
 
-- <https://dinopoloclub.com/games/mini-motorways/> — [small_games/traffic_paradox/research.md](../small_games/traffic_paradox/research.md) · [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
+- <https://dinopoloclub.com/games/mini-motorways/> — [small_games/traffic_paradox/research.md](../small_games/traffic_paradox/research.md) · [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md) · [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
+- <https://dinopoloclub.com/mini-motorways-2025/> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
+- <https://dinopoloclub.com/press/mini-metro/> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
 
 ## dl.digra.org
 
@@ -352,9 +359,17 @@
 - <https://estnn.com/app/uploads/2023/11/The-Talos-Principle-2-RGB-converter.webp> — [mechanics/talos_inspired/README.md](../mechanics/talos_inspired/README.md)
 - <https://estnn.com/the-talos-principle-2-rgb-converter-how-to-use-it/> — [mechanics/talos_inspired/README.md](../mechanics/talos_inspired/README.md)
 
+## eu-space.europa.eu
+
+- <https://eu-space.europa.eu/copernicus-data-access> — [mechanics/optimization_lab/real_data.md](../mechanics/optimization_lab/real_data.md)
+
 ## everycircuit.com
 
 - <https://everycircuit.com/> — [simulators/engineering/README.md](../simulators/engineering/README.md) · [simulators/engineering/research.md](../simulators/engineering/research.md)
+
+## ewds.climate.copernicus.eu
+
+- <https://ewds.climate.copernicus.eu/licences/ec-sentinel> — [mechanics/optimization_lab/real_data.md](../mechanics/optimization_lab/real_data.md)
 
 ## explodi.itch.io
 
@@ -458,6 +473,10 @@
 
 - <https://grail.cs.washington.edu/projects/protein-game/> — [mechanics/inspiration_sources.md](../mechanics/inspiration_sources.md)
 
+## gtfs.org
+
+- <https://gtfs.org/getting-started/what-is-gtfs/> — [mechanics/optimization_lab/real_data.md](../mechanics/optimization_lab/real_data.md)
+
 ## gurugamer.com
 
 - <https://gurugamer.com/pc-console/automachef-to-reveal-release-date-gameplay-demo-4364> — [simulators/cafe_restaurant/README.md](../simulators/cafe_restaurant/README.md)
@@ -477,6 +496,10 @@
 ## homepage.rub.de
 
 - <https://homepage.rub.de/Dietrich.Braess/Paradox-BNW.pdf#page=1> — [small_games/traffic_paradox/research.md](../small_games/traffic_paradox/research.md)
+
+## human-settlement.emergency.copernicus.eu
+
+- <https://human-settlement.emergency.copernicus.eu/faq.php> — [mechanics/optimization_lab/real_data.md](../mechanics/optimization_lab/real_data.md)
 
 ## i.etsystatic.com
 
@@ -624,6 +647,10 @@
 
 - <https://makingartstudios.itch.io/dls> — [simulators/engineering/README.md](../simulators/engineering/README.md) · [simulators/engineering/research.md](../simulators/engineering/research.md)
 
+## maomind.itch.io
+
+- <https://maomind.itch.io/traffic-trap-one-rule-lab> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
+
 ## math.uchicago.edu
 
 - <https://math.uchicago.edu/~may/REU2019/REUPapers/Schachner.pdf> — [mechanics/inspiration_sources.md](../mechanics/inspiration_sources.md)
@@ -679,6 +706,10 @@
 
 - <https://nanticokelenapemuseum.org/learning-center/758/a-few-traditional-games/> — [traditional_games/family_discovery.md](../traditional_games/family_discovery.md)
 
+## ncase.me
+
+- <https://ncase.me/trust/words.html> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
+
 ## ncca.gov.ph
 
 - <https://ncca.gov.ph/about-culture-and-arts/in-focus/traditional-games-in-the-philippines/> — [traditional_games/regions/east_south_asia.md](../traditional_games/regions/east_south_asia.md)
@@ -686,6 +717,10 @@
 ## newcdn.igromania.ru
 
 - <https://newcdn.igromania.ru/mnt/game_screenshots_gallery/f/d/f/4/a/265299/723a287f05b4e7a4_original.jpg> — [simulators/engineering/research.md](../simulators/engineering/research.md)
+
+## news.xbox.com
+
+- <https://news.xbox.com/en-us/2023/05/31/railbound-a-train-on-a-track-bending-journey/> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
 
 ## ngspice.sourceforge.io
 
@@ -711,9 +746,19 @@
 
 - <https://ojs.aaai.org/index.php/AIIDE/article/download/31873/34040/35942> — [mechanics/depth_study.md](../mechanics/depth_study.md)
 
+## opendata.b40cities.org
+
+- <https://opendata.b40cities.org/dataset/hourly-traffic-density-data-set> — [mechanics/optimization_lab/real_data.md](../mechanics/optimization_lab/real_data.md)
+- <https://opendata.b40cities.org/dataset/trafik-yogunluk-haritasi> — [mechanics/optimization_lab/real_data.md](../mechanics/optimization_lab/real_data.md)
+- <https://opendata.b40cities.org/license> — [mechanics/optimization_lab/real_data.md](../mechanics/optimization_lab/real_data.md)
+
 ## openmodelica.org
 
 - <https://openmodelica.org/> — [simulators/engineering/research.md](../simulators/engineering/research.md)
+
+## operations.osmfoundation.org
+
+- <https://operations.osmfoundation.org/policies/tiles/> — [mechanics/optimization_lab/real_data.md](../mechanics/optimization_lab/real_data.md)
 
 ## pas.cseas.kyoto-u.ac.jp
 
@@ -728,6 +773,11 @@
 
 ## play.google.com
 
+- <https://play.google.com/store/apps/details?gl=GB&id=com.infinity.traffix> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
+- <https://play.google.com/store/apps/details?gl=us&hl=en&id=com.gamegarden.trv2> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
+- <https://play.google.com/store/apps/details?gl=us&hl=en&id=com.xyrality.bb> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
+- <https://play.google.com/store/apps/details?hl=en&id=com.lojugames.games.transmission> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
+- <https://play.google.com/store/apps/details?hl=en&id=com.sequences> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
 - <https://play.google.com/store/apps/details?id=com.Afterburn.Railbound> — [mechanics/optimization_lab/README.md](../mechanics/optimization_lab/README.md)
 - <https://play.google.com/store/apps/details?id=com.DavidCarpenfelt.DigitalLogicSimMobile> — [simulators/engineering/research.md](../simulators/engineering/research.md)
 - <https://play.google.com/store/apps/details?id=com.ZIMGAMES.SwingMaster.Android> — [small_games/archer_runner/research.md](../small_games/archer_runner/research.md)
@@ -771,9 +821,17 @@
 - <https://prosperousuniverse.com/> — [simulators/economy/research.md](../simulators/economy/research.md)
 - <https://prosperousuniverse.com/about> — [simulators/economy/research.md](../simulators/economy/research.md)
 
+## punkx.org
+
+- <https://punkx.org/runlength-for-kids/> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
+
 ## pure.tue.nl
 
 - <https://pure.tue.nl/ws/portalfiles/portal/107882983/witnesspuzzles.pdf> — [small_games/research.md](../small_games/research.md)
+
+## railroute.eu
+
+- <https://railroute.eu/> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
 
 ## renegadegamestudios.com
 
@@ -817,6 +875,10 @@
 - <https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1331550/ss_5d935ca62c456d37ac6bd0814bd75f89d758e643.1920x1080.jpg?t=1747743838> — [simulators/cafe_restaurant/research.md](../simulators/cafe_restaurant/research.md)
 - <https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/231160/ss_8de69a913406640b7f818ea9ad8559e3f44d4223.1920x1080.jpg?t=1742578969> — [mechanics/families/contact_relay/README.md](../mechanics/families/contact_relay/README.md)
 - <https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3238120/ss_6ecb2f8769048e800d508bb4125744c6eb066cbe.1920x1080.jpg?t=1729608771> — [small_games/action_runner/winter_sports.md](../small_games/action_runner/winter_sports.md)
+
+## signalstate.io
+
+- <https://signalstate.io/> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
 
 ## simulide.com
 
@@ -893,17 +955,18 @@
 
 - <https://store.steampowered.com/app/1054340/Logic_World/> — [simulators/engineering/research.md](../simulators/engineering/research.md)
 - <https://store.steampowered.com/app/1122340/Chef_Life_A_Restaurant_Simulator/> — [simulators/cafe_restaurant/README.md](../simulators/cafe_restaurant/README.md) · [simulators/cafe_restaurant/research.md](../simulators/cafe_restaurant/research.md)
+- <https://store.steampowered.com/app/1134710/NIMBY_Rails/> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
 - <https://store.steampowered.com/app/1148350/> — [simulators/engineering/research.md](../simulators/engineering/research.md)
 - <https://store.steampowered.com/app/1212370/Boolean/> — [simulators/engineering/research.md](../simulators/engineering/research.md)
 - <https://store.steampowered.com/app/1289340/TasteMaker/> — [simulators/cafe_restaurant/research.md](../simulators/cafe_restaurant/research.md)
 - <https://store.steampowered.com/app/1299400/Understand/> — [small_games/research.md](../small_games/research.md)
-- <https://store.steampowered.com/app/1331550/Big_Ambition/> — [simulators/cafe_restaurant/research.md](../simulators/cafe_restaurant/research.md)
 - <https://store.steampowered.com/app/1331550/BigAmbitions/> — [simulators/cafe_restaurant/research.md](../simulators/cafe_restaurant/research.md)
+- <https://store.steampowered.com/app/1331550/Big_Ambition/> — [simulators/cafe_restaurant/research.md](../simulators/cafe_restaurant/research.md)
 - <https://store.steampowered.com/app/1381500/> — [mechanics/mechanic_review.md](../mechanics/mechanic_review.md)
 - <https://store.steampowered.com/app/1410710/Democracy_4/> — [simulators/economy/research.md](../simulators/economy/research.md)
 - <https://store.steampowered.com/app/1413370/Power_to_the_People/> — [small_games/research.md](../small_games/research.md)
-- <https://store.steampowered.com/app/1444480/Turing_Complete> — [simulators/engineering/README.md](../simulators/engineering/README.md)
 - <https://store.steampowered.com/app/1444480/Turing_Complete/> — [simulators/engineering/research.md](../simulators/engineering/research.md)
+- <https://store.steampowered.com/app/1444480/Turing_Complete> — [simulators/engineering/README.md](../simulators/engineering/README.md)
 - <https://store.steampowered.com/app/1492360/Recipe_for_Disaster/> — [simulators/cafe_restaurant/research.md](../simulators/cafe_restaurant/research.md)
 - <https://store.steampowered.com/app/1492360/Recipe_for_Disaster/?curator_clanid=45709701> — [simulators/cafe_restaurant/research.md](../simulators/cafe_restaurant/research.md)
 - <https://store.steampowered.com/app/1498140/Cafe_Owner_Simulator/> — [simulators/cafe_restaurant/README.md](../simulators/cafe_restaurant/README.md) · [simulators/cafe_restaurant/research.md](../simulators/cafe_restaurant/research.md)
@@ -921,6 +984,7 @@
 - <https://store.steampowered.com/app/2088920/LogiCircuit/> — [simulators/engineering/research.md](../simulators/engineering/research.md)
 - <https://store.steampowered.com/app/2093410/Supreme_Ruler_2030/> — [simulators/economy/research.md](../simulators/economy/research.md)
 - <https://store.steampowered.com/app/2153430/Signal_Maze/> — [mechanics/mechanic_review.md](../mechanics/mechanic_review.md)
+- <https://store.steampowered.com/app/2162800/shapez_2__Factory/> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
 - <https://store.steampowered.com/app/2275490/Kaizen_A_Factory_Story/> — [small_games/research.md](../small_games/research.md)
 - <https://store.steampowered.com/app/2298690/Realpolitiks_3%3A_Earth_and_Beyond/> — [simulators/economy/research.md](../simulators/economy/research.md)
 - <https://store.steampowered.com/app/231160/The_Swapper/> — [mechanics/families/contact_relay/README.md](../mechanics/families/contact_relay/README.md) · [mechanics/families/echo_relay/README.md](../mechanics/families/echo_relay/README.md) · [mechanics/next_prototype_families.md](../mechanics/next_prototype_families.md)
@@ -947,6 +1011,7 @@
 - <https://store.steampowered.com/app/573090/> — [simulators/engineering/research.md](../simulators/engineering/research.md)
 - <https://store.steampowered.com/app/576030/MHRD/> — [simulators/engineering/research.md](../simulators/engineering/research.md)
 - <https://store.steampowered.com/app/588160/Pizza_Connection_3/> — [simulators/cafe_restaurant/research.md](../simulators/cafe_restaurant/research.md)
+- <https://store.steampowered.com/app/602320/Train_Valley_2/?l=english> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
 - <https://store.steampowered.com/app/728880/Overcooked_2/> — [simulators/cafe_restaurant/README.md](../simulators/cafe_restaurant/README.md) · [simulators/cafe_restaurant/research.md](../simulators/cafe_restaurant/research.md)
 - <https://store.steampowered.com/app/731920/Government_Simulator/> — [simulators/economy/research.md](../simulators/economy/research.md)
 - <https://store.steampowered.com/app/770810/good_pizza_great_pizza> — [simulators/cafe_restaurant/README.md](../simulators/cafe_restaurant/README.md)
@@ -967,6 +1032,10 @@
 ## stpfriends.org
 
 - <https://stpfriends.org/Documents/JohnDorranceParkProjects/BRTeachGuide_2011.pdf#page=20> — [traditional_games/marbles/README.md](../traditional_games/marbles/README.md)
+
+## studio.code.org
+
+- <https://studio.code.org/courses/text-compression/units/1/lessons/1/levels/2> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
 
 ## supernet.isenberg.umass.edu
 
@@ -1000,6 +1069,10 @@
 
 - <https://tamagotchi-official.com/us/item/02_399/> — [small_games/passive_care/README.md](../small_games/passive_care/README.md)
 
+## teachinglondoncomputing.org
+
+- <https://teachinglondoncomputing.org/pixel-puzzles/> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
+
 ## teara.govt.nz
 
 - <https://teara.govt.nz/en/traditional-maori-games-nga-takaro/print> — [traditional_games/regions/oceania.md](../traditional_games/regions/oceania.md)
@@ -1031,6 +1104,11 @@
 ## togetherromania.ro
 
 - <https://togetherromania.ro/participation/participation-19/> — [traditional_games/regions/europe.md](../traditional_games/regions/europe.md)
+
+## tomorrowcorporation.com
+
+- <https://tomorrowcorporation.com/7billionhumans> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
+- <https://tomorrowcorporation.com/humanresourcemachine> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
 
 ## turingcomplete.wiki.gg
 
@@ -1078,6 +1156,10 @@
 ## wiki.erepublik.com
 
 - <https://wiki.erepublik.com/index.php/ERepublik> — [simulators/economy/research.md](../simulators/economy/research.md)
+
+## wiki.nimbyrails.com
+
+- <https://wiki.nimbyrails.com/Population_layer> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
 
 ## wiki.plateupgame.com
 
@@ -1132,6 +1214,10 @@
 ## www.burgasmuseums.bg
 
 - <https://www.burgasmuseums.bg/en/encdetail/traditional-games-from-old-times-217> — [traditional_games/regions/europe.md](../traditional_games/regions/europe.md)
+
+## www.cambridge.org
+
+- <https://www.cambridge.org/core/books/abs/125-problems-in-text-algorithms/text-compression/5118E44DB8028527E42C0C13DC7AE0EA> — [mechanics/optimization_lab/pattern_compression.md](../mechanics/optimization_lab/pattern_compression.md)
 
 ## www.capitalismlab.com
 
@@ -1189,6 +1275,10 @@
 ## www.crumbsim.com
 
 - <https://www.crumbsim.com/> — [simulators/engineering/README.md](../simulators/engineering/README.md) · [simulators/engineering/research.md](../simulators/engineering/research.md)
+
+## www.cs.princeton.edu
+
+- <https://www.cs.princeton.edu/courses/archive/spring16/cos226/lectures/L01_55DataCompression-2x2.pdf#page=16> — [mechanics/optimization_lab/pattern_compression.md](../mechanics/optimization_lab/pattern_compression.md)
 
 ## www.culture.ru
 
@@ -1358,6 +1448,14 @@
 
 - <https://www.libellud.com/game/dixit/> — [mechanics/mechanic_review.md](../mechanics/mechanic_review.md)
 
+## www.lightbot.com
+
+- <https://www.lightbot.com/index.html?mobile=true> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
+
+## www.looneylabs.com
+
+- <https://www.looneylabs.com/games/zendo> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
+
 ## www.lw.lk
 
 - <https://www.lw.lk/113-16829/special-features/AVURUDU-KREEDA> — [traditional_games/regions/east_south_asia.md](../traditional_games/regions/east_south_asia.md)
@@ -1387,6 +1485,10 @@
 
 - <https://www.microids.com/king-of-tokyo/> — [board_games/mechanics_catalog.md](../board_games/mechanics_catalog.md)
 
+## www.modelselection.org
+
+- <https://www.modelselection.org/mdl/> — [mechanics/optimization_lab/pattern_compression.md](../mechanics/optimization_lab/pattern_compression.md)
+
 ## www.museoschile.gob.cl
 
 - <https://www.museoschile.gob.cl/noticias/volantines-trompos-emboques-y-rayuela-juegos-chilenos-tradicionales> — [traditional_games/regions/americas.md](../traditional_games/regions/americas.md)
@@ -1398,6 +1500,10 @@
 ## www.nationstates.se
 
 - <https://www.nationstates.se/> — [simulators/economy/research.md](../simulators/economy/research.md)
+
+## www.naturalearthdata.com
+
+- <https://www.naturalearthdata.com/about/terms-of-use/> — [mechanics/optimization_lab/real_data.md](../mechanics/optimization_lab/real_data.md)
 
 ## www.neoldu.com.tr
 
@@ -1438,6 +1544,10 @@
 ## www.oecd.org
 
 - <https://www.oecd.org/en/data/datasets/inter-country-input-output-tables.html> — [simulators/economy/research.md](../simulators/economy/research.md)
+
+## www.openstreetmap.org
+
+- <https://www.openstreetmap.org/copyright> — [mechanics/optimization_lab/real_data.md](../mechanics/optimization_lab/real_data.md)
 
 ## www.osmos-game.com
 
@@ -1603,6 +1713,10 @@
 - <https://www.wipo.int/en/web/copyright/activities/video_games> — [mechanics/talos_inspired/coverage_and_ip.md](../mechanics/talos_inspired/coverage_and_ip.md)
 - <https://www.wipo.int/en/web/copyright/index> — [mechanics/talos_inspired/coverage_and_ip.md](../mechanics/talos_inspired/coverage_and_ip.md)
 
+## www.worldpop.org
+
+- <https://www.worldpop.org/faq/> — [mechanics/optimization_lab/real_data.md](../mechanics/optimization_lab/real_data.md)
+
 ## www.youtube.com
 
 - <https://www.youtube.com/watch?v=aaklfswtLR0> — [small_games/research.md](../small_games/research.md)
@@ -1633,6 +1747,10 @@
 ## yvision.kz
 
 - <https://yvision.kz/post/blog-ekskursiya-po-nacionalnym-vidam-sporta-chast-1-asyki-363425> — [traditional_games/regions/west_central_asia.md](../traditional_games/regions/west_central_asia.md)
+
+## zachtronics.com
+
+- <https://zachtronics.com/opus-magnum/> — [mechanics/optimization_lab/competitors.md](../mechanics/optimization_lab/competitors.md)
 
 ## zemaljskimuzej.ba
 

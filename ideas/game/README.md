@@ -37,3 +37,5 @@
 [![Generated mechanic experiments](assets/generated_mechanics_batch01.svg)](mechanics/README.md)
 
 Keep concept illustrations, diagrams and sourced visual references inside the relevant Markdown documents. Shared illustrations live in `assets/`. Each larger idea has its own directory with `README.md` and `research.md`. Avoid duplicating ideas; link related documents instead.
+
+**Systems & Patterns:** [Unified concept](mechanics/optimization_lab/unified_game.md) · [Competitor research](mechanics/optimization_lab/competitors.md) · [Real-data scenario inputs](mechanics/optimization_lab/real_data.md) · [Pattern/compression](mechanics/optimization_lab/pattern_compression.md) · [Seven-level browser prototype](mechanics/optimization_lab/prototype/README.md).

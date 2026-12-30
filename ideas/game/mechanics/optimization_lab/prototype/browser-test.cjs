@@ -1,0 +1,10 @@
+const {chromium}=require("playwright"),assert=require("node:assert/strict"),path=require("node:path");
+(async()=>{const browser=await chromium.launch({...(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{}),args:["--no-sandbox"]});const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const errors=[];page.on("pageerror",e=>errors.push(e.message));await page.goto("file://"+path.resolve(__dirname,"play.html"));const click=(s)=>page.locator(s).click();const named=(s,i=0)=>page.getByRole("button",{name:s,exact:true}).nth(i).click();const test=async(ok)=>{await click("#test");assert.equal(await page.locator("#result").evaluate(e=>e.classList.contains("good")),ok);};const range=async(a,b)=>{await click("#tile-"+a);await click("#tile-"+b);};
+await test(false);await range(0,3);await test(true);
+await click("#level-2");await range(6,11);await test(false);await range(0,2);await test(true);
+await click("#level-3");await named("Sırayla +2, +3");await named("13 → 16");await test(true);
+await click("#level-4");await named("Köprü",0);await named("Köprü",1);await test(false);await named("Dolambaç",1);await test(true);
+await click("#level-5");await named("Erken araç",0);await named("Geç araç",1);await named("Geç araç",2);await test(true);
+await click("#level-6");await range(0,2);await named("Hızlı · 8 birim · 1 tur");await test(true);
+await click("#level-7");await named("AB tekrar eder");await named("AB");await range(0,1);await named("Hızlı · 9 birim · 1 tur");await test(true);
+assert.deepEqual(errors,[]);assert.equal(await page.locator("body").evaluate(e=>e.scrollWidth<=innerWidth),true);await page.screenshot({path:path.join(__dirname,"mobile-smoke.png"),fullPage:true});await page.reload();assert.equal(await page.locator("#level-7").textContent(),"7 ✓");await browser.close();console.log("7/7 mobile UI paths passed; 3 negative checks; no JS errors or horizontal overflow; completed levels persist.");})().catch(e=>{console.error(e);process.exit(1)});

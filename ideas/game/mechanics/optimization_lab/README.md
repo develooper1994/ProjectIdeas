@@ -132,3 +132,7 @@ The following are the research sources used for problem definition or related so
 ## Next research gate
 
 For each shortlisted candidate: create 3–5 original paper or minimal HTML toy scenarios, verify feasible solutions and objective bounds, compare a baseline without the new rule, check whether repeated solve patterns differ, and ask players if they voluntarily replay. No new games built here. [Worked examples](worked_examples.md) document initial numeric witnesses.
+
+## Follow-up — unified game, data and new pattern mechanics
+
+Prefer [one modular game](unified_game.md) if combinations create consequential decisions; split or revise when they don't. [Competitive evidence](competitors.md) includes a direct Braess-paradox mobile game and mixed-mechanic precedents. [Optional real-world data](real_data.md) and [compression and sequence inference](pattern_compression.md) extend the catalog. [Browser experiment](prototype/README.md) includes seven original levels and reproducible checks. No expansion to the 33 PO identifiers; PC01–PC08 are a separate extension.

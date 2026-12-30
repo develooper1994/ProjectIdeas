@@ -2,12 +2,14 @@
 
 [Reference archive](README.md) · [External sources](source_links.md)
 
-> Visuals embedded directly in the linked research documents are indexed here for retrieval. 123 image placements: 60 local and 63 external. 46 unique local images and 58 distinct external image URLs. All local image paths were checked against the repository tree. The external image URLs are links to third-party research material, not bundled game assets; availability and licenses are not universally verified.
+> Visuals embedded directly in the linked research documents are indexed here for retrieval. 125 image placements: 62 local and 63 external. 48 unique local images and 58 distinct external image URLs. All local image paths were checked against the repository tree. The external image URLs are links to third-party research material, not bundled game assets; availability and licenses are not universally verified.
 
 ## Local original diagrams and illustrations
 
 | File | Research documents that embed it |
 | --- | --- |
+| [assets/systems_combination_map.svg](../assets/systems_combination_map.svg) | [mechanics/optimization_lab/unified_game.md](../mechanics/optimization_lab/unified_game.md) |
+| [assets/pattern_compression_design.svg](../assets/pattern_compression_design.svg) | [mechanics/optimization_lab/pattern_compression.md](../mechanics/optimization_lab/pattern_compression.md) |
 | [assets/optimization_network_domains.svg](../assets/optimization_network_domains.svg) | [mechanics/optimization_lab/network_transfer.md](../mechanics/optimization_lab/network_transfer.md) |
 | [assets/optimization_witnesses.svg](../assets/optimization_witnesses.svg) | [mechanics/optimization_lab/worked_examples.md](../mechanics/optimization_lab/worked_examples.md) |
 | [assets/action_runner_family.svg](../assets/action_runner_family.svg) | [small_games/action_runner/README.md](../small_games/action_runner/README.md) |

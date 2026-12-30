@@ -53,3 +53,7 @@ A separate, later simulation branch could add district growth, commuters and fre
 ## Scope and success gate
 
 2D first, 2.5D only for a readable overpass or visual layer, 3D only if depth truly creates new gameplay. A prototype should establish whether players understand the effect of one decision, enjoy discovering the counterintuitive result, and want another puzzle. If opening/closing roads only feels like trial and error, improve the visibility of causes or reject the loop. Not a real traffic-control product or advice. No implementation or playtesting has occurred.
+
+## Direct competitor and roadmap update
+
+[Competitor scan](../../mechanics/optimization_lab/competitors.md) identifies Price of Anarchy and Traffic Trap as direct Braess-paradox precedents. The standalone theme is no longer a differentiation hypothesis. Prefer testing combinations in the [unified game](../../mechanics/optimization_lab/unified_game.md); keep the existing concept as evidence, not a product commitment.

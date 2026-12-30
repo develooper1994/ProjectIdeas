@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sistemler — mekanik testi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#202723;font:16px/1.5 system-ui,sans-serif}main{max-width:660px;margin:auto;padding:18px 14px 32px}h1{font-size:25px;margin:0}h2{font-size:22px;margin:12px 0 4px}p{margin:8px 0}.panel{background:#fff;border:1px solid #d6ddd6;border-radius:12px;padding:16px;margin:12px 0}button{font:inherit;touch-action:manipulation;min-height:44px;cursor:pointer;border:1px solid #aebbb3;border-radius:8px;background:white;color:#20362b;padding:8px 12px}button:focus-visible{outline:3px solid #3575db;outline-offset:2px}button[aria-pressed="true"]{background:#d3ebdd;border-color:#21683d;box-shadow:inset 0 0 0 1px #21683d}button.primary{background:#24583c;color:#fff;border-color:#24583c}button:disabled{opacity:.45;cursor:default}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(35px,1fr));gap:4px;margin:12px 0}.tile{min-width:0;padding:4px;font-weight:700;font-size:19px}.tile.sel{background:#cce4fd;border-color:#2862a6}.tile.hit{box-shadow:inset 0 -4px #458462}.stat{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.stat span{border:1px solid #d6ddd6;border-radius:7px;padding:6px 10px}.note{color:#526459;font-size:14px}.good{background:#e4f5e9;color:#17522b}.bad{background:#fff2dc;color:#704815}.result{padding:12px;border-radius:8px;margin-top:12px;white-space:pre-line}.list{display:grid;gap:8px}.list button{text-align:left}.level{width:44px;padding:4px}.rule{border-left:3px solid #82a998;padding-left:10px}.diagram{display:grid;grid-template-columns:1fr 1fr;gap:8px}.route{padding:12px;border:1px solid #d4ded5;border-radius:8px;background:#f3f7f4}.route strong{display:block}.next{margin-left:auto}footer{font-size:13px;color:#66766d;margin:15px 0} 
+</style></head>
+<body><main><header><h1>Sistemler</h1><p class="note">Mekanik prototipi · 7 bölüm · çevrimdışı</p><nav id="nav" class="row" aria-label="Bölümler"></nav></header><section class="panel" id="board"></section><footer>Görsel ve ses bilinçli olarak sade. Tüm sayısal koşullar kurgusaldır; gerçek altyapı modeli değildir.</footer></main>
+<script id="engine">
+"use strict";
+const levels=[
+{id:1,type:"compress",title:"Tekrarı yakala",desc:"Sıralamadaki tekrar eden bloğu sözlüğe al. Toplam boyutu 8 birime veya altına indir.",seq:"ABCDABCDABCD",goal:8},
+{id:2,type:"compress",title:"En uzun olan değil",desc:"En uzun tekrar en iyi çözüm olmayabilir. 14 birim veya altına in.",seq:"ABCABCABCXYZABCXYZ",goal:14},
+{id:3,type:"pattern",title:"Sıradaki adım",desc:"Gözlenen sayıları açıklayan kuralı seç, sonra sıradaki iki sayıyı tahmin et.",seq:[1,3,6,8,11],rules:[{label:"Sırayla +2, +3",steps:[2,3]},{label:"Sırayla +3, +2",steps:[3,2]},{label:"Her adım +2",steps:[2]},{label:"Her adım +3",steps:[3]}],options:[[13,16],[14,16],[13,15],[12,15]],goal:[13,16]},
+{id:4,type:"route",title:"Kısa yol herkese kısa değil",desc:"İki taşı taşı. Köprüde aynı anda yalnızca biri olabilir. Kırmızı A en geç 2. turda, mavi B en geç 3. turda varmalı."},
+{id:5,type:"pack",title:"Dolu olan önce mi?",desc:"İki araca üç paketi yükle. Her aracın kapasitesi 4. A paketi 2. turda, diğerleri 4. turda varmalı."},
+{id:6,type:"transmit",title:"Dar bağlantı",desc:"Veriyi kayıpsız sıkıştır; tüm sözlüğü de gönder. 1. turda teslim için uygun bağlantıyı seç.",seq:"ABCABCABCABC",goal:8,cap:8},
+{id:7,type:"forecast",title:"Öngör, sıkıştır, ilet",desc:"Tekrarlayan birim için kuralı seç, sonraki iki sembolü bul ve 1. turda teslim et. Gözlenen sinyalin tamamını + tahminini gönder.",seq:"ABABABABAB",rules:["AB","ABA","ABB"],options:["AB","BA","AA"],goal:9,cap:9}
+];
+function encode(seq,p){
+ if(!p||p.length<2)return {body:seq.split(""),hits:[],cost:seq.length,dict:0,decoded:seq};
+ const body=[],hits=[];for(let i=0;i<seq.length;){if(seq.startsWith(p,i)){body.push("@");hits.push(i);i+=p.length;}else body.push(seq[i++]);}
+ const decoded=body.map(x=>x==="@"?p:x).join("");
+ return {body,hits,dict:p.length+1,cost:body.length+p.length+1,decoded};
+}
+function patternNumbers(seq,steps,n=2){const out=[...seq];for(let i=1;i<seq.length;i++)if(seq[i]-seq[i-1]!==steps[(i-1)%steps.length])return null;for(let k=0;k<n;k++)out.push(out[out.length-1]+steps[(out.length-1)%steps.length]);return out.slice(-n)}
+function patternLetters(seq,p){if(!p||[...seq].some((c,i)=>c!==p[i%p.length]))return null;return [0,1].map(i=>p[(seq.length+i)%p.length]).join("")}
+function route(a,b,order){if(!["bridge","detour"].includes(a)||!["bridge","detour"].includes(b)||!["A","B"].includes(order))return null;let free=0,t={};for(const key of order==="A"?["A","B"]:["B","A"]){const r=key==="A"?a:b;if(r==="bridge"){free+=2;t[key]=free;}else t[key]=3;}return {t,ok:t.A<=2&&t.B<=3}}
+function pack(assign){if(assign.length!==3||!assign.every(x=>x===0||x===1))return null;const sizes=[3,2,2],dead=[2,4,4],arrival=[2,4],loads=[0,0];assign.forEach((x,i)=>loads[x]+=sizes[i]);return {loads,ok:loads.every(x=>x<=4)&&assign.every((x,i)=>arrival[x]<=dead[i])}}
+function check(l,s){switch(l.type){
+case "compress":{const x=encode(l.seq,s.p);return {ok:x.decoded===l.seq&&x.cost<=l.goal,text:"Toplam: "+x.cost+" / hedef "+l.goal+". "+(x.cost<=l.goal?"Kayıpsız sıkıştırma başarılı.":"Başka bir blok dene; sözlüğün boyutu da hesaba katılıyor.")}}
+case "pattern":{const ans=l.rules[s.rule]&&patternNumbers(l.seq,l.rules[s.rule].steps);const ok=!!ans&&String(ans)===String(s.pred);return {ok,text:ok?"Kural tüm gözlemleri açıklıyor; tahmin doğru.":"Kural bütün adımlarla uyuşmalı ve tahmin doğru olmalı."}}
+case "route":{const x=route(s.a,s.b,s.order);return {ok:!!x?.ok,text:x?"A varış: "+x.t.A+" / 2 · B varış: "+x.t.B+" / 3. "+(x.ok?"İkisi de yetişti.":"Kısa hattı paylaşmak beklemeye neden olabilir."):"Her taşı bir yola yerleştir ve önceliği seç."}}
+case "pack":{const x=pack(s.assign);return {ok:!!x?.ok,text:x?"Erken araç: "+x.loads[0]+"/4 · Geç araç: "+x.loads[1]+"/4. "+(x.ok?"Tüm yükler zamanında.":"Kapasiteyi ve son teslim saatini birlikte kontrol et."):"Her paketi bir araca yerleştir."}}
+case "transmit":case "forecast":{const future=l.type==="forecast"?patternLetters(l.seq,l.rules[s.rule]):"";if(l.type==="forecast"&&(!future||future!==s.pred))return {ok:false,text:"Önce gözlemleri açıklayan kuralı ve doğru tahmini seç."};const seq=l.seq+future,x=encode(seq,s.p),cap=s.link==="fast"?l.cap:seq.length,time=s.link==="fast"?1:2;const ok=!!s.link&&x.decoded===seq&&x.cost<=cap&&time<=1;return {ok,text:"Toplam "+x.cost+" birim; bağlantı "+(s.link?cap+"/"+time+". tur":"seçilmedi")+". "+(ok?"Veri eksiksiz ve zamanında ulaştı.":"Sözlüğü de kapasiteye sığdır ve 1. turda ulaş.")}}
+}}
+globalThis.Lab={levels,encode,patternNumbers,patternLetters,route,pack,check};
+</script>
+<script>
+"use strict";
+let idx=0, s={}, done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem("lab-done")||"[]"))}catch{}
+const board=document.getElementById("board"),nav=document.getElementById("nav");
+function el(t,txt,cls){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function button(parent,txt,fn,on=false,cls="",id=""){const e=el("button",txt,cls);e.type="button";e.setAttribute("aria-pressed",String(on));if(id)e.id=id;e.onclick=fn;parent.append(e);return e}
+function label(parent,txt){parent.append(el("p",txt,"rule"))}
+function group(parent,values,val,set){const r=el("div",null,"row");values.forEach(([id,txt])=>button(r,txt,()=>{set(id);render()},val===id));parent.append(r)}
+function choose(i){idx=i;s={assign:[-1,-1,-1],order:"A",first:null,p:""};render()}
+function tiles(parent,seq){const x=Lab.encode(seq,s.p);label(parent,"Bloğun ilk ve son sembolüne dokun (en az 2). Yeşil alt çizgi: eşleşen blok.");const r=el("div",null,"tiles");[...seq].forEach((c,i)=>{const hit=x.hits.some(j=>i>=j&&i<j+s.p.length);const selected=s.first===i;button(r,c,()=>{if(s.first==null){s.first=i}else{const lo=Math.min(s.first,i),hi=Math.max(s.first,i);s.p=seq.slice(lo,hi+1);s.first=null}render()},selected,"tile"+(selected?" sel":"")+(hit?" hit":""),"tile-"+i)});parent.append(r);const st=el("div",null,"stat");st.append(el("span","Ham "+seq.length),el("span","Sözlük "+x.dict),el("span","Toplam "+x.cost));parent.append(st);parent.append(el("p",s.p?"@ → "+s.p+"  |  "+x.body.join(" "):"Henüz sözlük yok.","note"));button(parent,"Sözlüğü temizle",()=>{s.p="";s.first=null;render()})}
+function links(parent,l,seq){label(parent,"Bağlantı seç");group(parent,[["fast","Hızlı · "+l.cap+" birim · 1 tur"],["slow","Geniş · "+seq.length+" birim · 2 tur"]],s.link,v=>s.link=v)}
+function render(){const l=Lab.levels[idx];nav.replaceChildren();for(let i=0;i<Lab.levels.length;i++){button(nav,String(i+1)+(done.has(i+1)?" ✓":""),()=>choose(i),i===idx,"level", "level-"+(i+1))}
+board.replaceChildren();board.append(el("h2",l.title),el("p",l.desc));
+if(l.type==="compress")tiles(board,l.seq);
+if(l.type==="pattern"){board.append(el("p",l.seq.join("  →  ")+"  →  ?  →  ?"));label(board,"Kural");group(board,l.rules.map((x,i)=>[i,x.label]),s.rule,v=>s.rule=v);label(board,"Gelecek iki değer");group(board,l.options.map(x=>[x.join(","),x.join(" → ")]),s.pred?.join(","),v=>s.pred=v.split(",").map(Number))}
+if(l.type==="route"){const d=el("div",null,"diagram");d.append(el("div","Köprü: 2 tur, tek taşıma","route"),el("div","Dolambaç: 3 tur, paralel","route"));board.append(d);for(const [key,title] of [["a","A · son tur 2"],["b","B · son tur 3"]]){label(board,title);group(board,[["bridge","Köprü"],["detour","Dolambaç"]],s[key],v=>s[key]=v)}label(board,"Köprü önceliği");group(board,[["A","A önce"],["B","B önce"]],s.order,v=>s.order=v)}
+if(l.type==="pack"){for(const [i,n,z,t] of [[0,"A",3,2],[1,"B",2,4],[2,"C",2,4]]){label(board,n+" · boyut "+z+" · son tur "+t);group(board,[[0,"Erken araç"],[1,"Geç araç"]],s.assign[i],v=>s.assign[i]=v)}const load=[0,0];s.assign.forEach((x,i)=>{if(x>=0)load[x]+=[3,2,2][i]});board.append(el("p","Erken: "+load[0]+"/4 · Geç: "+load[1]+"/4","note"))}
+if(l.type==="transmit"){tiles(board,l.seq);links(board,l,l.seq)}
+if(l.type==="forecast"){board.append(el("p","Gözlem: "+[...l.seq].join(" ")));label(board,"Döngüyü seç");group(board,l.rules.map((r,i)=>[i,r+" tekrar eder"]),s.rule,v=>{s.rule=v;s.p="";s.first=null});label(board,"Sonraki iki sembol");group(board,l.options.map(x=>[x,x]),s.pred,v=>{s.pred=v;s.p="";s.first=null});if(s.pred){const seq=l.seq+s.pred;tiles(board,seq);links(board,l,seq)}}
+const controls=el("div",null,"row"),result=el("div",null,"result");result.hidden=true;result.id="result";result.setAttribute("role","status");button(controls,"Test et",()=>{const r=Lab.check(l,s);result.hidden=false;result.textContent=r.text;result.className="result "+(r.ok?"good":"bad");if(r.ok){done.add(l.id);try{localStorage.setItem("lab-done",JSON.stringify([...done]))}catch{};nav.children[idx].textContent=l.id+" ✓";next.disabled=idx===Lab.levels.length-1||false;}},false,"primary","test");button(controls,"Sıfırla",()=>choose(idx));const next=button(controls,"Sonraki →",()=>choose(idx+1),false,"next","next");next.disabled=idx===Lab.levels.length-1||!done.has(l.id);board.append(controls,result)}
+choose(0)
+</script></body></html>
